@@ -2,9 +2,16 @@
 function decodePlan(raw,items,c,w=work){
   if(!raw)return null;
   if(!Array.isArray(raw.sheets)||!Array.isArray(raw.missing)||raw.sheets.length>500||(!c.multi&&raw.sheets.length>1))throw Error('Ungültiger Plattenplan.');
-  const used=new Set(),variants=new Map();
-  function ref(a){
-    if(!Number.isInteger(a.id)||!items[a.id]?.on||!Number.isInteger(a.copy)||a.copy<0||a.copy>=items[a.id].qty)throw Error('Ungültige Teilezuordnung.');
+  const used=new Set(),variants=new Map(),extras=new Map();
+  const ordered=items.reduce((n,p)=>n+(p.on?p.qty:0),0);
+  let fillCount=0;
+  function ref(a,placed=false){
+    const p=items[a?.id],q=p?.on?p.qty:0;
+    if(!Number.isInteger(a?.id)||!p||!Number.isInteger(a.copy)||a.copy<0||a.copy>=500)throw Error('Ungültige Teilezuordnung.');
+    if(a.filler===true){
+      if(!placed||a.locked||a.copy<q||++fillCount+ordered>500)throw Error('Ungültiges Füllteil.');
+      extras.set(a.id,(extras.get(a.id)||0)+1);
+    }else if(a.copy>=q)throw Error('Ungültige Teilezuordnung.');
     let k=a.id+'_'+a.copy;
     if(used.has(k))throw Error('Doppelt platziertes Werkstück.');used.add(k);
   }
@@ -19,36 +26,64 @@ function decodePlan(raw,items,c,w=work){
     if(!Array.isArray(L)||!L.length)throw Error('Leere Platte im Plan.');
     let out=[];
     for(const a of L){
-      ref(a);
+      ref(a,true);
       if(!Number.isFinite(a.angle)||a.angle<0||a.angle>=360||a.angle%(items[a.id].step||c.step)||!Number.isFinite(a.x)||!Number.isFinite(a.y))throw Error('Ungültige Position oder Drehung.');
       const key=a.id+'_'+a.angle;
       if(!variants.has(key))variants.set(key,G.shape(items[a.id],a.angle,c.holes));
       const s=variants.get(key);
       if((items[a.id].materialId||w.defaultMat)!==stock.materialId)throw Error('Material passt nicht zur Platte.');
       if(!G.valid(s,a.x,a.y,out.concat(obstacles),{...c,w:stock.w,h:stock.h}))throw Error('Überschneidung oder unzulässiger Abstand im Plan.');
-      out.push({id:a.id,copy:a.copy,angle:a.angle,x:a.x,y:a.y,s,locked:a.locked===true});
+      out.push({id:a.id,copy:a.copy,angle:a.angle,x:a.x,y:a.y,s,locked:a.locked===true,...(a.filler===true?{filler:true}:{})});
     }
     return out;
   });
   const missing=raw.missing.map(a=>{ref(a);return {id:a.id,copy:a.copy,oversize:!!a.oversize,...(typeof a.reason==="string"?{reason:a.reason}:{})};});
-  if(used.size!==items.reduce((s,p)=>s+(p.on?p.qty:0),0))throw Error('Im Plan fehlen Teile.');
+  if(fillCount){
+    if(missing.length||sheets.some(L=>L.every(a=>a.filler)))throw Error('Füllteile erfordern einen vollständigen Grundplan.');
+    for(const [id,n] of extras){
+      const offset=items[id].on?items[id].qty:0;
+      for(let j=0;j<n;j++)if(!used.has(id+'_'+(j+offset)))throw Error('Ungültige Nummerierung der Füllteile.');
+    }
+  }
+  if(used.size!==ordered+fillCount)throw Error('Im Plan fehlen Teile.');
   return {sheets,missing,stockIds};
 }
 function encodePlan(result=globalResult()){
   if(!result)return null;
-  return {sheets:result.sheets.map(L=>L.map(({id,copy,x,y,angle,locked})=>({id,copy,x,y,angle,...(locked?{locked:true}:{})}))),missing:result.missing,...(result.stockIds.some(s=>s!=='base')?{stockIds:result.stockIds}:{})};
+  return {sheets:result.sheets.map(L=>L.map(({id,copy,x,y,angle,locked,filler})=>({id,copy,x,y,angle,...(locked?{locked:true}:{}),...(filler?{filler:true}:{})}))),missing:result.missing,...(result.stockIds.some(s=>s!=='base')?{stockIds:result.stockIds}:{})};
 }
 function endWork(){
   worker?.terminate();worker=null;$('busy').hidden=true;$('body').inert=false;document.querySelector('header').inert=false;
 }
 function failed(msg){endWork();dialog('Berechnung gestoppt',esc(msg),[['Schließen']]);}
-function calculate(){
+function calculate(replaceFill=false){
   if(worker||batch||!validateSettings()||!count())return;
   showPane('main');
   try{checkWork(work,cfg);}catch(e){dialog('Einstellungen prüfen',esc(e.message));return;}
   if(work.protect&&cfg.gap<toolDiameter())return dialog('Werkzeugabstand','Der Teileabstand ist kleiner als der Werkzeugdurchmesser.',[['Zurück'],['Abstand anpassen',()=>{$('gap').value=toolDiameter();readSettings();calculate();},'primary']]);
+  if(replaceFill!==true&&fillerCount())return confirmAction('Teile neu anordnen?',
+    'Die neue Berechnung entfernt die Füllteile. Danach kannst du die Restflächen wieder füllen.','Neu anordnen',()=>calculate(true));
   const settings=runOptions();
-  const advanced=work.advanced||cfg.step<45||settings.locks.length||!work.useBase||work.zones.length||work.stocks.length||work.baseQty!==500||parts.some(p=>p.on&&(p.step||(p.materialId&&p.materialId!==work.defaultMat)));
+  const advanced=work.advanced||needsOptimization();
+  startPacking(settings,advanced,packingInput(),'Schnittplan wird berechnet',raw=>{
+    if(raw.plans&&!raw.plans.length)throw Error('Keine Variante berechnet. Bitte das Zeitlimit erhöhen.');
+    const best=raw.plans?raw.plans[0]:raw;
+    const r=decodePlan(best,parts,cfg);
+    variants=raw.plans||[];r.remnants=best.remnants;
+    searchInfo=raw.plans?raw.attempts+' Versuche · '+fmt(raw.elapsedMs/1000)+' s'+(raw.timedOut?' · Zeitlimit erreicht':''):'';
+    if(searchInfo)toast(searchInfo+' · '+variants.length+' Varianten');
+    result=r;dirtyPlan=false;historyStack=[];sheet=0;selected=-1;file=Math.max(0,file);if(!demo)changed=true;
+    endWork();setMode('plan');
+  });
+}
+function packingInput(limits=[]){
+  return parts.map((p,id)=>{
+    const qty=(p.on?p.qty:0)+(limits[id]||0);
+    return {w:p.w,h:p.h,qty,rings:qty?p.rings:[],step:p.step||cfg.step,materialId:p.materialId||work.defaultMat};
+  });
+}
+function startPacking(settings,advanced,input,caption,finish){
+  $('busyText').textContent=caption;
   const source=[makeGeometry.toString(),nest.toString(),advancedNest.toString(),`self.onmessage=e=>{
     try{const r=(e.data.advanced?advancedNest:nest)(e.data.parts,e.data.cfg,progress=>postMessage({progress}));postMessage({result:r});}
     catch(e){postMessage({error:e.message});}
@@ -61,18 +96,10 @@ function calculate(){
       if(e.data.error)return failed(e.data.error);
       if('progress'in e.data){$('progress').value=e.data.progress;return;}
       try{
-        const raw=e.data.result;
-        if(raw.plans&&!raw.plans.length)throw Error('Keine Variante berechnet. Bitte das Zeitlimit erhöhen.');
-        const best=raw.plans?raw.plans[0]:raw;
-        const r=decodePlan(best,parts,cfg);
-        variants=raw.plans||[];r.remnants=best.remnants;
-        searchInfo=raw.plans?raw.attempts+' Versuche · '+fmt(raw.elapsedMs/1000)+' s'+(raw.timedOut?' · Zeitlimit erreicht':''):'';
-        if(searchInfo)toast(searchInfo+' · '+variants.length+' Varianten');
-        result=r;dirtyPlan=false;historyStack=[];sheet=0;selected=-1;file=Math.max(0,file);if(!demo)changed=true;
-        endWork();setMode('plan');
+        finish(e.data.result);
       }catch(err){failed(err.message);}
     };
-    worker.postMessage({parts:parts.map(p=>({w:p.w,h:p.h,qty:p.on?p.qty:0,rings:p.on?p.rings:[],step:p.step||cfg.step,materialId:p.materialId||work.defaultMat})),cfg:settings,advanced:!!advanced});
+    worker.postMessage({parts:input,cfg:settings,advanced:!!advanced});
   }catch(e){failed(e.message);}finally{URL.revokeObjectURL(url);}
 }
 $('run').onclick=calculate;
@@ -258,6 +285,7 @@ $('help').onclick=()=>{
     <h3>3. Platte einstellen</h3>
     <p>Maße und Mindestabstände gelten in mm, jeweils zwischen den Konturen. Verwende für gleiche Faserrichtung 0° und 180°, wenn die Zeichnungen schon gleich ausgerichtet sind. Bei erlaubten Ausschnitten nutzt die Suche auch Löcher in anderen Teilen.</p>
     <h3>4. Anordnen und prüfen</h3>
+    <p>Nach der Berechnung kannst du mit „Restflächen füllen“ weitere Exemplare auf den belegten Platten verteilen. Gib dafür nur die gewünschten Bauteile und Höchstmengen frei. Zusätzliche Teile tragen ein F und erscheinen türkis. Wähle eine Position in der Hauptliste ab, wenn du sie nur zum Füllen brauchst.</p>
     <p>„Teile anordnen“ berechnet den Plan neu. Fixiere einzelne Positionen vor einer erneuten Suche. Änderungen an Geometrie, Mengen, Bestand oder Plattenmaßen verwerfen den bisherigen Plan samt Fixierungen. Die gründliche Suche probiert vier Sortierungen. Identische Suchläufe fallen aus. Eine optimale Lösung ist nicht garantiert. Die Auslastung teilt die Nettofläche aller platzierten Werkstücke durch die gesamte Plattenfläche.</p>
     <p>Ziehe Teile im Plan an eine freie Stelle. Klicke ein Teil an und drücke R zum Drehen. Strg+Z macht eine Verschiebung oder Drehung rückgängig. Das Mausrad zoomt, Ziehen auf freier Fläche verschiebt die Ansicht.</p>
     <p>„Holz“ wechselt zur farbigen Ansicht und „Farben“ zurück zur Holzvorschau. Die dargestellte Maserung ist nur eine Ansichtshilfe. Die Lupe filtert die Liste, ohne die Auswahl zu ändern. Mit der Schaltfläche ganz rechts über dem Plan blendest du die Seitenleisten aus. Esc holt sie zurück.</p>

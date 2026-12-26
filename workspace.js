@@ -35,6 +35,7 @@ function updateRemnants(){
   });
 }
 function refreshWorkspace(){
+  syncOptimization();
   renderTabs();
   $('baseMat').innerHTML=choice(matOptions(),work.defaultMat);
   $('editor').disabled=!files.length;$('properties').disabled=!parts.length;

@@ -1,0 +1,35 @@
+#notificationTone[aria-pressed=false]{color:var(--accent);background:var(--tint)}
+#desktopNotice{width:min(496px,94vw);max-height:92dvh;overflow:hidden}
+#desktopNotice .noticeTop{display:flex;align-items:center;gap:14px;padding:22px 22px 0}
+#desktopNotice .noticeTop small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
+#desktopNotice .noticeTop h2{font-size:18px;line-height:1.28;overflow-wrap:anywhere}
+#noticeClose{margin:-6px -6px 0 auto;align-self:start}
+#desktopNotice .noticeGlyph{background:var(--tint);color:var(--accent);border-radius:11px;width:46px;height:46px;display:grid;place-items:center;flex:none}
+#desktopNotice .noticeGlyph .ic{width:24px;height:24px}
+#desktopNotice .noticeBody{padding:18px 22px;line-height:1.55;overflow-wrap:anywhere}
+#desktopNotice .noticeVersion,#desktopNotice .noticeFiles{border:1px solid var(--line);border-radius:9px;background:var(--field);padding:0}
+#desktopNotice .noticeVersion{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:15px;padding:12px 16px}
+#desktopNotice .noticeVersion span{font-size:12px;color:var(--muted)}
+#desktopNotice .noticeVersion span:last-child{padding-left:20px;border-left:1px solid var(--line2)}
+#desktopNotice .noticeVersion b{display:block;font:15px Mono,monospace;color:var(--title);margin-top:3px}
+#desktopNotice .noticeVersion .ic,#desktopNotice .noticeVersion span:nth-of-type(2) b{color:var(--accent)}
+#desktopNotice .noticeFiles{list-style:none;margin:14px 0 0;max-height:160px}
+#desktopNotice .noticeFiles li{display:flex;align-items:center;padding:10px 13px;gap:10px;font-size:13px;font-weight:bold;color:var(--title)}
+#desktopNotice .noticeFiles li+li{border-top:1px solid var(--line)}
+#desktopNotice .noticeFiles .ic{color:var(--accent)}
+#desktopNotice .noticeFiles small{margin-left:auto;white-space:nowrap;color:var(--muted)}
+#desktopNotice .noticeTone{display:flex;align-items:center;gap:8px;margin-top:16px;cursor:pointer;width:fit-content;font-size:12px}
+#desktopNotice .noticeTone:hover{color:var(--title)}
+#noticeError:not(:empty){font-size:12px;color:var(--accent);margin-top:6px}
+#desktopNotice .noticeActions{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line)}
+#desktopNotice .noticeActions button{min-height:38px;font-size:13px;padding:8px 14px;line-height:1.3;white-space:normal}
+#desktopNotice .noticeActions .noticeDanger{color:#ffa89d;background:#ed69630d;border:1px solid #ed696361}
+#desktopNotice .noticeActions .noticeDanger:hover{background:#ed696324}
+.light #desktopNotice .noticeActions .noticeDanger{color:#a7261b}
+@media (max-width:480px){
+  #desktopNotice .noticeVersion{padding:10px;gap:7px}
+  #desktopNotice .noticeVersion span:last-child{padding-left:8px}
+  #desktopNotice .noticeVersion b{font-size:13px}
+  #desktopNotice .noticeActions{gap:7px}
+  #desktopNotice .noticeActions button{flex:1}
+}

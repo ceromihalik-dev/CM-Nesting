@@ -1,9 +1,29 @@
-﻿CM Nesting 0.9.3  |  Windows x64
+﻿CM Nesting 0.9.4  |  Windows x64
 26. Dezember 2026
 
-UPDATE VON 0.9.1 ODER 0.9.2
+UPDATE VON 0.9.1, 0.9.2 ODER 0.9.3
 
-Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.3 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.3 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
+Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.4 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.4 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
+
+Beim Wechsel aus einer älteren Version siehst du noch deren Updatefenster. Nach dem Neustart zeigt „Updates“ den neuen Dialog im gewählten Design. Eine Abfrage beim Schließen nennt alle betroffenen Reiter mit ungespeicherten Änderungen. Mit „Zurück“ kannst du die Projekte erst speichern.
+
+BENACHRICHTIGUNGSTÖNE
+
+Klicke auf das Lautsprechersymbol in der Kopfzeile oder schalte die Töne direkt im Dialog aus. Mit Alt öffnest du das Menü und findest die Einstellung auch unter „Ansicht“. Sie bleibt für alle Fenster und nach einem Neustart erhalten. Windows-Töne anderer Programme bleiben unverändert.
+
+OPTIMIERUNG
+
+Über „Teile anordnen“ wählst du das Optimierungsziel. Stelle per Schieberegler die Suchzeit (0,1 bis 3.600 Sekunden) und die Höchstzahl der Varianten (1 bis 12) ein. Du kannst die Werte auch direkt eingeben. Eine Änderung aktiviert die Optimierung für den nächsten Durchlauf. Je nach Aufgabe kann es weniger unterschiedliche Lösungen geben. Bei Sonderbedingungen wie Sperrflächen ist die optimierte Suche automatisch aktiv.
+
+RESTFLÄCHEN FÜLLEN
+
+1. Ordne zuerst alle bestellten Teile an. Für reine Zusatzteile entfernst du vor der Berechnung das Häkchen in der Werkstückliste. Die Positionen bleiben im Projekt verfügbar.
+2. Wähle im Schnittplan neben der Plattenauswahl „Restflächen füllen“. Bei mehreren Platten kannst du die aktive Platte oder alle belegten Platten auswählen.
+3. Markiere Bauteile und gib die Höchstmenge je Typ ein. Zusammen mit dem Auftrag sind höchstens 500 Teile möglich. „Flächen füllen“ startet die Suche. Es gibt keine Garantie, dass alle zusätzlichen Teile Platz finden.
+4. Überprüfe die türkisfarbenen Teile im Schnittplan und im 3D-Plan. In Stücklisten und auf Etiketten erkennst du sie an der Zusatzkennzeichnung. Die DXF der Platte enthält ihre Schnittkonturen auf den üblichen Bearbeitungsebenen. Die ursprüngliche Bestellmenge bleibt unverändert.
+5. Mit „Restflächen füllen“ kannst du die gewählten Platten neu füllen oder „Füllteile entfernen“ wählen. „Rückgängig“ stellt den vorigen Plan wieder her. Eine vollständige Neuanordnung berechnet den Auftrag ohne Füllteile.
+
+Zum Testen öffne über das Fragezeichen „Sperrflächen testen“, wähle „Restflächen füllen“ und gib bei „Scheibe“ 15 Exemplare frei.
 
 UPDATE VON 0.9.0
 

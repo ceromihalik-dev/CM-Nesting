@@ -3,7 +3,8 @@ const CMReports=(()=>{
   'use strict';
   const mm=72/25.4, num=(n,d=2)=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:d}),
     euro=n=>Number(n).toLocaleString('de-DE',{style:'currency',currency:'EUR'}),
-    nr=i=>String(i+1).padStart(2,'0'), addr=a=>nr(a.id)+'.'+(a.copy+1),
+    nr=i=>String(i+1).padStart(2,'0'), addr=a=>(a.filler?'F':'')+nr(a.id)+'.'+(a.copy+1),
+    extraInfo=n=>n?' (davon '+n+(n===1?' Füllteil)':' Füllteile)'):'',
     size=(p,d=2)=>num(p.w,d)+' × '+num(p.h,d),
     round=n=>Number(n.toFixed(5));
   function snapshot(withOperations=false){
@@ -15,7 +16,7 @@ const CMReports=(()=>{
         const p=parts[id],m=materialFor(p);
         const area=p.area??Math.abs(G.signed(p.rings[0]))-p.rings.slice(1).reduce((a,r)=>a+Math.abs(G.signed(r)),0);
         index.set(id,{id,name:p.name,file:p.file||'',w:p.w,h:p.h,area,material:m.name,thickness:m.thickness,
-          count:0,missing:0,boards:new Set()});
+          count:0,extra:0,missing:0,boards:new Set()});
       }
       return index.get(id);
     }
@@ -24,23 +25,29 @@ const CMReports=(()=>{
       let net=0;
       const items=list.map(a=>{
         const p=entry(a.id);
-        p.count++;p.boards.add(i);net+=p.area;
+        if(a.filler)p.extra++;else p.count++;
+        p.boards.add(i);net+=p.area;
         const row={...a,p,page:i,angle:a.angle??a.s.angle};
         placed.push(row);
         return row;
       });
-      return {...s,items,cost,net,operations:withOperations?machining(i):[]};
+      const extras=new Set(items.filter(a=>a.filler).map(a=>a.id+'.'+a.copy));
+      const operations=withOperations?machining(i):[];
+      for(const op of operations)if(extras.has(op.id+'.'+op.copy))op.filler=true;
+      return {...s,items,cost,net,operations,extra:extras.size};
     });
     for(const a of missed)entry(a.id).missing++;
     const rows=[...index.values()].sort((a,b)=>a.id-b.id);
-    return {project,date,pages,rows,estimate,placed,missed,margin:cfg.margin,gap:cfg.gap};
+    const extra=pages.reduce((n,page)=>n+page.extra,0);
+    return {project,date,pages,rows,estimate,placed,missed,extra,margin:cfg.margin,gap:cfg.gap};
   }
   // OOXML inline strings keep user-supplied names as data, including a leading "=".
   const xml=s=>String(s??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g,'')
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   function xlsx(job){
     const {pages,project,estimate:e,rows,placed,missed}=job;
-    const sheets=[];
+    const sheets=[],tint=new Map();
+    const highlight=(data,col)=>tint.set(data.at(-1),col);
     function add(name,width,headers,styles=[]){
       const data=[headers];
       sheets.push({name,width,data,styles});
@@ -58,10 +65,19 @@ const CMReports=(()=>{
       ['Gesamtkosten',e.total,'EUR'],['Zeit und Kosten','Schätzung für platzierte Teile'],
       ['Koordinaten','Ursprung links unten'],['Position','Linke untere Ecke des Hüllrechtecks'],
       ['Winkel','Im Uhrzeigersinn'],['Bearbeitungsfolge','Vorschlag für die CAM-Prüfung'] );
-    const bill=add('Stückliste',[10,34,33,23,14,16,16,18,12,13,12,31],
-      ['Pos.','Bezeichnung','Datei','Material','Dicke (mm)','Breite (mm)','Höhe (mm)','Netto (m²/Stk.)','Soll','Platziert','Fehlt','Platten']);
-    for(const r of rows)bill.push([nr(r.id),r.name,r.file,r.material,r.thickness,r.w,r.h,r.area/1e6,
-      r.count+r.missing,r.count,r.missing,[...r.boards].map(i=>i+1).join(', ')]);
+    if(job.extra){
+      totals.push(['Auftrag gesamt',placed.length-job.extra+missed.length,'Stück'],
+        ['Auftrag platziert',placed.length-job.extra,'Stück'],['Füllteile zusätzlich',job.extra,'Stück']);
+      highlight(totals);
+    }
+    const bill=add('Stückliste',[10,34,33,23,14,16,16,18,12,job.extra?22:13,12,31,...(job.extra?[17,21]:[])],
+      ['Pos.','Bezeichnung','Datei','Material','Dicke (mm)','Breite (mm)','Höhe (mm)','Netto (m²/Stk.)','Soll',
+        job.extra?'Auftrag platziert':'Platziert','Fehlt','Platten',...(job.extra?['Füllteile','Gesamt platziert']:[])]);
+    for(const r of rows){
+      bill.push([nr(r.id),r.name,r.file,r.material,r.thickness,r.w,r.h,r.area/1e6,
+        r.count+r.missing,r.count,r.missing,[...r.boards].map(i=>i+1).join(', '),...(job.extra?[r.extra,r.count+r.extra]:[])]);
+      if(r.extra)highlight(bill,12);
+    }
     const boards=add('Platten',[11,29,18,22,14,14,14,10,19,17,17,17,20,19],
       ['Platte','Material','Typ','Lagerort','Dicke (mm)','Breite (mm)','Höhe (mm)','Teile','Auslastung (%)',
        'Schnitt (m)','Leerweg (m)','Dauer (min)','Plattenpreis (EUR)','Sperrflächen']);
@@ -70,12 +86,20 @@ const CMReports=(()=>{
     const ops=add('Bearbeitungsfolge',[10,11,13,22,15,16,16,16,13],
       ['Platte','Schritt','Pos.Kopie','Ebene','Geschlossen','Start X (mm)','Start Y (mm)','Länge (mm)','Haltestege']);
     const areas=add('Sperrflächen',[11,25,15,15,16,16,25],['Platte','Typ','X (mm)','Y (mm)','Breite (mm)','Länge (mm)','Überstand Z (mm)']);
+    if(job.extra)for(const {data,width} of sheets){
+      if(data===boards){width.push(22);data[0].push('Davon Füllteile');}
+      if(data===locations||data===ops){width.push(16);data[0].push('Art');}
+    }
     pages.forEach((s,i)=>{
       const {minutes,cut,travel,price}=s.cost;
       boards.push([i+1,s.material,s.kind,s.location,s.thickness,s.w,s.h,s.items.length,100*s.net/(s.w*s.h),
-        cut/1000,travel/1000,minutes,price??s.price,(s.zones||[]).length]);
-      for(const a of s.items)locations.push([i+1,addr(a),a.p.name,round(a.x),round(s.h-a.y-a.s.h),
-        a.angle,round(a.s.w),round(a.s.h),a.locked?'Ja':'Nein',a.s.rings.length-1]);
+        cut/1000,travel/1000,minutes,price??s.price,(s.zones||[]).length,...(job.extra?[s.extra]:[])]);
+      if(s.extra)highlight(boards,14);
+      for(const a of s.items){
+        locations.push([i+1,addr(a),a.p.name,round(a.x),round(s.h-a.y-a.s.h),
+          a.angle,round(a.s.w),round(a.s.h),a.locked?'Ja':'Nein',a.s.rings.length-1,...(job.extra?[a.filler?'Füllteil':'Auftrag']:[])]);
+        if(a.filler)highlight(locations);
+      }
       for(const z of s.zones||[])areas.push([i+1,z.type||'Sperrfläche',z.x,round(s.h-z.y-z.h),z.w,z.h,z.height??0]);
       s.operations.forEach((o,j)=>{
         const r=o.ring;
@@ -85,7 +109,9 @@ const CMReports=(()=>{
           const a=r[k],b=r.at(k-1);
           length+=Math.hypot(a[0]-b[0],a[1]-b[1]);
         }
-        ops.push([i+1,j+1,addr(o),o.layer,o.closed?'Ja':'Nein',round(r[0][0]),round(s.h-r[0][1]),round(length),o.tabs?.length||0]);
+        ops.push([i+1,j+1,addr(o),o.layer,o.closed?'Ja':'Nein',round(r[0][0]),round(s.h-r[0][1]),round(length),o.tabs?.length||0,
+          ...(job.extra?[o.filler?'Füllteil':'Auftrag']:[])]);
+        if(o.filler)highlight(ops);
       });
     });
     const files=[],main='http://schemas.openxmlformats.org/spreadsheetml/2006/main',
@@ -108,12 +134,14 @@ const CMReports=(()=>{
       '<Relationship Id="rIdStyles" Type="'+rel+'/styles" Target="styles.xml"/></Relationships>');
     addXML('xl/styles.xml','<styleSheet xmlns="'+main+'">'+
       '<fonts count="2"><font><sz val="10"/><name val="Calibri"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>'+
-      '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+
-      '<fill><patternFill patternType="solid"><fgColor rgb="FF146D66"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+      '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+
+      '<fill><patternFill patternType="solid"><fgColor rgb="FF146D66"/><bgColor indexed="64"/></patternFill></fill>'+
+      '<fill><patternFill patternType="solid"><fgColor rgb="FF26DCC3"/><bgColor indexed="64"/></patternFill></fill></fills>'+
       '<borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
-      '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+      '<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
       '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'+
-      '<xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>'+
+      '<xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'+
+      '<xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1"/></cellXfs>'+
       '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
     sheets.forEach(({width,data},i)=>{
       const col=j=>String.fromCharCode(65+j);
@@ -122,7 +150,8 @@ const CMReports=(()=>{
         const cells=values.map((v,j)=>{
           const a=col(j)+(row+1),isNumber=typeof v==='number';
           if(isNumber&&!Number.isFinite(v))throw Error('Ungültiger Zahlenwert in der Kalkulation.');
-          const style=!row?1:i===0&&j===1&&row>=13&&row<=16?2:0;
+          const marked=tint.has(values)&&(tint.get(values)===undefined||tint.get(values)===j);
+          const style=!row?1:marked?3:i===0&&j===1&&row>=13&&row<=16?2:0;
           const cell='<c r="'+a+'" s="'+style+'"';
           return isNumber?cell+'><v>'+v+'</v></c>':
             cell+' t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>';
@@ -170,7 +199,7 @@ const CMReports=(()=>{
       c=>glyphs.has(c.codePointAt(0))?c:'?').join('');
     const rgb=h=>P.rgb(...h.match(/../g).map(s=>parseInt(s,16)/255));
     const ink=rgb('182D36'),soft=rgb('49626D'),mint=rgb('047365'),pale=rgb('E7F5F1'),paper=rgb('FAF7ED'),
-          line=rgb('BBCBCF'),red=rgb('AE3D2B'),lightRed=rgb('FFE2DB'),white=rgb('FFFFFF');
+          line=rgb('BBCBCF'),red=rgb('AE3D2B'),lightRed=rgb('FFE2DB'),white=rgb('FFFFFF'),turquoise=rgb('26DCC3');
     const colors=['B8DED9','BFD8F0','F4D6A9','D7CFEE','F1C6BF','D2E5B9','C7D1EA','F0D8EA'].map(rgb);
     const cache=new WeakMap();
     let page,w,h;
@@ -220,7 +249,7 @@ const CMReports=(()=>{
     function plan(s,i){
       const ratio=s.net/(s.w*s.h);
       const heading=(s.material||'Material')+'  ·  '+size(s)+' × '+num(s.thickness)+' mm';
-      const properties=[s.kind,s.location,s.items.length+' Teile',num(100*ratio,1)+' % genutzt',
+      const properties=[s.kind,s.location,s.items.length+(s.items.length===1?' Teil':' Teile')+extraInfo(s.extra),num(100*ratio,1)+' % genutzt',
         'Rand '+num(job.margin)+' mm','Abstand '+num(job.gap)+' mm'].filter(Boolean).join('   /   ');
       header('PLATTE '+nr(i)+' VON '+job.pages.length,heading,properties);
       const availableW=w-2*pad-40,availableH=h-234;
@@ -243,7 +272,7 @@ const CMReports=(()=>{
         page.pushOperators(P.popGraphicsState());
       }
       for(const a of s.items){
-        page.pushOperators(P.pushGraphicsState(),P.setFillingColor(colors[a.id%colors.length]),
+        page.pushOperators(P.pushGraphicsState(),P.setFillingColor(a.filler?turquoise:colors[a.id%colors.length]),
           P.setStrokingColor(ink),P.setLineWidth(.55),P.setLineJoin(P.LineJoinStyle.Round));
         const op=[];
         for(const ring of a.s.rings){
@@ -258,7 +287,7 @@ const CMReports=(()=>{
         if(!cache.has(a.s))cache.set(a.s,anchor(a.s));
         const center=cache.get(a.s);
         if(!center)continue;
-        const id=nr(a.id),fs=Math.min(13,center.d*scale*1.65/Math.hypot(.56*id.length,1));
+        const id=(a.filler?'F':'')+nr(a.id),fs=Math.min(13,center.d*scale*1.65/Math.hypot(.56*id.length,1));
         if(fs>=5)text(id,x0+(a.x+center.x)*scale,y0+(a.y+center.y)*scale-fs*.4,fs,bold,ink,Infinity,'center');
       }
       for(const o of s.operations){
@@ -283,25 +312,30 @@ const CMReports=(()=>{
         text(k,x+9,h-69,9,regular,soft);
         text(v,x+unit-12,h-70,10,bold,mint,unit-87,'right');
       }
-      footer('Maße in mm. Rot = Sperrfläche. Grüne Punkte = Haltestege. Zahlen = Stückliste. Übersicht zur Kontrolle, keine Schablone.');
+      footer(s.extra?'Maße in mm. Türkis (F) = Füllteile. Rot = Sperrfläche. Grüne Punkte = Haltestege. Zahlen = Stückliste. Keine Schablone.':
+        'Maße in mm. Rot = Sperrfläche. Grüne Punkte = Haltestege. Zahlen = Stückliste. Übersicht zur Kontrolle, keine Schablone.');
     }
     function bill(){
       let offset=0;
       const e=job.estimate;
       do{
         header('STÜCKLISTE','Werkstücke und Material',
-          [job.pages.length+' Platten',job.placed.length+' platziert',job.missed.length+' fehlen',
+          [job.pages.length+(job.pages.length===1?' Platte':' Platten'),job.placed.length+' platziert'+extraInfo(job.extra),
+            job.missed.length+(job.missed.length===1?' fehlt':' fehlen'),
             'Zeit ca. '+num(e.minutes,1)+' min','Kosten ca. '+euro(e.total)].join('   /   '));
-        const heads=['Pos.','Bezeichnung','Material','Dicke (mm)','B × H (mm)','Soll','Belegt','Fehlt','Platten'];
-        const fractions=[.06,.22,.17,.095,.15,.06,.065,.06,.12];
+        const heads=['Pos.','Bezeichnung','Material','Dicke (mm)','B × H (mm)','Soll',job.extra?'Auftrag':'Belegt','Fehlt',
+          ...(job.extra?['Füllteile','Gesamt']:[]),'Platten'];
+        const fractions=job.extra?[.05,.178,.137,.085,.12,.055,.075,.055,.073,.065,.107]:[.06,.22,.17,.095,.15,.06,.065,.06,.12];
         const tw=w-2*pad;
         function fields(values,y,isHead){
           let x=pad;
           for(let index=0;index<heads.length;index++){
-            const wide=tw*fractions[index],right=index>=3&&index<=7;
+            const wide=tw*fractions[index],right=index>=3&&index<heads.length-1;
+            const extra=job.extra&&index===8&&!isHead&&values[index]>0;
+            if(extra)box(x,y,wide,20,turquoise);
             const bad=index===7&&values[index]>0;
             text(values[index],right?x+wide-6:x+6,y+6,isHead?8.7:9,
-              isHead||!index||bad?bold:regular,isHead?white:bad?red:ink,wide-12,right?'right':'left');
+              isHead||!index||bad||extra?bold:regular,isHead?white:bad?red:ink,wide-12,right?'right':'left');
             x+=wide;
           }
         }
@@ -311,7 +345,7 @@ const CMReports=(()=>{
           const a=job.rows[offset];
           if(!(offset%2))box(pad,y,tw,20,rgb('F2F6F6'));
           fields([nr(a.id),a.name,a.material,num(a.thickness),size(a),a.count+a.missing,a.count,
-            a.missing,[...a.boards].map(i=>i+1).join(', ')||'–'],y,false);
+            a.missing,...(job.extra?[a.extra,a.count+a.extra]:[]),[...a.boards].map(i=>i+1).join(', ')||'–'],y,false);
           offset++;y+=20;
         }
         if(offset===job.rows.length){
@@ -320,7 +354,8 @@ const CMReports=(()=>{
           text('Material  '+euro(e.materialCost)+'      Maschinenzeit  '+euro(e.machineCost)+'      Gesamt ca.  '+euro(e.total),
             w-pad-9,h-69,9.5,bold,ink,w-2*pad-180,'right');
         }
-        footer('B und H vor der Drehung. Zeiten und Kosten sind Schätzwerte. Vollständige Bezeichnungen und Positionen stehen in der Excel-Datei.');
+        footer(job.extra?'Auftrag = platzierte Sollteile. Füllteile (F) sind zusätzlich. Gesamt = Auftrag + Füllteile. Maße vor der Drehung, Kosten geschätzt.':
+          'B und H vor der Drehung. Zeiten und Kosten sind Schätzwerte. Vollständige Bezeichnungen und Positionen stehen in der Excel-Datei.');
       }while(offset<job.rows.length);
     }
     function qr(textData,x,y,side){
@@ -351,12 +386,13 @@ const CMReports=(()=>{
       box(x,y,94*mm,37*mm,white,line,.45);
       const trim=s=>Array.from(String(s)).slice(0,27).join('');
       const payload=['CM Nesting',trim(job.project),'Platte '+(a.page+1),'Pos. '+addr(a),
-        trim(p.name),trim(p.material),size(p)+' x '+num(p.thickness)+' mm'].join('\n');
+        trim(p.name),trim(p.material),size(p)+' x '+num(p.thickness)+' mm',...(a.filler?['Füllteil']:[])].join('\n');
       qr(payload,x+mm,y+2.5*mm,32*mm);
       const left=x+34*mm,wide=57*mm;
       text(job.project,left,y+10,8,regular,soft,wide);
       text(p.name,left,y+25,12,bold,ink,wide);
-      text('Pos. '+addr(a)+'   /   Platte '+(a.page+1),left,y+44,10,bold,mint,wide);
+      if(a.filler)box(left-3,y+40,wide+6,16,turquoise);
+      text((a.filler?'Füllteil ':'Pos. ')+addr(a)+'   /   Platte '+(a.page+1),left,y+44,a.filler?9.5:10,bold,a.filler?ink:mint,wide);
       text(p.material+' · '+num(p.thickness)+' mm',left,y+62,9,regular,ink,wide);
       text(size(p)+' mm  ·  '+num(a.angle)+'°',left,y+79,9,bold,ink,wide);
     }

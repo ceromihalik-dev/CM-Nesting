@@ -16,7 +16,49 @@ if(process.platform==='win32'&&app.isPackaged){
     if(w){if(w.isMinimized())w.restore();w.focus();}
   });
 }
-const updates=require('./updates-ui.cjs')({app,dialog,windows});
+// The main process alone decides which actions a dialog can offer. Replies
+// belong to a single window and request. Closing the owner always cancels.
+const notices=new Map();
+let sounds=true,soundWrites=Promise.resolve();
+const muteFile=()=>path.join(app.getPath('userData'),'notification-sounds-disabled');
+function ask(w,options){
+  const cancel=options.cancelId??0;
+  if(!w||!windows.has(w)||w.isDestroyed()||w.webContents.isLoading?.()||notices.has(w))return Promise.resolve({response:cancel});
+  return new Promise(resolve=>{
+    const token=randomUUID();
+    const settle=(response=cancel)=>{
+      notices.delete(w);
+      resolve({response});
+    };
+    notices.set(w,{token,settle,count:options.buttons.length});
+    try{
+      w.webContents.send('desktop-notice',token,options);
+    }catch{settle();return;}
+    if(sounds)try{shell.beep();}catch{}
+  });
+}
+ipcMain.handle('notice-result',(e,key,index)=>{
+  const w=sender(e),request=notices.get(w);
+  if(!request||request.token!==key)return;
+  request.settle(Number.isInteger(index)&&index>=0&&index<request.count?index:undefined);
+});
+function setSounds(enabled){
+  // Serialize changes from the menu and from all project windows.
+  const write=soundWrites.then(async()=>{
+    if(typeof enabled!=='boolean')throw Error('Ungültige Toneinstellung.');
+    if(enabled)await fs.rm(muteFile(),{force:true});
+    else await fs.writeFile(muteFile(),'off\n',{mode:0o600});
+    sounds=enabled;
+    const item=Menu.getApplicationMenu()?.getMenuItemById('sounds');
+    if(item)item.checked=sounds;
+    for(const w of windows)if(!w.isDestroyed())w.webContents.send('sounds',sounds);
+    return sounds;
+  });
+  soundWrites=write.catch(()=>{});
+  return write;
+}
+ipcMain.handle('set-sounds',(e,value)=>{sender(e);return setSounds(value);});
+const updates=require('./updates-ui.cjs')({app,dialog:{showMessageBox:ask},windows});
 ipcMain.handle('check-updates',async e=>{const w=sender(e);await updates.check(w,true);});
 // Only named destinations from the local application package may leave the app.
 const {author,homepage,funding}=require('./package.json');
@@ -63,29 +105,47 @@ function createWindow(other=null,initial=null){
   const wc=w.webContents;
   wc.setWindowOpenHandler(()=>({action:'deny'}));
   wc.on('will-navigate',e=>e.preventDefault());
+  wc.on('did-finish-load',()=>wc.send('sounds',sounds));
+  wc.on('render-process-gone',()=>notices.get(w)?.settle());
+  // beforeunload has already kept the original document alive. Only the
+  // second attempt, made after explicit consent, may ignore that veto.
+  let confirmed=false;
   wc.on('will-prevent-unload',e=>{
-    if(dialog.showMessageBoxSync(w,{type:'question',title:'CM Nesting',message:'Ungespeicherte Projekte schließen?',buttons:['Zurück','Verwerfen und schließen'],defaultId:0,cancelId:0})===1)e.preventDefault();
+    if(confirmed){confirmed=false;e.preventDefault();return;}
+    if(notices.has(w))return;
+    ask(w,{kind:'discard',message:'Ungespeicherte Änderungen',buttons:['Zurück','Verwerfen und schließen'],cancelId:0})
+      .then(({response})=>{
+        if(response!==1||!windows.has(w)||w.isDestroyed())return;
+        confirmed=true;w.close();
+      });
   });
   w.on('close',()=>{const r=w.getNormalBounds();fs.writeFile(posFile,JSON.stringify({...r,maximized:w.isMaximized()})).catch(()=>{});});
-  w.on('closed',()=>windows.delete(w));
+  w.on('closed',()=>{windows.delete(w);notices.get(w)?.settle();});
   w.loadFile(page).catch(err=>dialog.showErrorBox('Start fehlgeschlagen',err.message));
 }
 app.whenReady().then(async()=>{
   await updates.init();
+  try{await fs.access(muteFile());sounds=false;}catch{}
   const ses=session.defaultSession;
   ses.setPermissionRequestHandler((wc,p,cb)=>cb(false));
   ses.setPermissionCheckHandler(()=>false);
   ses.on('will-download',e=>e.preventDefault());
-  const action=(label,id,accelerator)=>({label,accelerator,click:(_,w)=>w?.webContents.send('action',id)});
+  const action=(label,id,accelerator)=>({label,accelerator,click:(_,w)=>{
+    if(!notices.has(w))w?.webContents.send('action',id);
+  }});
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     {label:'&Datei',submenu:[action('Neuer Projektreiter','addProject','Ctrl+N'),action('Projekt öffnen','load','Ctrl+O'),action('CAD importieren','import','Ctrl+I'),action('Speichern','save','Ctrl+S'),action('Exportieren','export','Ctrl+E'),{type:'separator'},{label:'Neues Fenster',accelerator:'Ctrl+Shift+N',click:(_,w)=>createWindow(w)},{label:'Fenster schließen',role:'close'}]},
-    {label:'&Ansicht',submenu:[{label:'Vergrößern',role:'zoomIn'},{label:'Verkleinern',role:'zoomOut'},{label:'Originalgröße',role:'resetZoom'},{label:'Vollbild',role:'togglefullscreen',accelerator:'F11'},action('Layout','layouts')]},
+    {label:'&Ansicht',submenu:[{label:'Vergrößern',role:'zoomIn'},{label:'Verkleinern',role:'zoomOut'},{label:'Originalgröße',role:'resetZoom'},{label:'Vollbild',role:'togglefullscreen',accelerator:'F11'},action('Layout','layouts'),
+      {type:'separator'},{id:'sounds',label:'Benachrichtigungstöne',type:'checkbox',checked:sounds,click:async(item,w)=>{
+        try{await setSounds(item.checked);}
+        catch{item.checked=sounds;await ask(w,{kind:'error',message:'Toneinstellung konnte nicht gespeichert werden.',buttons:['Schließen']});}
+      }}]},
     {label:'&Hilfe',submenu:[action('Anleitung und Beispiele','help','F1'),
       action('Über CM Nesting','about'),action('Changelog','changelog'),{type:'separator'},
       {label:'Nach Updates suchen',click:(_,w)=>updates.check(w,true)},
-      {label:'Beim Start nach Updates suchen',type:'checkbox',checked:updates.state().automatic,click:async item=>{
+      {label:'Beim Start nach Updates suchen',type:'checkbox',checked:updates.state().automatic,click:async(item,w)=>{
         try{await updates.setAuto(item.checked);}
-        catch{item.checked=updates.state().automatic;dialog.showErrorBox('CM Nesting','Die Updateeinstellung konnte nicht gespeichert werden.');}
+        catch{item.checked=updates.state().automatic;await ask(w,{kind:'error',message:'Updateeinstellung konnte nicht gespeichert werden.',buttons:['Schließen']});}
       }}]}
   ]));
   posFile=path.join(app.getPath('userData'),'window.json');

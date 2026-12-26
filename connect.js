@@ -75,13 +75,68 @@ function attachOperations(items,paths,warnings){
 }
 function rotationStep(a){return parts[a.id].step||cfg.step;}
 function lockPart(){
-  if(!focus)return;
+  if(!focus||focus.filler)return;
   focus.locked=!focus.locked;changed=true;historyStack=[];clearSearch();render();
+}
+// The quick solver cannot preserve these constraints. Its menu entry is
+// disabled whenever the calculation needs the full solver regardless of mode.
+function needsOptimization(){
+  return cfg.step<45||!work.useBase||work.zones.length>0||work.stocks.length>0||work.baseQty!==500||
+    !!result?.sheets.some(list=>list.some(a=>a.locked))||
+    parts.some(p=>p.on&&(p.step||(p.materialId&&p.materialId!==work.defaultMat)));
+}
+// Give the common first few seconds enough room on a short track. The
+// adjacent numeric field retains arbitrary budgets, including loaded values.
+const searchTimes=[.1,.2,.3,.5,.75,1,1.5,2,3,4,5,6,7,8,9,10,12,15,20,25,30,40,50,60,90,120,180,240,300,450,600,900,1200,1800,2700,3600];
+const searchTools=[
+  {key:'seconds',range:$('timeRange'),field:$('timeValue'),values:searchTimes},
+  {key:'alternatives',range:$('variantRange'),field:$('variantValue')}
+];
+$('timeRange').max=searchTimes.length-1;
+$('optGoal').innerHTML=choice({quick:'Schnellsuche',waste:'Verschnitt',sheets:'Plattenzahl',remnant:'Reststück',travel:'Fahrwege',cost:'Kosten'},'quick');
+for(const opt of $('optGoal').options)opt.title=objectives[opt.value]||'Einfache Suche ohne Zeitlimit und Variantenvergleich';
+$('optDetails').onclick=optimizeSettings;
+$('optGoal').onchange=()=>{
+  const goal=$('optGoal').value;
+  work.advanced=goal!=='quick';
+  if(work.advanced)work.objective=goal;
+  changed=true;refreshWorkspace();
+};
+function syncOptimization(editing=null){
+  const required=needsOptimization(),on=work.advanced||required;
+  const goal=$('optGoal');
+  goal.options[0].disabled=required;
+  goal.value=on?work.objective:'quick';
+  goal.title=goal.selectedOptions[0].title+(required?' · Die aktuelle Planung benötigt die Optimierung.':'');
+  $('optimization').classList.toggle('quickMode',!on);
+  for(const {key,range,field,values} of searchTools){
+    const n=work[key];
+    if(field!==editing)field.value=n;
+    range.value=values?values.reduce((best,v,i)=>Math.abs(v-n)<Math.abs(values[best]-n)?i:best,0):n;
+    range.setAttribute('aria-valuetext',values?fmt(n,6)+' Sekunden':n===1?'1 Variante':n+' Varianten');
+    range.style.setProperty('--level',100*(range.valueAsNumber-Number(range.min))/(range.max-range.min)+'%');
+  }
+}
+for(const {key,range,field,values} of searchTools){
+  function apply(n,editing){
+    work[key]=n;work.advanced=true;
+    if(!changed){changed=true;renderTabs();}
+    syncOptimization(editing);
+  }
+  range.oninput=()=>apply(values?values[range.valueAsNumber]:range.valueAsNumber);
+  field.required=true;
+  field.oninput=()=>{if(field.validity.valid)apply(field.valueAsNumber,field);};
+  field.onblur=()=>{
+    if(!field.validity.valid)toast(values?'0,1 bis 3.600 Sekunden angeben.':'1 bis 12 ganze Varianten angeben.');
+    field.value=work[key];
+  };
+  field.onkeydown=e=>{if(e.key==='Enter')field.blur();};
 }
 function optimizeSettings(){
   dialog('Optimierung',choose('objective','Ziel',objectives,work.objective)+
     `<div class="grid2">${field('seconds','Zeitlimit in s',work.seconds)}${field('altCount','Varianten bis',work.alternatives)}</div>
-     <p>Die Suche bevorzugt vollständige Belegungen. Das Ziel entscheidet bei gleicher Teilezahl. Fixierte Teile bleiben liegen. Mehr Zeit erhöht die Chance auf ein gutes Ergebnis.</p>
+     <p>Die Suche bevorzugt vollständige Belegungen. Das Ziel entscheidet bei gleicher Teilezahl. Fixierte Teile bleiben liegen. Die Regler über „Teile anordnen“ ändern Zeitlimit und Varianten für die nächste Suche.</p>
+     <p class="muted">Das Zeitlimit gilt für die Suche. Vor- und Nachbereitung kommen hinzu. Es können weniger unterschiedliche Varianten entstehen als eingestellt.</p>
      <p class="muted">Materialkosten beziehen sich auf ganze Platten. „Kurze Fahrwege“ schätzt Leerfahrten zwischen den Konturen. Ein großes Reststück ist eine freie rechteckige Fläche.</p>`,
     [['Abbrechen'],['Übernehmen',()=>updateSearch()],['Jetzt suchen',()=>{if(updateSearch())calculate();},'primary']]);
   function updateSearch(){return changeWork(w=>{w.objective=$('objective').value;w.seconds=readNum('seconds');w.alternatives=readNum('altCount');w.advanced=true;},false);}

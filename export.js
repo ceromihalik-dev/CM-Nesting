@@ -292,9 +292,9 @@
     }
     for(const board of boards){
       const top=minY+board.h;
-      if((options.names||options.numbers)&&layers.TEXT.enabled)for(const {x,y,id,copy,s} of board.sheet){
+      if((options.names||options.numbers)&&layers.TEXT.enabled)for(const {x,y,id,copy,s,filler} of board.sheet){
         const code=n=>String(n+1).padStart(2,'0');
-        const index=code(id)+(Number.isInteger(copy)?'.'+code(copy):'');
+        const index=(filler?'F':'')+code(id)+(Number.isInteger(copy)?'.'+code(copy):'');
         const label=[options.numbers?index:'',options.names?parts[id]?.name:''].filter(Boolean).join(' ').toUpperCase().trim();
         if(!label)continue;
         if(/[^A-ZÄÖÜ0-9_.,:&+/() ?-]/.test(label))
@@ -450,18 +450,19 @@
     return '"'+v.replace(/"/g,'""')+'"';
   }
   function csv(sheets, defaults, parts, getInfo) {
+    const hasExtras=sheets.some(L=>L.some(a=>a.filler));
     const decimal = n => number(n,6).replace('.',',');
     const rows = [
       'Platte;Teil-Nr.;Exemplar;Bezeichnung;Quelldatei;Drehung im Uhrzeigersinn (°);'+
-      'X links (mm);Y unten (mm);Breite (mm);Höhe (mm);Ausschnitte;Plattenbreite (mm);Plattenhöhe (mm)'
+      'X links (mm);Y unten (mm);Breite (mm);Höhe (mm);Ausschnitte;Plattenbreite (mm);Plattenhöhe (mm)'+(hasExtras?';Verwendung':'')
     ];
     sheets.forEach((sheet,i) => {
       const cfg=getInfo?getInfo(i):defaults;
-      for (const {id,copy,x,y,angle,s} of sheet) {
+      for (const {id,copy,x,y,angle,s,filler} of sheet) {
         const part = parts[id];
         rows.push([i+1, id+1, copy+1, cell(part.name), cell(part.file),
                    decimal(angle ?? s.angle ?? 0), decimal(x), decimal(cfg.h-y-s.h),
-                   decimal(s.w), decimal(s.h), s.rings.length-1, decimal(cfg.w), decimal(cfg.h)].join(';'));
+                   decimal(s.w), decimal(s.h), s.rings.length-1, decimal(cfg.w), decimal(cfg.h),...(hasExtras?[filler?'Füllteil':'Auftrag']:[])].join(';'));
       }
     });
     return '\uFEFF'+rows.join('\r\n')+'\r\n';

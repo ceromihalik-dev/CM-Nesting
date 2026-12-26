@@ -72,7 +72,9 @@ const openDxfPanel=(()=>{
     });
   }
   function start(){
-    const active=parts.filter(p=>p.on&&p.qty);
+    const extras=new Map();
+    for(const a of result?.sheets?.flat()||[])if(a.filler)extras.set(a.id,(extras.get(a.id)||0)+1);
+    const active=parts.filter(p=>(p.on&&p.qty)||extras.has(p.id));
     if(!active.length)return toast('Bitte mindestens ein Werkstück auswählen.');
     const boards=(result?.sheets||[]).map((list,i)=>{
       const {w,h,zones}=sheetInfo(i);return {sheet:list,w,h,zones,index:i};
@@ -129,7 +131,7 @@ const openDxfPanel=(()=>{
     watch.observe(modal,{attributes:true,attributeFilter:['open'],subtree:false});
     watch.observe($('modalBody'),{childList:true});
     function selectItems(){
-      const opt=byPart()?active.map(p=>[p.id,code(p.id)+' · '+p.name+' ('+p.qty+'×)']):
+      const opt=byPart()?active.map(p=>[p.id,code(p.id)+' · '+p.name+' ('+((p.on?p.qty:0)+(extras.get(p.id)||0))+'×)']):
         boards.map(b=>[b.index,'Platte '+code(b.index)+' · '+fmt(b.w)+' × '+fmt(b.h)+' mm']);
       $('dxItem').innerHTML=choice(Object.fromEntries(opt),byPart()?(active.some(p=>p.id===selected)?selected:active[0].id):sheet);
       $('dxPick').hidden=scope()==='combined';
@@ -206,6 +208,8 @@ const openDxfPanel=(()=>{
         if(isPart)hints.push('Originalausrichtung ohne Platte. Der Nullpunkt bezieht sich auf das Hüllrechteck.'+(batch?' Eine Datei je aktivem Werkstücktyp, unabhängig von der Stückzahl.':''));
         if(!isPart&&result.missing.length)hints.push(result.missing.length===1?'Ein nicht platziertes Teil fehlt in der Ausgabe.':result.missing.length+' nicht platzierte Teile fehlen in der Ausgabe.');
         if(!isPart){
+          const fillerTotal=(batch?boards:task.boards).reduce((n,b)=>n+b.sheet.filter(a=>a.filler).length,0);
+          if(fillerTotal)hints.push(fillerTotal===1?'Enthält ein zusätzliches Füllteil.':'Enthält '+fillerTotal+' zusätzliche Füllteile.');
           const zones=(batch?boards:task.boards).flatMap(b=>b.zones);
           const height=zones.reduce((h,z)=>Math.max(h,z.height||0),0);
           if(height>0)hints.push('Größter Überstand auf den gewählten Platten · '+fmt(height,3)+' mm. Z-Fahrwege und Werkzeughalter im CAM kontrollieren.');

@@ -13,7 +13,7 @@ function machining(i){
           if(tabs.length===4)break;
         }
       }
-      paths.push({id:a.id,copy:a.copy,ring,layer,closed,tabs,rank});
+      paths.push({id:a.id,copy:a.copy,...(a.filler?{filler:true}:{}),ring,layer,closed,tabs,rank});
     };
     for(let o of a.s.operations||[])add(o.points,o.operation==='engrave'?'GRAVUR':'TASCHE',o.closed,-2);
     a.s.rings.forEach((r,j)=>{const drill=a.s.drills?.includes(j);add(r,drill?'BOHRUNG':j?'INNEN':'AUSSEN',true,drill?-1:Math.abs(G.signed(r)));});
@@ -87,7 +87,7 @@ function toolWarnings(){
   const d=toolDiameter(),notices=[];
   if(cfg.gap<d)notices.push('Der Teileabstand ist kleiner als der Fräserdurchmesser.');
   if(cfg.margin<d)notices.push('Rand kleiner als der Fräserdurchmesser. Freiraum und Aufspannung prüfen.');
-  for(let p of parts.filter(active)){
+  for(let p of parts.filter(p=>active(p)||result?.sheets.some(L=>L.some(a=>a.id===p.id&&a.filler)))){
     const name=code(p.id)+' · '+p.name;
     if(p.depth&&Math.abs(materialFor(p).thickness-p.depth)>.05)notices.push(name+' · STEP-Tiefe weicht von der zugewiesenen Stärke ab.');
     const {corners,small}=inspectTool(p,d);
@@ -121,5 +121,5 @@ function editTool(i){
 }
 function orderDialog(){
   const ops=machining(sheet);
-  dialog('Schnittfolge · Platte '+code(sheet),'<p>Vorschlag mit inneren Konturen vor den umschließenden Konturen. Die Haltestege sind Vorschläge für gerade Kanten.</p>'+ops.map((o,i)=>`<div class="lineItem"><b>${i+1}</b><span>${o.layer} · ${code(o.id)}.${code(o.copy)} · ${esc(parts[o.id].name)}<small>${o.tabs.length?o.tabs.length+' Stege · '+fmt(work.tab)+' mm':o.layer==='AUSSEN'?'Haltepunkte manuell planen':''}</small></span></div>`).join(''),[['Zurück',cncDialog],['Schließen']]);
+  dialog('Schnittfolge · Platte '+code(sheet),'<p>Vorschlag mit inneren Konturen vor den umschließenden Konturen. Die Haltestege sind Vorschläge für gerade Kanten.</p>'+ops.map((o,i)=>`<div class="lineItem"><b>${i+1}</b><span>${o.layer} · ${o.filler?'F':''}${code(o.id)}.${code(o.copy)} · ${esc(parts[o.id].name)}<small>${o.tabs.length?o.tabs.length+' Stege · '+fmt(work.tab)+' mm':o.layer==='AUSSEN'?'Haltepunkte manuell planen':''}</small></span></div>`).join(''),[['Zurück',cncDialog],['Schließen']]);
 }

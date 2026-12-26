@@ -63,20 +63,20 @@ function draw(){
     const p=src?a:parts[a.id],o=src?p:a.s;
     const chosen=src?selected===p.id:focus===a;
     const enabled=!src||p.on,invalid=!src&&gesture?.moving===a&&gesture.invalid;
-    const board=wood&&!src;
-    const fill=invalid?'#ff8e86':!enabled?'var(--inactive)':board?'url(#grain)':p.color[0];
-    const stroke=invalid?'#fd3a37':chosen?'#ff8024':!enabled?'var(--measure)':board?'#c7965d':p.color[1];
-    const labelColor=!enabled?'var(--muted)':board?'#553417':p.color[1];
+    const extra=!src&&a.filler,board=wood&&!src&&!extra;
+    const fill=invalid?'#ff8e86':!enabled?'var(--inactive)':extra?'#26DCC3':board?'url(#grain)':p.color[0];
+    const stroke=invalid?'#fd3a37':chosen?'#ff8024':!enabled?'var(--measure)':extra?'#08655d':board?'#c7965d':p.color[1];
+    const labelColor=!enabled?'var(--muted)':extra?'#093536':board?'#553417':p.color[1];
     if(!o.svgPath)o.svgPath=pathD(o.rings);
-    const title=code(p.id)+' · '+p.name+' · '+fmt(o.w)+' × '+fmt(o.h)+' mm'+(src?'':' · '+a.angle+'°');
-    markup+=`<g data-piece="${i++}" class="piece" transform="translate(${a.x} ${a.y})"><title>${esc(title)}</title>
+    const title=(extra?'Füllteil F':'')+code(p.id)+' · '+p.name+' · '+fmt(o.w)+' × '+fmt(o.h)+' mm'+(src?'':' · '+a.angle+'°');
+    markup+=`<g data-piece="${i++}" class="piece" ${extra?'data-filler="true"':''} transform="translate(${a.x} ${a.y})"><title>${esc(title)}</title>
       <path d="${o.svgPath}" fill-rule="evenodd" fill="${fill}" stroke="${stroke}" stroke-width="${px(chosen?3:1.1)}" stroke-linejoin="round"/>`;
     for(const t of src?p.operations:(o.operations||[]))markup+=`<polyline points="${t.points.map(q=>q.join(',')).join(' ')}${t.closed?' '+t.points[0].join(','):''}" fill="none" stroke="${t.operation==='pocket'?'#9d54ef':'#027194'}" stroke-width="${px(1.7)}" pointer-events="none"/>`;
     if(!src&&a.locked)markup+=`<circle cx="${o.w/2}" cy="${o.h/2}" r="${px(10)}" fill="none" stroke="#009872" stroke-width="${px(2.5)}" pointer-events="none"/>`;
     if(labels&&o.w*scale>24&&o.h*scale>18){
       const [x,y,r]=labelAnchor(o,o.rings,o.w,o.h);
       const size=Math.min(13,r*scale*1.14);
-      if(size>=8)markup+=`<text x="${x}" y="${y}" dominant-baseline="central" text-anchor="middle" fill="${labelColor}" font-family="Mono" font-size="${px(size)}" pointer-events="none">${code(p.id)}</text>`;
+      if(size>=8)markup+=`<text x="${x}" y="${y}" dominant-baseline="central" text-anchor="middle" fill="${labelColor}" font-family="Mono" font-size="${px(size)}" pointer-events="none">${extra?'F':''}${code(p.id)}</text>`;
     }
     markup+='</g>';
   }
@@ -95,6 +95,7 @@ function tools(){
     <div class="floating">${tabs.map(([k,key,text])=>`<button data-tool="${k}" class="${tool===k?'on':''}" title="${text}" aria-label="${text}">${icon(key)}${k==='pan'?'':`<span>${text}</span>`}</button>`).join('')}</div>
     <div class="floating"><button id="recognize" title="Alle erkannten Teile dieser Datei auswählen" aria-label="Alle erkannten Teile auswählen">${icon('auto')}<span>Alle</span></button></div>`:
     ns&&!src?(ns===1?`<div class="floating static">${icon('layers')}Platte 1 von 1</div>`:`<select aria-label="Platte" id="which">${result.sheets.map((v,i)=>`<option value="${i}" ${sheet===i?'selected':''}>Platte ${i+1} von ${ns}</option>`).join('')}</select>`):'';
+  if(ns&&!src)mountFillButton();
   if($('which'))$('which').onchange=e=>{sheet=+e.target.value;selected=-1;focus=null;resetView();render();};
   if($('sourceFile'))$('sourceFile').onchange=e=>selectFile(+e.target.value);
   if($('recognize'))$('recognize').onclick=()=>{f.items.forEach(p=>p.on=true);changedPlan();toast(f.items.length+' Werkstücke erkannt und ausgewählt.');};
@@ -103,16 +104,17 @@ function tools(){
   if(!src)plainHint();else $('hint').classList.remove('coordinates');
   $('quick').hidden=!focus||src;
   if(focus&&!src){
-    $('quick').innerHTML=`<span class="ellipsis">${esc(parts[focus.id].name)} · ${focus.angle}°</span><button id="lock" title="Position bei neuer Suche beibehalten">${focus.locked?'Lösen':'Fixieren'}</button><button id="turn" title="Drehen" ${focus.locked||rotationStep(focus)===360?'disabled':''}>${icon('rotate')}${rotationStep(focus)===360?'':rotationStep(focus)+'°'}</button><button id="deselect" title="Auswahl aufheben">${icon('x')}</button>`;
-    $('lock').onclick=lockPart;$('turn').onclick=rotateFocused;$('deselect').onclick=()=>{selected=-1;focus=null;render();};
+    $('quick').innerHTML=`<span class="ellipsis">${focus.filler?'Füllteil · ':''}${esc(parts[focus.id].name)} · ${focus.angle}°</span><button id="lock" title="Position bei neuer Suche beibehalten">${focus.locked?'Lösen':'Fixieren'}</button><button id="turn" title="Drehen" ${focus.locked||rotationStep(focus)===360?'disabled':''}>${icon('rotate')}${rotationStep(focus)===360?'':rotationStep(focus)+'°'}</button><button id="deselect" title="Auswahl aufheben">${icon('x')}</button>`;
+    $('lock').hidden=!!focus.filler;$('lock').onclick=lockPart;$('turn').onclick=rotateFocused;$('deselect').onclick=()=>{selected=-1;focus=null;render();};
   }
 }
 function stats(){
   const list=result?.sheets||[],placed=list.flat().length,used=list.flat().reduce((s,a)=>s+parts[a.id].area,0),total=list.reduce((s,L,i)=>{const b=sheetInfo(i);return s+b.w*b.h;},0);
   let nested=0;for(let L of list)for(let a of L)if(G.host(a,L))nested++;
   const percent=total?used*100/total:0;
+  const extras=fillerCount();
   $('stats').innerHTML=statBox('Auslastung',total?fmt(percent,1)+' %':'–',ring(percent))
-      +statBox('Platziert',placed+' / '+count(),icon('done'))
+      +statBox('Platziert',(placed-extras)+' / '+count()+(extras?' <span class="extraCount">+'+extras+' F</span>':''),icon('done'))
       +statBox('In Ausschnitten',nested,icon('inset'))
       +statBox('Platten',list.length,icon('layers'));
   $('export').disabled=!placed;
@@ -143,7 +145,9 @@ function remember(a,x,y,s){
 }
 function undo(){
   if(!historyStack.length||mode==='source')return;
-  delete result.remnants;const last=historyStack.pop();sheet=last.sheet;focus=last.a;
+  delete result.remnants;const last=historyStack.pop();sheet=last.sheet;
+  if(last.previousPlan){result=last.previousPlan;focus=null;selected=-1;changed=true;clearSearch();render();return;}
+  focus=last.a;
   Object.assign(focus,{x:last.x,y:last.y,s:last.s,angle:last.s.angle});selected=focus.id;changed=true;render();
 }
 $('undo').onclick=undo;

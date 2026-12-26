@@ -19,7 +19,39 @@
 #projectBar button .ic{width:14px;height:14px}
 #jobStatus{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #baseMat{margin:0 0 9px;font-size:12px;height:33px}
+#modalBody h3.materialGroup{font-size:13px;color:var(--blue);background:var(--sub);padding:5px 9px;border-radius:6px;position:sticky;top:-18px;z-index:1}
+#modalBody [data-mat]{scroll-margin-top:36px}
 #shopInfo p{margin:5px 0}
+/* Keep the search settings with the action even if the sheet pane scrolls. */
+#right .action{padding-block:12px;flex:none;container-type:inline-size}
+#right .action #invalid{max-height:5.5em;overflow:auto}
+#optimization{--slider:var(--accent);display:grid;gap:5px;margin-bottom:12px}
+#optimization.quickMode{--slider:var(--muted)}
+.optHead,.optLine{display:grid;grid-template-columns:auto 1fr;gap:7px;align-items:center}
+.optHead{margin-bottom:3px}
+#optDetails{min-height:28px;padding:0 2px 0 0;gap:5px;font-size:13px;color:var(--title)}
+#optDetails .ic{width:15px;height:15px;color:var(--accent)}
+#optGoal{margin:0;height:29px;font-size:12px;padding:0 2px 0 6px}
+@container (max-width:221px){#optDetails .ic{display:none}}
+.optLine{grid-template-columns:56px minmax(0,1fr) 56px}
+.optLine label{font-size:12px;color:var(--text)}
+.optLine input[type=range]{appearance:none;display:block;margin:0;padding:0;height:25px;border:0;cursor:pointer;background:transparent;accent-color:var(--slider)}
+.optLine input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:linear-gradient(to right,var(--slider) var(--level),var(--line2) var(--level))}
+.optLine input[type=range]::-webkit-slider-thumb{appearance:none;display:block;width:13px;height:13px;border-radius:50%;margin-top:-4px;background:var(--slider);box-shadow:0 0 0 2px var(--panel)}
+.optLine input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--tint);background:var(--accent)}
+.optValue{position:relative}
+.optValue input[type=number]{margin:0;height:26px;padding:0 3px;text-align:center;font-size:12px;border-radius:6px;font-variant-numeric:tabular-nums}
+.optValue input[type=number]:invalid{border-color:var(--accent)}
+.optValue span{pointer-events:none;color:var(--muted);font-size:11px;position:absolute;right:6px;top:5px}
+#timeValue{padding-right:13px}
+#timeValue:focus{padding-right:3px}
+#timeValue:focus+span{display:none}
+@media(max-height:850px){
+  #right .action{padding-block:8px}
+  #optimization{gap:3px;margin-bottom:8px}
+  .optHead{margin-bottom:1px}
+  #run{min-height:39px}
+}
 #modal:has(.lineItem,#zones,.grid2){width:min(610px,94vw)}
 #modalBody .lineItem{width:100%;display:flex;align-items:center;text-align:left;justify-content:space-between;gap:10px;padding:11px 9px;white-space:normal;line-height:1.35;border-bottom:1px solid var(--line);border-radius:0;font-size:13px;font-weight:400}
 .lineItem span{flex:1}
@@ -54,19 +86,27 @@
 @media(max-width:949px){.dockBtn{display:none}#jobStatus{display:none}#workspace{overflow:hidden}}
 @media(max-width:640px){#quick span{max-width:62px}}
 
-@media(min-width:950px) and (max-height:900px){
+@media(min-width:950px) and (max-height:1120px){
  #right section{padding-block:14px}
- #right .heading{margin-bottom:10px}
+ #right .heading,#right h3{margin-bottom:10px}
  #right .toggle{margin-top:11px}
  #right .pair{margin-top:10px}
  #right .plateInfo{margin-top:10px}
  #right .formatRow select,#right .pair input,#right #step{height:34px}
 }
-@media(min-width:950px) and (max-height:790px){
+@media(min-width:950px) and (max-height:905px){
  #right .plateInfo{display:none}
- #right section{padding-block:11px}
+ #right section{padding-block:9px}
  #right .inline+.inline,#right .toggle{margin-top:8px}
  #right .heading,#right h3{margin-bottom:8px}
+}
+@media(min-width:950px) and (max-height:820px){
+ #right section{padding-block:7px}
+ #right .heading,#right h3{margin-bottom:6px}
+ #right .pair{margin-top:6px}
+ #right .formatRow select,#right .pair input,#right #step,#right .unit input{height:31px}
+ #right #baseMat{margin-bottom:6px}
+ #right .formatRow .ic{top:7px}
 }
 
 /* Per-format keep-out editor */

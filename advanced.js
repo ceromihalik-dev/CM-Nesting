@@ -226,6 +226,7 @@ function advancedNest(parts,cfg,progress=()=>{}){
       metrics:{area,net,waste:Math.max(0,area-net),remnant:largest,cost,travel:distance,nested}};
   }
   function ranking(p){
+    if(cfg.fillOnly)return [p.metrics.waste,p.missing.length,p.metrics.travel];
     const n=p.sheets.length,{waste,remnant,cost,travel,nested}=p.metrics;
     const score={
       cost:[cost,waste,n,-remnant,travel],
@@ -435,12 +436,13 @@ function advancedNest(parts,cfg,progress=()=>{}){
         const {t,id,copy}=order[i],offers=catalog.get(id);
         let reason=t.reason||'stock',placed=false;
         for(const page of pages){
+          if(cfg.fillOnly&&cfg.fillPage>=0&&page!==pages[cfg.fillPage])continue;
           if(!offers.includes(page.stock))continue;
           reason='space';
           const a=fit(page,t,mode,deep);
           if(a){insert(page,{...a,id,copy});placed=true;break;}
         }
-        if(!placed&&(multi||!pages.length))for(const stock of offers){
+        if(!placed&&!cfg.fillOnly&&(multi||!pages.length))for(const stock of offers){
           const n=used.get(stock.id)||0;
           if(n>=stock.qty)continue;
           if(!empty.has(stock.id))empty.set(stock.id,sheet(stock));
@@ -478,7 +480,7 @@ function advancedNest(parts,cfg,progress=()=>{}){
         if(plans.length>want)plans.pop();
       }
     }
-    if(timedOut||remaining.length===0)break;
+    if(timedOut||remaining.length===0||(cfg.fillOnly&&plan&&!plan.missing.length))break;
     if(now()>=deadline){timedOut=true;break;}
   }
   progress(1);

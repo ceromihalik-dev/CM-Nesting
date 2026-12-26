@@ -108,11 +108,29 @@
     </label>
     <label class="toggle">Ausschnitte nutzen<input id="holes" type="checkbox" role="switch"></label>
     <label class="toggle">Weitere Platten zulassen<input id="multi" type="checkbox" role="switch"></label>
-    <label class="toggle" title="Bis zu vier Sortierungen vergleichen und das beste Ergebnis wählen">Gründliche Suche<input id="thorough" type="checkbox" role="switch"></label>
+    <label class="toggle" title="Zusätzliche Anordnungen und Positionen prüfen">Gründliche Suche<input id="thorough" type="checkbox" role="switch"></label>
    </section>
    <section id="shopInfo"></section>
   </div>
-  <div class="action"><div id="invalid" role="alert"></div><button id="run" class="primary full"><i data-i="nest"></i>Teile anordnen</button></div>
+  <div class="action">
+   <div id="optimization" role="group" aria-label="Optimierung">
+    <div class="optHead">
+     <button id="optDetails" aria-label="Optimierung im Detail einstellen" title="Optimierung im Detail einstellen"><i data-i="sliders"></i>Optimierung</button>
+     <select id="optGoal" aria-label="Optimierungsziel"></select>
+    </div>
+    <div class="optLine" title="Zeitlimit von 0,1 bis 3.600 Sekunden. Eine Änderung aktiviert die Optimierung.">
+     <label for="timeRange">Zeitlimit</label>
+     <input id="timeRange" type="range" min="0" step="1">
+     <div class="optValue"><input id="timeValue" aria-label="Zeitlimit in Sekunden" type="number" step="any" min="0.1" max="3600"><span>s</span></div>
+    </div>
+    <div class="optLine" title="Bis zu 12 verschiedene Belegungen behalten. Eine Änderung aktiviert die Optimierung.">
+     <label for="variantRange">Varianten</label>
+     <input id="variantRange" type="range" min="1" max="12" step="1">
+     <div class="optValue"><input id="variantValue" aria-label="Höchstzahl der Varianten" type="number" step="1" min="1" max="12"></div>
+    </div>
+   </div>
+   <div id="invalid" role="alert"></div><button id="run" class="primary full"><i data-i="nest"></i>Teile anordnen</button>
+  </div>
  </aside>
 </div>
 <div class="mobile"><button data-pane="left"><i data-i="layers"></i>Teile</button><button class="on" data-pane="main"><i data-i="layout"></i>Plan</button><button data-pane="right"><i data-i="sliders"></i>Platte</button></div>

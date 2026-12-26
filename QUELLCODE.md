@@ -1,4 +1,4 @@
-# CM Nesting 0.9.3
+# CM Nesting 0.9.4
 
 Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter Oberfläche und lokaler CAD-Verarbeitung. Für den Gebrauch sind keine Entwicklerwerkzeuge erforderlich.
 
@@ -17,10 +17,15 @@ Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter 
 | DXF-Vorschau, Exportprofile und Ebenen | dxf-panel.js, dxf-panel.css, export.js, dxf.js, svg.js |
 | Sperrflächen und 3D-Darstellung | zones.js, work.js, advanced.js, connect.js, viewer.js |
 | Geometrieprüfung und Reparaturen | checks.js, checks.css, geometry.js, cnc.js, editor.js |
+| Optionale Zusatzteile im bestehenden Plan | fillers.js, fillers.css, advanced.js, canvas.js, app.js, reports.js |
+| Materialsortierung und Optimierungsregler | work.js, connect.js, workspace.css |
+| Fensterdialoge und Benachrichtigungstöne | closing.js, closing.css, desktop/main.cjs, desktop/preload.cjs, desktop/updates-ui.cjs |
 | Gemeinsame Oberfläche | template.html, style.css, ui.js, canvas.js, design.js, fonts |
 | Beispiele, Tests und Nachweise | demos, demo.py, tests |
 
 Das Projektformat CM-Nesting-3 hält die ursprünglichen CAD-Dateien, die bearbeitete Fassung, Projektionen, Material- und Werkzeugdaten, Stückzahlen und den ausgewählten Plan zusammen. Alte Formate 1 und 2 können eingelesen werden. Beim Öffnen werden Geometrie und zulässige Positionen erneut geprüft. Bei alten Projekten ohne Werkstoffangabe gilt das Standardmaterial als Ausgangspunkt.
+
+Beim Füllen laufen die Grundpositionen als temporär fixierte Teile durch die Suche. Nur die gefundenen Zusatzpositionen werden übernommen. Im gespeicherten Plan tragen sie das Kennzeichen `filler: true` und fortlaufende Exemplarnummern hinter den Auftragsteilen. Projekte mit solchen Positionen benötigen mindestens Version 0.9.4.
 
 ## Oberfläche erstellen
 

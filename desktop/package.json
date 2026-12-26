@@ -2,7 +2,7 @@
   "name": "cm-nesting",
   "productName": "CM Nesting",
   "description": "CAD und Zuschnittplanung",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "main": "main.cjs",
   "author": {
     "name": "C. Mihalik",

@@ -97,9 +97,9 @@ const geometryReview=(()=>{
     const errors=[],warnings=[],d=toolDiameter(),tool=fmt(d,3)+' mm';
     const single=partId!=null,oneBoard=!single&&boardIndex!=null;
     const plate=oneBoard?result?.sheets?.[boardIndex]:null;
-    const idSet=oneBoard?new Set(plate?.map(a=>a.id)):null;
+    const idSet=new Set((oneBoard?plate:result?.sheets?.flat())?.map(a=>a.id));
     const chosen=single?[parts[partId]].filter(Boolean):
-      parts.filter(p=>active(p)&&(!idSet||idSet.has(p.id)));
+      parts.filter(p=>idSet.has(p.id)||(!oneBoard&&active(p)));
     const sourceIds=single||oneBoard?new Set(chosen.map(p=>p.fi)):null;
     let extra=0;
     function add(item){
@@ -120,7 +120,7 @@ const geometryReview=(()=>{
       if(!board){add({error:true,kind:'config',title:'Platte '+(i+1),tip:'Das Plattenformat fehlt im Lager.'});continue;}
       board.obstacles??=zoneShapes(board);
       const ref='Platte '+(i+1);
-      const label=a=>code(a.id)+'.'+(a.copy+1);
+      const label=a=>(a.filler?'F':'')+code(a.id)+'.'+(a.copy+1);
       for(const [j,a] of L.entries()){
         const edge=Math.min(a.x,a.y,board.w-a.x-a.s.w,board.h-a.y-a.s.h);
         if(edge<Math.max(cfg.margin,d)-1e-7)add({i,kind:'edge',error:edge<cfg.margin-1e-7,ref,placed:[a],

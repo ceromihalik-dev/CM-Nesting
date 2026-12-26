@@ -6,7 +6,7 @@ const service=require('./updates.cjs');
 // The main process owns the whole exchange. A renderer may request a check or
 // cancel its progress, but cannot supply scripts, URLs, paths or release data.
 function updateController({app,dialog,windows,backend=service,platform=process.platform}){
-  let active=null,phase='idle',progress=0,automatic=true,starting=false;
+  let cancelPrompt=null,active=null,phase='idle',progress=0,automatic=true,starting=false;
   const enabled=platform==='win32'&&app.isPackaged;
   const home=()=>app.getPath('userData');
   const folder=()=>path.join(home(),'update-cache');
@@ -30,8 +30,8 @@ function updateController({app,dialog,windows,backend=service,platform=process.p
     else await fs.writeFile(preference(),'off\n',{mode:0o600});
     automatic=v;publish(phase,progress);
   }
-  async function notify(w,message,detail=''){
-    if(live(w))await dialog.showMessageBox(w,{type:'info',title:'CM Nesting · Updates',message,detail,buttons:['Schließen']});
+  async function notify(w,message,detail='',kind='info'){
+    if(live(w))await dialog.showMessageBox(w,{kind,message,detail,buttons:['Schließen']});
   }
   async function guard(freeze=false){
     // Leave all tabs and projects untouched when there is anything to save.
@@ -54,10 +54,14 @@ function updateController({app,dialog,windows,backend=service,platform=process.p
     if(!live(w))return;
     if(!enabled){if(manual)await notify(w,'Updates sind nur in der installierten Windows-Version verfügbar.');return;}
     if(active||starting){
-      if(manual&&phase==='download'){
+      if(manual&&phase==='download'&&!cancelPrompt){
         const pending=active;
-        const {response}=await dialog.showMessageBox(w,{title:'CM Nesting · Updates',message:'Download abbrechen?',buttons:['Weiterladen','Abbrechen'],defaultId:0,cancelId:0});
-        if(response===1&&active===pending)cancel();
+        cancelPrompt=dialog.showMessageBox(w,{kind:'cancel',message:'Download abbrechen?',
+          detail:'Du kannst den Download später unter „Updates“ neu starten.',buttons:['Weiterladen','Download abbrechen'],cancelId:0});
+        try{
+          const {response}=await cancelPrompt;
+          if(response===1&&active===pending)cancel();
+        }finally{cancelPrompt=null;}
       }
       return;
     }
@@ -69,15 +73,17 @@ function updateController({app,dialog,windows,backend=service,platform=process.p
       if(!live(w)||controller.signal.aborted)return;
       if(!target){if(manual)await notify(w,'CM Nesting '+backend.current+' ist aktuell.');return;}
       offered=true;publish('offer');
-      const {response}=await dialog.showMessageBox(w,{title:'CM Nesting · Update verfügbar',type:'info',
+      const {response}=await dialog.showMessageBox(w,{kind:'offer',from:backend.current,to:target.version,mb:Math.ceil(target.size/1e6),
         message:'CM Nesting '+target.version+' ist verfügbar.',
-        detail:'Installiert ist '+backend.current+'. Das Windows-Setup ('+Math.ceil(target.size/1e6)+' MB) wird von GitHub geladen und geprüft. Anschließend schließt sich CM Nesting und startet nach der Aktualisierung neu. Deine Projekte und Einstellungen bleiben erhalten.',
-        buttons:['Herunterladen und installieren','Später'],defaultId:0,cancelId:1,noLink:true});
+        detail:'CM Nesting lädt das Setup von GitHub, prüft die Datei und startet nach der Installation neu. Deine Projekte und Einstellungen bleiben erhalten.',
+        buttons:['Herunterladen und installieren','Später'],cancelId:1});
       if(response!==0||!live(w)||controller.signal.aborted)return;
       if(!await guard())return await busyNotice(w);
       publish('download');
       const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(600000)]);
       file=await backend.download(target,{directory:folder(),signal,progress:pc=>publish('download',pc)});
+      // A quick download may finish while the user is still deciding.
+      if(cancelPrompt)await cancelPrompt;
       signal.throwIfAborted();
       if(!live(w))return;
       starting=true;freezing=true;
@@ -88,10 +94,11 @@ function updateController({app,dialog,windows,backend=service,platform=process.p
       app.quit();
     }catch(error){
       if(freezing)await thaw();
+      if(cancelPrompt)await cancelPrompt;
       if(controller.signal.aborted){if(live(w)&&offered)await notify(w,'Der Download wurde abgebrochen.');}
       else if(manual||offered){
         const reason=error instanceof service.UpdateError?error.message:error.name==='TimeoutError'?'Die Verbindung zu GitHub hat zu lange gedauert.':'Prüfe die Internetverbindung, den freien Speicher und die Schreibrechte.';
-        await notify(w,'Update konnte nicht abgeschlossen werden.',reason);
+        await notify(w,'Update konnte nicht abgeschlossen werden.',reason,'error');
       }
     }finally{
       if(file)await fs.unlink(file).catch(()=>{});

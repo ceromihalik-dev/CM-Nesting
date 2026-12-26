@@ -1,11 +1,26 @@
 /* Optional smoke harness for an installed Electron runner, not part of the application. */
-const {app,dialog,shell}=require('electron');
+const {app,dialog,shell,Menu}=require('electron');
 const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const assert=require('node:assert/strict');
 const start=async()=>{
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'cmnest-test-'));
   app.setPath('userData',dir);
   const links=[];
+  let beeps=0;
+  shell.beep=()=>beeps++;
+  // Exercise the real Electron request/response path. Only the next release
+  // is synthetic. No network request, download or launch is allowed here.
+  const source=path.resolve(process.argv.at(-1));
+  const pkg=require(path.join(source,'package.json'));
+  const next=pkg.version.replace(/\d+$/,n=>String(+n+1));
+  const updateModule=path.join(source,'updates-ui.cjs'),factory=require(updateModule);
+  const backend={current:pkg.version,cleanup:async()=>{},
+    latest:async()=>({version:next,size:152600000}),
+    download:()=>{throw Error('Unexpected download');}};
+  await fs.writeFile(path.join(dir,'update-check-disabled'),'off\n');
+  require.cache[updateModule].exports=options=>factory({...options,platform:'win32',
+    app:{isPackaged:true,getPath:()=>dir},backend});
+
   shell.openExternal=async url=>links.push(url);
   let target=path.join(dir,'Paket.cmnest');
   dialog.showSaveDialog=async()=>({filePath:target,canceled:false});
@@ -20,7 +35,28 @@ const start=async()=>{
         assert.match(stats,/14\s*\/\s*14/);
         const api=await wc.executeJavaScript('typeof window.desktopAPI.save');
         assert.equal(api,'function');
-        const pkg=require(path.resolve(process.argv.at(-1),'package.json'));
+        const evaluate=script=>wc.executeJavaScript(script);
+        const waitFor=async expression=>{
+          for(let i=0;i<150;i++){
+            if(await evaluate(expression))return;
+            await new Promise(resolve=>setTimeout(resolve,25));
+          }
+          throw Error('Timed out waiting for '+expression);
+        };
+        const notice="!!$('desktopNotice')";
+        const answer=index=>evaluate(`$('desktopNotice').querySelector('[data-answer="${index}"]').click()`);
+        await evaluate("$('checkUpdates').click()");
+        await waitFor(notice);
+        const offer=await evaluate("[$('desktopNotice').dataset.kind,$('noticeTitle').textContent,document.activeElement.dataset.answer]");
+        assert.deepEqual(offer,['offer','CM Nesting '+next+' ist verfügbar.','1']);
+        assert.equal(beeps,1);
+        await evaluate("$('noticeTone').click()");
+        await waitFor("!$('noticeTone').disabled && !$('noticeTone').checked");
+        assert.equal(Menu.getApplicationMenu().getMenuItemById('sounds').checked,false);
+        assert.equal(await fs.readFile(path.join(dir,'notification-sounds-disabled'),'utf8'),'off\n');
+        await answer(1);
+        await waitFor("!$('checkUpdates').disabled");
+        console.log('PASS custom update offer, postpone, shared mute setting and saved preference');
         const version=await wc.executeJavaScript(`(()=>{
           $('about').click();
           for(const link of modal.querySelectorAll('[data-info-link]'))link.click();
@@ -72,11 +108,33 @@ const start=async()=>{
           assert.ok((await fs.stat(target)).size>200,ext);
         }
         console.log('PASS live Electron DWG + STEP import, advanced worker and all seven file types');
-        app.exit(0);
+        await evaluate("changed=true;activateTab(1);changed=true;$('title').value='Projekt B';renderTabs();$('checkUpdates').click()");
+        await waitFor(notice);
+        await answer(0);
+        await waitFor("$('desktopNotice')?.dataset.kind==='info'");
+        assert.match(await evaluate("$('noticeTitle').textContent"),/Projekte speichern/);
+        await answer(0);
+        await waitFor("!$('checkUpdates').disabled");
+        win.close();
+        await waitFor(notice);
+        win.close();
+        await new Promise(resolve=>setTimeout(resolve,60));
+        assert.equal(await evaluate("document.querySelectorAll('#desktopNotice .noticeFiles li').length"),2);
+        assert.equal(await evaluate('document.activeElement.dataset.answer'),'0');
+        await answer(0);
+        assert(await evaluate("!$('desktopNotice') && unsavedProjects() && tabsOpen.length===2"));
+        win.close();
+        await waitFor(notice);
+        assert.equal(beeps,1);
+        win.once('closed',()=>{
+          console.log('PASS real close retry, two unsaved tabs, update deferral, cancellation, discard and muted dialogs');
+          app.exit(0);
+        });
+        await answer(1);
       }catch(e){console.error(e);app.exit(1);}
     });
   });
-  setTimeout(()=>{console.error('Timeout in native smoke test');app.exit(1);},30000);
+  setTimeout(()=>{console.error('Timeout in native smoke test');app.exit(1);},45000);
   require(path.resolve(process.argv.at(-1),'main.cjs'));
 };
 start().catch(e=>{console.error(e);app.exit(1);});

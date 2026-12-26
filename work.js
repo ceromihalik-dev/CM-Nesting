@@ -9,13 +9,21 @@ function newWork(){
 }
 let work=newWork(),variants=[],searchInfo='';
 const uid=()=>crypto.randomUUID();
-const choice=(obj,cur)=>Object.entries(obj).map(([v,n])=>`<option value="${esc(v)}" ${String(cur)===v?'selected':''}>${esc(n)}</option>`).join('');
+const choice=(obj,cur)=>(Array.isArray(obj)?obj:Object.entries(obj)).map(([v,n])=>`<option value="${esc(v)}" ${String(cur)===v?'selected':''}>${esc(n)}</option>`).join('');
 const field=(key,label,value,type='number')=>`<label>${esc(label)}<input id="${key}" type="${type}" ${type==='number'?'step="any"':'maxlength="72"'} value="${esc(value)}"></label>`;
 const flag=(id,name,on)=>`<label class="toggle">${esc(name)}<input id="${id}" type="checkbox" role="switch" ${on?'checked':''}></label>`;
 const choose=(id,name,options,cur)=>`<label>${esc(name)}<select id="${id}">${choice(options,cur)}</select></label>`;
 const readNum=k=>$(k).valueAsNumber;
 const matLabel=m=>m.kind+' · '+m.name+' · '+fmt(m.thickness,3)+' mm';
-const matOptions=()=>Object.fromEntries(work.materials.map(m=>[m.id,matLabel(m)]));
+// Sort a view, retaining project IDs and the original index for edit/delete.
+// Entry pairs also preserve the order of numeric IDs from older projects.
+const materialOrder=new Intl.Collator('de-DE',{numeric:true,sensitivity:'accent'});
+function sortedMaterials(){
+  const {compare}=materialOrder;
+  return work.materials.map((m,i)=>({m,i})).sort(({m:a},{m:b})=>
+    compare(a.kind,b.kind)||compare(a.name.trim(),b.name.trim())||a.thickness-b.thickness);
+}
+const matOptions=()=>sortedMaterials().map(({m})=>[m.id,matLabel(m)]);
 function materialFor(p,w=work){return w.materials.find(m=>m.id===(p.materialId||w.defaultMat));}
 function assignMaterial(p,w=work){
   if(p.materialId||!w.autoThickness||!(p.depth>0))return;
@@ -68,7 +76,7 @@ function properties(p){
   if(!p)return toast('Zuerst ein Werkstück wählen.');
   dialog('Eigenschaften · '+code(p.id),`<p>${fmt(p.w)} × ${fmt(p.h)} mm · ${p.rings.length-1} Ausschnitte${p.depth?' · STEP-Tiefe '+fmt(p.depth,3)+' mm':''}</p>
    ${field('rename','Bezeichnung',p.name,'text')}
-   ${choose('partMat','Material und Stärke',{'':'Wie Standardplatte',...matOptions()},p.materialId||'')}
+   ${choose('partMat','Material und Stärke',[['','Wie Standardplatte'],...matOptions()],p.materialId||'')}
    <div class="grid2">${field('partQty','Stückzahl',p.qty)}${choose('partRotation','Drehschritt',{'0':'Wie Projekt',...Object.fromEntries(rotations.map(n=>[n,n===360?'Gesperrt':n+'°']))},p.step||0)}</div>
    ${flag('sameFile','Material für alle Teile dieser Datei',false)}<p class="muted">Bei gerichteter Maserung 180° oder gesperrt wählen. Abweichende STEP-Tiefen vor dem Zuschnitt prüfen.</p>`,[['Abbrechen'],['Übernehmen',()=>{
     const qty=readNum('partQty'),mat=$('partMat').value,st=+$('partRotation').value;
@@ -81,7 +89,9 @@ function properties(p){
 }
 function materialsDialog(){
   dialog('Materialbibliothek',`<p class="muted">Preise in €/m² sind Beispielwerte. Die STEP-Tiefe ist ein Vorschlag für die Stärke. Bitte Werkstoff und Preis zuordnen.</p>
-   ${work.materials.map((m,i)=>`<button class="lineItem" data-mat="${i}"><span>${esc(matLabel(m))}${m.id===work.defaultMat?' · Standard':''}</span><b>${fmt(m.rate)} €</b>${icon('edit')}</button>`).join('')}
+   ${sortedMaterials().map(({m,i},n,list)=>
+     (m.kind!==list[n-1]?.m.kind?`<h3 class="materialGroup">${esc(m.kind)}</h3>`:'')+
+     `<button class="lineItem" data-mat="${i}"><span>${esc(m.name)} · ${fmt(m.thickness,3)} mm${m.id===work.defaultMat?' · Standard':''}</span><b>${fmt(m.rate)} €</b>${icon('edit')}</button>`).join('')}
    ${flag('autoThick','Stärke bei STEP-Import übernehmen',work.autoThickness)}
    ${flag('useAll','Standardmaterial allen Teilen zuweisen',false)}`,
    [['Neu',()=>editMaterial(-1)],['Schließen'],['Übernehmen',()=>{
@@ -93,7 +103,7 @@ function materialsDialog(){
 function editMaterial(i){
   const m=work.materials[i]||{id:uid(),name:'',kind:kinds[0],thickness:18,rate:0};
   const used=work.defaultMat===m.id||work.stocks.some(s=>s.materialId===m.id)||parts.some(p=>p.materialId===m.id);
-  dialog('Werkstoff',field('mName','Bezeichnung',m.name,'text')+choose('kind','Gruppe',Object.fromEntries(kinds.map(k=>[k,k])),m.kind)+
+  dialog('Werkstoff',field('mName','Bezeichnung',m.name,'text')+choose('kind','Gruppe',[...kinds].sort(materialOrder.compare).map(k=>[k,k]),m.kind)+
     `<div class="grid2">${field('thick','Stärke in mm',m.thickness)}${field('rate','Preis in €/m²',m.rate)}</div>`+flag('isBase','Als Standard verwenden',m.id===work.defaultMat),
     [['Zurück',materialsDialog],...(!used&&i>=0?[['Löschen',()=>{work.materials.splice(i,1);changed=true;render();materialsDialog();}]]:[]),['Speichern',()=>{
      if(changeWork(w=>{w.materials[i<0?w.materials.length:i]={id:m.id,name:$('mName').value.trim(),kind:$('kind').value,thickness:readNum('thick'),rate:readNum('rate')};

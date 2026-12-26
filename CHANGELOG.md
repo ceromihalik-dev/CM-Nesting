@@ -1,5 +1,12 @@
 # CM Nesting
 
+## 0.9.4 · 26.12.2026
+
+- Der Materialstamm ist nach Materialgruppe, Sorte und Stärke sortiert. Dezimalstärken stehen in der richtigen Reihenfolge.
+- Zeitlimit und Varianten lassen sich direkt bei „Teile anordnen“ einstellen.
+- Mit „Restflächen füllen“ kannst du zusätzliche Teile auf bereits belegten Platten unterbringen. Sie tragen ein F und sind türkis markiert.
+- Die Dialoge für Updates und das Schließen von Projekten übernehmen das Programmdesign. Benachrichtigungstöne lassen sich ausschalten.
+
 ## 0.9.3 · 26.12.2026
 
 - Unter „DXF“ und „Ausgabe“ kannst du einzelne Platten, den gesamten Plan oder einzelne Werkstücke mit Vorschau exportieren. Neu sind R12, R2000, ein Estlcam-Profil, ein wählbarer Nullpunkt, eigene Ebenen und Gravurbeschriftungen.

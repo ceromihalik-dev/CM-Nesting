@@ -22,7 +22,7 @@ async function test(temp){
   const handlers=new Map(),windows=[],calls=[],failures=[];
   const point=path.join(temp,'window.json');
   await fs.writeFile(point,JSON.stringify({x:-5000,y:-4,width:3200,height:1550,maximized:true}));
-  let ready,identity,api,menu,canceled=true,target,choice=0,quit=false,renderer;
+  let ready,identity,api,menu,canceled=true,target,beeps=0,quit=false,renderer;
   const ipcRenderer=new EventEmitter();
   ipcRenderer.invoke=async(key,...args)=>handlers.get(key)({sender:renderer,senderFrame:renderer.mainFrame},...args);
   const ipcMain={handle(key,fn){assert(!handlers.has(key));handlers.set(key,fn);}};
@@ -37,6 +37,8 @@ async function test(temp){
         send(name,...args){ipcRenderer.emit(name,{},...args);}
       });
     }
+    isDestroyed(){return !!this.dead;}
+    close(){this.reclose=event();this.webContents.emit('will-prevent-unload',this.reclose);}
     getBounds(){return this.getNormalBounds();}
     getNormalBounds(){const {x,y,width,height}=this.opts;return {x,y,width,height};}
     maximize(){this.maximized=true;}
@@ -51,14 +53,15 @@ async function test(temp){
   };
   const dialog={
     async showSaveDialog(w,opts){calls.push([w,opts]);return {canceled,filePath:target};},
-    showMessageBoxSync(w,opts){assert.equal(opts.cancelId,0);assert.equal(opts.defaultId,0);return choice;},
+    showMessageBoxSync(){assert.fail('No native close dialog expected.');},
     showErrorBox(...args){failures.push(args);}
   };
   const defaultSession=Object.assign(new EventEmitter(),{
     setPermissionRequestHandler(fn){this.request=fn;},
     setPermissionCheckHandler(fn){this.check=fn;}
   });
-  const Menu={buildFromTemplate:t=>t,setApplicationMenu:m=>menu=m};
+  const Menu={buildFromTemplate:t=>t,setApplicationMenu:m=>menu=m,
+    getApplicationMenu:()=>({getMenuItemById:id=>menu.flatMap(x=>x.submenu).find(x=>x.id===id)})};
   const app=Object.assign(new EventEmitter(),{
     getPath(key){assert.equal(key,'userData');return temp;},
     setName(name){assert.equal(name,'CM Nesting');},
@@ -67,7 +70,7 @@ async function test(temp){
     quit(){quit=true;}
   });
   const opened=[];
-  const shell={openExternal:async url=>opened.push(url)};
+  const shell={beep:()=>beeps++,openExternal:async url=>opened.push(url)};
   const electron={BrowserWindow,ipcRenderer,ipcMain,app,session:{defaultSession},screen,dialog,Menu,contextBridge,shell};
   const original=Module._load;
   try{
@@ -77,7 +80,7 @@ async function test(temp){
   }finally{Module._load=original;}
   await ready;
   assert.equal(identity,'CM.Nesting.Desktop');assert.equal(windows.length,1);
-  assert.deepEqual(Object.keys(api).sort(),['checkUpdates','newWindow','onAction','onUpdate','openInfoLink','save']);
+  assert.deepEqual(Object.keys(api).sort(),['checkUpdates','newWindow','onAction','onNotice','onSounds','onUpdate','openInfoLink','save','setSounds']);
   const w=windows[0];renderer=w.webContents;
   assert.equal(w.file,page);
   assert.equal(w.shown,false);w.emit('ready-to-show');assert(w.shown&&w.isMaximized());
@@ -91,8 +94,33 @@ async function test(temp){
   const clickAway=event();renderer.emit('will-navigate',clickAway,'https://example.invalid');
   assert(clickAway.prevented);assert.equal(renderer.open({url:'https://example.invalid'}).action,'deny');
   const download=event();defaultSession.emit('will-download',download);assert(download.prevented);
+  let reply,notices=[],tones=[];
+  api.onNotice(options=>new Promise(resolve=>{notices.push(options);reply=resolve;}));
+  api.onSounds(value=>tones.push(value));
+  const tick=()=>new Promise(resolve=>setImmediate(resolve));
+  const mute=path.join(temp,'notification-sounds-disabled');
+  const soundMenu=Menu.getApplicationMenu().getMenuItemById('sounds');
+  renderer.emit('did-finish-load');assert.equal(tones.at(-1),true);
   const back=event();renderer.emit('will-prevent-unload',back);assert.equal(back.prevented,false);
-  choice=1;const discard=event();renderer.emit('will-prevent-unload',discard);assert(discard.prevented);
+  renderer.emit('will-prevent-unload',event());
+  assert.equal(notices.length,1);assert.equal(notices[0].kind,'discard');
+  assert.equal(notices[0].cancelId,0);assert.equal(beeps,1);
+  await handlers.get('notice-result')({sender:renderer,senderFrame:renderer.mainFrame},'wrong-key',1);
+  assert(!w.reclose);reply(0);await tick();assert(!w.reclose);
+  await assert.rejects(api.setSounds(0),/Ungültige/);
+  assert(await api.setSounds(false)===false);assert.equal(tones.at(-1),false);
+  assert.equal(soundMenu.checked,false);assert.equal(await fs.readFile(mute,'utf8'),'off\n');
+  renderer.emit('will-prevent-unload',event());
+  assert.equal(notices.length,2);assert.equal(beeps,1);
+  reply(1);await tick();assert(w.reclose.prevented);
+  const next=event();renderer.emit('will-prevent-unload',next);assert(!next.prevented);
+  reply(99);await tick();
+  const update=api.checkUpdates();
+  assert.equal(notices.at(-1).kind,'info');reply(0);await update;
+  assert.equal(beeps,1);
+  soundMenu.checked=true;await soundMenu.click(soundMenu,w);assert.equal(tones.at(-1),true);
+  await assert.rejects(fs.access(mute),{code:'ENOENT'});
+  console.log('PASS custom close and update prompts, repeated close, canceled and single-use discard, mute and persistence.');
   const actions=[];
   assert.equal(api.onAction((...args)=>actions.push(args)),undefined);
   const byKey=key=>menu.flatMap(x=>x.submenu).find(x=>x.accelerator===key);

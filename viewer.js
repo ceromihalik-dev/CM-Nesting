@@ -76,9 +76,9 @@
       triFaces[at/3]=2;indices[at++]=l;indices[at++]=b;indices[at++]=l+n;
       triFaces[at/3]=2;indices[at++]=b;indices[at++]=b+n;indices[at++]=l+n;
     }
-    const part=parts[a.id],color=part?.color?.[0]||swatches[a.id%swatches.length];
-    return {id,label:`${String(a.id+1).padStart(2,'0')} · ${part?.name||'Teil'} (${a.copy+1})`,position,indices,triFaces,color,w:a.s.w,h:a.s.h,depth:pz,
-      paper:`${a.angle}° · ${D(rings.length-1,0)} ${rings.length===2?'Ausschnitt':'Ausschnitte'}`};
+    const part=parts[a.id],color=a.filler?'#26DCC3':part?.color?.[0]||swatches[a.id%swatches.length];
+    return {id,filler:!!a.filler,label:`${a.filler?'F':''}${String(a.id+1).padStart(2,'0')} · ${part?.name||'Teil'} (${a.copy+1})${a.filler?' · Füllteil':''}`,position,indices,triFaces,color,w:a.s.w,h:a.s.h,depth:pz,
+      paper:`${a.filler?'Füllteil · ':''}${a.angle}° · ${D(rings.length-1,0)} ${rings.length===2?'Ausschnitt':'Ausschnitte'}`};
   }
   // The drawing uses top-left coordinates. In 3D, +Y points up the sheet
   // and a fixture starts on the *top* of the material, not the table.
@@ -163,7 +163,7 @@
       const palette=[],fixtures=[],green=[91,213,167],orange=[255,179,93],red=[238,117,99];
       for(const m of scene.meshes){
         if(m.zone)fixtures[m.id]=m;
-        const base=scene.board&&scene.finish!=='colors'?theme[1]:m.color||swatches[m.id%swatches.length];
+        const base=scene.board&&!m.filler&&scene.finish!=='colors'?theme[1]:m.color||swatches[m.id%swatches.length];
         palette[m.id]=m.id===scene.selected&&(!scene.board||scene.highlight)?orange:toRGB(base);
       }
       const hover=scene.hover;

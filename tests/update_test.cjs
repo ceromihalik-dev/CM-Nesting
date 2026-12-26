@@ -112,8 +112,43 @@ async function ui(tmp){
   assert(events.includes('download')&&events.includes('offer')&&events.includes('install'));
   console.log('PASS automatic check, saved opt-out, background errors, manual status, postpone, two windows, new edits mid-download, abort, failed launch and restart dispatch.');
 }
+// Finishing the download must not race a decision in the cancel dialog.
+async function delayedChoice(tmp){
+  const events=[];
+  let resolveCancel,finish,launched=false;
+  const app={isPackaged:true,getPath:()=>tmp,quit:()=>{launched=true;}};
+  const w={isDestroyed:()=>false,webContents:{isLoading:()=>false,send:()=>{},executeJavaScript:async()=>true}};
+  const backend={current,latest:async()=>target,cleanup:async()=>{},
+    download:()=>new Promise(resolve=>{finish=()=>resolve(path.join(tmp,'simulated'));}),
+    launch:async()=>{launched=true;}};
+  const dialog={showMessageBox:async(_,spec)=>{
+    events.push(spec.kind);
+    if(spec.kind==='cancel')return new Promise(resolve=>{resolveCancel=()=>resolve({response:1});});
+    if(spec.kind==='offer'){
+      assert.equal(spec.to,future);assert.equal(spec.from,current);assert.equal(spec.cancelId,1);
+    }
+    return {response:0};
+  }};
+  const u=init({app,backend,dialog,platform:'win32',windows:new Set([w])});
+  await u.init();
+  const running=u.check(w,true);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(u.state().phase,'download');
+  const pending=u.check(w,true);
+  finish();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(events,['offer','cancel']);
+  assert.equal(u.state().phase,'download');
+  assert(!launched);
+  resolveCancel();
+  await Promise.all([pending,running]);
+  assert.deepEqual(events,['offer','cancel','info']);
+  assert(!launched);
+  assert.equal(u.state().phase,'idle');
+  console.log('PASS dialog cancellation while the download finishes');
+}
 (async()=>{
   const directory=await fs.mkdtemp(path.join(os.tmpdir(),'cm-update-tests-'));
-  try{await core(directory);await ui(directory);}
+  try{await core(directory);await ui(directory);await delayedChoice(directory);}
   finally{await fs.rm(directory,{recursive:true,force:true});}
 })().catch(err=>{console.error(err);process.exitCode=1;});
