@@ -1,0 +1,81 @@
+DWG-Import für CM Nesting 0.2.0
+Stand 25. Dezember 2026
+
+Der DWG-Konverter basiert auf @mlightcad/libredwg-web 0.10.1 von MLight Lee.
+Lizenz laut npm-Paket und Quellarchiv GNU GPL Version 3.
+GNU LibreDWG © Free Software Foundation, Inc. und Mitwirkende. GNU GPL
+Version 3 oder neuer. Der vollständige Lizenztext liegt in GPL-3.0.txt.
+Die Urheber sind in AUTHORS.txt und den jeweiligen Quelldateien genannt.
+Die Lizenzen für Emscripten und zlib liegen ebenfalls in diesem Ordner.
+Die Software wird ohne Gewährleistung bereitgestellt.
+
+Quellstand
+https://github.com/mlightcad/libredwg-web/tree/47407cbc7dc489f58451c3b1acbbec8ad3966657
+https://registry.npmjs.org/@mlightcad/libredwg-web/-/libredwg-web-0.10.1.tgz
+https://codeload.github.com/mlightcad/libredwg-web/tar.gz/refs/tags/v0.10.1
+
+Das Archiv libredwg-web-0.10.1-source.tar.gz enthält die zugehörigen
+Bibliotheksquellen und Build-Dateien. Nicht benötigte Testzeichnungen,
+generierte Artefakte und einige Beispiele sind ausgelassen. Die Prüfsumme
+über alle 184 WebAssembly-Eingabedateien und die Build-Befehle stimmt mit
+dem in der Originalveröffentlichung hinterlegten Hash überein.
+
+SHA-256 der WebAssembly-Eingaben nach dem upstream-Skript wasm-inputs-hash.mjs
+e07c626cef4c84d29b85689d7418e43a71c972892f5c26d6e585fde015f5f8de
+SHA-256 von libredwg-web.js
+d8149b65fd46a9d453323efe4c8df31423f0cbfe0aa34c80518d369213396545
+SHA-256 des entpackten WebAssembly-Moduls
+c97614412e3cdf44e62f520fa877a50f2304e415c009a4567cdfb957efa0a9f9
+
+Lokaler Aufbau
+
+Die Funktion bundle() in bundle.py prüft die in diesem Ordner enthaltenen
+Dateien und erstellt den eigenständigen JavaScript-Worker. Das Modul wird
+beim DWG-Import lokal per Gzip entpackt und in WebAssembly geladen. Die
+Originalversionen aus npm wurden mit der GitHub-Markierung v0.10.1 verglichen.
+Die WebAssembly-Datei ist bis auf die zusätzliche Gzip-Kompression unverändert.
+
+Anpassungen vom 25. Dezember 2026
+
+bundle.py passt beim Zusammenbau die von Emscripten erzeugte Startlogik
+an einen klassischen Worker ohne Netzwerkzugriff an. Zwei dynamische
+Funktionsgeneratoren der JavaScript-Bindung wurden durch fest definierte
+Funktionen ersetzt. dwg-worker.js verwaltet die Ein- und Ausgabe im RAM,
+begrenzt die Dateigrößen und übernimmt HEADER, TABLES, BLOCKS sowie ENTITIES.
+Der integrierte DXF-Import liest den 2D-Modellbereich dieser Zwischendaten.
+Die Daten des Papierbereichs, 3D-Volumenkörper, dynamische Funktionen,
+externe Referenzen und nicht unterstützte Spezialobjekte können fehlen.
+Einheiten, Umrisse und Bohrungen nach dem Import prüfen.
+
+Quellbezug und Neubau
+
+Für den normalen Zusammenbau der Anwendung sind weder Download noch
+Kompilierung des DWG-Moduls erforderlich. Optional lädt python vendor.py
+die festgelegten Originaldateien erneut mit curl, vergleicht die Hashwerte
+und erstellt das Quellenarchiv, das komprimierte WASM-Modul, die originale
+JavaScript-Bindung und die Lizenzdateien neu.
+
+Zum separaten Neubau der Bibliothek das Quellarchiv unter Linux entpacken.
+Die Befehle und Versionen des ursprünglichen Builds stehen dort in
+.github/workflows/wasm.yml und bindings/javascript/README.md. Der Workflow
+verwendet Emscripten 6.0.0, Node 24, pnpm 9 und GNU Autotools.
+Ohne Git-Checkout ersetzt der folgende direkte Aufruf den Git-Teil von
+autogen.sh. Für diese Konfiguration ist JSON ausgeschaltet.
+
+    autoreconf -f --install --symlink -I m4
+    cd bindings/javascript
+    pnpm install --frozen-lockfile
+    pnpm build:prepare
+    pnpm build:obj
+    pnpm build:wasm
+
+Die erzeugten Dateien liegen unter build-wasm im entpackten Quellbaum.
+Um eine eigene Version einzubinden, libredwg-web.js sowie die gzip-
+komprimierte libredwg-web.wasm in den Ordner vendor/dwg übernehmen.
+Danach die Bindung in bundle.py und die Prüfsummen an den eigenen Build
+anpassen. Den Test tests/dwg_worker_test.py mit Python und Playwright
+ausführen. CHROME_BIN legt den Pfad zur Chromium-Programmdatei fest.
+
+Weitere Lizenztexte
+https://raw.githubusercontent.com/emscripten-core/emscripten/6.0.0/LICENSE
+https://raw.githubusercontent.com/madler/zlib/v1.3.1/LICENSE
