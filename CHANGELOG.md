@@ -1,5 +1,11 @@
 # CM Nesting
 
+## 0.9.3 · 26.12.2026
+
+- Unter „DXF“ und „Ausgabe“ kannst du einzelne Platten, den gesamten Plan oder einzelne Werkstücke mit Vorschau exportieren. Neu sind R12, R2000, ein Estlcam-Profil, ein wählbarer Nullpunkt, eigene Ebenen und Gravurbeschriftungen.
+- Die Geometrieprüfung markiert auffällige Konturen und Abstände. Prüfe Korrekturen vor der Übernahme.
+- Ziehe Sperrflächen für Äste oder Spannvorrichtungen auf der Platte auf. Position, Breite, Länge und Höhe lassen sich in Millimetern angeben. Im 3D-Plan sind die Bereiche schwarz-gelb gestreift.
+
 ## 0.9.2 · 26.12.2026
 
 - Ein Klick auf die Versionsnummer öffnet die Erstellerinfos mit Links zum GitHub-Profil und zum Projekt.

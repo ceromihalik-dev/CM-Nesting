@@ -37,6 +37,16 @@ const start=async()=>{
         assert.equal(json.plan.sheets[0].length,14);
         assert.equal(json.format,'CM-Nesting-3');
         console.log('PASS Electron ready, bridge and native save round trip');
+        target=path.join(dir,'Estlcam.dxf');
+        await wc.executeJavaScript(`(async()=>{
+          $('dxfButton').click();
+          $('dxProfile').value='estlcam';
+          $('dxProfile').dispatchEvent(new Event('change'));
+          await $('modalButtons').querySelector('.primary').onclick();
+        })()`);
+        const drawing=await fs.readFile(target,'ascii');
+        for(const value of ['AC1009','CIRCLE','ARC'])assert.ok(drawing.includes(value));
+        console.log('PASS native DXF dialog, Estlcam preset and R12 file');
         const result=await wc.executeJavaScript(`(async()=>{
           const entries=Object.entries(cadExamples).map(([name,s])=>new File([fromBase64(s)],name));
           await importFiles(entries,'Beispiel · DWG und STEP');

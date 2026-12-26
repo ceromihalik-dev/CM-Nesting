@@ -48,6 +48,7 @@
 #cm3d .v3row.v3off button{opacity:.55}
 #cm3d .v3row.v3selected button{color:var(--accent);font-weight:650}
 #cm3d .v3row.v3selected i{background:var(--accent)!important}
+#cm3d .v3row.v3zone button i{width:17px;background:repeating-linear-gradient(130deg,#ffcf13 0 4px,#171717 4px 8px)!important}
 #cm3d .v3properties{background:var(--sub);padding-bottom:16px}
 #v3label{font-size:14px;color:var(--title)}
 #v3dims{font-size:13px;margin:9px 0 3px;color:var(--title);line-height:1.4}

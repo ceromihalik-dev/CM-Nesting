@@ -69,14 +69,14 @@ const CMReports=(()=>{
       ['Platte','Pos.Kopie','Werkstück','X (mm)','Y (mm)','Winkel (°)','Breite (mm)','Höhe (mm)','Fixiert','Ausschnitte']);
     const ops=add('Bearbeitungsfolge',[10,11,13,22,15,16,16,16,13],
       ['Platte','Schritt','Pos.Kopie','Ebene','Geschlossen','Start X (mm)','Start Y (mm)','Länge (mm)','Haltestege']);
-    const areas=add('Sperrflächen',[11,25,15,15,16,16],['Platte','Typ','X (mm)','Y (mm)','Breite (mm)','Höhe (mm)']);
+    const areas=add('Sperrflächen',[11,25,15,15,16,16,25],['Platte','Typ','X (mm)','Y (mm)','Breite (mm)','Länge (mm)','Überstand Z (mm)']);
     pages.forEach((s,i)=>{
       const {minutes,cut,travel,price}=s.cost;
       boards.push([i+1,s.material,s.kind,s.location,s.thickness,s.w,s.h,s.items.length,100*s.net/(s.w*s.h),
         cut/1000,travel/1000,minutes,price??s.price,(s.zones||[]).length]);
       for(const a of s.items)locations.push([i+1,addr(a),a.p.name,round(a.x),round(s.h-a.y-a.s.h),
         a.angle,round(a.s.w),round(a.s.h),a.locked?'Ja':'Nein',a.s.rings.length-1]);
-      for(const z of s.zones||[])areas.push([i+1,z.type||'Sperrfläche',z.x,round(s.h-z.y-z.h),z.w,z.h]);
+      for(const z of s.zones||[])areas.push([i+1,z.type||'Sperrfläche',z.x,round(s.h-z.y-z.h),z.w,z.h,z.height??0]);
       s.operations.forEach((o,j)=>{
         const r=o.ring;
         if(!r?.length)return;
@@ -231,7 +231,10 @@ const CMReports=(()=>{
       for(const z of s.zones||[]){
         const zx=x0+z.x*scale,zy=y0+z.y*scale,zw=z.w*scale,zh=z.h*scale;
         box(zx,zy,zw,zh,lightRed,red,.5);
-        if(zw>12&&zh>12)text('×',zx+zw/2,zy+zh/2-5,11,bold,red,zw,'center');
+        if(zw>12&&zh>12){
+          const height=z.height>0&&zw>40?'Z +'+num(z.height,2):'×';
+          text(height,zx+zw/2,zy+zh/2-5,height==='×'?11:8,bold,red,zw,'center');
+        }
       }
       if(job.margin>0){
         const m=job.margin*scale;
@@ -373,6 +376,7 @@ function openReports(){
     ['a3','Schnittplan und Stückliste · PDF A3',' Größere Darstellung für die Werkstatt.','Platten-A3'],
     ['bom','Stückliste · PDF A4','Material, Maße, Sollmenge und fehlende Teile.','Stueckliste'],
     ['labels','QR-Etiketten · PDF A4','14 Etiketten pro Bogen, je 94 × 37 mm. Mit 100 % Druckgröße ausgeben.','Etiketten'],
+    ['dxf','DXF · Schnittplan und Einzelteile','R12, R2000 und Estlcam mit Ebenen, Nullpunkt und Vorschau.','DXF'],
     ['xlsx','Kalkulation und Stückliste · Excel','Kosten, Zeiten, Platten, Positionen, Bearbeitungsfolge und Sperrflächen.','Kalkulation']
   ];
   const lost=result.missing?.length||0;
@@ -383,6 +387,7 @@ function openReports(){
     [['Abbrechen'],['Datei erstellen',async()=>{
       try{
         const id=document.querySelector('input[name=cmDoc]:checked').value;
+        if(id==='dxf')return openDxfPanel();
         const filename=baseName()+'-'+choices.find(a=>a[0]===id)[3];
         const job=CMReports.snapshot(['a4','a3','xlsx'].includes(id));
         if(id==='xlsx')download(filename+'.xlsx',CMReports.xlsx(job),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');

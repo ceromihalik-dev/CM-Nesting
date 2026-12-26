@@ -25,10 +25,8 @@
 .lineItem span{flex:1}
 .lineItem b{color:var(--accent);white-space:nowrap}
 .lineItem small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
-#modalBody .grid2,#modalBody .zoneRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-#modalBody .zoneRow{grid-template-columns:2fr repeat(4,1fr) 26px;gap:5px;align-items:end}
-#modalBody .grid2 label,#modalBody .zoneRow label{margin:0;min-width:0}
-#modalBody .zoneRow input,#modalBody .zoneRow select{padding-inline:6px}
+#modalBody .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#modalBody .grid2 label{margin:0;min-width:0}
 #modalBody .toggle{margin:14px 0;gap:10px}
 #modalBody+.scroll{min-height:0}
 #modalBody .toggle input{flex-shrink:0}
@@ -54,7 +52,7 @@
 @media(max-width:1320px){#ribbon{gap:2px;padding:0 5px}#ribbon button{padding:0 6px;gap:4px}#ribbon .sep{margin-inline:2px}}
 @media(max-width:1200px){#ribbon button .ic{display:none}#ribbon button{font-size:12px}}
 @media(max-width:949px){.dockBtn{display:none}#jobStatus{display:none}#workspace{overflow:hidden}}
-@media(max-width:640px){#modalBody .zoneRow{grid-template-columns:1fr 1fr 1fr}#modalBody .zoneRow button{min-width:22px}#quick span{max-width:62px}}
+@media(max-width:640px){#quick span{max-width:62px}}
 
 @media(min-width:950px) and (max-height:900px){
  #right section{padding-block:14px}
@@ -69,4 +67,44 @@
  #right section{padding-block:11px}
  #right .inline+.inline,#right .toggle{margin-top:8px}
  #right .heading,#right h3{margin-bottom:8px}
+}
+
+/* Per-format keep-out editor */
+#modal:has(#zones){width:min(920px,95vw);max-height:94dvh}
+.zoneTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.zoneTools select{flex:1;min-width:120px;margin:0;text-overflow:ellipsis}
+.zoneTools button:not(.icon){font-size:12px;border:1px solid var(--line2);background:var(--sub)}
+.zoneTools button:not(.icon):hover:not(:disabled){background:var(--hover)}
+.zoneTools #addZone{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+.zoneStock{margin-bottom:13px;border-bottom:1px solid var(--line);padding-bottom:13px}
+#zoneSize,#zoneXY{font:12px Mono,monospace;color:var(--muted)}
+.zoneLayout{display:grid;grid-template-columns:minmax(0,1fr) 238px;gap:16px;margin:12px 0}
+.zoneBoard{border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:14px 14px 9px;
+  min-height:clamp(282px,40dvh,410px);display:flex;flex-direction:column;background:var(--desk)}
+#zonePlate{flex:1 1 0;min-height:0;width:100%;height:0;cursor:crosshair;touch-action:none;user-select:none;display:block}
+#zonePlate .zoneShape{cursor:move}
+#zonePlate .zoneGrip{cursor:nwse-resize}
+.zoneFoot{display:flex;justify-content:space-between;align-items:center;gap:5px;color:var(--muted);font-size:12px;flex-wrap:wrap;margin-top:8px}
+#modalBody #zoneFields label{display:block;min-width:0;margin:6px 0 0;font-size:12px}
+#zoneFields input,#zoneFields select,#zoneSelect{height:33px;padding-inline:8px}
+#zoneFields input,#zoneFields select{margin-top:3px}
+#zoneFields p{font-size:13px;color:var(--muted);margin-top:10px}
+.zoneNumbers{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#zoneRemove:not(:disabled){color:#e76b61}
+#zoneError:not(:empty){font-size:13px;border-left:3px solid var(--accent);padding:7px 10px;background:var(--tint);margin:7px 0}
+#modalBody #zoneScope,#modalBody #zoneNotice:not(:empty){margin-top:4px}
+#zoneNotice:empty{display:none}
+@media(max-height:700px){
+  #modal:has(#zones) #modalBody{padding-block:10px}
+  #modal:has(#zones) .heading{padding-block:7px}
+  #modal:has(#zones) #modalButtons{padding-block:7px}
+  .zoneStock{margin-bottom:7px;padding-bottom:7px}
+  .zoneLayout{margin:7px 0}
+}
+@media(max-width:720px){
+  .zoneLayout{grid-template-columns:minmax(0,1fr);gap:10px}
+  .zoneBoard{min-height:180px;padding:8px}
+  #zonePlate{height:165px}
+  .zoneNumbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .zoneTools button:not(.icon){padding-inline:7px}
 }

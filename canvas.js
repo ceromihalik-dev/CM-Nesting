@@ -160,6 +160,8 @@ function rotateFocused(){
 }
 stage.onpointerdown=e=>{
   if(gesture||e.button>1||!$('empty').hidden)return;
+  const zone=e.target.closest('[data-obstacle]');
+  if(zone&&e.button===0){e.preventDefault();openZones(+zone.dataset.obstacle);return;}
   if(document.activeElement?.tagName==='INPUT')document.activeElement.blur();
   e.preventDefault();stage.setPointerCapture(e.pointerId);
   let el=e.target.closest('[data-piece]'),src=mode==='source',a=el?(src?files[file].items:current())[+el.dataset.piece]:null;

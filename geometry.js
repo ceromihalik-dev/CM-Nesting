@@ -126,13 +126,22 @@ function makeGeometry(){
     }
     return out;
   }
-  function detect(paths,tol=.02,ignoreFrame=false){
+  // Optional diagnostics refer to the very same stitched, filtered contours
+  // that feed the importer. Never reinterpret an unjoined engraving as a cut.
+  function detect(paths,tol=.02,ignoreFrame=false,report=null){
     let {rings,open}=stitch(paths,tol),bad=[],c=[],warnings=[];
+    if(report)for(const r of open)report('open',r);
     for(const {r,layer,join=tol} of rings){
       const p=clean(r,join), area=p.length<3?0:Math.abs(signed(p));
-      if(area<1e-6){bad.push(r);continue;}
+      if(area<1e-6){
+        if(report){
+          const tr=p.length>3&&tree([p]);
+          report(tr&&proximity(tr,tr,0,0,eps,true)?'self':'empty',r);
+        }
+        bad.push(r);continue;
+      }
       const tr=tree([p]);
-      if(proximity(tr,tr,0,0,eps,true)){bad.push(p);continue;}
+      if(proximity(tr,tr,0,0,eps,true)){report?.('self',p);bad.push(p);continue;}
       c.push({r:p,area,bb:box(p),layer,tr,parent:null,depth:0,holes:[]});
     }
     if(c.length>6000)throw Error('Mehr als 6.000 Konturen. Bitte die Zeichnung aufteilen.');
@@ -146,8 +155,10 @@ function makeGeometry(){
         if(proximity(a.tr,q.tr,0,0,eps)){
           // Drop literal copies only. Other touching contours can be distinct parts.
           if(Math.abs(a.area-q.area)<eps && a.r.length===q.r.length && a.r.every((p,k)=>sq(p,q.r[k])<1e-14)){
+            report?.('duplicate',a.r,q.r);
             a.skip=true;duplicates++;break;
           }
+          report?.('overlap',a.r,q.r);
           crossings++;continue;
         }
         if(!a.parent&&A.l>=B.l&&A.r<=B.r&&A.t>=B.t&&A.b<=B.b&&inside(a.r[0],q.r))a.parent=q;

@@ -80,6 +80,24 @@
     return {id,label:`${String(a.id+1).padStart(2,'0')} · ${part?.name||'Teil'} (${a.copy+1})`,position,indices,triFaces,color,w:a.s.w,h:a.s.h,depth:pz,
       paper:`${a.angle}° · ${D(rings.length-1,0)} ${rings.length===2?'Ausschnitt':'Ausschnitte'}`};
   }
+  // The drawing uses top-left coordinates. In 3D, +Y points up the sheet
+  // and a fixture starts on the *top* of the material, not the table.
+  function obstacle(z,index,id,plate){
+    const {w,h,x,y,height=0}=z,base=plate.thickness;
+    const y0=plate.h-y-h,x1=x+w,y1=plate.h-y;
+    const coords=[];
+    for(const level of [base,base+height])
+      coords.push(x,y0,level,x1,y0,level,x1,y1,level,x,y1,level);
+    const faces=[[4,5,6,7]];
+    if(height)faces.push([3,2,1,0],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]);
+    return {id,label:`S${String(index+1).padStart(2,'0')} · ${z.type}`,zone:z,
+      position:new Float64Array(coords),
+      indices:new Uint32Array(faces.flatMap(([a,b,c,d])=>[a,b,c,a,c,d])),
+      triFaces:new Int32Array(faces.flatMap((_,i)=>[i,i])),
+      color:'#ffce19',w,h,depth:height,
+      stripe:Math.max(.001,Math.max(w,h,height)/12,Math.min(w,h)/6),
+      paper:`X ${D(x,3)} · Y ${D(y,3)} mm ab links oben · ${height?'Überstand '+D(height,3)+' mm':'bündig'}`};
+  }
   function camera(az,el){
     const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
     return [[-sa,ca,0],[-ca*se,-sa*se,ce],[ca*ce,sa*ce,se]];
@@ -142,8 +160,9 @@
     shade(scene,v,org,scale,x0,y0){
       const {z,body,faces,light,w,h,image}=this,pix=image.data;
       const [X,Y,Z]=v,theme=surfaces[scene.finish],wood=scene.board&&theme[2]==='wood';
-      const palette=[],green=[91,213,167],orange=[255,179,93],red=[238,117,99];
+      const palette=[],fixtures=[],green=[91,213,167],orange=[255,179,93],red=[238,117,99];
       for(const m of scene.meshes){
+        if(m.zone)fixtures[m.id]=m;
         const base=scene.board&&scene.finish!=='colors'?theme[1]:m.color||swatches[m.id%swatches.length];
         palette[m.id]=m.id===scene.selected&&(!scene.board||scene.highlight)?orange:toRGB(base);
       }
@@ -158,9 +177,20 @@
         }
         const face=faces[at];
         const pointing=hover&&hover.id===id&&hover.face===face;
-        const col=pointing?(hover.valid?green:red):scene.picks[id]===face?green:palette[id];
+        let col=pointing?(hover.valid?green:red):scene.picks[id]===face?green:palette[id];
         let value=light[at];
-        if(wood){
+        const fixture=fixtures[id];
+        if(fixture){
+          // Reconstruct local coordinates in the same basis as the mesh.
+          // This keeps the stripes attached to the solid during orbit and zoom.
+          const a=(x+.5-x0)/scale,b=(y0-y-.5)/scale,c=z[at]/scale;
+          const u=org[0]+a*X[0]+b*Y[0]+c*Z[0]-fixture.position[0];
+          const t=org[1]+a*X[1]+b*Y[1]+c*Z[1]-fixture.position[1];
+          const k=org[2]+a*X[2]+b*Y[2]+c*Z[2]-fixture.position[2];
+          const line=face<2?u-t:face===2?u-k:face===3?t-k:face===4?u+k:t+k;
+          col=Math.floor(line/fixture.stripe)%2?[24,24,23]:[255,211,12];
+          value=.32+.68*value;
+        }else if(wood){
           const a=(x+.5-x0)/scale,b=(y0-y-.5)/scale,c=z[at]/scale;
           const sx=org[0]+a*X[0]+b*Y[0]+c*Z[0],sy=org[1]+a*X[1]+b*Y[1]+c*Z[1],sz=org[2]+a*X[2]+b*Y[2]+c*Z[2];
           if(face===2)value*=.88+.09*Math.sin(sz*2.7);
@@ -227,10 +257,10 @@
         </div>
         <div class="v3panel">
           <div class="v3block">
-            <div class="v3line"><h3>${board?'Werkstücke':'Körper'}</h3><span class="spacer"></span><span id="v3count"></span></div>
+            <div class="v3line"><h3>${board?plate.zones?.length?'Plattenplan':'Werkstücke':'Körper'}</h3><span class="spacer"></span><span id="v3count"></span></div>
             <div class="v3line"><button class="link" id="v3all">Alle zeigen</button><button class="link" id="v3solo">Nur Auswahl</button></div>
           </div>
-          <div id="v3list">${meshes.map(m=>`<div class="v3row" data-id="${m.id}">
+          <div id="v3list">${meshes.map(m=>`<div class="v3row${m.zone?' v3zone':''}" data-id="${m.id}">
             <input type="checkbox" aria-label="${safe(m.label)} einblenden">
             <button type="button" title="${safe(m.label)}">
               <i style="background:${safe(m.color||swatches[m.id%swatches.length])}"></i>
@@ -243,7 +273,7 @@
             ${board?`<label class="v3field">Materialansicht
               <select id="v3finish">${Object.entries(surfaces).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select>
               </label><label class="v3check"><input type="checkbox" id="v3frame" checked> Plattenumriss</label>
-              <p>Vorschau der Schnittkonturen in Plattenstärke. Die Ansicht ändert den Zuschnitt nicht.</p>`:
+              <p>${plate.zones?.length?'Schwarz-gelb markiert Sperrflächen. Die Höhe wird ab der Plattenoberseite gemessen.':'Vorschau der Schnittkonturen in Plattenstärke. Die Ansicht ändert den Zuschnitt nicht.'}</p>`:
               `<div class="v3line v3actions">
                 <button id="v3pick">${svg('face')} Auflage wählen</button>
                 ${button('reset','reset','Flächenauswahl zurücksetzen')}
@@ -260,11 +290,12 @@
       </div>`;
     const canvas=$('canvas'),raster=new Raster(canvas),stage=$('.v3stage'),hint=$('#v3hint');
     const rows=[...all('.v3row')],bounds=new Map(meshes.map(m=>[m.id,extents(m.position)]));
+    const withZones=board&&plate.zones?.length>0;
     let selecting=false,frame=null,drag=null,mode='iso',az=-60*PI/180,el=42*PI/180,raf=0;
     let origin=[0,0,0],zoom=1,panX=0,panY=0,basex=1,basey=1,wire=board?cubeOutline(plate):null;
     const selected=()=>byId.get(scene.selected);
     const say=message=>{hint.hidden=!message;hint.textContent=message||'';};
-    function measure(){
+    function measure(keepView=false){
       scene.proof=mode==='cut';
       if(scene.proof){
         const {lo,hi,size,axes}=frame;
@@ -277,12 +308,13 @@
       }
       let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
       if(board&&$('#v3frame').checked){lo=[0,0,0];hi=[plate.w,plate.h,plate.thickness];}
-      else for(const [id,b] of bounds)if(scene.visible.has(id)||!scene.visible.size)for(let k=0;k<3;k++){
+      for(const [id,b] of bounds)if(scene.visible.has(id)||!scene.visible.size)for(let k=0;k<3;k++){
         lo[k]=Math.min(lo[k],b.lo[k]);hi[k]=Math.max(hi[k],b.hi[k]);
       }
       origin=lo.map((x,k)=>(x+hi[k])*.5);
       const v=camera(az,el),span=axis=>axis.reduce((s,n,i)=>s+Math.abs(n)*(hi[i]-lo[i]),0);
-      basex=Math.max(.001,span(v[0]));basey=Math.max(.001,span(v[1]));zoom=1;panX=panY=0;
+      basex=Math.max(.001,span(v[0]));basey=Math.max(.001,span(v[1]));
+      if(!keepView){zoom=1;panX=panY=0;}
     }
     function repaint(){if(!raf&&dialog.open)raf=requestAnimationFrame(draw);}
     function fit(key){
@@ -311,6 +343,7 @@
       raf=0;if(!dialog.open)return;
       const W=stage.clientWidth,H=stage.clientHeight;
       if(W<1||H<1)return;
+      if(withZones&&mode===null)measure(true);
       const density=Math.min(Math.max(1.35,window.devicePixelRatio||1),Math.sqrt((drag?.moved?420000:1900000)/(W*H)));
       const w=Math.round(W*density),h=Math.round(H*density),v=scene.proof?frame.axes:camera(az,el);
       const px=zoom*Math.min(w*(scene.proof ? .77 : .86)/basex,h*(scene.proof ? .63 : .73)/basey),x0=w/2+panX*density,y0=h/2+panY*density;
@@ -547,15 +580,18 @@
     }catch(e){toast(e.message||'Die STEP-Vorschau konnte nicht geöffnet werden.');}
     finally{loading=false;}
   };
-  globalThis.openBoard3D=()=>{
+  globalThis.openBoard3D=(preview=null)=>{
     if(loading||document.getElementById('cm3d'))return;
     try{
-      const list=current();
-      if(!list.length)throw Error('Für die 3D-Ansicht zuerst Werkstücke anordnen.');
-      const plate={...sheetInfo(sheet)};
+      const list=preview?[]:current();
+      const plate={...(preview||sheetInfo(sheet))};
+      const zones=plate.zones||[];
+      if(!list.length&&!zones.length)throw Error('Für die 3D-Ansicht zuerst Werkstücke anordnen oder Sperrflächen eintragen.');
       if(!(plate.thickness>0))plate.thickness=18;
       const name=String(plate.material?.name||plate.material||plate.kind||'');
-      viewer({title:'Platte '+(sheet+1)+(name?' · '+name:''),meshes:list.map((a,i)=>extrude(a,i,plate)),plate});
+      const meshes=zones.map((z,i)=>obstacle(z,i,i,plate));
+      list.forEach(a=>meshes.push(extrude(a,meshes.length,plate)));
+      viewer({title:(preview?'Sperrflächen':'Platte '+(sheet+1))+(name?' · '+name:''),meshes,plate});
     }catch(e){toast(e.message||'Die Plattenvorschau konnte nicht geöffnet werden.');}
   };
 })();

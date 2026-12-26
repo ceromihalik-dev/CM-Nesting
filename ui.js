@@ -3,6 +3,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=2)=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:d});
 const icons={
+  zone:'M3 4h18v16H3zM3 11l7-7M3 18 17 4M8 20 21 7M15 20l6-6',
+  inspect:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10l2 2 4-4',
   external:'M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5',
   heart:'M12 21 3.8 12.8C-1 7.8 5.5.2 11 5.5l1 1 1-1C18.5.2 25 7.8 20.2 12.8Z',
   import:'M12 16V3m-5 5 5-5 5 5M3 14v5q0 2 2 2h14q2 0 2-2v-5',
@@ -87,17 +89,18 @@ function setControls(){
   for(const key of configKeys){let e=$(key);if(typeof defaults[key]==='boolean')e.checked=cfg[key];else e.value=cfg[key];}
   updateFormat();
 }
-function cfgError(c){
+function cfgError(c,w=null){
   if(![c.w,c.h,c.margin,c.gap,c.step].every(Number.isFinite)||c.w<1||c.h<1||c.w>100000||c.h>100000)return 'Breite und Höhe müssen zwischen 1 und 100.000 mm liegen.';
   if(c.margin<0||2*c.margin>=Math.min(c.w,c.h))return 'Bitte den Rand verkleinern. Die Nutzfläche muss positiv sein.';
   if(c.gap<.01||c.gap>100000)return 'Teileabstand von 0,01 bis 100.000 mm eingeben.';
   if(!rotations.includes(c.step))return 'Ungültige Drehung.';
   if(!['holes','multi','thorough'].every(k=>typeof c[k]==='boolean'))return 'Ungültige Einstellungen.';
+  if(w?.useBase&&w.zones.some(z=>!validZone(z,c.w,c.h)))return 'Sperrfläche außerhalb der Platte. Größe oder Position unter „Sperrflächen“ anpassen.';
   return '';
 }
 function validateSettings(){
   $('surface').textContent=cfgError(cfg)?'–':fmt(cfg.w*cfg.h/1e6,4)+' m²';
-  const issue=cfgError(cfg)||(count()>500?'Bitte höchstens 500 Teile pro Durchgang auswählen.':'');
+  const issue=cfgError(cfg,work)||(count()>500?'Bitte höchstens 500 Teile pro Durchgang auswählen.':'');
   $('invalid').textContent=issue;
   $('run').disabled=!!issue||!count();$('save').disabled=!!issue||!files.length;
   return !issue;
@@ -142,6 +145,7 @@ function makeFile(data,decoded=null){
   });
   const warnings=[...input.warnings,...detected.warnings];
   attachOperations(items,paths,warnings);
+  Exports.trackCurves?.(items,paths);
   if(!items.length)warnings.push('Keine geschlossenen Werkstücke erkannt.');
   let bb={l:Infinity,t:Infinity,r:-Infinity,b:-Infinity};
   for(let path of paths)for(let [x,y] of path.points){bb.l=Math.min(bb.l,x);bb.r=Math.max(bb.r,x);bb.t=Math.min(bb.t,y);bb.b=Math.max(bb.b,y);}

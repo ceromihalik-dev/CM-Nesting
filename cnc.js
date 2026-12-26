@@ -67,6 +67,22 @@ function jobEstimate(){
   const minutes=sheets.reduce((n,s)=>n+s.minutes,0),materialCost=sheets.reduce((n,s)=>n+s.price,0),machineCost=minutes*work.hourly/60;
   return {sheets,minutes,materialCost,machineCost,total:machineCost+materialCost};
 }
+function inspectTool(p,d){
+    const corners=[],small=[];
+    for(let [j,r] of p.rings.entries()){
+      const b=G.box(r),dir=Math.sign(G.signed(r))*(j?1:-1);
+      if(j&&Math.min(b.w,b.h)<d-1e-5){small.push(r);continue;}
+      for(let k=0;k<r.length;k++){
+        const a=r[(k+r.length-1)%r.length],b=r[k],c=r[(k+1)%r.length];
+        const z=dir*((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]));
+        if(z<=1e-8)continue;
+        const rad=Math.sqrt(G.sq(a,b)*G.sq(b,c)*G.sq(c,a))/(2*z);
+        const turn=z/Math.sqrt(G.sq(a,b)*G.sq(b,c));
+        if(turn>.45||rad<d*.5-1e-3)corners.push(b);
+      }
+    }
+    return {corners,small};
+}
 function toolWarnings(){
   const d=toolDiameter(),notices=[];
   if(cfg.gap<d)notices.push('Der Teileabstand ist kleiner als der Fräserdurchmesser.');
@@ -74,21 +90,9 @@ function toolWarnings(){
   for(let p of parts.filter(active)){
     const name=code(p.id)+' · '+p.name;
     if(p.depth&&Math.abs(materialFor(p).thickness-p.depth)>.05)notices.push(name+' · STEP-Tiefe weicht von der zugewiesenen Stärke ab.');
-    let n=0,small=0;
-    for(let [j,r] of p.rings.entries()){
-      const b=G.box(r),dir=Math.sign(G.signed(r))*(j?1:-1);
-      if(j&&Math.min(b.w,b.h)<d-1e-5){small++;continue;}
-      for(let k=0;k<r.length;k++){
-        const a=r[(k+r.length-1)%r.length],b=r[k],c=r[(k+1)%r.length];
-        const z=dir*((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]));
-        if(z<=1e-8)continue;
-        const rad=Math.sqrt(G.sq(a,b)*G.sq(b,c)*G.sq(c,a))/(2*z);
-        const turn=z/Math.sqrt(G.sq(a,b)*G.sq(b,c));
-        if(turn>.45||rad<d*.5-1e-3)n++;
-      }
-    }
-    if(n)notices.push(name+' · '+n+' mögliche enge Innenecken oder kleine Radien. Freistellung im 2D-Editor prüfen.');
-    if(small)notices.push(name+' · '+small+' Öffnungen kleiner als das Werkzeug.');
+    const {corners,small}=inspectTool(p,d);
+    if(corners.length)notices.push(name+' · '+corners.length+' mögliche enge Innenecken oder kleine Radien. Freistellung im 2D-Editor prüfen.');
+    if(small.length)notices.push(name+' · '+small.length+' Öffnungen kleiner als das Werkzeug.');
   }
   return notices;
 }

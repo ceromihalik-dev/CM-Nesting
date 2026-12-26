@@ -38,7 +38,9 @@ function refreshWorkspace(){
   renderTabs();
   $('baseMat').innerHTML=choice(matOptions(),work.defaultMat);
   $('editor').disabled=!files.length;$('properties').disabled=!parts.length;
-  $('viewer').disabled=!files.some(isStep);$('board3D').disabled=$('openReports').disabled=!current().length;
+  $('viewer').disabled=!files.some(isStep);$('board3D').disabled=!current().length&&!sheetInfo(sheet).zones.length;
+  $('openReports').disabled=!current().length;
+  $('dxfButton').disabled=!parts.some(p=>p.on&&p.qty);
   $('compare').textContent=variants.length?'Varianten ('+variants.length+')':'Varianten';
   $('compare').disabled=!variants.length;
   $('jobStatus').textContent=current().length?sheetInfo(sheet).material+' · '+fmt(sheetInfo(sheet).thickness,3)+' mm · '+fmt(sheetInfo(sheet).price)+' €':searchInfo||'';
@@ -64,7 +66,7 @@ function recoveryStore(mode,fn){
 async function autoSave(){
   if(!backupEnabled||blocked())return;
   captureTab();
-  for(let s of tabsOpen.filter(s=>s.changed&&s.files.length&&!cfgError(s.cfg))){
+  for(let s of tabsOpen.filter(s=>s.changed&&s.files.length&&!cfgError(s.cfg,s.work))){
     try{
       const data=projectJSON(s);
       if(data===s.lastBackup||new Blob([data]).size>limits.project)continue;

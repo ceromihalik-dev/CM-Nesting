@@ -48,7 +48,7 @@ js=const('examplePlan',json.loads(read('demos/Beispielplan.json')))+const('examp
 js+=const('appInfo',{key:package[key] for key in ('version','author','homepage','funding')})
 js+=const('releaseHistory',history)
 js+=const('fontLicense',read('fonts/OFL.txt')+'\n'+read('fonts/Mono-OFL.txt'))+const('cadCredits',credits)
-js+='\n'.join(read(f+'.js') for f in ['dxf','svg','geometry','nest','export','ui','cad','canvas','design','advanced','work','connect','cnc','reports','editor','viewer','workspace','app'])
+js+='\n'.join(read(f+'.js') for f in ['dxf','svg','geometry','nest','export','ui','cad','canvas','design','advanced','work','zones','connect','cnc','reports','editor','viewer','workspace','checks','dxf-panel','app'])
 assert '</script' not in js.lower()
 libs=''
 for data in [read('vendor/step/lib/clipper.js'),bundle('viewer'),read('vendor/reports/qrcode.js'),read('vendor/reports/pdf-lib.min.js')]:
@@ -56,7 +56,7 @@ for data in [read('vendor/step/lib/clipper.js'),bundle('viewer'),read('vendor/re
     libs+='<script>\n'+data+'\n</script>\n'
 (base/'win').mkdir(exist_ok=True)
 html=read('template.html').replace('%%VERSION%%',version)
-for key,data in [('LIBS',libs),('CSS','\n'.join(read(k+'.css') for k in ['style','workspace','editor','viewer'])),('REGULAR',encoded('fonts/DMSans_400Regular.ttf')),('BOLD',encoded('fonts/DMSans_700Bold.ttf')),('MONO',encoded('fonts/DMMono_400Regular.ttf')),('SCRIPTS',js),('DWG',bundle('dwg')),('STEP',bundle('step'))]:
+for key,data in [('LIBS',libs),('CSS','\n'.join(read(k+'.css') for k in ['style','workspace','editor','viewer','checks','dxf-panel'])),('REGULAR',encoded('fonts/DMSans_400Regular.ttf')),('BOLD',encoded('fonts/DMSans_700Bold.ttf')),('MONO',encoded('fonts/DMMono_400Regular.ttf')),('SCRIPTS',js),('DWG',bundle('dwg')),('STEP',bundle('step'))]:
     assert html.count('%%'+key+'%%')==1
     html=html.replace('%%'+key+'%%',data)
 (base/'win'/'cm-nesting.html').write_bytes(html.encode('utf-8'))

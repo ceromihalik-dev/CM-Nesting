@@ -8,6 +8,10 @@ node tests/native_test.cjs
 python3 tests/svg_test.py --reference
 python3 tests/nest_validation.py
 python3 tests/export_test.py
+python3 tests/dxf093.py
+python3 tests/export_panel093.py
+python3 tests/checks093.py
+python3 tests/zones093.py
 python3 tests/interaction.py
 python3 tests/demo_test.py
 python3 tests/dwg_worker_test.py

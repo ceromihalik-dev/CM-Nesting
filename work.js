@@ -35,6 +35,12 @@ function zoneShapes(s){
   return s.zones.map(({x,y,w,h})=>({x,y,s:G.shape({rings:[[[0,0],[w,0],[w,h],[0,h]]]},0,false)}));
 }
 function fits(s,x,y,a){const b=sheetInfo(sheet);return G.valid(s,x,y,[...current(),...zoneShapes(b)],{...cfg,w:b.w,h:b.h},a);}
+const zoneTypes=['Spannvorrichtung','Ast','Fehlstelle','Spannpratze','Schraube','Sperrfläche'];
+function validZone(z,w,h){
+  return !!z&&zoneTypes.includes(z.type)&&[z.x,z.y,z.w,z.h].every(Number.isFinite)&&
+    z.x>=0&&z.y>=0&&z.w>=.001&&z.h>=.001&&z.x+z.w<=w+1e-7&&z.y+z.h<=h+1e-7&&
+    (z.height===undefined||Number.isFinite(z.height)&&z.height>=0&&z.height<=100000);
+}
 function checkWork(w,c,checkBase=true){
   const valid=(n,min=.001,max=1e6)=>Number.isFinite(n)&&n>=min&&n<=max;
   const qty=n=>Number.isInteger(n)&&valid(n,0,500);
@@ -43,9 +49,10 @@ function checkWork(w,c,checkBase=true){
   if(!Array.isArray(w.materials)||!w.materials.length||w.materials.length>1500||new Set(w.materials.map(m=>m.id)).size!==w.materials.length||
     w.materials.some(m=>!idOk(m.id)||!title(m.name)||!kinds.includes(m.kind)||!valid(m.rate,0)||!valid(m.thickness,.001,100000))||!materialFor({},w))throw Error('Material, Stärke oder Quadratmeterpreis prüfen.');
   if(!Array.isArray(w.zones)||!Array.isArray(w.stocks)||w.stocks.length>500||!qty(w.baseQty)||new Set(['base',...w.stocks.map(s=>s.id)]).size!==w.stocks.length+1)throw Error('Bestand prüfen. Je Format sind 0 bis 500 Platten möglich.');
+  if(w.zones.length>250||w.zones.some(z=>!validZone(z,100000,100000)))throw Error('Ungültige Sperrfläche auf der Standardplatte.');
   for(let s of [...w.stocks,...(checkBase&&w.useBase?[{...c,id:'base',materialId:w.defaultMat,qty:w.baseQty,zones:w.zones}]:[])]){
     if(!idOk(s.id)||!materialFor(s,w)||!s.materialId||!qty(s.qty)||!valid(s.w,1,1e5)||!valid(s.h,1,1e5)||(s.price!=null&&!valid(s.price,0,1e9)))throw Error('Ungültiges Plattenformat, Material, Preis oder Stückzahl.');
-    if(!Array.isArray(s.zones)||s.zones.length>250||s.zones.some(z=>!valid(z.x,0)||!valid(z.y,0)||!valid(z.w)||!valid(z.h)||z.x+z.w>s.w+1e-7||z.y+z.h>s.h+1e-7||!['Fehlstelle','Spannpratze','Schraube','Sperrfläche'].includes(z.type)))throw Error('Sperrflächen müssen vollständig innerhalb der Platte liegen.');
+    if(!Array.isArray(s.zones)||s.zones.length>250||s.zones.some(z=>!validZone(z,s.w,s.h)))throw Error('Sperrflächen müssen innerhalb der Platte liegen und eine gültige Höhe haben.');
   }
   if(!Object.hasOwn(objectives,w.objective)||!valid(w.seconds,.1,3600)||!Number.isInteger(w.alternatives)||!valid(w.alternatives,1,12))throw Error('Suchzeit 0,1 bis 3600 s und 1 bis 12 Varianten angeben.');
   if(!Array.isArray(w.tools)||!Number.isInteger(w.tool)||!w.tools[w.tool]||w.tools.some(t=>!title(t.name)||!valid(t.d)||!valid(t.feed)||!valid(t.pass))||!valid(w.tab)||!valid(w.hourly,0)||!valid(w.rapid))throw Error('Werkzeugmaße und Geschwindigkeiten müssen positiv sein. Stundensatz prüfen.');
@@ -107,21 +114,17 @@ function editStock(i,rest=false,seed=null){
   const zones=structuredClone(s.zones);
   dialog(base?'Standardplatte':s.rest?'Reststück':'Plattenformat',
    choose('sMaterial','Material',matOptions(),s.materialId)+(base?flag('baseOn','Standardformat verwenden',work.useBase):`<div class="grid2">${field('sW','Breite in mm',s.w)}${field('sH','Höhe in mm',s.h)}</div>${field('sLocation','Lagerort',s.location,'text')}`)+
-   `<div class="grid2">${field('sQty','Bestand',s.qty)}${base?'':field('sPrice','€/Stück · leer für m²-Preis',s.price??'')}</div><h3>Sperrflächen</h3><p class="muted">In mm ab links oben, X nach rechts und Y nach unten. Der Teileabstand gilt auch hier.</p><div id="zones"></div><button id="addZone" class="outline">+ Sperrfläche</button>`,
+   `<div class="grid2">${field('sQty','Bestand',s.qty)}${base?'':field('sPrice','€/Stück · leer für m²-Preis',s.price??'')}</div><h3>Sperrflächen</h3>`+zoneEditorBody(),
    [['Zurück',stockDialog],...(!base&&work.stocks[i]?[['Entfernen',()=>{work.stocks.splice(i,1);changedPlan();stockDialog();}]]:[]),
    ['Übernehmen',()=>{
-     readZones();
      if(changeWork(w=>{
        if(base){w.useBase=$('baseOn').checked;w.baseQty=readNum('sQty');w.defaultMat=$('sMaterial').value;w.zones=zones;}
        else w.stocks[i]={...s,materialId:$('sMaterial').value,w:readNum('sW'),h:readNum('sH'),qty:readNum('sQty'),location:$('sLocation').value.trim(),zones,price:$('sPrice').value===''?null:readNum('sPrice')};
      }))stockDialog();
    },'primary']]);
-  function readZones(){zones.forEach((z,k)=>{z.type=$('zone'+k).value;for(let key of ['x','y','w','h'])z[key]=readNum(key+k);});}
-  function showZones(){
-    $('zones').innerHTML=zones.map((z,k)=>`<div class="zoneRow">${choose('zone'+k,'Typ',Object.fromEntries(['Fehlstelle','Spannpratze','Schraube','Sperrfläche'].map(x=>[x,x])),z.type)}${['x','y','w','h'].map((key,j)=>field(key+k,['X','Y','Breite','Höhe'][j],z[key])).join('')}<button data-delzone="${k}">×</button></div>`).join('');
-    document.querySelectorAll('[data-delzone]').forEach(b=>b.onclick=()=>{readZones();zones.splice(+b.dataset.delzone,1);showZones();});
-  }
-  $('addZone').onclick=()=>{readZones();zones.push({type:'Fehlstelle',x:0,y:0,w:25,h:25});showZones();};showZones();
+  const update=mountZoneEditor(()=>({...s,zones,materialId:$('sMaterial').value,qty:readNum('sQty'),
+    w:base?s.w:readNum('sW'),h:base?s.h:readNum('sH'),id:base?'base':s.id}));
+  for(const key of ['sW','sH','sQty'])if($(key))$(key).oninput=()=>update();
 }
 
 /* Optional templates for the next job, kept apart from the current project's bill. */

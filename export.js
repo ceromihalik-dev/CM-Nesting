@@ -1,5 +1,5 @@
 /* CM Nesting / offline file export. Coordinates are physical millimetres.
-   Neither drawing contains the stock outline or dimension/label geometry. */
+   DXF options add outlines and engraving strokes only on explicit request. */
 (() => {
   'use strict';
   function number(n, places = 8) {
@@ -10,10 +10,12 @@
 
   // In a valid arrangement every parent ring has strictly greater absolute
   // area than each enclosed ring, including pieces placed in other cutouts.
-  function contours(sheet) {
+  function contours(sheet,parts=[]) {
     const out = [];
-    for (const {x, y, s} of sheet) {
-      for(const op of s.operations||[])out.push({x,y,ring:op.points,area:0,layer:op.operation==='pocket'?'TASCHE':'GRAVUR',closed:op.closed});
+    for (const {x,y,s,id,angle=s.angle||0} of sheet) {
+      const part=parts[id];
+      for(const [i,op] of (s.operations||[]).entries())out.push({x,y,angle,source:part?.operations?.[i]?.points,
+        ring:op.points,area:0,layer:op.operation==='pocket'?'TASCHE':'GRAVUR',closed:op.closed});
       s.rings.forEach((ring, i) => {
         if (ring.length < 3) throw Error('Export abgebrochen. Unvollständige Kontur.');
         const [u,v] = ring[0];
@@ -24,43 +26,365 @@
         }
         if (!Number.isFinite(twice) || twice === 0)
           throw Error('Export abgebrochen. Ungültige Kontur.');
-        out.push({x, y, ring, area:Math.abs(twice), layer:s.drills?.includes(i)?'BOHRUNG':i ? 'INNEN' : 'AUSSEN'});
+        out.push({x,y,ring,angle,source:part?.rings?.[i],area:Math.abs(twice), layer:s.drills?.includes(i)?'BOHRUNG':i ? 'INNEN' : 'AUSSEN'});
       });
     }
     return out.sort((a,b) => a.area-b.area);
   }
 
-  function dxf(sheet, cfg, parts) {
-    const curves = contours(sheet), lines = [];
-    const hex = n => n.toString(16).toUpperCase();
-    const pair = (...data) => lines.push(data.join('\r\n'));
-    const w = number(cfg.w), h = number(cfg.h);
-    pair(0,'SECTION',2,'HEADER',
-         9,'$ACADVER',1,'AC1015',9,'$DWGCODEPAGE',3,'ANSI_1252',
-         9,'$HANDSEED',5,hex(0x100+curves.length),
-         9,'$INSBASE',10,0,20,0,30,0,
-         9,'$EXTMIN',10,0,20,0,30,0,9,'$EXTMAX',10,w,20,h,30,0,
-         9,'$LIMMIN',10,0,20,0,9,'$LIMMAX',10,w,20,h,
-         9,'$LUNITS',70,2,9,'$LUPREC',70,6,9,'$INSUNITS',70,4,
-         9,'$MEASUREMENT',70,1,0,'ENDSEC');
-    pair(0,'SECTION',2,'CLASSES',0,'ENDSEC',0,'SECTION',2,'TABLES');
-    const table = (name, id, n) =>
-      pair(0,'TABLE',2,name,5,id,330,0,100,'AcDbSymbolTable',70,n);
-    table('LTYPE','1',3);
-    for (const [id,name] of [['2','ByBlock'],['3','ByLayer'],['4','Continuous']])
-      pair(0,'LTYPE',5,id,330,'1',100,'AcDbSymbolTableRecord',100,'AcDbLinetypeTableRecord',
-           2,name,70,0,3,name==='Continuous' ? 'Solid line' : '',72,65,73,0,40,0);
+  // Keep the sampled polygons for the nesting solver. Only edges that actually
+  // came from a circular source can become arcs. A regular polygon stays one.
+  const sourceArcs=new WeakMap(), ringArcs=new WeakMap();
+  function traceArc(points,start,center,ax,ay,bx,by){
+    const r=Math.hypot(ax,ay);
+    if(start<0||start+1>=points.length||!(r>0)||!Number.isFinite(r)||
+       Math.abs(r-Math.hypot(bx,by))>1e-10*r||Math.abs(ax*bx+ay*by)>1e-10*r*r)return;
+    const runs=sourceArcs.get(points)||[];
+    runs.push({start,end:points.length-1,center,r});
+    sourceArcs.set(points,runs);
+  }
+  function editorCircle(points){
+    // Revalidate the editor marker after node edits, scaling or a saved-file load.
+    const n=points.length;
+    if(n<16)return null;
+    const [x,y]=points[0], [u,v]=points[Math.floor(n/2)];
+    const center=[(x+u)/2,(y+v)/2],r=Math.hypot(x-u,y-v)/2;
+    if(!r||n%2)return null;
+    const chord=2*r*Math.sin(Math.PI/n);
+    for(let i=0;i<n;i++){
+      const [a,b]=points[i], [c,d]=points[(i+1)%n];
+      if(Math.abs(Math.hypot(a-center[0],b-center[1])-r)>1e-7||
+         Math.abs(Math.hypot(a-c,b-d)-chord)>1e-7)return null;
+    }
+    return {start:0,end:n,center,r};
+  }
+  // Keep the original arc spans when the editor copies the sampled vertices.
+  // The range alone is never sufficient. Check all points against the saved
+  // circle again after each edit and project load. A changed span falls back
+  // to the current polyline, leaving other circular spans intact.
+  function curveTags(points){
+    return sourceArcs.get(points)?.map(({start,end,center,r})=>[start,end,...center,r]);
+  }
+  function restoredArcs(path){
+    const {points,arcSpans}=path,n=points.length;
+    if(!Array.isArray(arcSpans)||arcSpans.length>n)return [];
+    const valid=[];
+    let last=0;
+    for(const entry of arcSpans){
+      if(!Array.isArray(entry)||entry.length!==5||!entry.every(Number.isFinite))continue;
+      const [start,end,x,y,r]=entry;
+      if(!Number.isInteger(start)||!Number.isInteger(end)||start<last||end<=start||
+         end>(path.closed?n:n-1)||r<=0)continue;
+      last=end;
+      let ok=true;
+      for(let i=start;i<=end;i++){
+        const [u,v]=points[i%n];
+        if(Math.abs(Math.hypot(u-x,v-y)-r)>1e-7){ok=false;break;}
+      }
+      if(ok)valid.push({start,end,center:[x,y],r});
+    }
+    return valid;
+  }
+  function trackCurves(items,paths){
+    const edges=new Map();
+    const pointKey=(x,y)=>Math.round(x*1e6)+','+Math.round(y*1e6);
+    const edgeKey=(a,b)=>a<b?a+':'+b:b+':'+a;
+    for(const path of paths){
+      const ps=path.points;
+      const circle=path.closed&&path.circle===true&&editorCircle(ps);
+      if(path.operation==='guide')continue;
+      for(const run of sourceArcs.get(ps)||(circle?[circle]:restoredArcs(path))){
+        for(let i=run.start;i<run.end;i++){
+          const a=ps[i],b=ps[(i+1)%ps.length];
+          if(a&&b)edges.set(edgeKey(pointKey(...a),pointKey(...b)),run);
+        }
+      }
+    }
+    if(!edges.size)return;
+    // The detector can reverse or join paths and translate into part-local
+    // coordinates. Match both endpoints, then recheck the radii at export.
+    for(const part of items){
+      const local=new Map();
+      function mark(points,closed){
+        const keys=points.map(([x,y])=>pointKey(x+part.x,y+part.y));
+        const arcs=[];
+        for(let i=0;i<points.length-(closed?0:1);i++){
+          const run=edges.get(edgeKey(keys[i],keys[(i+1)%points.length]));
+          if(!run)continue;
+          if(!local.has(run))local.set(run,{x:run.center[0]-part.x,y:run.center[1]-part.y,r:run.r});
+          arcs[i]=local.get(run);
+        }
+        if(arcs.length)ringArcs.set(points,arcs);
+      }
+      for(const ring of part.rings)mark(ring,true);
+      for(const op of part.operations||[])mark(op.points,op.closed);
+    }
+  }
+
+  const layerDefaults=Object.freeze(Object.fromEntries(
+    Object.entries({AUSSEN:7,INNEN:1,BOHRUNG:4,TASCHE:3,GRAVUR:5,PLATTE:8,TEXT:2})
+      .map(([name,color])=>[name,Object.freeze({name,color,enabled:true})])));
+  const TAU=2*Math.PI;
+  const degrees=a=>(a*180/Math.PI+360)%360;
+  function splitCurves(points,closed,source,angle,emit){
+    const arcs=ringArcs.get(source);
+    if(!arcs||source.length!==points.length)return emit(points,closed);
+    const n=points.length, edges=n-(closed?0:1), groups=[];
+    const co=Math.cos(angle*Math.PI/180),si=Math.sin(angle*Math.PI/180);
+    // Translate the center by the same rotation, plate offset and final Y
+    // reflection as the actual placement. Use its first vertex as the anchor.
+    const ox=points[0][0]-co*source[0][0]+si*source[0][1];
+    const oy=points[0][1]+si*source[0][0]+co*source[0][1];
+    const same=(a,b)=>!a&&!b||a&&b&&a.sign===b.sign&&Math.abs(a.r-b.r)<1e-8&&Math.hypot(a.cx-b.cx,a.cy-b.cy)<1e-8;
+    for(let i=0;i<edges;i++){
+      const a=points[i],b=points[(i+1)%n],m=arcs[i];
+      let arc=null;
+      if(m){
+        const cx=ox+co*m.x-si*m.y,cy=oy-si*m.x-co*m.y;
+        const x=a[0]-cx,y=a[1]-cy,u=b[0]-cx,v=b[1]-cy;
+        const turn=Math.atan2(x*v-y*u,x*u+y*v);
+        if(Math.abs(Math.hypot(x,y)-m.r)<1e-7&&Math.abs(Math.hypot(u,v)-m.r)<1e-7&&
+           Math.abs(turn)>1e-10&&Math.abs(turn)<.27)
+          arc={cx,cy,r:m.r,sign:Math.sign(turn)};
+      }
+      const last=groups.at(-1);
+      if(last&&same(last.arc,arc))last.ps.push(b);
+      else groups.push({arc,ps:[a,b]});
+    }
+    if(groups.length===1&&!groups[0].arc)return emit(points,closed);
+    if(closed&&groups.length>1&&same(groups[0].arc,groups.at(-1).arc)){
+      groups[0].ps=groups.pop().ps.slice(0,-1).concat(groups[0].ps);
+    }
+    for(const {arc,ps} of groups){
+      if(!arc){emit(ps,false);continue;}
+      const {cx,cy,r,sign}=arc;
+      if(closed&&groups.length===1){emit(points,true,{type:'CIRCLE',cx,cy,r});continue;}
+      // DXF ARC is always CCW, even if the source path runs clockwise.
+      if(sign<0)ps.reverse();
+      const direction=p=>degrees(Math.atan2(p[1]-cy,p[0]-cx));
+      const start=direction(ps[0]),end=direction(ps.at(-1));
+      if(Math.abs(start-end)<1e-9)emit(ps,false);
+      else emit(ps,false,{type:'ARC',cx,cy,r,start,end});
+    }
+  }
+
+  // Original single-stroke alphabet. Each pair is an x/y grid point. A space
+  // lifts the engraving tool. Labels remain geometric even without CAD fonts.
+  const alphabet={
+    A:'062046 1333',B:'06003041423303 3344453606',C:'4130100105163645',D:'06002041452606',
+    E:'40000646 0333',F:'060040 0333',G:'41301001051636454323',H:'0006 4046 0343',
+    I:'0040 2026 0646',J:'004045361605',K:'0006 4004 1346',L:'000646',M:'0600234046',
+    N:'06004640',O:'103041453616050110',P:'06003041423303',Q:'103041453616050110 2446',
+    R:'06003041423303 2346',S:'413010010213334445361605',T:'0040 2026',U:'000516364540',
+    V:'002640',W:'0006234640',X:'0046 4006',Y:'002340 2326',Z:'00400646',
+    '0':'103041453616050110 0541','1':'022026 0646','2':'0110304142050646',
+    '3':'01103041423323 334445361605','4':'3036 300444','5':'400003334445361605',
+    '6':'413020010516364544331304','7':'004016','8':'103041423313020110 1304051636454433',
+    '9':'051626454130100102133342','-':'0343','_':'0646','.':'2526',',':'2517',
+    '/':'0640','+':'0343 2125',':':'2122 2425','(':'30020536',')':'10424516',
+    '?':'01103041422324 2526','&':'46020110203132130405162644',' ':''
+  };
+  function labelPaths(text,height){
+    const strokes=[],scale=height/6;
+    let left=0;
+    for(const ch of text){
+      const umlaut=({Ä:'A',Ö:'O',Ü:'U'})[ch];
+      const glyph=alphabet[umlaut||ch]??alphabet['?'];
+      if(umlaut)for(const x of [1,3])strokes.push([[(left+x)*scale,-1.7*scale],[(left+x)*scale,-.8*scale]]);
+      for(const path of glyph.split(' ')){
+        if(!path)continue;
+        const stroke=[];
+        for(let i=0;i<path.length;i+=2)stroke.push([(left+Number(path[i]))*scale,Number(path[i+1])*scale]);
+        strokes.push(stroke);
+      }
+      left+=5.5;
+    }
+    const top=/[ÄÖÜ]/.test(text)?-1.7*scale:0;
+    return {strokes,w:(left-1.5)*scale,h:height-top+(text.includes(',')?scale:0),top};
+  }
+  // Compute clear strips through the actual material. Occupied intervals are
+  // subtracted from the interior of the outer ring, including every hole,
+  // pocket and engraving. Never shrink a label or place it across a cut.
+  function labelPosition(s,w,h){
+    const pad=Math.max(.15,h*.12);
+    for(const rotate of [false,true]){
+      const project=([x,y])=>rotate?[s.h-y,x]:[x,y];
+      const W=rotate?s.h:s.w,H=rotate?s.w:s.h;
+      if(W<w+2*pad||H<h+2*pad)continue;
+      const rings=s.rings.map(r=>r.map(project));
+      const obstacles=(s.operations||[]).map(op=>{
+        let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
+        for(const [x,y] of op.points.map(project)){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+        return {l,r,t,b};
+      });
+      // Try the center first, then both margins and intermediate bands.
+      const steps=Math.min(64,Math.max(4,Math.ceil(H/h)));
+      for(let j=0;j<=2*steps;j++){
+        const dy=j===0?0:(j%2?1:-1)*(1-Math.floor((j-1)/2)/steps);
+        const mid=H/2+dy*(H-h-2*pad)/2,top=mid-h/2-pad,bottom=mid+h/2+pad;
+        const crossings=[],solid=[];
+        for(const r of rings){
+          let [a,b]=r.at(-1);
+          for(const [c,d] of r){
+            if((b>mid)!==(d>mid))crossings.push(a+(c-a)*(mid-b)/(d-b));
+            if(Math.max(b,d)>=top&&Math.min(b,d)<=bottom){
+              let l=a,r=c;
+              if(b!==d){
+                const clip=y=>a+(c-a)*Math.max(0,Math.min(1,(y-b)/(d-b)));
+                l=clip(top);r=clip(bottom);
+              }
+              solid.push([Math.min(l,r)-pad,Math.max(l,r)+pad]);
+            }
+            a=c;b=d;
+          }
+        }
+        for(const m of obstacles)if(m.b>=top&&m.t<=bottom)solid.push([m.l-pad,m.r+pad]);
+        crossings.sort((a,b)=>a-b);
+        solid.sort((a,b)=>a[0]-b[0]);
+        let best=0,left=0,k=0;
+        function trial(a,b){if(b-a>=w&&b-a>best){best=b-a;left=(a+b-w)/2;}}
+        for(let i=0;i+1<crossings.length;i+=2){
+          let x=crossings[i];const end=crossings[i+1];
+          while(k<solid.length&&solid[k][0]<end){
+            const [a,b]=solid[k];
+            trial(x,a);x=Math.max(x,b);
+            if(b>=end)break;
+            k++;
+          }
+          trial(x,end);
+        }
+        if(best)return ([u,v])=>rotate?[mid-h/2+v,s.h-left-u]:[left+u,mid-h/2+v];
+      }
+    }
+    return null;
+  }
+  function makeDxf(boards,parts,options={}){
+    const {version='R2000',origin='bl',spacing=50,labelHeight=5,curves=true}=options;
+    const r12=version==='R12';
+    if(!['R2000','R12'].includes(version)||!['bl','tl','br','tr','center'].includes(origin))
+      throw Error('DXF-Version oder Nullpunkt prüfen.');
+    if(!Number.isFinite(spacing)||spacing<0||spacing>100000||!Number.isFinite(labelHeight)||labelHeight<.1||labelHeight>1000)
+      throw Error('Plattenabstand oder Schrifthöhe prüfen.');
+    if(!boards.length||boards.some(b=>!(b.w>0&&b.h>0&&Number.isFinite(b.w+b.h))))
+      throw Error('Keine gültige Platte ausgewählt.');
+    const layers={},names=new Set(['0','DEFPOINTS']);
+    for(const [key,def] of Object.entries(layerDefaults)){
+      const opt={...def,...options.layers?.[key]};
+      if(typeof opt.name!=='string'||!/^[A-Za-z0-9_-]+$/.test(opt.name)||opt.name.length>(r12?31:255))
+        throw Error('Ungültiger Ebenenname für '+key+'.');
+      const upper=opt.name.toUpperCase();
+      if(names.has(upper))throw Error('Doppelter oder reservierter Ebenenname: '+opt.name);
+      names.add(upper);
+      if(!Number.isInteger(opt.color)||opt.color<1||opt.color>255)throw Error('Farbindex von 1 bis 255 erforderlich.');
+      layers[key]={...opt,key,name:r12?upper:opt.name};
+    }
+    const W=boards.reduce((sum,b)=>sum+b.w,0)+spacing*(boards.length-1);
+    const H=Math.max(...boards.map(b=>b.h));
+    const minX=origin==='center'?-W/2:origin.endsWith('r')?-W:0;
+    const minY=origin==='center'?-H/2:origin.startsWith('t')?-H:0;
+    const bounds={minX,minY,maxX:minX+W,maxY:minY+H};
+    const entities=[],warnings=new Set(),positions=new WeakMap();
+    let left=minX,total=0;
+    function entity(key,points,closed,curve){
+      const {name:layer,color}=layers[key];
+      const type=!closed&&points.length===2&&!options.keepPolylines?'LINE':r12?'POLYLINE':'LWPOLYLINE';
+      entities.push({key,points,closed,layer,color,type,...curve});
+    }
+    for(const board of boards){
+      const top=minY+board.h;
+      if((options.names||options.numbers)&&layers.TEXT.enabled)for(const {x,y,id,copy,s} of board.sheet){
+        const code=n=>String(n+1).padStart(2,'0');
+        const index=code(id)+(Number.isInteger(copy)?'.'+code(copy):'');
+        const label=[options.numbers?index:'',options.names?parts[id]?.name:''].filter(Boolean).join(' ').toUpperCase().trim();
+        if(!label)continue;
+        if(/[^A-ZÄÖÜ0-9_.,:&+/() ?-]/.test(label))
+          warnings.add('Unbekannte Zeichen werden bei der Gravur durch ein Fragezeichen ersetzt.');
+        const layout=labelPaths(label,labelHeight);
+        if(!positions.has(s))positions.set(s,new Map());
+        const cache=positions.get(s),key=layout.w+'_'+layout.h;
+        if(!cache.has(key))cache.set(key,labelPosition(s,layout.w,layout.h));
+        const map=cache.get(key);
+        if(!map){
+          warnings.add('Teil '+code(id)+': Zu wenig Platz für die Gravur. Bezeichnung kürzen oder Schrifthöhe reduzieren.');
+          continue;
+        }
+        for(const stroke of layout.strokes){
+          const pts=stroke.map(([u,v])=>{
+            const [dx,dy]=map([u,v-layout.top]);
+            return [left+x+dx,top-y-dy];
+          });
+          const closed=pts.length>2&&pts[0][0]===pts.at(-1)[0]&&pts[0][1]===pts.at(-1)[1];
+          if(closed)pts.pop();
+          entity('TEXT',pts,closed);
+        }
+      }
+      for(const {x,y,ring,source,angle,layer,closed=true} of contours(board.sheet,parts)){
+        if(!layers[layer].enabled)continue;
+        if((total+=ring.length)>1500000)
+          throw Error('DXF mit zu vielen Punkten. Bitte die Platten einzeln exportieren.');
+        const points=ring.map(([u,v])=>[left+x+u,top-y-v]);
+        if(curves&&source)splitCurves(points,closed,source,angle,(p,c,arc)=>entity(layer,p,c,arc));
+        else entity(layer,points,closed);
+      }
+      if(options.outline&&layers.PLATTE.enabled)entity('PLATTE',[
+        [left,minY],[left+board.w,minY],[left+board.w,top],[left,top]
+      ],true);
+      left+=board.w+spacing;
+    }
+    if(!entities.length)throw Error('Keine Konturen auf den ausgewählten Ebenen.');
+    const text=writeDxf(entities,bounds,Object.values(layers).filter(l=>l.enabled),r12);
+    return {text,entities,bounds,warnings:[...warnings]};
+  }
+  function dxf(sheet,cfg,parts){
+    return makeDxf([{sheet,w:cfg.w,h:cfg.h}],parts,{curves:false,keepPolylines:true}).text;
+  }
+
+  function writeDxf(entities,bounds,layers,r12){
+    const lines=[],hex=n=>n.toString(16).toUpperCase();
+    const pair=(...data)=>lines.push(data.join('\r\n'));
+    const {minX,minY,maxX,maxY}=bounds;
+    pair(0,'SECTION',2,'HEADER',9,'$ACADVER',1,r12?'AC1009':'AC1015');
+    for(const l of layers)pair(999,'CM-NESTING-LAYER-V1 '+l.key+' '+l.name);
+    if(!r12)pair(9,'$DWGCODEPAGE',3,'ANSI_1252',9,'$HANDSEED',5,hex(0x100+entities.length));
+    pair(9,'$INSBASE',10,0,20,0,30,0,
+      9,'$EXTMIN',10,number(minX),20,number(minY),30,0,9,'$EXTMAX',10,number(maxX),20,number(maxY),30,0,
+      9,'$LIMMIN',10,number(minX),20,number(minY),9,'$LIMMAX',10,number(maxX),20,number(maxY),
+      9,'$LUNITS',70,2,9,'$LUPREC',70,6,9,'$INSUNITS',70,4,9,'$MEASUREMENT',70,1,0,'ENDSEC');
+    if(!r12)pair(0,'SECTION',2,'CLASSES',0,'ENDSEC');
+    pair(0,'SECTION',2,'TABLES');
+    function table(name,id,n){
+      pair(0,'TABLE',2,name);
+      if(!r12)pair(5,id,330,0,100,'AcDbSymbolTable');
+      pair(70,n);
+    }
+    function record(table,id,owner,kind){
+      pair(0,table);
+      if(!r12)pair(5,id,330,owner,100,'AcDbSymbolTableRecord',100,kind);
+    }
+    const lineTypes=r12?['CONTINUOUS']:['ByBlock','ByLayer','Continuous'];
+    table('LTYPE','1',lineTypes.length);
+    for(const [i,name] of lineTypes.entries()){
+      record('LTYPE',hex(i+2),'1','AcDbLinetypeTableRecord');
+      pair(2,name,70,0,3,name===lineTypes.at(-1)?'Solid line':'',72,65,73,0,40,0);
+    }
     pair(0,'ENDTAB');
-    table('LAYER','5',6);
-    for (const [id,name,color] of [['6','0',7],['7','INNEN',1],['8','AUSSEN',7],['a','BOHRUNG',4],['b','GRAVUR',5],['c','TASCHE',3]])
-      pair(0,'LAYER',5,id,330,'5',100,'AcDbSymbolTableRecord',100,'AcDbLayerTableRecord',
-           2,name,70,0,62,color,6,'Continuous',370,-3);
+    table('LAYER','5',layers.length+1);
+    for(const [i,{name,color}] of [{name:'0',color:7},...layers].entries()){
+      record('LAYER',hex(0x30+i),'5','AcDbLayerTableRecord');
+      pair(2,name,70,0,62,color,6,lineTypes.at(-1));
+      if(!r12)pair(370,-3);
+    }
     pair(0,'ENDTAB');
-    const spaces = [['10','*Model_Space'],['20','*Paper_Space']];
-    table('BLOCK_RECORD','9',2);
-    for (const [id,name] of spaces)
-      pair(0,'BLOCK_RECORD',5,id,330,'9',100,'AcDbSymbolTableRecord',100,'AcDbBlockTableRecord',2,name);
-    pair(0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'BLOCKS');
+    const spaces=r12?[]:[['10','*Model_Space'],['20','*Paper_Space']];
+    if(!r12){
+      table('BLOCK_RECORD','9',2);
+      for(const [id,name] of spaces){
+        record('BLOCK_RECORD',id,'9','AcDbBlockTableRecord');
+        pair(2,name);
+      }
+      pair(0,'ENDTAB');
+    }
+    pair(0,'ENDSEC',0,'SECTION',2,'BLOCKS');
     for (const [id,name] of spaces) {
       const entity = (type,n) => {
         pair(0,type,5,hex(parseInt(id,16)+n),330,id,100,'AcDbEntity');
@@ -73,11 +397,31 @@
       pair(100,'AcDbBlockEnd');
     }
     pair(0,'ENDSEC',0,'SECTION',2,'ENTITIES');
-    let handle = 0x100;
-    for (const {x,y,ring,layer,closed=true} of curves) {
-      pair(0,'LWPOLYLINE',5,hex(handle++),330,'10',100,'AcDbEntity',8,layer,
-           100,'AcDbPolyline',90,ring.length,70,closed?1:0);
-      for (const [u,v] of ring) pair(10,number(x+u),20,number(cfg.h-y-v));
+    let handle=0x100;
+    for(const e of entities){
+      const {type,layer,points,closed}=e;
+      pair(0,type);
+      if(!r12)pair(5,hex(handle++),330,'10',100,'AcDbEntity');
+      pair(8,layer);
+      if(type==='CIRCLE'||type==='ARC'){
+        if(!r12)pair(100,'AcDbCircle');
+        pair(10,number(e.cx),20,number(e.cy),30,0,40,number(e.r));
+        if(type==='ARC'){
+          if(!r12)pair(100,'AcDbArc');
+          pair(50,number(e.start,12),51,number(e.end,12));
+        }
+      }else if(type==='LINE'){
+        if(!r12)pair(100,'AcDbLine');
+        pair(10,number(points[0][0]),20,number(points[0][1]),30,0,
+             11,number(points[1][0]),21,number(points[1][1]),31,0);
+      }else if(r12){
+        pair(66,1,10,0,20,0,30,0,70,closed?1:0);
+        for(const [x,y] of points)pair(0,'VERTEX',8,layer,10,number(x),20,number(y),30,0,70,0);
+        pair(0,'SEQEND',8,layer);
+      }else{
+        pair(100,'AcDbPolyline',90,points.length,70,closed?1:0);
+        for(const [x,y] of points)pair(10,number(x),20,number(y));
+      }
     }
     pair(0,'ENDSEC',0,'EOF');
     return lines.join('\r\n')+'\r\n';
@@ -174,5 +518,5 @@
     u32(centralSize); u32(offset); u16(0);
     return bytes;
   }
-  globalThis.Exports = Object.freeze({dxf,svg,csv,zip});
+  globalThis.Exports = Object.freeze({dxf,svg,csv,zip,makeDxf,traceArc,trackCurves,curveTags,layerDefaults});
 })();

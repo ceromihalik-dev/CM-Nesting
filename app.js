@@ -129,6 +129,7 @@ function projectJSON(state={title:$('title').value,files,work,cfg,result}){
   return JSON.stringify({format:'CM-Nesting-3',version:appInfo.version,title:state.title,files:contents,cfg:state.cfg,work:state.work,plan:encodePlan(state.result)});
 }
 async function saveProject(){
+  if(!validateSettings())return;
   const json=projectJSON();
   if(new Blob([json]).size>limits.project)return dialog('Projekt zu groß','Bitte Zeichnungen auf kleinere Projekte aufteilen.');
   if(await download(baseName()+'.cmnest',json,'application/octet-stream')){
@@ -179,24 +180,25 @@ function exportChoice(){
   let missing=result.missing.length;
   const opts=[
     ['zip','Komplettpaket · ZIP','DXF und SVG für jede Platte sowie eine gemeinsame CSV-Liste.'],
-    ['dxf','DXF · Platte '+(sheet+1),'Polylinien in mm. Separate Ebenen für Schnitt, Gravur, Bohrung und Tasche.'],
+    ['dxf','DXF · Platte '+(sheet+1)+' und weitere Optionen','Platten oder Werkstücke mit Vorschau, Ebenen und Estlcam-Profil.'],
     ['svg','SVG · Platte '+(sheet+1),'Vektorkonturen in Originalgröße ohne Rand und Beschriftung.'],
     ['csv','Stückliste · CSV','Alle platzierten Teile mit Maßen, Position und Drehung.']
   ];
   let alerts=files.some(f=>f.warnings.length)?'<p class="caution">Importhinweise vorhanden. Bitte die übernommenen Konturen kontrollieren.</p>':'';
   if(missing)alerts+=`<p class="caution"><strong>${missing} Teile fehlen im Export.</strong> Es werden nur die platzierten Teile gespeichert.</p>`;
-  dialog('Schnittplan exportieren',alerts+opts.map(([id,n,t],i)=>`<label class="choice"><input type="radio" name="ex" value="${id}" ${i===0?'checked':''}><span><strong>${n}</strong><small>${t}</small></span></label>`).join('')+'<p class="muted">Die Dateien enthalten Nennkonturen. Kurven sind durch Linien angenähert. Werkzeugkorrektur, Stege und Schnittfolge im CAM festlegen und prüfen.</p>',[['Abbrechen'],[missing?'Unvollständig exportieren':'Exportieren',()=>{
+  dialog('Schnittplan exportieren',alerts+opts.map(([id,n,t],i)=>`<label class="choice"><input type="radio" name="ex" value="${id}" ${i===0?'checked':''}><span><strong>${n}</strong><small>${t}</small></span></label>`).join('')+'<p class="muted">Im Komplettpaket werden Kurven als Polylinien ausgegeben. Wähle DXF für die Kurvenoptionen. Werkzeugkorrektur, Stege und Schnittfolge im CAM prüfen.</p>',[['Abbrechen'],[missing?'Unvollständig exportieren':'Exportieren',()=>{
     try{
       decodePlan(encodePlan(),parts,cfg);
       const n=baseName(),key=document.querySelector('input[name=ex]:checked').value;
       const filename=(i,k)=>n+'-Platte-'+code(i)+'.'+k;
       const csv=()=>Exports.csv(result.sheets,cfg,parts,sheetInfo);
+      if(key==='dxf')return openDxfPanel();
       if(key==='zip'){
         const entries=[{name:n+'-Stueckliste.csv',text:csv()}];
         result.sheets.forEach((L,i)=>{for(const t of ['svg','dxf'])entries.push({name:filename(i,t),text:Exports[t](L,sheetInfo(i),parts)});});
         download(n+'-Schnittplan.zip',Exports.zip(entries),'application/zip');
       }else if(key==='csv')download(n+'-Stueckliste.csv',csv(),'text/csv;charset=utf-8');
-      else download(filename(sheet,key),Exports[key](current(),sheetInfo(sheet),parts),key==='svg'?'image/svg+xml':'application/dxf');
+      else download(filename(sheet,'svg'),Exports.svg(current(),sheetInfo(sheet),parts),'image/svg+xml');
     }catch(e){dialog('Export fehlgeschlagen',esc(e.message));}
   },'primary']]);
 }
@@ -245,7 +247,7 @@ function showChangelog(){
 $('about').onclick=showAbout;
 $('help').onclick=()=>{
   dialog('CM Nesting · '+appInfo.version,`<div class="helpLinks">
-    <button id="helpAbout">Über CM Nesting</button><button id="helpChangelog">Changelog</button>
+    <button id="helpAbout">Über CM Nesting</button><button id="helpChangelog">Changelog</button><button id="tryZones">Sperrflächen testen</button>
     </div><h3>1. Zeichnungen laden</h3>
     <p>Lade DWG, ASCII-DXF, SVG und STEP oder STP zusammen oder nacheinander. Beim ersten Import wird das unveränderte Beispiel ersetzt. Die Daten bleiben auf deinem Rechner. Über den Regler neben dem Dateinamen stellst du Ebenen, Einheit und die Toleranz zum Verbinden offener Enden ein.</p>
     <p><strong>DWG</strong> · Für den Zuschnitt werden die unterstützten 2D-Elemente des Modellbereichs gelesen. Blende Hilfslinien und Rahmen über die Ebenenauswahl aus. Komplexe Spezialobjekte und 3D-Volumenkörper können fehlen.</p>
@@ -261,16 +263,32 @@ $('help').onclick=()=>{
     <p>„Holz“ wechselt zur farbigen Ansicht und „Farben“ zurück zur Holzvorschau. Die dargestellte Maserung ist nur eine Ansichtshilfe. Die Lupe filtert die Liste, ohne die Auswahl zu ändern. Mit der Schaltfläche ganz rechts über dem Plan blendest du die Seitenleisten aus. Esc holt sie zurück.</p>
     <h3>5. Werkstatt</h3>
     <p>Über den Namen eines Werkstücks änderst du Material, Stärke, Menge und erlaubte Drehungen. In „Lager“ erfasst du zusätzliche Platten und Sperrflächen. STEP-Tiefen werden der Standardmaterialart zugeordnet. Ergänze für abweichende Stärken das passende Plattenformat. Die Zuordnung ist vorläufig.</p>
-    <p>„Optimieren“ vergleicht auf Wunsch mehrere Belegungen. „CNC“ zeigt den eingerichteten Fräser und Vorschläge für Reihenfolge und Stege. „Ausgabe“ erzeugt PDF, QR-Etiketten und Excel. Kosten und Zeit basieren auf deinen Angaben und sind Schätzungen.</p>
+    <p>„Optimieren“ vergleicht auf Wunsch mehrere Belegungen. „CNC“ zeigt den eingerichteten Fräser und Vorschläge für Reihenfolge und Stege. „Ausgabe“ erstellt PDF, QR-Etiketten, Excel und DXF. Kosten und Zeit basieren auf deinen Angaben und sind Schätzungen.</p>
     <p>„+“ öffnet ein weiteres Projekt. „Ansicht“ verwaltet Fenster, Leisten und lokale Sicherungen. Mit Alt erreichst du das Windows-Menü. Vor dem Schließen des Editors die Zeichnung übernehmen.</p>
     <h3>6. Projekt und Ausgabe</h3>
     <p>„Speichern“ sichert eine .cmnest-Datei mit den Zeichnungen, Mengen, Einstellungen und Positionen. „Öffnen“ lädt sie wieder. Bei einem Neustart wird das Beispiel geladen. Im Export stehen DXF, SVG und CSV bereit.</p>
-    <p>Die Ausgabe enthält gerade Segmente, auch bei Kreisen und Bögen. Prüfe Maßstab, Werkzeugdurchmesser, Fräserkorrektur, Haltestege und Bearbeitungsfolge im CAM. Kleine Teile innerhalb von Ausschnitten zuerst bearbeiten. Diese Software erzeugt keinen G-Code.</p>
+    <p>„Sperrflächen“ öffnet die Plattenansicht für Äste und Spannmittel. X und Y beginnen links oben. Die Höhe misst den Überstand über der Oberfläche. Sie dient der Darstellung. Fahrwege und Z-Freihöhe im CAM separat prüfen.</p>
+    <p>„Prüfen“ zeigt geometrische Auffälligkeiten. Über „DXF“ kannst du auch vor der Anordnung einzelne Werkstücke ausgeben. Das Estlcam-Profil legt die Zeichnung in Millimetern an. Prüfe beim Import eine bekannte Länge, den Nullpunkt und die Ebenen. Beschriftungen bestehen aus zusätzlichen Gravurlinien.</p>
+    <p>Das Komplettpaket enthält vereinfachte Polylinien. Für Kreise und Bögen mit bekannter Geometrie nutze den DXF-Dialog. Dieser exportiert Nennkonturen. Lege Fräserkorrektur, Tiefen, Haltestege und Schnittfolge im CAM fest. Diese Software erzeugt keinen G-Code.</p>
     <p class="muted">Bis zu ${limits.count} Dateien und 500 ausgewählte Exemplare. Maximal 25 MB je Datei und 65 MB pro Projekt an Quelldaten. Texte bitte in Konturen umwandeln.</p>
     <h3>7. Windows-Updates</h3>
     <p>Beim Start sucht die installierte Anwendung nach einer neueren stabilen Version im öffentlichen GitHub-Projekt. Über „Updates“ kannst du manuell prüfen oder einen Download abbrechen. Alt öffnet das Menü. Unter „Hilfe“ kannst du die Startprüfung ein- und ausschalten. Ohne Internet kannst du weiterarbeiten.</p>
     <details><summary>CAD-Module und Lizenzen</summary>${esc(cadCredits)}</details>
     <details><summary>Schriften · DM Sans und DM Mono</summary>${esc(fontLicense)}</details>`,[['Lautsprecherbox',()=>replaceProject(loadDemo)],['DWG & STEP testen',loadMoreExamples],['Schließen',null,'primary']]);
+  $('tryZones').onclick=()=>{
+    modal.close();
+    if(blocked())return;
+    activateTab(tabsOpen.length);
+    loadDemo();
+    $('title').value='Beispiel · Sperrflächen';updateTitle();
+    cfg.w=1600;cfg.h=1000;setControls();
+    work.baseQty=1;
+    work.zones=[
+      {type:'Spannvorrichtung',x:640,y:385,w:180,h:130,height:145},
+      {type:'Ast',x:1150,y:610,w:112,h:94,height:0}
+    ];
+    result=null;dirtyPlan=true;resetView();render();calculate();
+  };
   $('helpAbout').onclick=()=>{modal.close();showAbout();};
   $('helpChangelog').onclick=()=>{modal.close();showChangelog();};
 };

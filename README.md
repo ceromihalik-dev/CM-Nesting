@@ -6,11 +6,11 @@
 
 ## Installation und Aktualisierung
 
-**Update von 0.9.1 auf 0.9.2**
+**Update von 0.9.1 oder 0.9.2 auf 0.9.3**
 
 1. Speichere alle Projekte und klicke in der Kopfzeile auf **Updates**.
 2. Wähle **Herunterladen und installieren**. Über die Prozentanzeige kannst du den Download abbrechen.
-3. Nach dem automatischen Neustart sollte in der Kopfzeile **0.9.2** stehen. Klicke auf die Versionsnummer und öffne **Changelog**, um die Änderungen zu lesen.
+3. Nach dem automatischen Neustart sollte in der Kopfzeile **0.9.3** stehen. Klicke auf die Versionsnummer und öffne **Changelog**, um die Änderungen zu lesen.
 
 Ab 0.9.1 prüft CM Nesting auch beim Start, ob eine neue stabile Version vorliegt. Mit **Später** verschiebst du die Installation. Über **Alt → Hilfe → Beim Start nach Updates suchen** schaltest du die automatische Prüfung ein oder aus.
 
@@ -19,6 +19,17 @@ Ab 0.9.1 prüft CM Nesting auch beim Start, ob eine neue stabile Version vorlieg
 Lade unter **Releases** das Windows-Setup mit der Endung `-Setup-x64.exe` herunter. Speichere offene Projekte und schließe CM Nesting, bevor du das Setup startest. Eine vorherige Deinstallation ist nicht nötig.
 
 Die Updateprüfung benötigt Internetzugang, aber weder Konto noch Zugangstoken. Bei fehlender Verbindung kannst du lokal weiterarbeiten. Es werden keine Projektinhalte an GitHub gesendet. Die Anwendung prüft Projektadresse, stabile Versionsnummer, Dateigröße, Format und die von GitHub angegebene SHA-256-Prüfsumme. Die Windows-Dateien sind nicht mit Authenticode signiert.
+
+## Neu in 0.9.3
+
+**Direkt ausprobieren.** Klicke auf das Fragezeichen und dann auf **Sperrflächen testen**. Das Beispiel öffnet einen eigenen Reiter. Unter **3D-Plan** siehst du eine Spannvorrichtung mit 145 mm Überstand und eine bündige Astmarkierung. Die beiden Bereiche sind schwarz-gelb gestreift.
+
+- **Sperrflächen** per Maus aufziehen, verschieben und skalieren oder X, Y, Breite, Länge und Höhe in Millimetern eintragen. Der Ursprung liegt links oben, Z beginnt auf der Platte. Eine Fläche gilt für das gewählte Plattenformat. Für einen Ast in nur einer Platte verwende **Einzelplatte abtrennen**.
+- **Prüfen** zeigt offene und doppelte Konturen, Überschneidungen, enge Innenecken, kleine Öffnungen, Abstände und Konflikte mit Sperrflächen. Bei passenden Befunden kannst du eine Reparatur im Editor ansehen, rückgängig machen oder übernehmen.
+- **DXF** öffnet die Vorschau. Exportiere eine Platte, alle Platten nebeneinander oder je eine Datei pro Platte. Einzelteile sind auch ohne Schnittplan verfügbar. Bei mehreren Dateien erhältst du ein ZIP.
+- **Estlcam** ist eine DXF-Voreinstellung in CM Nesting. Sie wählt R12, Millimeter und den Nullpunkt links unten. Plattenumrisse und zusätzliche Gravuren sind zunächst aus. Die Einstellungen von Estlcam bleiben unverändert.
+
+Der DXF-Export enthält Werkstückgeometrie. Sperrflächen und ihre Höhe bleiben im Projekt. Die Abstandsprüfung berücksichtigt die Grundfläche in 2D. Kontrolliere die Verfahrwege, die Z-Höhe und die Freigängigkeit von Halter und Spindel im CAM. Ein Praxistest mit Estlcam und Maschine steht aus.
 
 ## Funktionen
 

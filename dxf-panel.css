@@ -1,0 +1,64 @@
+/* The plotting area always uses a dark CAD background for ACI colors. */
+#ribbon #zonesButton .ic{color:var(--accent)}
+#ribbon #geometryCheck .ic,#ribbon #dxfButton .ic{color:var(--green)}
+#modal:has(#dxPanel){width:min(1090px,96vw);max-height:96dvh}
+#modal:has(#dxPanel)>.heading{padding:9px 18px}
+#modal:has(#dxPanel) #modalBody{padding:0}
+#dxPanel{display:grid;grid-template-columns:322px minmax(0,1fr);height:clamp(360px,calc(93dvh - 116px),720px);font-size:13px}
+#dxSetup{background:var(--panel);border-right:1px solid var(--line);padding:17px 18px}
+#dxPanel .dxPair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#dxPanel #dxSetup label{margin:0;min-width:0;font-size:12px}
+#dxSetup>label,#dxPick,#dxSetup>.dxPair:not(:first-child),#dxLabelField{display:block;padding-top:10px}
+#dxPanel #dxSetup :is(input:not([type=checkbox]),select){height:33px;padding:0 8px;font-size:13px;margin:4px 0 0}
+#dxPanel #dxSetup input[type=number]{font-size:12px}
+#dxHint{margin-top:7px;line-height:1.45}
+.dxGroup{border-top:1px solid var(--line);margin-top:14px;padding:9px 0}
+#dxPanel #dxSetup .toggle{font-size:13px;color:var(--text);min-height:31px}
+#dxPanel .toggle:has(:disabled){opacity:.5}
+#dxPanel #dxLayers{margin:0;white-space:normal;border-block:1px solid var(--line);padding:10px 0}
+#dxLayers summary{font-weight:bold;font-size:13px;color:var(--title)}
+.dxRow{display:grid;grid-template-columns:105px 1fr 10px 54px;gap:6px;align-items:center;margin-top:7px}
+.dxRow label{display:flex;align-items:center;color:var(--text);gap:5px}
+#dxPanel #dxSetup .dxRow input:not([type=checkbox]){margin:0;height:30px;font-size:12px}
+.dxRow i,.dxLegend i,#dxLegend i{display:inline-block;width:9px;height:9px;border-radius:2px;box-shadow:0 0 0 1px var(--line2)}
+#dxLayers p{margin:9px 0 0}
+.dxPresets{display:flex;gap:7px;margin:12px 0 4px;flex-wrap:wrap}
+.dxPresets button{border:1px solid var(--line2);font-size:12px;padding:0 9px}
+.dxPresets button:first-child{color:var(--accent)}
+#dxStage{display:flex;flex-direction:column;min-width:0;min-height:0;padding:13px 18px;gap:8px;background:var(--sub)}
+.dxHeader,.dxFoot,#dxLegend{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.dxHeader strong{font-size:14px;color:var(--title)}
+.dxHeader button{padding:0;width:29px;min-height:29px;border:1px solid var(--line2);background:var(--panel)}
+#dxSize{color:var(--muted);font:11px Mono,monospace}
+#dxCanvas{display:block;flex:1 1 0;background-color:#13171c;background-image:radial-gradient(#303844 .8px, transparent .8px);background-size:18px 18px;min-height:120px;width:100%;border-radius:8px;cursor:grab;touch-action:none}
+#dxCanvas:active{cursor:grabbing}
+#dxLegend{gap:4px 13px;font-size:12px;max-height:64px;overflow:auto}
+#dxLegend i{margin-right:6px}
+#dxLegend span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dxFoot{justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.dxFoot span:last-child{color:var(--accent)}
+#dxMessage{max-height:110px;border-radius:7px;background:var(--tint);padding:7px 11px;color:var(--accent);font-size:12px;line-height:1.4}
+#dxMessage:empty{display:none}
+#dxMessage.dxInvalid{border:1px solid #d97460;color:var(--text)}
+#dxMessage details,#dxMessage summary{white-space:normal;margin:0;color:inherit;font-size:12px}
+#dxMessage .dxConfirm{display:flex;align-items:center;gap:6px;color:var(--text)}
+.dxPrivacy{font-size:12px;color:var(--muted);line-height:1.45}
+#modalButtons .dxCheck{margin-right:auto;color:var(--blue)}
+@media(min-width:1201px) and (max-width:1570px){
+  #ribbon{gap:1px;padding:0 6px}
+  #ribbon button{padding:0 5px;gap:4px}
+  #ribbon .sep{margin-inline:2px}
+}
+@media(min-width:950px) and (max-width:1350px){
+  #ribbon{gap:0;padding:0 4px}
+  #ribbon button{padding:0 5px}
+  #ribbon button .ic{display:none}
+}
+@media(max-width:780px){
+  #dxPanel{display:flex;flex-direction:column;height:auto}
+  #dxSetup{overflow:visible;border:0}
+  #dxStage{min-height:400px}
+  #dxCanvas{min-height:200px}
+  #dxPanel .dxHeader{gap:4px}
+  #dxPanel #dxSize{font-size:10px}
+}

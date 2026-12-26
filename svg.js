@@ -119,6 +119,7 @@
         if (offset > 1e-10 && offset < length-1e-10) stops.push(offset);
       }
     }
+    const first = emit.points().length-1;
     let from = 0;
     for (const to of stops.sort((a,b)=>a-b)) {
       const n = Math.ceil((to-from)/step);
@@ -129,6 +130,7 @@
       }
       from = to;
     }
+    globalThis.Exports?.traceArc?.(emit.points(),first,o,ax,ay,bx,by);
   }
   function endpointArc(emit,m,x,y,rx,ry,deg,big,sweep,X,Y) {
     if (x === X && y === Y) return;
@@ -277,6 +279,7 @@
         if (!(Math.abs(p[0]) <= 1e8 && Math.abs(p[1]) <= 1e8)) fail('Koordinaten außerhalb des zulässigen Bereichs');
         if (!current.length || !eq(current.at(-1),p)) current.push(p);
       };
+      emit.points = () => current;
       const finish = closed => {
         if (current.length > 2 && eq(current[0],current.at(-1))) { current.pop(); closed = true; }
         if (current.length >= (closed ? 3 : 2)) {

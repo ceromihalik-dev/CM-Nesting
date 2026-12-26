@@ -27,8 +27,8 @@ function advancedNest(parts,cfg,progress=()=>{}){
     if(id===undefined||stocks.has(id)||!integer(qty)||qty<0||!finite(price)||price<0||
        !(finite(w)&&w>0&&finite(h)&&h>0))
       throw Error('Plattenformat, Menge, Kennung oder Preis im Lager prüfen.');
-    const zones=(entry.zones||[]).map(({x,y,w:dx,h:dy})=>{
-      if(![x,y,dx,dy].every(finite)||x<0||y<0||dx<=0||dy<=0||x+dx>w+eps||y+dy>h+eps)
+    const zones=(entry.zones||[]).map(({x,y,w:dx,h:dy,height=0})=>{
+      if(![x,y,dx,dy,height].every(finite)||x<0||y<0||dx<=0||dy<=0||height<0||height>100000||x+dx>w+eps||y+dy>h+eps)
         throw Error('Eine Sperrfläche liegt außerhalb der Platte oder hat ungültige Maße.');
       return {x,y,s:rect(dx,dy),zone:true};
     });

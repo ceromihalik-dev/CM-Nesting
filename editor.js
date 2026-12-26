@@ -1,6 +1,6 @@
 /* CM Nesting · 2D editor. Geometry is expressed in millimetres, Y grows downward.
    Use immutable paths for history. Only committing writes to the project. */
-function openEditor(fileIndex=-1){
+function openEditor(fileIndex=-1,review=null){
   if(document.getElementById('cadEditor'))return;
   const source=fileIndex>=0?files[fileIndex]:null;
   if(fileIndex>=0&&!source)throw Error('Keine Zeichnung zum Bearbeiten ausgewählt.');
@@ -88,7 +88,10 @@ function openEditor(fileIndex=-1){
   let action=null,hover=null,draft=[],measure=null,node=null,repaint=0,noticeTimer=null,space=false;
   const excluded=new Set(source?.excluded||[]);
   let selected=new Set(),shown=[],hidden=new Set(excluded),stack=[],future=[],historyPoint=0,pristine=0;
-  const dataOf=p=>({points:p.points,closed:!!p.closed,layer:String(p.layer||'0'),operation:Object.hasOwn(operations,p.operation)?p.operation:'cut',...(p.group?{group:String(p.group)}:{})});
+  const dataOf=p=>({points:p.points,closed:!!p.closed,layer:String(p.layer||'0'),
+    operation:Object.hasOwn(operations,p.operation)?p.operation:'cut',
+    ...(p.group?{group:String(p.group)}:{}),...(p.circle===true?{circle:true}:{}),
+    ...(Array.isArray(p.arcSpans)?{arcSpans:p.arcSpans}:{})});
   const create=p=>({...dataOf(p),id:++serial});
   const fallback=()=>[
     ...source.items.flatMap(p=>p.rings.map(r=>({points:r.map(([x,y])=>[x+p.x,y+p.y]),closed:true,layer:p.layer||p.name}))),
@@ -97,7 +100,7 @@ function openEditor(fileIndex=-1){
   let paths=(source?(source.drawingPaths||fallback()):[]).filter(p=>p.points?.length>1).map(p=>{
     const points=p.points.map(q=>[q[0],q[1]]);
     if(p.closed&&points.length>3&&geom.sq(points[0],points.at(-1))<1e-14)points.pop();
-    return create({...p,points});
+    return create({...p,points,arcSpans:globalThis.Exports?.curveTags?.(p.points)??p.arcSpans});
   });
   if(paths.length)activeLayer=paths.find(p=>!excluded.has(p.layer))?.layer||'Kontur';
   const geometryCache=new WeakMap();
@@ -239,7 +242,7 @@ function openEditor(fileIndex=-1){
     if(points.length<(closed?3:2))throw Error('Bitte weitere Punkte angeben.');
     if(closed&&Math.abs(geom.signed(points))<1e-6)throw Error('Diese Kontur hat keine nutzbare Fläche.');
     if(!closed&&points.length===2&&sq(points[0],points[1])<1e-12)throw Error('Die Linie hat keine Länge.');
-    const p=create({points,closed,operation:mode==='drill'?'drill':op,layer:activeLayer});
+    const p=create({points,closed,operation:mode==='drill'?'drill':op,layer:activeLayer,circle:mode==='circle'||mode==='drill'});
     hidden.delete(activeLayer);
     change([...paths,p],[p.id]);
     if(byNumbers||paths.length===1){fit();}
@@ -943,6 +946,25 @@ function openEditor(fileIndex=-1){
   dialog.onclose=()=>{
     observer.disconnect();cancelAnimationFrame(repaint);clearTimeout(noticeTimer);dialog.remove();
   };
+  // Staged repairs stay in the editor's undo history until the user commits.
+  // Match by source object identity, never by an approximate coordinate.
+  if(review&&source?.drawingPaths){
+    const raw=source.drawingPaths.filter(p=>p.points?.length>1);
+    selected=new Set(paths.filter((p,i)=>review.paths.has(raw[i])&&!excluded.has(p.layer)).map(p=>p.id));
+    tab=2;
+  }
   dialog.showModal();stage.focus({preventScroll:true});refresh();resize();observer.observe(stage);
+  if(review&&selected.size)guarded(()=>{
+    if(review.repair==='duplicates'){
+      const keep=paths.filter(p=>!selected.has(p.id));
+      if(!keep.length)throw Error('Keine gültige Restzeichnung.');
+      change(keep,[],plural(selected.size,'identische Kopie','identische Kopien')+' entfernt. Mit Strg+Z rückgängig machen.');
+    }else if(review.repair==='close'){
+      const first=picks()[0];
+      const next={...first,points:review.closedPoints,closed:true};
+      const keep=paths.filter(p=>p===first||!selected.has(p.id));
+      change(keep.map(p=>p===first?next:p),[next.id],'Schließkante eingefügt. Vor der Übernahme prüfen.');
+    }else notice(review.message||'Die betroffenen Pfade sind ausgewählt.');
+  });
 }
 

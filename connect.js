@@ -105,8 +105,15 @@ function runOptions(){
 function overlayShapes(src,L,px){
   if(src)return '';
   let html='';
-  for(const z of sheetInfo(sheet).zones){
-    html+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="#f35d54" fill-opacity=".4" stroke="#f35d54" stroke-width="${px(1.5)}"><title>${esc(z.type)}</title></rect>`;
+  const zones=sheetInfo(sheet).zones;
+  if(zones.length){
+    const step=px(10);
+    html+=`<defs><pattern id="plateHazard" width="${step}" height="${step}" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <rect width="${step}" height="${step}" fill="#191a1b"/><rect width="${step/2}" height="${step}" fill="#ffcf13"/></pattern></defs>`;
+    zones.forEach((z,i)=>{
+      html+=`<rect data-obstacle="${i}" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="url(#plateHazard)" stroke="#ffcf13" stroke-width="${px(1)}" style="cursor:pointer">
+        <title>S${code(i)} · ${esc(z.type)} · ${fmt(z.w,3)} × ${fmt(z.h,3)} mm · Höhe ${fmt(z.height??0,3)} mm · Zum Ändern anklicken</title></rect>`;
+    });
   }
   const r=result?.remnants?.[sheet];
   if(r?.area>0&&r.w>=20&&r.h>=20&&!gesture?.moving)html+=`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#35bb8d" fill-opacity=".10" stroke="#35bb8d" stroke-width="${px(1)}" stroke-dasharray="${px(6)} ${px(4)}"><title>Reststück · ${fmt(r.w)} × ${fmt(r.h)} mm</title></rect>`;

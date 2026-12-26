@@ -46,7 +46,7 @@
     if (text.length>40000000) throw Error('Die DXF ist zu groß. Bitte in kleinere Zeichnungen teilen.');
     const lines=text.replace(/^\uFEFF/,'').split(/\r\n|\n|\r/);
     if (lines.length>2000000) throw Error('Zu viele DXF-Daten. Bitte die Zeichnung aufteilen.');
-    const warnings=new Map(), paths=[];
+    const warnings=new Map(), paths=[],roles=new Map();
     const warn = msg => warnings.set(msg,(warnings.get(msg) || 0)+1);
     const blocks=new Map(), hidden=new Set(), model=[], loose=[];
     let ins=null, section='', inHeaderUnits=false, current=null, block=null, seq=null;
@@ -93,7 +93,15 @@
       if (!/^\d{1,4}$/.test(key) || i+1>=lines.length)
         throw Error('Ungültiges ASCII-DXF bei Zeile '+(i+1)+'.');
       const code=Number(key), raw=lines[i+1].trim();
-      if (code===999) continue;
+      if (code===999) {
+        // Our own optional metadata travels as a plain DXF comment, so
+        // external CAD software need not understand application-specific data.
+        if(current?.type==='SECTION'&&get(current,2)==='HEADER'){
+          const entry=/^CM-NESTING-LAYER-V1 (AUSSEN|INNEN|TASCHE|BOHRUNG|GRAVUR|PLATTE|TEXT) ([A-Za-z0-9_-]{1,255})$/.exec(raw);
+          if(entry&&roles.size<7)roles.set(entry[2].toUpperCase(),entry[1]);
+        }
+        continue;
+      }
       if (code===0) {
         consume(current);
         if (end) break;
@@ -149,7 +157,9 @@
       }
       check(points.length>=(closed ? 3 : 2),'zu wenige verschiedene Punkte');
       if (paths.length>=50000) throw Error('Über 50.000 Pfade. Bitte die Zeichnung aufteilen.');
-      const op=({GRAVUR:'engrave',BOHRUNG:'drill',TASCHE:'pocket'})[layer];
+      const role=roles.get(layer.toUpperCase());
+      const op=role==='PLATTE'?'guide':role==='TEXT'?'engrave':
+        ({GRAVUR:'engrave',BOHRUNG:'drill',TASCHE:'pocket'})[role||layer];
       paths.push({points,closed:!!closed,layer,...(typeof op==='string'?{operation:op}:{})});
     }
     function arc(points,m,cx,cy,ux,uy,vx,vy,t0,sweep,skipFirst=false) {
@@ -159,10 +169,15 @@
       let n=Math.max(1,Math.ceil(Math.abs(sweep)/step));
       if (Math.abs(Math.abs(sweep)-TAU)<1e-9) n=Math.ceil(n/4)*4;
       check(n<=50000,'Bogen zu groß oder zu komplex');
+      const start=points.length-(skipFirst?1:0);
       for (let j=skipFirst?1:0;j<=n;j++) {
         const t=t0+sweep*j/n, c=Math.cos(t), s=Math.sin(t);
         append(points,xform(m,cx+ux*c+vx*s,cy+uy*c+vy*s));
       }
+      // Retain the source of each sampled edge. The exporter checks both axes
+      // after the full transform, so a scaled ellipse can never become a circle.
+      globalThis.Exports?.traceArc?.(points,start,xform(m,cx,cy),
+        m[0]*ux+m[2]*uy,m[1]*ux+m[3]*uy,m[0]*vx+m[2]*vy,m[1]*vx+m[3]*vy);
     }
     function poly(points,m,v,closed) {
       check(v.length>=2,'zu wenige Stützpunkte');

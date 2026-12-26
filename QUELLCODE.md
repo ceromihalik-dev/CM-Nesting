@@ -1,4 +1,4 @@
-# CM Nesting 0.9.2
+# CM Nesting 0.9.3
 
 Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter Oberfläche und lokaler CAD-Verarbeitung. Für den Gebrauch sind keine Entwicklerwerkzeuge erforderlich.
 
@@ -14,6 +14,9 @@ Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter 
 | 0.8 · Werkstattberichte, QR-Etiketten, XLSX, DXF, SVG, CSV und ZIP | reports.js, export.js, vendor/reports |
 | 0.9 · Reiter, Fenster, Sicherung und Installation | workspace.js, workspace.css, desktop |
 | CAD-Eingabe und persistente Projektdaten | cad.js, dxf.js, svg.js, dwg-worker.js, vendor/dwg, app.js, connect.js |
+| DXF-Vorschau, Exportprofile und Ebenen | dxf-panel.js, dxf-panel.css, export.js, dxf.js, svg.js |
+| Sperrflächen und 3D-Darstellung | zones.js, work.js, advanced.js, connect.js, viewer.js |
+| Geometrieprüfung und Reparaturen | checks.js, checks.css, geometry.js, cnc.js, editor.js |
 | Gemeinsame Oberfläche | template.html, style.css, ui.js, canvas.js, design.js, fonts |
 | Beispiele, Tests und Nachweise | demos, demo.py, tests |
 
@@ -45,6 +48,8 @@ Das Skript prüft das Laufzeitarchiv, setzt Symbol und Versionsdaten, bündelt d
 Benötigt werden Python, Node.js, Playwright, Shapely, svgpathtools, cadquery, ezdxf, PyMuPDF, Pillow, openpyxl, zxing-cpp und Chromium. CHROME_BIN auf dessen ausführbare Datei setzen. Die Tests im Stammordner starten.
 
     bash qa.sh
+
+Die zusätzlichen Tests in tests/dxf093.py und tests/export_panel093.py lesen die erzeugten DXF-Dateien unabhängig mit ezdxf ein. Sie prüfen unter anderem Ebenen, Nullpunkte, die Lage gedrehter Kreise und Bögen, die Strichgravuren, beide DXF-Formate und den ZIP-Inhalt. tests/checks093.py prüft die Fundstellen und die manuelle Übernahme von Reparaturen. tests/zones093.py testet das grafische Bearbeiten, die Sperrwirkung, die Höhen und die 3D-Darstellung. Die DXF-Prüfung benötigt keine installierte CAM-Software.
 
 Die Datei tests/native_test.cjs prüft die Prozessschnittstelle mit simulierten Electron-Ereignissen und echten temporären Dateien. tests/native_smoke.cjs ist ein zusätzlicher Test für eine echte Electron-Laufzeit. Übergebe als letztes Argument den absoluten Pfad zum entpackten Ordner resources/app. Der Test ersetzt den Speicherdialog durch temporäre Ziele und prüft das Öffnen des Fensters, CAD-Worker, Neuberechnung und Schreiben aller Dateitypen. Dieser Test wird separat gestartet.
 
