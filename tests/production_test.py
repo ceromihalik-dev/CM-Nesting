@@ -140,7 +140,7 @@ def run():
         assert js('machining(sheet).some(a=>a.tabs.length>0)')
         saved=download(lambda:p.click('#save'))
         doc=json.loads(saved)
-        assert doc['work']['hourly']==81.5 and doc['version']=='0.9.0'
+        assert doc['work']['hourly']==81.5 and doc['version']==json.loads((ROOT/'desktop/package.json').read_text())['version']
         assert doc['files'][1]['items'][1]['step']==1
         p.click('#new')
         p.set_input_files('#project',data('Werkstatt.cmnest',saved))

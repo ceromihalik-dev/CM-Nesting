@@ -22,3 +22,6 @@ python3 tests/reports_test.py
 python3 tests/production_test.py
 python3 tests/operation_test.py
 python3 tests/workspace_test.py
+python3 tests/import_limit.py
+node tests/update_test.cjs
+python3 tests/installer_test.py

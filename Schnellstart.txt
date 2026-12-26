@@ -1,5 +1,17 @@
-﻿CM Nesting 0.9.0  |  Windows x64
-25. Dezember 2026
+﻿CM Nesting 0.9.1  |  Windows x64
+26. Dezember 2026
+
+UPDATE VON 0.9.0
+
+Speichere deine Projekte, beende alle Fenster von CM Nesting und starte das neue x64-Setup einmal von Hand. Die bisherige Version hat noch keine Updateprüfung. Eine vorherige Deinstallation ist nicht nötig. Das Setup ersetzt die Programmdateien im bestehenden Benutzerprofil.
+
+Ab Version 0.9.1 prüft die Software beim Start im Hintergrund die neueste stabile Veröffentlichung von github.com/ceromihalik-dev/CM-Nesting. Der Zugriff auf dieses öffentliche Repository benötigt keine Anmeldung. CAD-Dateien und Projektinhalte werden dabei nicht übertragen. Ohne Internet kannst du normal weiterarbeiten.
+
+Bei einem Update kannst du „Herunterladen und installieren“ oder „Später“ wählen. Speichere zuvor alle Reiter in allen Fenstern und beende laufende Bearbeitungen. Ein Klick auf die Prozentanzeige in der Kopfzeile erlaubt es, den Download abzubrechen. Erst nach der Prüfung von Quelle, Versionsnummer, Dateigröße, Dateiformat und SHA-256-Prüfsumme startet das Setup. Es schließt die Anwendung und startet sie nach erfolgreichem Update neu. Gespeicherte .cmnest-Dateien kannst du danach wieder öffnen.
+
+Über „Updates“ in der Kopfzeile prüfst du jederzeit manuell. Mit Alt erreichst du das Windows-Menü. Dort findest du unter „Hilfe“ die Einstellung „Beim Start nach Updates suchen“. Wenn der Rechner offline ist, erscheint bei der automatischen Abfrage keine Fehlermeldung. Die manuelle Prüfung zeigt den jeweiligen Status.
+
+Die SHA-256-Prüfsumme stammt von GitHub. Eine unabhängige digitale Herausgebersignatur ist nicht vorhanden. Bewahre eigene Projekte außerhalb des Programmverzeichnisses auf.
 
 ERSTER START
 
@@ -49,7 +61,7 @@ Automatische Sicherungen speichern geänderte Projekte mit Zeichnungen im lokale
 
 GRENZEN
 
-Pro Projekt gelten höchstens 50 Zeichnungen, 25 MB je Quelldatei, insgesamt 65 MB Quelldaten und 500 ausgewählte Exemplare. Unterstützt werden 2D-Elemente im Modellbereich von DWG, ASCII-DXF und SVG sowie unkomprimierte STEP-Dateien mit projizierbaren Körpern. Texte vorher in Konturen umwandeln. Sonderobjekte, komplexe Freiformflächen, schräg liegende Bohrungen und nicht geschlossene Schalen sind kritisch. Die STEP-Projektion ist keine automatische Erkennung aller Bearbeitungsschritte. Kurven werden in Liniensegmente umgerechnet. Prüfe Maßstab, Werkstoff, Ausrichtung, Öffnungen und Vollständigkeit mit einer bekannten Referenz.
+Pro Projekt gelten höchstens 100 Zeichnungen, 25 MB je Quelldatei, insgesamt 65 MB Quelldaten und 500 ausgewählte Exemplare. Unterstützt werden 2D-Elemente im Modellbereich von DWG, ASCII-DXF und SVG sowie unkomprimierte STEP-Dateien mit projizierbaren Körpern. Texte vorher in Konturen umwandeln. Sonderobjekte, komplexe Freiformflächen, schräg liegende Bohrungen und nicht geschlossene Schalen sind kritisch. Die STEP-Projektion ist keine automatische Erkennung aller Bearbeitungsschritte. Kurven werden in Liniensegmente umgerechnet. Prüfe Maßstab, Werkstoff, Ausrichtung, Öffnungen und Vollständigkeit mit einer bekannten Referenz.
 
 Entfernen kannst du CM Nesting über die installierten Apps in Windows. Eigene Projekte und Profildaten bleiben erhalten.
 

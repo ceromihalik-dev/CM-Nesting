@@ -75,7 +75,7 @@ async function test(temp){
   }finally{Module._load=original;}
   await ready;
   assert.equal(identity,'CM.Nesting.Desktop');assert.equal(windows.length,1);
-  assert.deepEqual(Object.keys(api).sort(),['newWindow','onAction','save']);
+  assert.deepEqual(Object.keys(api).sort(),['checkUpdates','newWindow','onAction','onUpdate','save']);
   const w=windows[0];renderer=w.webContents;
   assert.equal(w.file,page);
   assert.equal(w.shown,false);w.emit('ready-to-show');assert(w.shown&&w.isMaximized());

@@ -102,13 +102,13 @@ $('import').onclick=openCAD;
 $('cad').onchange=e=>{const pick=[...e.target.files];e.target.value='';importFiles(pick);};
 let dragDepth=0;
 document.addEventListener('dragenter',e=>{
-  if(e.dataTransfer?.types.includes('Files')&&!modal.open&&!worker&&!batch){e.preventDefault();dragDepth++;$('drag').hidden=false;}
+  if(!document.body.inert&&e.dataTransfer?.types.includes('Files')&&!modal.open&&!worker&&!batch){e.preventDefault();dragDepth++;$('drag').hidden=false;}
 });
 document.addEventListener('dragleave',()=>{if(--dragDepth<=0){dragDepth=0;$('drag').hidden=true;}});
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{
   e.preventDefault();$('drag').hidden=true;dragDepth=0;
-  if(!modal.open&&!worker&&!batch)importFiles([...e.dataTransfer.files]);
+  if(!document.body.inert&&!modal.open&&!worker&&!batch)importFiles([...e.dataTransfer.files]);
 });
 async function download(name,data,type){
   if(window.desktopAPI){
@@ -126,7 +126,7 @@ function baseName(){
 const globalResult=()=>result;
 function projectJSON(state={title:$('title').value,files,work,cfg,result}){
   const contents=state.files.map(f=>({name:f.name,...(f.bytes?{binary:toBase64(f.bytes),axis:f.axis,faces:f.faces,visible:f.visible}:{text:f.text}),edited:f.edited,details:f.edited?f.details:undefined,tol:f.tol,unit:f.unit,ignoreFrame:f.ignoreFrame,excluded:f.excluded,items:f.items.map(({on,qty,name,materialId,step})=>({on,qty,name,materialId,step}))}));
-  return JSON.stringify({format:'CM-Nesting-3',version:'0.9.0',title:state.title,files:contents,cfg:state.cfg,work:state.work,plan:encodePlan(state.result)});
+  return JSON.stringify({format:'CM-Nesting-3',version:'0.9.1',title:state.title,files:contents,cfg:state.cfg,work:state.work,plan:encodePlan(state.result)});
 }
 async function saveProject(){
   const json=projectJSON();
@@ -144,7 +144,8 @@ async function loadProject(input,restored=false){
   try{
     if(input.size>limits.project)throw Error('Die Projektdatei ist zu groß.');
     const data=JSON.parse(await input.text());
-    if(!['CM-Nesting-1','CM-Nesting-2','CM-Nesting-3'].includes(data.format)||!Array.isArray(data.files)||data.files.length>50||!data.files.length)throw Error('Keine gültige CM-Nesting-Datei.');
+    if(!['CM-Nesting-1','CM-Nesting-2','CM-Nesting-3'].includes(data.format)||!Array.isArray(data.files)||!data.files.length)throw Error('Keine gültige CM-Nesting-Datei.');
+    fileBudget(data.files.length,0);
     const options=Object.fromEntries(configKeys.map(k=>[k,data.cfg[k]])),err=cfgError(options);
     if(err)throw Error(err);
     const list=[];let total=0;
@@ -201,7 +202,7 @@ function exportChoice(){
 }
 $('export').onclick=exportChoice;
 $('help').onclick=()=>{
-  dialog('CM Nesting · 0.9.0',`<h3>1. Zeichnungen laden</h3>
+  dialog('CM Nesting · 0.9.1',`<h3>1. Zeichnungen laden</h3>
     <p>Lade DWG, ASCII-DXF, SVG und STEP oder STP zusammen oder nacheinander. Beim ersten Import wird das unveränderte Beispiel ersetzt. Die Daten bleiben auf deinem Rechner. Über den Regler neben dem Dateinamen stellst du Ebenen, Einheit und die Toleranz zum Verbinden offener Enden ein.</p>
     <p><strong>DWG</strong> · Für den Zuschnitt werden die unterstützten 2D-Elemente des Modellbereichs gelesen. Blende Hilfslinien und Rahmen über die Ebenenauswahl aus. Komplexe Spezialobjekte und 3D-Volumenkörper können fehlen.</p>
     <p><strong>STEP und STP</strong> · Jedes Teil wird für die ebene Bearbeitung projiziert. Kontrolliere die Ansicht in der CAD-Auswahl. Das dritte Maß in der Werkstückliste zeigt die Projektionstiefe. Über XY, XZ und YZ kannst du die Richtung wechseln. Achte auf Durchbrüche, schräge Flächen und die Materialstärke. Taschen oder Senkungen brauchen eine eigene CAM-Bearbeitung.</p>
@@ -221,7 +222,9 @@ $('help').onclick=()=>{
     <h3>6. Projekt und Ausgabe</h3>
     <p>„Speichern“ sichert eine .cmnest-Datei mit den Zeichnungen, Mengen, Einstellungen und Positionen. „Öffnen“ lädt sie wieder. Bei einem Neustart wird das Beispiel geladen. Im Export stehen DXF, SVG und CSV bereit.</p>
     <p>Die Ausgabe enthält gerade Segmente, auch bei Kreisen und Bögen. Prüfe Maßstab, Werkzeugdurchmesser, Fräserkorrektur, Haltestege und Bearbeitungsfolge im CAM. Kleine Teile innerhalb von Ausschnitten zuerst bearbeiten. Diese Software erzeugt keinen G-Code.</p>
-    <p class="muted">Bis zu 50 Dateien und 500 ausgewählte Exemplare. Maximal 25 MB je Datei und 65 MB pro Projekt an Quelldaten. Texte bitte in Konturen umwandeln.</p>
+    <p class="muted">Bis zu ${limits.count} Dateien und 500 ausgewählte Exemplare. Maximal 25 MB je Datei und 65 MB pro Projekt an Quelldaten. Texte bitte in Konturen umwandeln.</p>
+    <h3>7. Windows-Updates</h3>
+    <p>Beim Start sucht die installierte Anwendung nach einer neueren stabilen Version im öffentlichen GitHub-Projekt. Über „Updates“ kannst du manuell prüfen oder einen Download abbrechen. Alt öffnet das Menü. Unter „Hilfe“ kannst du die Startprüfung ein- und ausschalten. Ohne Internet kannst du weiterarbeiten.</p>
     <details><summary>CAD-Module und Lizenzen</summary>${esc(cadCredits)}</details>
     <details><summary>Schriften · DM Sans und DM Mono</summary>${esc(fontLicense)}</details>`,[['Lautsprecherbox',()=>replaceProject(loadDemo)],['DWG & STEP testen',loadMoreExamples],['Schließen',null,'primary']]);
 };

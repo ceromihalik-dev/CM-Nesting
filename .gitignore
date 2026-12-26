@@ -1,0 +1,13 @@
+/build/
+/win/
+__pycache__/
+*.pyc
+node_modules/
+*.log
+*.tmp
+/Pruefungen/
+*.cmnest
+!tests/legacy.cmnest
+.env
+Thumbs.db
+.DS_Store

@@ -1,7 +1,7 @@
-﻿CM Nesting 0.9.0 | Komponenten und Quelltext
-25. Dezember 2026
+﻿CM Nesting 0.9.1 | Komponenten und Quelltext
+26. Dezember 2026
 
-Der Quelltext des Programms einschließlich CAD-Modulen, Build-Anleitung und Tests liegt in der Begleitdatei CM-Nesting-0.9.0-Quellcode.zip. Die Laufzeit Electron 45.8.2 ist im Windows-Setup enthalten. Ihre Lizenztexte stehen in LICENSE und LICENSES.chromium.html im Installationsordner. Die Anwendung verwendet eine lokal gebündelte Weboberfläche mit isolierten Prozessen. Zur Laufzeit werden keine CAD-Dateien an einen Konvertierungsdienst übertragen.
+Quelltext, Hinweise zu den CAD-Modulen, Build-Anleitung und Tests findest du unter https://github.com/ceromihalik-dev/CM-Nesting/tree/v0.9.1 . Die Laufzeit Electron 45.8.2 ist im Windows-Setup enthalten. Ihre Lizenztexte stehen in LICENSE und LICENSES.chromium.html im Installationsordner. Die Anwendung verwendet eine lokal gebündelte Weboberfläche mit isolierten Prozessen. CAD-Dateien werden lokal verarbeitet. Die optionale Updateprüfung kontaktiert GitHub.
 
 Die Preise, Mengen und Werkzeugdaten im Beispiel sind frei gewählte Rechenwerte. Die Planung ist eine geometrische Näherung. Ein physischer Fertigungstest ist nicht erfolgt. Hinweise zur Bedienung stehen in Schnellstart.txt.
 

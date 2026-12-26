@@ -14,7 +14,7 @@ def bundle(name):
     return data
 demos=[dict(name=f,text=read('demos/'+f)) for f in ('Gehaeuse.dxf','Zubehoer.svg')]
 cad={f:encoded('demos/'+f) for f in ('Rahmen.dwg','Griff.dwg','Lochplatte.step','Einlagen.stp')}
-credits="""CM Nesting 0.9.0 · 25.12.2026
+credits="""CM Nesting 0.9.1 · 26.12.2026
 DWG · @mlightcad/libredwg-web 0.10.1 und GNU LibreDWG (GPL v3)
 STEP · occt-import-js 0.0.23 und Open CASCADE Technology (LGPL 2.1, OCCT-Ausnahme)
 Projektion · Clipper (Boost Software License) und JSBN.

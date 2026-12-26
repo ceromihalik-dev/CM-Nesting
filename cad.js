@@ -5,7 +5,7 @@ const cadExtension=name=>String(name).split('.').pop().toLowerCase();
 const supported=['dwg','dxf','step','stp','svg'];
 const isStep=f=>/\.(stp|step)$/i.test(f.name);
 const isBinaryCAD=f=>/\.(stp|step|dwg)$/i.test(f.name);
-const limits={file:25000000,total:65000000,project:145000000};
+const limits={count:100,file:25000000,total:65000000,project:145000000};
 const axisNames={auto:'Automatisch',xy:'XY · Oben',xz:'XZ · Vorn',yz:'YZ · Seite'};
 let batch=null;
 function sizeOf(f){return (f.bytes?.byteLength??new TextEncoder().encode(f.text).length)+(f.edited?new TextEncoder().encode(JSON.stringify(f.edited)).length:0);}
@@ -114,7 +114,7 @@ function decodeText(name,bytes){
   }
 }
 function fileBudget(number,bytes){
-  if(number>50)throw Error('Bis zu 50 CAD-Dateien pro Projekt.');
+  if(number>limits.count)throw Error('Bis zu '+limits.count+' CAD-Dateien pro Projekt.');
   if(bytes>limits.total)throw Error('Das Projekt überschreitet insgesamt 65 MB an CAD-Quelldaten.');
 }
 async function importFiles(input,exampleTitle=''){

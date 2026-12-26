@@ -3,7 +3,7 @@ let tabsOpen=[{}],tabNow=0,projectKey='',lastBackup='',backupEnabled=true;
 const localRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('cm9-'+key))??fallback;}catch{return fallback;}};
 function localWrite(key,value){try{localStorage.setItem('cm9-'+key,JSON.stringify(value));}catch{}}
 function resetProjectKey(){projectKey=uid();lastBackup='';}
-const blocked=()=>worker||batch||gesture||document.querySelector('dialog[open]');
+const blocked=()=>document.body.inert||worker||batch||gesture||document.querySelector('dialog[open]');
 function unsavedProjects(){return changed||tabsOpen.some((s,j)=>j!==tabNow&&s.changed)||!!$('cadEditor');}
 function captureTab(){
   tabsOpen[tabNow]={title:$('title').value,files,parts,cfg,result,work,sheet,file,mode,tool,selected,focus,historyStack,demo,changed,dirtyPlan,variants,searchInfo,projectKey,zoom,panX,panY,lastBackup};
@@ -83,7 +83,25 @@ async function recoverDialog(){
     document.querySelectorAll('[data-removebackup]').forEach(b=>b.onclick=()=>confirmAction('Sicherung löschen?',list[+b.dataset.removebackup].title,'Löschen',async()=>{await recoveryStore('readwrite',o=>o.delete(list[+b.dataset.removebackup].key));recoverDialog();}));
   }catch{toast('Lokale Sicherungen sind nicht verfügbar.');}
 }
+// Called by the main process right before replacement. Recheck every window
+// after the download and block edits until exit or an explicit rollback.
+window.cmReadyForUpdate=freeze=>{
+  if(unsavedProjects()||blocked()||document.querySelector('#busy:not([hidden])'))return false;
+  if(freeze)document.body.inert=true;
+  return true;
+};
 function initWorkspace(){
+  if(window.desktopAPI?.checkUpdates){
+    const button=$('checkUpdates'),label=button.querySelector('span');
+    button.hidden=false;
+    button.onclick=()=>window.desktopAPI.checkUpdates().catch(()=>toast('Updateprüfung fehlgeschlagen.'));
+    window.desktopAPI.onUpdate(s=>{
+      label.textContent=s.phase==='check'?'Prüfe …':s.phase==='download'?s.progress+' %':s.phase==='install'?'Installiere …':'Updates';
+      button.classList.toggle('on',s.phase==='download');
+      button.disabled=['check','offer','install'].includes(s.phase);
+      button.title=s.phase==='download'?'Download abbrechen':'Nach Updates suchen';
+    });
+  }
   const targetFile=()=>selected>=0?parts[selected]?.fi??file:file;
   $('projectTabs').onclick=e=>{
     const d=e.target.closest('button')?.dataset;if(!d)return;

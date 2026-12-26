@@ -9,6 +9,15 @@ const windows=new Set();
 let posFile;
 app.setName('CM Nesting');
 app.setAppUserModelId('CM.Nesting.Desktop');
+if(process.platform==='win32'&&app.isPackaged){
+  if(!app.requestSingleInstanceLock()){app.quit();return;}
+  app.on('second-instance',()=>{
+    const w=BrowserWindow.getAllWindows()[0];
+    if(w){if(w.isMinimized())w.restore();w.focus();}
+  });
+}
+const updates=require('./updates-ui.cjs')({app,dialog,windows});
+ipcMain.handle('check-updates',async e=>{const w=sender(e);await updates.check(w,true);});
 function sender(event){
   const w=BrowserWindow.fromWebContents(event.sender);
   if(!w||!windows.has(w)||event.senderFrame!==event.sender.mainFrame||event.senderFrame.url!==pathToFileURL(page).href)throw Error('Ungültige Quelle.');
@@ -28,6 +37,7 @@ ipcMain.handle('save',async(e,name,data)=>{
 });
 ipcMain.handle('new-window',e=>{createWindow(sender(e));return true;});
 function createWindow(other=null,initial=null){
+  if(updates.blockNew())return;
   let displays=screen.getAllDisplays(),b;
   if(other){
     const index=displays.findIndex(d=>d.id===screen.getDisplayMatching(other.getBounds()).id);
@@ -40,7 +50,7 @@ function createWindow(other=null,initial=null){
    minWidth:Math.min(b.width,980),minHeight:Math.min(b.height,620),icon:path.join(__dirname,'nest.ico'),autoHideMenuBar:true,
    webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false,webSecurity:true,webviewTag:false,spellcheck:false}});
   windows.add(w);
-  w.once('ready-to-show',()=>{if(initial?.maximized)w.maximize();w.show();});
+  w.once('ready-to-show',()=>{if(initial?.maximized)w.maximize();w.show();if(!other)updates.startup(w);});
   const wc=w.webContents;
   wc.setWindowOpenHandler(()=>({action:'deny'}));
   wc.on('will-navigate',e=>e.preventDefault());
@@ -52,6 +62,7 @@ function createWindow(other=null,initial=null){
   w.loadFile(page).catch(err=>dialog.showErrorBox('Start fehlgeschlagen',err.message));
 }
 app.whenReady().then(async()=>{
+  await updates.init();
   const ses=session.defaultSession;
   ses.setPermissionRequestHandler((wc,p,cb)=>cb(false));
   ses.setPermissionCheckHandler(()=>false);
@@ -60,7 +71,12 @@ app.whenReady().then(async()=>{
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     {label:'&Datei',submenu:[action('Neuer Projektreiter','addProject','Ctrl+N'),action('Projekt öffnen','load','Ctrl+O'),action('CAD importieren','import','Ctrl+I'),action('Speichern','save','Ctrl+S'),action('Exportieren','export','Ctrl+E'),{type:'separator'},{label:'Neues Fenster',accelerator:'Ctrl+Shift+N',click:(_,w)=>createWindow(w)},{label:'Fenster schließen',role:'close'}]},
     {label:'&Ansicht',submenu:[{label:'Vergrößern',role:'zoomIn'},{label:'Verkleinern',role:'zoomOut'},{label:'Originalgröße',role:'resetZoom'},{label:'Vollbild',role:'togglefullscreen',accelerator:'F11'},action('Layout','layouts')]},
-    {label:'&Hilfe',submenu:[action('Anleitung und Beispiele','help','F1')]}
+    {label:'&Hilfe',submenu:[action('Anleitung und Beispiele','help','F1'),
+      {label:'Nach Updates suchen',click:(_,w)=>updates.check(w,true)},
+      {label:'Beim Start nach Updates suchen',type:'checkbox',checked:updates.state().automatic,click:async item=>{
+        try{await updates.setAuto(item.checked);}
+        catch{item.checked=updates.state().automatic;dialog.showErrorBox('CM Nesting','Die Updateeinstellung konnte nicht gespeichert werden.');}
+      }}]}
   ]));
   posFile=path.join(app.getPath('userData'),'window.json');
   let initial=null;

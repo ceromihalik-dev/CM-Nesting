@@ -1,4 +1,4 @@
-# CM Nesting 0.9.0
+# CM Nesting 0.9.1
 
 Diese Ausgabe vereint die Entwicklungsstufen 0.3.0 bis 0.9.0 in einer gemeinsamen Windows-Anwendung. Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter Oberfläche und lokaler CAD-Verarbeitung. Für den Gebrauch sind keine Entwicklerwerkzeuge erforderlich.
 
@@ -15,7 +15,7 @@ Diese Ausgabe vereint die Entwicklungsstufen 0.3.0 bis 0.9.0 in einer gemeinsame
 | 0.9 · Reiter, Fenster, Sicherung und Installation | workspace.js, workspace.css, desktop |
 | CAD-Eingabe und persistente Projektdaten | cad.js, dxf.js, svg.js, dwg-worker.js, vendor/dwg, app.js, connect.js |
 | Gemeinsame Oberfläche | template.html, style.css, ui.js, canvas.js, design.js, fonts |
-| Beispiele, Tests und Nachweise | demos, demo.py, tests, Pruefungen |
+| Beispiele, Tests und Nachweise | demos, demo.py, tests |
 
 Das Projektformat CM-Nesting-3 hält die ursprünglichen CAD-Dateien, die bearbeitete Fassung, Projektionen, Material- und Werkzeugdaten, Stückzahlen und den ausgewählten Plan zusammen. Alte Formate 1 und 2 können eingelesen werden. Beim Öffnen werden Geometrie und zulässige Positionen erneut geprüft. Bei alten Projekten ohne Werkstoffangabe gilt das Standardmaterial als Ausgangspunkt.
 
@@ -61,4 +61,4 @@ Die optionale Prüfung der Paketstruktur benötigt das Python-Paket pefile. Nach
 
     python3 tests/package_check.py /absoluter/pfad/zum/buildordner
 
-Ausführungsprotokolle der 20 Testgruppen und positive Ergebniszeilen der ergänzenden Prüfungen sind unter Pruefungen abgelegt. Der Prüfbericht beschreibt die Einschränkungen des Linux-Testlaufs.
+Die Windows-Prüfung mit zwei vollständigen Setups steht in tests/installer_windows.ps1. Sie läuft auf einer leeren Windows-Testmaschine in GitHub Actions. Unter Linux prüft tests/installer_test.py die generierten Transaktionen durch simulierte Fehler.
