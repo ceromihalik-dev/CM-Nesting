@@ -1,0 +1,35 @@
+/* Fixtures, defects and shape controls. */
+#modal:has(#zones){width:min(1060px,96vw);max-height:96dvh}
+#modal:has(#zones) #modalBody{padding:12px 18px}
+#modal:has(#zones) .zoneLayout{grid-template-columns:minmax(0,1fr) 294px;gap:14px}
+#modalBody #zoneFields label{font-size:11.5px}
+#zoneFields input,#zoneFields select,#zoneSelect{height:30px}
+#zoneFields .zoneNumbers{gap:0 8px}
+#zoneFields #zoneTotal{display:flex;align-items:center;font-size:12px;color:var(--blue);align-self:end;height:30px;justify-content:center}
+#zones #zoneNewShape{max-width:145px;height:34px}
+#zoneTemplates{padding:10px;background:var(--sub);border:1px solid var(--line);border-radius:8px;margin-top:8px}
+#zoneTemplates input{margin:0;height:34px;flex:1}
+#zoneTemplates .zoneTools+.zoneTools{margin-top:7px}
+#zoneFeedback{display:block;color:var(--muted);margin-top:7px}
+#zones #zoneActions{margin-top:11px;gap:5px}
+#zoneActions button{font-size:11.5px;padding:0 6px;min-height:28px;flex:1}
+#modal:has(#zones) #zoneHint,#modal:has(#zones) #zoneScope,#modal:has(#zones) #zoneNotice{font-size:12px;line-height:1.35;margin-top:4px}
+#zones .zoneBoard{min-height:367px;position:relative}
+#zoneDraw{position:absolute;bottom:40px;left:15px;z-index:1;gap:4px}
+#zoneDraw button{min-height:29px;font-size:11.5px;padding:0 7px;background:var(--panel)}
+#zoneDraw button#zoneFinish{color:var(--green)}
+#zonePlate .zonePoint{cursor:grab}
+@media(min-width:761px) and (max-height:740px){
+ #modal:has(#zones) #modalBody{padding:8px 14px}
+ #modal:has(#zones) .zoneBoard{min-height:330px}
+ #modal:has(#zones) .zoneStock{margin-bottom:6px;padding-bottom:6px}
+ #modal:has(#zones) #zoneFields input,#modal:has(#zones) #zoneFields select{height:27px;margin-top:1px}
+ #modal:has(#zones) #zoneFields label{margin-top:4px}
+ #modal:has(#zones) #zoneActions{margin-top:7px}
+}
+@media(max-width:760px){
+ #modal:has(#zones) .zoneLayout{grid-template-columns:minmax(0,1fr)}
+ #zones .zoneBoard{min-height:220px}
+ #zoneFields .zoneNumbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #zoneSize{display:none}
+}

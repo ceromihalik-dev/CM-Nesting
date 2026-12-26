@@ -35,12 +35,20 @@ function updateRemnants(){
   });
 }
 function refreshWorkspace(){
+  if(result?.review){
+    try{decodePlan(encodePlan(),parts,cfg);delete result.review;}catch{
+      const r=$('report');
+      r.innerHTML='<button id="reviewArcs">'+icon('warn')+'Kurvenabstände prüfen · Plan neu anordnen</button>';
+      $('reviewArcs').onclick=e=>{e.stopPropagation();showGeometryCheck();};
+    }
+  }
+  if(!result?.sheets?.length)dimensions.close();
   syncOptimization();
   renderTabs();
   $('baseMat').innerHTML=choice(matOptions(),work.defaultMat);
   $('editor').disabled=!files.length;$('properties').disabled=!parts.length;
   $('viewer').disabled=!files.some(isStep);$('board3D').disabled=!current().length&&!sheetInfo(sheet).zones.length;
-  $('openReports').disabled=!current().length;
+  $('openReports').disabled=!current().length||!!result?.review;
   $('dxfButton').disabled=!parts.some(p=>p.on&&p.qty);
   $('compare').textContent=variants.length?'Varianten ('+variants.length+')':'Varianten';
   $('compare').disabled=!variants.length;

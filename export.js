@@ -117,6 +117,9 @@
         if(arcs.length)ringArcs.set(points,arcs);
       }
       for(const ring of part.rings)mark(ring,true);
+      // Make the same verified circular spans available to both worker and UI.
+      const curves=part.rings.map(r=>ringArcs.get(r));
+      if(curves.some(Boolean))part.curves=curves;
       for(const op of part.operations||[])mark(op.points,op.closed);
     }
   }
@@ -519,5 +522,5 @@
     u32(centralSize); u32(offset); u16(0);
     return bytes;
   }
-  globalThis.Exports = Object.freeze({dxf,svg,csv,zip,makeDxf,traceArc,trackCurves,curveTags,layerDefaults});
+  globalThis.Exports = Object.freeze({dxf,svg,csv,zip,makeDxf,traceArc,trackCurves,curveTags,ringCurve:points=>ringArcs.get(points),layerDefaults});
 })();

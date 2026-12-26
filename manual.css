@@ -1,0 +1,32 @@
+#manualMenu{position:fixed;z-index:90;width:min(264px,96vw);max-height:calc(100dvh - 12px);overflow:auto;border:1px solid var(--line2);border-radius:11px;padding:5px;background:var(--panel);box-shadow:0 12px 32px #0005}
+#manualMenu strong{display:block;color:var(--muted);padding:8px 11px 10px;font-size:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#manualMenu button{width:100%;min-height:33px;padding:0 10px;justify-content:flex-start;font-weight:400;gap:10px;font-size:13px}
+#manualMenu button[data-manual=optimize]{font-weight:700;color:var(--accent)}
+#manualMenu button[data-manual=remove]{color:#ff8585}
+.light #manualMenu button[data-manual=remove]{color:#b43c30}
+#manualMenu button[data-manual=library]{border-top:1px solid var(--line);margin-top:5px;border-top-right-radius:0;border-top-left-radius:0}
+#manualMenu .ic{width:16px;height:16px;color:var(--blue)}
+#manualMenu button[data-manual=optimize] .ic{color:inherit}
+#manualMenu button[data-manual=fill] .ic{color:var(--green)}
+#quick button .ic{width:15px;height:15px}
+#quick #manualPosition{color:var(--accent)}
+#manualMore .ic{stroke-width:3}
+#quick:not([hidden]){max-width:calc(100% - 190px);gap:2px}
+#quick button{flex-shrink:0;gap:4px}
+#desk:has(#quick:not([hidden])) .fillTools{display:none}
+#positionPane .manualFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+#positionPane .manualFields label,#alignPane .manualGap label{margin:0}
+#positionPane .manualIntro,#alignPane .manualIntro{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+#positionPane .manualIntro b,#alignPane .manualIntro b{padding:5px 10px;background:var(--tint);border-radius:6px;color:var(--accent)}
+#positionPane .muted,#manualError,#alignPane #gapHelp{font-size:12px;line-height:1.55}
+#manualError:not(:empty){margin-top:12px;color:var(--accent)}
+#alignPane .alignButtons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+#alignPane .alignButtons button{justify-content:flex-start;background:var(--sub);padding:5px 10px;min-height:40px;border:1px solid var(--line2)}
+#alignPane .alignButtons button:hover{border-color:var(--accent);background:var(--tint)}
+#alignPane .alignButtons svg{width:18px;height:18px;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#alignPane .alignGap{grid-template-columns:1fr 1fr}
+#alignPane [data-align=y] .ic{transform:rotate(90deg)}
+#alignPane .manualGap{display:grid;grid-template-columns:1fr 32%;gap:16px;align-items:center;margin-bottom:12px}
+@media(max-width:1280px){#quick button span{display:none}#quick button{padding-inline:7px}}
+@media(max-width:600px){#quick:not([hidden]){top:52px;right:9px;max-width:calc(100% - 18px)}#viewTabs #undo,#viewTabs #redo,#viewTabs #labels,#viewTabs #manualSnap{width:27px}}
+@media(max-width:460px){#viewTabs .ic{width:15px}#viewTabs .tabs .ic{display:none}#alignPane .alignButtons:not(.alignGap){grid-template-columns:repeat(2,1fr)}}

@@ -31,6 +31,7 @@ const icons={
   download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
   layout:'M3 4h18v16H3zM12 4v16m0-7h9',lasso:'M6 17c-8-4-3-14 6-14 13 0 13 14 0 15M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M8 20c1 3 7 3 8-2',
   tag:'M3 3h9l9 9-9 9-9-9zM8 8h.1M7 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
+  ruler:'M2 16L16 2l6 6L8 22zM6 12l3 3m0-6 2 2m1-5 3 3',library:'M3 4h4v16H3zM10 4h3v16h-3zM16 5l3-1 3 15-3 1z',
   undo:'M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2',
   fit:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M9 9h6v6H9z',
   margin:'M2 3h20v18H2zM7 8h10v8H7z',gaps:'M6 4H2v16h4M18 4h4v16h-4M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3',
@@ -141,7 +142,7 @@ function makeFile(data,decoded=null){
     if(!Number.isInteger(qty)||qty<1||qty>500)throw Error('Ungültige Stückzahl.');
     const meta=input.details?.find(x=>x.layer===p.layer);
     const title=meta&&input.details.length===1&&/^Körper [0-9]+$/.test(layer)?name.replace(/\.[^.]+$/,''):layer;
-    return {...p,materialId:stored?.materialId||"",step:stored?.step||0,depth:meta?.depth,plane:meta?.plane,originalName:String(title).slice(0,72),on:stored?.on!==false,qty,name:String(stored?.name||title).slice(0,72),file:name};
+    return {...p,...(typeof readFillRule==="function"?readFillRule(stored?.fillRule):{}),materialId:stored?.materialId||"",step:stored?.step||0,depth:meta?.depth,plane:meta?.plane,originalName:String(title).slice(0,72),on:stored?.on!==false,qty,name:String(stored?.name||title).slice(0,72),file:name};
   });
   const warnings=[...input.warnings,...detected.warnings];
   attachOperations(items,paths,warnings);

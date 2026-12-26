@@ -122,16 +122,16 @@ const geometryReview=(()=>{
       const ref='Platte '+(i+1);
       const label=a=>(a.filler?'F':'')+code(a.id)+'.'+(a.copy+1);
       for(const [j,a] of L.entries()){
-        const edge=Math.min(a.x,a.y,board.w-a.x-a.s.w,board.h-a.y-a.s.h);
+        const edge=Math.min(a.x+a.s.tr.l,a.y+a.s.tr.t,board.w-a.x-a.s.tr.r,board.h-a.y-a.s.tr.b);
         if(edge<Math.max(cfg.margin,d)-1e-7)add({i,kind:'edge',error:edge<cfg.margin-1e-7,ref,placed:[a],
           title:'Randabstand · Teil '+label(a),tip:'Am Rand bleiben '+fmt(edge,3)+' mm. Randvorgabe '+fmt(cfg.margin)+' mm, Fräser-Ø '+tool+'. Aufspannung prüfen.'});
         function compare(b,z=null){
           if(!G.collide(a.s,a.x,a.y,b.s,b.x,b.y,Math.max(cfg.gap,d)))return;
           const error=G.collide(a.s,a.x,a.y,b.s,b.x,b.y,cfg.gap);
-          const hit=error&&G.collide(a.s,a.x,a.y,b.s,b.x,b.y,1e-5);
+          const hit=error&&G.collide(a.s,a.x,a.y,b.s,b.x,b.y,1e-5-(b.s.clearance||0));
           const name=z?z.type+' · Z '+fmt(z.height||0)+' mm':'Teil '+label(b);
           const tip=hit?'Die Geometrien überschneiden oder berühren sich.':error?
-            'Der Mindestabstand von '+fmt(cfg.gap,3)+' mm ist unterschritten.':
+            'Der Mindestabstand von '+fmt(cfg.gap+(b.s.clearance||0),3)+' mm ist unterschritten.':
             'Der Abstand ist kleiner als der Fräserdurchmesser von '+tool+'.';
           add({i,kind:z?'zone':'distance',ref,error,placed:z?[a]:[a,b],zone:z,
             title:'Teil '+label(a)+' und '+name,tip:tip+' '+(z?'Lage der Sperrfläche und Aufspannung prüfen.':'Abstand vergrößern und neu anordnen.')});
@@ -193,8 +193,7 @@ const geometryReview=(()=>{
       }
       for(const a of issue.placed||[])extents.push([a.x,a.y],[a.x+a.s.w,a.y+a.s.h]);
       if(issue.zone){
-        const z=issue.zone;
-        extents.push([z.x,z.y],[z.x+z.w,z.y+z.h]);
+        extents.push(...G.zoneRing(issue.zone));
       }
       if(issue.marks?.length)for(const m of issue.marks)extents.push(m);
       if(extents.length)box=G.box(extents);
@@ -217,9 +216,10 @@ const geometryReview=(()=>{
     if(board){
       c.strokeStyle='#e2e8ef';c.strokeRect(x(0),y(0),scale*board.w,scale*board.h);
       for(const z of board.zones){
-        c.fillStyle=z===issue?.zone?'#ff746fb3':'#ffce5466';
-        c.fillRect(x(z.x),y(z.y),scale*z.w,scale*z.h);
-        c.strokeStyle='#ffce54';c.strokeRect(x(z.x),y(z.y),scale*z.w,scale*z.h);
+        c.fillStyle=z===issue?.zone?'#ff746fb3':zoneHex(z)+'66';
+        c.strokeStyle=zoneHex(z);c.beginPath();
+        for(const [u,v] of G.zoneRing(z))c.lineTo(x(u),y(v));
+        c.closePath();c.fill();c.stroke();
       }
       for(const a of result.sheets[i])for(const ring of a.s.rings)line(ring,true,issue?.placed?.includes(a),a.x,a.y);
     }else if(p){

@@ -1,4 +1,4 @@
-# CM Nesting 0.9.4
+# CM Nesting 0.9.5
 
 Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter Oberfläche und lokaler CAD-Verarbeitung. Für den Gebrauch sind keine Entwicklerwerkzeuge erforderlich.
 
@@ -17,6 +17,9 @@ Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter 
 | DXF-Vorschau, Exportprofile und Ebenen | dxf-panel.js, dxf-panel.css, export.js, dxf.js, svg.js |
 | Sperrflächen und 3D-Darstellung | zones.js, work.js, advanced.js, connect.js, viewer.js |
 | Geometrieprüfung und Reparaturen | checks.js, checks.css, geometry.js, cnc.js, editor.js |
+| Bauteilbibliothek, Import und Export | library.js, library.css, desktop/main.cjs |
+| Interaktive Planbearbeitung und Bemaßung | manual.js, measure.js, canvas.js, geometry.js |
+| Zwischenstände und Variantenvergleich | live.js, live.css, advanced.js, app.js, connect.js |
 | Optionale Zusatzteile im bestehenden Plan | fillers.js, fillers.css, advanced.js, canvas.js, app.js, reports.js |
 | Materialsortierung und Optimierungsregler | work.js, connect.js, workspace.css |
 | Fensterdialoge und Benachrichtigungstöne | closing.js, closing.css, desktop/main.cjs, desktop/preload.cjs, desktop/updates-ui.cjs |
@@ -25,7 +28,7 @@ Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter 
 
 Das Projektformat CM-Nesting-3 hält die ursprünglichen CAD-Dateien, die bearbeitete Fassung, Projektionen, Material- und Werkzeugdaten, Stückzahlen und den ausgewählten Plan zusammen. Alte Formate 1 und 2 können eingelesen werden. Beim Öffnen werden Geometrie und zulässige Positionen erneut geprüft. Bei alten Projekten ohne Werkstoffangabe gilt das Standardmaterial als Ausgangspunkt.
 
-Beim Füllen laufen die Grundpositionen als temporär fixierte Teile durch die Suche. Nur die gefundenen Zusatzpositionen werden übernommen. Im gespeicherten Plan tragen sie das Kennzeichen `filler: true` und fortlaufende Exemplarnummern hinter den Auftragsteilen. Projekte mit solchen Positionen benötigen mindestens Version 0.9.4.
+Beim Füllen laufen die Grundpositionen als temporär fixierte Teile durch die Suche. Nur die gefundenen Zusatzpositionen werden übernommen. Im gespeicherten Plan tragen sie das Kennzeichen `filler: true` und fortlaufende Exemplarnummern hinter den Auftragsteilen. Projekte mit solchen Positionen benötigen mindestens Version 0.9.5.
 
 ## Oberfläche erstellen
 
@@ -55,6 +58,8 @@ Benötigt werden Python, Node.js, Playwright, Shapely, svgpathtools, cadquery, e
     bash qa.sh
 
 Die zusätzlichen Tests in tests/dxf093.py und tests/export_panel093.py lesen die erzeugten DXF-Dateien unabhängig mit ezdxf ein. Sie prüfen unter anderem Ebenen, Nullpunkte, die Lage gedrehter Kreise und Bögen, die Strichgravuren, beide DXF-Formate und den ZIP-Inhalt. tests/checks093.py prüft die Fundstellen und die manuelle Übernahme von Reparaturen. tests/zones093.py testet das grafische Bearbeiten, die Sperrwirkung, die Höhen und die 3D-Darstellung. Die DXF-Prüfung benötigt keine installierte CAM-Software.
+
+Die Skripte tests/manual095.py, tests/layout095.py, tests/library095.py, tests/fill095.py und tests/zones095.py prüfen die Planbearbeitung, Messungen, Live-Suche, Bibliothek, Füllregeln und Sperrflächen. tests/dxf_clearance095.py liest die exportierten DXF-Dateien des Spannmittelbeispiels mit ezdxf ein und vergleicht die Abstände zu den Sperrflächen mit Shapely. Der Test läuft einmal mit Kreisbögen und einmal mit Linienzügen.
 
 Die Datei tests/native_test.cjs prüft die Prozessschnittstelle mit simulierten Electron-Ereignissen und echten temporären Dateien. tests/native_smoke.cjs ist ein zusätzlicher Test für eine echte Electron-Laufzeit. Übergebe als letztes Argument den absoluten Pfad zum entpackten Ordner resources/app. Der Test ersetzt den Speicherdialog durch temporäre Ziele und prüft das Öffnen des Fensters, CAD-Worker, Neuberechnung und Schreiben aller Dateitypen. Dieser Test wird separat gestartet.
 

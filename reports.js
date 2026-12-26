@@ -85,7 +85,9 @@ const CMReports=(()=>{
       ['Platte','Pos.Kopie','Werkstück','X (mm)','Y (mm)','Winkel (°)','Breite (mm)','Höhe (mm)','Fixiert','Ausschnitte']);
     const ops=add('Bearbeitungsfolge',[10,11,13,22,15,16,16,16,13],
       ['Platte','Schritt','Pos.Kopie','Ebene','Geschlossen','Start X (mm)','Start Y (mm)','Länge (mm)','Haltestege']);
-    const areas=add('Sperrflächen',[11,25,15,15,16,16,25],['Platte','Typ','X (mm)','Y (mm)','Breite (mm)','Länge (mm)','Überstand Z (mm)']);
+    const areas=add('Sperrflächen',[11,25,15,15,16,16,25,15,15,20,22,25,25,60],
+      ['Platte','Typ','X (mm)','Y (mm)','Breite (mm)','Länge (mm)','Überstand Z (mm)','Form','Winkel (°)','Zugabe (mm)',
+       'Abstand gesamt (mm)','Hüllbreite (mm)','Hüllhöhe (mm)','Polygonecken (X/Y in mm, ab links unten)']);
     if(job.extra)for(const {data,width} of sheets){
       if(data===boards){width.push(22);data[0].push('Davon Füllteile');}
       if(data===locations||data===ops){width.push(16);data[0].push('Art');}
@@ -100,7 +102,13 @@ const CMReports=(()=>{
           a.angle,round(a.s.w),round(a.s.h),a.locked?'Ja':'Nein',a.s.rings.length-1,...(job.extra?[a.filler?'Füllteil':'Auftrag']:[])]);
         if(a.filler)highlight(locations);
       }
-      for(const z of s.zones||[])areas.push([i+1,z.type||'Sperrfläche',z.x,round(s.h-z.y-z.h),z.w,z.h,z.height??0]);
+      for(const z of s.zones||[]){
+        const ring=G.zoneRing(z),bounds=G.box(ring);
+        const form=({rect:'Rechteck',polygon:'Polygon',circle:'Kreis',ellipse:'Ellipse'})[z.shape||'rect'];
+        const corners=z.shape==='polygon'?ring.map(([x,y])=>num(x,4)+'/'+num(s.h-y,4)).join(' · '):'';
+        areas.push([i+1,z.type||'Sperrfläche',round(bounds.l),round(s.h-bounds.b),z.w,z.h,z.height??0,
+          form,z.angle??0,z.clearance??0,round(job.gap+(z.clearance??0)),round(bounds.w),round(bounds.h),corners]);
+      }
       s.operations.forEach((o,j)=>{
         const r=o.ring;
         if(!r?.length)return;
@@ -258,11 +266,15 @@ const CMReports=(()=>{
       box(x0,y0,dw,dh,paper,soft,.9);
       const qx=x=>q(x0+x*scale),qy=y=>q(h-y0-y*scale);
       for(const z of s.zones||[]){
-        const zx=x0+z.x*scale,zy=y0+z.y*scale,zw=z.w*scale,zh=z.h*scale;
-        box(zx,zy,zw,zh,lightRed,red,.5);
-        if(zw>12&&zh>12){
-          const height=z.height>0&&zw>40?'Z +'+num(z.height,2):'×';
-          text(height,zx+zw/2,zy+zh/2-5,height==='×'?11:8,bold,red,zw,'center');
+        const ring=G.zoneRing(z),b=G.box(ring),cx=b.l+b.w/2,cy=b.t+b.h/2;
+        const defect=['Ast','Fehlstelle'].includes(z.type);
+        page.pushOperators(P.pushGraphicsState(),P.setFillingColor(defect?lightRed:rgb('FFDE62')),
+          P.setStrokingColor(defect?red:ink),P.setLineWidth(.6),P.setLineJoin(P.LineJoinStyle.Round));
+        path(ring.map(([x,y],j)=>qx(x)+' '+qy(y)+(j?' l':' m')).join('\n')+' h B*');
+        page.pushOperators(P.popGraphicsState());
+        if(b.w*scale>12&&b.h*scale>12&&G.inside([cx,cy],ring)){
+          const height=b.w*scale>40?'Z '+num(z.height||0,2):'×';
+          text(height,x0+cx*scale,y0+cy*scale-4,height==='×'?11:8,bold,defect?red:ink,b.w*scale,'center');
         }
       }
       if(job.margin>0){
@@ -312,8 +324,8 @@ const CMReports=(()=>{
         text(k,x+9,h-69,9,regular,soft);
         text(v,x+unit-12,h-70,10,bold,mint,unit-87,'right');
       }
-      footer(s.extra?'Maße in mm. Türkis (F) = Füllteile. Rot = Sperrfläche. Grüne Punkte = Haltestege. Zahlen = Stückliste. Keine Schablone.':
-        'Maße in mm. Rot = Sperrfläche. Grüne Punkte = Haltestege. Zahlen = Stückliste. Übersicht zur Kontrolle, keine Schablone.');
+      footer(s.extra?'Maße in mm. Türkis (F) = Füllteile. Gelb = Spannmittel. Rot = Materialfehler. Grüne Punkte = Haltestege. Zahlen = Stückliste. Keine Schablone.':
+        'Maße in mm. Gelb = Spannmittel. Rot = Materialfehler. Grüne Punkte = Haltestege. Zahlen = Stückliste. Übersicht zur Kontrolle, keine Schablone.');
     }
     function bill(){
       let offset=0;

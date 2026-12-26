@@ -149,7 +149,7 @@ async function test(temp){
   await fs.writeFile(target,'existing');
   assert.equal(await api.save('test.cmnest',bytes),true);
   assert.deepEqual(await fs.readFile(target),Buffer.from(bytes));
-  for(const ext of ['xlsx','pdf','csv','svg','dxf','zip']){
+  for(const ext of ['cmteile','xlsx','pdf','csv','svg','dxf','zip']){
     target=path.join(temp,'out.'+ext);
     assert(await api.save('out.'+ext,bytes));
     assert.deepEqual(await fs.readFile(target),Buffer.from(bytes));

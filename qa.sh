@@ -15,6 +15,12 @@ python3 tests/zones093.py
 python3 tests/controls094.py
 python3 tests/fillreports094.py
 python3 tests/fillers094.py
+python3 tests/manual095.py
+python3 tests/zones095.py
+python3 tests/library095.py
+python3 tests/fill095.py
+python3 tests/layout095.py
+python3 tests/dxf_clearance095.py
 python3 tests/interaction.py
 python3 tests/demo_test.py
 python3 tests/dwg_worker_test.py

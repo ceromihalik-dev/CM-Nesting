@@ -1,9 +1,9 @@
-﻿CM Nesting 0.9.4  |  Windows x64
+﻿CM Nesting 0.9.5  |  Windows x64
 26. Dezember 2026
 
-UPDATE VON 0.9.1, 0.9.2 ODER 0.9.3
+UPDATE VON 0.9.1 BIS 0.9.4
 
-Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.4 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.4 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
+Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.5 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.5 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
 
 Beim Wechsel aus einer älteren Version siehst du noch deren Updatefenster. Nach dem Neustart zeigt „Updates“ den neuen Dialog im gewählten Design. Eine Abfrage beim Schließen nennt alle betroffenen Reiter mit ungespeicherten Änderungen. Mit „Zurück“ kannst du die Projekte erst speichern.
 
@@ -15,13 +15,27 @@ OPTIMIERUNG
 
 Über „Teile anordnen“ wählst du das Optimierungsziel. Stelle per Schieberegler die Suchzeit (0,1 bis 3.600 Sekunden) und die Höchstzahl der Varianten (1 bis 12) ein. Du kannst die Werte auch direkt eingeben. Eine Änderung aktiviert die Optimierung für den nächsten Durchlauf. Je nach Aufgabe kann es weniger unterschiedliche Lösungen geben. Bei Sonderbedingungen wie Sperrflächen ist die optimierte Suche automatisch aktiv.
 
+Die Live-Vorschau zeigt Versuche, Restzeit und Auslastung der bislang besten Variante. Du kannst die Suchzeit um bis zu 30 Sekunden pro Klick verlängern. Bei „Teilplan übernehmen“ fehlen noch Werkstücke. Prüfe deshalb die Stückzahl. „Varianten“ zeigt die fertigen Vorschläge nebeneinander. Wähle eine Platte aus und klicke auf die gewünschte Belegung.
+
+TEILE BEARBEITEN UND MESSEN
+
+Wähle im Schnittplan mit Strg + Klick mehrere Teile aus. Ziehe die Gruppe an eine freie Stelle. Alt setzt beim Ziehen den Magnetfang aus. Der Rechtsklick öffnet das Menü. Hier kannst du X, Y und Winkel eingeben, ausrichten, verteilen, fixieren und duplizieren. Die Drehvorgaben für die Maserung gelten weiterhin. Die Teiloptimierung bewegt nur die Auswahl. Ein Plattenwechsel erfordert eine passende, bereits belegte Zielplatte. Strg + Z macht Änderungen rückgängig, Strg + Y stellt sie wieder her.
+
+Öffne „Messen“ und klicke auf zwei Teile, Plattenkanten oder Sperrflächen. „Festhalten“ speichert das Maß mit diesem Plan. Abstände zwischen Teilen folgen deren Positionen. Punktmaße bleiben an den gewählten Koordinaten. Mit Alt misst du ohne Konturfang. Für Durchmesser und Radius klicke auf eine bekannte Kreislinie. Der Papierkorb löscht das zuletzt festgehaltene Maß der aktuellen Platte. Esc beendet den Messmodus. Ein vollständig neu berechneter Plan beginnt ohne Maßlinien.
+
+BAUTEILBIBLIOTHEK
+
+Öffne „Bibliothek“ und speichere ein Werkstück aus dem Auftrag mit Name und Kategorie. Markiere häufig benötigte Teile mit dem Stern. Über die Suche und Vorschau kannst du sie in einem neuen Projekt wiederfinden. Prüfe Dicke und Menge vor der Übernahme. „Zum Auftrag“ ergänzt die Stückliste. Bei „Als Füllteil“ ist die Menge die Obergrenze für zusätzliche Exemplare.
+
+Die lokale Bibliothek enthält die 2D-Konturen und Bearbeitungen, keine ursprünglichen STEP-Modelle. Exportiere sie zur Sicherung als .cmteile. Beim Import bleiben vorhandene Einträge erhalten. Bis zu 500 Bauteile und insgesamt 25 MB sind möglich.
+
 RESTFLÄCHEN FÜLLEN
 
 1. Ordne zuerst alle bestellten Teile an. Für reine Zusatzteile entfernst du vor der Berechnung das Häkchen in der Werkstückliste. Die Positionen bleiben im Projekt verfügbar.
 2. Wähle im Schnittplan neben der Plattenauswahl „Restflächen füllen“. Bei mehreren Platten kannst du die aktive Platte oder alle belegten Platten auswählen.
-3. Markiere Bauteile und gib die Höchstmenge je Typ ein. Zusammen mit dem Auftrag sind höchstens 500 Teile möglich. „Flächen füllen“ startet die Suche. Es gibt keine Garantie, dass alle zusätzlichen Teile Platz finden.
+3. Markiere Bauteile und gib Mindestmenge, Höchstmenge und Priorität je Typ ein. Zuerst gelten die Mindestmengen. Unter „Reststück je Platte“ kannst du beispielsweise 300 × 200 mm freihalten. Mit 0 × 0 mm hebst du die Reservierung auf. Zusammen mit dem Auftrag sind höchstens 500 Teile möglich. „Flächen füllen“ startet die Suche. Es gibt keine Garantie, dass alle zusätzlichen Teile Platz finden.
 4. Überprüfe die türkisfarbenen Teile im Schnittplan und im 3D-Plan. In Stücklisten und auf Etiketten erkennst du sie an der Zusatzkennzeichnung. Die DXF der Platte enthält ihre Schnittkonturen auf den üblichen Bearbeitungsebenen. Die ursprüngliche Bestellmenge bleibt unverändert.
-5. Mit „Restflächen füllen“ kannst du die gewählten Platten neu füllen oder „Füllteile entfernen“ wählen. „Rückgängig“ stellt den vorigen Plan wieder her. Eine vollständige Neuanordnung berechnet den Auftrag ohne Füllteile.
+5. Mit „Restflächen füllen“ kannst du die gewählten Platten neu füllen oder „Füllteile entfernen“ wählen. „Rückgängig“ stellt den vorigen Plan wieder her. Für alle Platten kannst du „Nach dem Anordnen automatisch füllen“ aktivieren und die Vorgaben im Projekt speichern. Sonst entfernt eine Neuanordnung die Zusatzteile. Vergleiche die Auslastung mit und ohne Füllteile direkt am Knopf „Restflächen füllen“.
 
 Zum Testen öffne über das Fragezeichen „Sperrflächen testen“, wähle „Restflächen füllen“ und gib bei „Scheibe“ 15 Exemplare frei.
 
@@ -57,9 +71,11 @@ Klicke auf das Fragezeichen und „Sperrflächen testen“. CM Nesting öffnet e
 
 Im Hauptfenster öffnet „Sperrflächen“ die Platte von oben. Ziehe auf der Platte mit der linken Maustaste ein Rechteck auf oder klicke auf „+ Sperrfläche“. Verschiebe es mit der Maus und ändere die Größe am Eckpunkt. Über die Auswahlliste kannst du auch kleine oder überlappende Bereiche einzeln auswählen.
 
-X und Y bestimmen die linke obere Ecke der Fläche in mm. X zählt von links nach rechts, Y von oben nach unten. Breite und Länge geben die Ausdehnung in X und Y an. Höhe Z ist der Überstand über der Plattenoberseite. Ein Ast mit Z = 0 bleibt gesperrt. Die 3D-Vorschau zeigt die tatsächliche eingegebene Höhe. Ältere Projekte ohne Höhenangabe verwenden 0 mm.
+Wähle je nach Form ein Rechteck, einen Kreis, eine Ellipse oder ein freies Polygon. Du kannst die Bereiche drehen, spiegeln und duplizieren. „Vorlagen“ sichert Anordnungen lokal zur Wiederverwendung. Die 3D-Ansicht markiert Spannmittel schwarz-gelb und Fehlstellen rot-schwarz. Schalte bei Bedarf die transparente Darstellung ein.
 
-Der eingestellte Teileabstand gilt auch gegenüber Sperrflächen. Ein bestehender Plan bleibt bei einer reinen Höhenänderung im Fenster „Sperrflächen“ erhalten. Passt er nach einer Änderung der Grundfläche nicht mehr, musst du neu anordnen. Bis zu 250 Sperrflächen sind je Plattenformat möglich.
+X und Y bestimmen die linke obere Ecke des umschließenden Rechtecks in mm. X zählt von links nach rechts, Y von oben nach unten. Breite und Länge gelten vor der Drehung. Höhe Z ist der Überstand über der Plattenoberseite. Ein Ast mit Z = 0 bleibt gesperrt. Die 3D-Vorschau zeigt die tatsächliche eingegebene Höhe. Ältere Projekte ohne Höhenangabe verwenden 0 mm.
+
+Der eingestellte Teileabstand gilt auch gegenüber Sperrflächen. „Zugabe“ erhöht ihn für die einzelne Fläche. Bei 8 mm Teileabstand und 5 mm Zugabe müssen 13 mm frei bleiben. Ein bestehender Plan bleibt bei einer reinen Höhenänderung im Fenster „Sperrflächen“ erhalten. Passt er nach einer Änderung der Grundfläche nicht mehr, musst du neu anordnen. Bis zu 250 Sperrflächen sind je Plattenformat möglich.
 
 Für eine Spannvorrichtung auf allen Platten eines Formats genügt ein Eintrag. Für eine Fehlstelle auf nur einer Platte zeichne sie ein und wähle vor dem Übernehmen „Einzelplatte abtrennen“. So erhält eine Platte mit Menge 1 den Entwurf. Die übrigen behalten ihre bisherigen Sperrflächen. Die Optimierung entscheidet, welche Platten sie verwendet.
 
@@ -69,7 +85,7 @@ PRÜFEN UND REPARIEREN
 
 „Prüfen“ markiert problematische Linien und Stellen. Wähle einen Eintrag und vergrößere die Stelle mit „Detail“. Öffne den Editor, um sie zu bearbeiten. „Duplikate entfernen“ bereinigt identische Pfade derselben Bearbeitung, Ebene und Gruppe. „Lücke schließen“ ergänzt bei geeigneten offenen Konturen bis 0,5 mm eine gerade Schließkante. Bei fehlender eindeutiger Zuordnung korrigierst du die Linie von Hand. Prüfe jede Änderung im Editor. Strg+Z macht den Vorschlag rückgängig. Erst „Übernehmen“ ersetzt die bearbeitete Zeichnung und verwirft den bisherigen Plan.
 
-Prüfe nach dem Anordnen auch die Abstände. Konflikte mit Plattenrand, Werkstücken oder Sperrflächen und Hinweise zum gewählten Fräser sind getrennt aufgeführt. Eine geometrisch gültige Anordnung kann für ein bestimmtes Werkzeug ungeeignet sein.
+Die Abstandsprüfung berücksichtigt bekannte Kreisbögen genauer. Bei alten Plänen mit zu engem Kurvenabstand erscheint ein Hinweis. Die gespeicherten Positionen bleiben unverändert. Korrigiere die betroffenen Teile oder ordne sie vor der Ausgabe neu an. Prüfe nach dem Anordnen auch die Abstände. Konflikte mit Plattenrand, Werkstücken oder Sperrflächen und Hinweise zum gewählten Fräser sind getrennt aufgeführt. Eine geometrisch gültige Anordnung kann für ein bestimmtes Werkzeug ungeeignet sein.
 
 DXF UND ESTLCAM
 

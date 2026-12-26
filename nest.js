@@ -55,6 +55,10 @@ function nest(parts,cfg,progress=()=>{}){
         }
         // Inside a cutout keep candidates compact near its top left edge.
         function check(x,y){
+          if(!hole&&s.arcs){
+            x=Math.max(l-s.tr.l,Math.min(x,cfg.w-m-s.tr.r));
+            y=Math.max(t-s.tr.t,Math.min(y,cfg.h-m-s.tr.b));
+          }
           if(x<l-eps||y<t-eps||x>r+eps||y>d+eps)return false;
           const rank=score(x,y);
           if(hit&&!better(rank,hit.rank))return false;

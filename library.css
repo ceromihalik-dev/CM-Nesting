@@ -1,0 +1,42 @@
+#ribbon #partsLibrary .ic{color:var(--green)}
+#modal:has(#partsCatalog){width:min(965px,96vw);max-height:95dvh}
+#modal:has(#libEditor){width:min(760px,95vw);max-height:95dvh}
+#partsCatalog .libHead,#partsCatalog .libPanes,#partsCatalog .libFoot,#partsCatalog .libActions,#libEditor .libEditGrid,#modalBody .libAssign{display:grid;align-items:center;gap:10px}
+#partsCatalog .libHead{grid-template-columns:1.55fr 1fr 1fr auto;padding-bottom:14px}
+#partsCatalog .libHead>*{margin:0;font-size:13px}
+#partsCatalog .libPanes{grid-template-columns:1fr 1.15fr;align-items:stretch;gap:18px}
+#partsCatalog .libPanes>*,#libEditor .libEditGrid>*{min-width:0}
+#libList{height:clamp(240px,45vh,435px);border:1px solid var(--line);border-radius:8px;overflow:auto;background:var(--field)}
+#libList .libRow{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 0;border-left:3px solid transparent}
+#libList .libRow+.libRow{border-top:1px solid var(--line)}
+#libList .libRow.selected{background:var(--tint);border-left-color:var(--accent)}
+#libList [data-lib-item]{flex:1;padding:6px 11px;text-align:left;justify-content:flex-start;line-height:1.45;gap:12px}
+#libList [data-lib-item] .libDrawing{width:53px;height:53px;flex-shrink:0}
+#libList [data-lib-item] span{min-width:0;flex:1}
+#libList [data-lib-item] b,#libList [data-lib-item] small{display:block}
+#partsCatalog small,#libEditor small{color:var(--muted);font-size:12px;font-weight:400}
+#libCount{display:block;padding:7px 2px 0}
+#partsCatalog [aria-pressed=true] .ic{fill:currentColor;color:var(--accent)}
+#partsCatalog .libActions{grid-template-columns:1fr auto auto;gap:4px}
+#partsCatalog .libActions h3{margin:0;font-size:17px}
+#partsCatalog .libHead button,#partsCatalog .libFoot button,#modalButtons .libAsExtra{border:1px solid var(--line2);min-height:36px;font-size:12px}
+#partsCatalog .libHead button .ic,#partsCatalog .libFoot button .ic{width:16px;height:16px}
+#partsCatalog .libFoot{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#partsCatalog .libFoot #libNew{margin-right:auto;color:var(--green)}
+#partsCatalog .libEmpty{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:18px;height:100%}
+#partsCatalog .libEmpty .ic{width:50px;height:50px;color:var(--accent)}
+#partsCatalog .libEmpty p{font-size:13px;color:var(--muted);max-width:290px}
+#modalBody .libDrawingBox{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background-color:var(--desk);border:1px solid var(--line);border-radius:9px;padding:8px;margin:6px 0}
+#modalBody .libDrawing{width:100%;height:clamp(92px,24vh,256px);fill:var(--blue)}
+#modalBody .libDrawing polyline{fill:none;stroke:var(--accent);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+#partsCatalog .libMeta{font-size:12px;color:var(--blue)}
+#modalBody .libAssign{grid-template-columns:minmax(0,1fr) 83px;gap:8px;margin:12px 0 6px}
+#modalBody .libAssign label,#modalBody #libEditor .toggle{margin:0}
+#modalBody .libAssign input,#modalBody .libAssign select,#libEditor input{height:34px}
+#modalBody #libEditor input[type=checkbox]{height:20px}
+#libEditor .libEditGrid{grid-template-columns:1fr 1.45fr;gap:20px;margin-block:14px}
+#libEditor .libDrawingBox{margin:0}
+#libEditor #libError{font-size:12px;color:var(--accent)}
+#libEditor .libDrawingBox b{font:12px Mono}
+@media(max-height:700px){#partsCatalog .libHead{padding-bottom:8px}#modalBody .libDrawingBox .libDrawing{height:17vh}#partsCatalog .libFoot{margin-top:7px;padding-top:7px}}
+@media(max-width:740px){#partsCatalog .libHead{grid-template-columns:1.2fr 1fr}#partsCatalog .libPanes,#libEditor .libEditGrid{grid-template-columns:1fr}#libList{height:200px}}

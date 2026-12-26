@@ -38,13 +38,118 @@ function makeGeometry(){
     return pointSeg(x,y,a,b,c,d)<d2 || pointSeg(u,v,a,b,c,d)<d2 ||
            pointSeg(a,b,x,y,u,v)<d2 || pointSeg(c,d,x,y,u,v)<d2;
   }
-  function tree(rings){
+  // A chord spans a small circular arc only if the importer preserved its
+  // center and both end points still match the original radius. Never infer
+  // curves from a series of points that happens to look round.
+  function onArc(e,x,y){
+    const c=e.arc,X=x-c.x,Y=y-c.y;
+    return c.sign*((e.x-c.x)*Y-(e.y-c.y)*X)>=-1e-10 &&
+           c.sign*(X*(e.v-c.y)-Y*(e.u-c.x))>=-1e-10;
+  }
+  function markArc(e,c){
+    if(!c||!Number.isFinite(c.r)||c.r<=0)return;
+    const x=e.x-c.x,y=e.y-c.y,u=e.u-c.x,v=e.v-c.y;
+    const turn=Math.atan2(x*v-y*u,x*u+y*v);
+    if(!(Math.abs(turn)>1e-10&&Math.abs(turn)<.27)||
+       Math.abs(Math.hypot(x,y)-c.r)>=1e-7||Math.abs(Math.hypot(u,v)-c.r)>=1e-7)return;
+    e.arc={...c,sign:Math.sign(turn)};
+    e.sag=c.r*(1-Math.cos(turn/2));
+    if(onArc(e,c.x-c.r,c.y))e.l=c.x-c.r;
+    if(onArc(e,c.x+c.r,c.y))e.r=c.x+c.r;
+    if(onArc(e,c.x,c.y-c.r))e.t=c.y-c.r;
+    if(onArc(e,c.x,c.y+c.r))e.b=c.y+c.r;
+  }
+  function project(e,x,y){
+    const c=e.arc;
+    if(c){
+      const u=x-c.x,v=y-c.y,d=Math.hypot(u,v);
+      if(d&&onArc(e,x,y))return [c.x+c.r*u/d,c.y+c.r*v/d];
+      return (x-e.x)**2+(y-e.y)**2<(x-e.u)**2+(y-e.v)**2?[e.x,e.y]:[e.u,e.v];
+    }
+    const a=e.u-e.x,b=e.v-e.y;
+    const m=Math.max(0,Math.min(1,((x-e.x)*a+(y-e.y)*b)/(a*a+b*b||1)));
+    return [e.x+m*a,e.y+m*b];
+  }
+  // Exact closest pair for any combination of straight and minor circular
+  // edges: endpoints, intersections and interior normal extrema.
+  function edgeGap(e,f,dx,dy){
+    const h={x:f.x+dx,y:f.y+dy,u:f.u+dx,v:f.v+dy,
+      arc:f.arc&&{...f.arc,x:f.arc.x+dx,y:f.arc.y+dy}};
+    let best=Infinity,a,b;
+    function put(p,q){const d=sq(p,q);if(d<best){best=d;a=p;b=q;}}
+    for(const p of [[e.x,e.y],[e.u,e.v]])put(p,project(h,...p));
+    for(const q of [[h.x,h.y],[h.u,h.v]])put(project(e,...q),q);
+    if(!e.arc&&!h.arc){
+      const X=e.u-e.x,Y=e.v-e.y,U=h.u-h.x,V=h.v-h.y,D=X*V-Y*U;
+      if(D){
+        const t=((h.x-e.x)*V-(h.y-e.y)*U)/D,s=((h.x-e.x)*Y-(h.y-e.y)*X)/D;
+        if(t>=0&&t<=1&&s>=0&&s<=1){const p=[e.x+t*X,e.y+t*Y];put(p,p);}
+      }
+    }else if(e.arc&&h.arc){
+      const c=e.arc,k=h.arc,U=k.x-c.x,V=k.y-c.y,D=Math.hypot(U,V);
+      if(D){
+        const x=U/D,y=V/D;
+        for(const i of [-1,1])for(const j of [-1,1]){
+          const p=[c.x+i*c.r*x,c.y+i*c.r*y],q=[k.x+j*k.r*x,k.y+j*k.r*y];
+          if(onArc(e,...p)&&onArc(h,...q))put(p,q);
+        }
+        if(D<=c.r+k.r&&D>=Math.abs(c.r-k.r)){
+          const t=(c.r*c.r-k.r*k.r+D*D)/(2*D),z=Math.sqrt(Math.max(0,c.r*c.r-t*t));
+          for(const s of [-1,1]){
+            const p=[c.x+t*x-s*z*y,c.y+t*y+s*z*x];
+            if(onArc(e,...p)&&onArc(h,...p))put(p,p);
+          }
+        }
+      }
+    }else{
+      const arc=e.arc?e:h,line=e.arc?h:e,c=arc.arc;
+      const X=line.u-line.x,Y=line.v-line.y,D=Math.hypot(X,Y);
+      if(D){
+        const x=X/D,y=Y/D,t=(c.x-line.x)*x+(c.y-line.y)*y;
+        const u=line.x+x*t,v=line.y+y*t,dist2=(u-c.x)**2+(v-c.y)**2;
+        if(t>=0&&t<=D)for(const s of [-1,1]){
+          const p=[c.x-s*y*c.r,c.y+s*x*c.r];
+          if(onArc(arc,...p))e.arc?put(p,[u,v]):put([u,v],p);
+        }
+        if(dist2<=c.r*c.r){
+          const z=Math.sqrt(c.r*c.r-dist2);
+          for(const k of [t-z,t+z])if(k>=0&&k<=D){
+            const q=[line.x+x*k,line.y+y*k];
+            if(onArc(arc,...q))put(q,q);
+          }
+        }
+      }
+    }
+    return {d2:best,a,b,e,f};
+  }
+  function closest(A,B,bound=Infinity){
+    const dx=B.x-A.x,dy=B.y-A.y;
+    let limit=bound*bound,out=null;
+    function visit(a,b){
+      const X=Math.max(0,b.l+dx-a.r,a.l-b.r-dx),Y=Math.max(0,b.t+dy-a.b,a.t-b.b-dy);
+      if(X*X+Y*Y>=limit)return;
+      if(!a.arr&&(b.arr||a.r-a.l+a.b-a.t>b.r-b.l+b.b-b.t)){visit(a.one,b);visit(a.two,b);return;}
+      if(!b.arr){visit(a,b.one);visit(a,b.two);return;}
+      for(const e of a.arr)for(const f of b.arr){
+        const d=edgeGap(e,f,dx,dy);
+        if(d.d2<limit){limit=d.d2;out=d;}
+      }
+    }
+    visit(A.s.allTree||A.s.tr,B.s.allTree||B.s.tr);
+    if(!out)return null;
+    const local=([x,y])=>[x+A.x,y+A.y];
+    return {a:local(out.a),b:local(out.b),distance:Math.sqrt(limit),e:out.e,f:out.f};
+  }
+  function line(a,b=a){return {x:0,y:0,s:{tr:tree([[a,b]])}};}
+  function tree(rings,curves){
     const edges=[];
-    for(const r of rings){
+    for(const [j,r] of rings.entries()){
       const n=r.length;
       for(let i=0;i<n;i++){
         const [x,y]=r[i],[u,v]=r[(i+1)%n];
-        edges.push({x,y,u,v,i,n,l:Math.min(x,u),r:Math.max(x,u),t:Math.min(y,v),b:Math.max(y,v)});
+        const e={x,y,u,v,i,n,ring:j,l:Math.min(x,u),r:Math.max(x,u),t:Math.min(y,v),b:Math.max(y,v)};
+        if(curves?.[j]?.[i])markArc(e,curves[j][i]);
+        edges.push(e);
       }
     }
     function split(arr){
@@ -66,6 +171,10 @@ function makeGeometry(){
       if(e.r+d<f.l+dx||f.r+dx+d<e.l||e.b+d<f.t+dy||f.b+dy+d<e.t)continue;
       if(same&&(e.i>=f.i||f.i-e.i===1||f.i-e.i===e.n-1))continue;
       if(near(e,f,dx,dy,d*d))return true;
+      if(e.arc||f.arc){
+        const probe=d+(e.sag||0)+(f.sag||0)+eps;
+        if(near(e,f,dx,dy,probe*probe)&&edgeGap(e,f,dx,dy).d2<d*d)return true;
+      }
     }
     return false;
   }
@@ -200,6 +309,56 @@ function makeGeometry(){
     if(duplicates)warnings.push(duplicates+' identische Konturen wurden entfernt.');
     return {parts,open:open.concat(bad),warnings,hasFrame};
   }
+  // x/y locate the upper-left corner of the world-space bounding box.
+  // Dimensions and polygon vertices refer to the unrotated obstacle.
+  function zoneRing(z){
+    const {x,y,w,h,angle=0,shape:kind='rect'}=z;
+    const theta=angle*Math.PI/180,cs=Math.cos(theta),sn=Math.sin(theta);
+    const rotate=([a,b])=>[a*cs-b*sn,a*sn+b*cs];
+    let ring;
+    if(kind==='circle'||kind==='ellipse'){
+      // Circumscribed tangents keep the entire ellipse out of the cut.
+      // Include tangents at the four extrema to preserve exact stock limits.
+      const a=w/2,b=h/2,tau=2*Math.PI;
+      const n=4*Math.ceil(Math.max(32,Math.PI/Math.acos(1/(1+.005/Math.max(a,b))))/4);
+      const angles=Array.from({length:n},(_,i)=>tau*i/n);
+      for(const v of [Math.atan2(-b*sn,a*cs),Math.atan2(b*cs,a*sn)]){
+        for(const t of [v,v+Math.PI])angles.push((t+tau)%tau);
+      }
+      angles.sort((a,b)=>a-b);
+      const knots=angles.filter((v,i)=>!i||v-angles[i-1]>1e-10);
+      if(tau-knots.at(-1)<1e-10)knots.pop();
+      ring=knots.map((v,i)=>{
+        const u=knots[i+1]??tau,mid=(v+u)/2,f=1/Math.cos((u-v)/2);
+        return rotate([a*Math.cos(mid)*f,b*Math.sin(mid)*f]);
+      });
+    }else if(kind==='polygon'){
+      if(!Array.isArray(z.points)||z.points.length<3||z.points.length>256||
+         z.points.some(p=>!Array.isArray(p)||p.length!==2||p.some(n=>!Number.isFinite(n)||n<0||n>1)))
+        throw Error('Ein Polygon braucht 3 bis 256 gültige Eckpunkte.');
+      const bounds=box(z.points);
+      if(Math.abs(bounds.w-1)>eps||Math.abs(bounds.h-1)>eps)throw Error('Die Polygonmaße stimmen nicht mit den Ecken überein.');
+      ring=z.points.map(([u,v])=>rotate([u*w,v*h]));
+    }else if(kind==='rect')ring=[[0,0],[w,0],[w,h],[0,h]].map(rotate);
+    else throw Error('Unbekannte Sperrflächenform.');
+    const {l,t}=box(ring);
+    return ring.map(([u,v])=>[x+(u-l),y+(v-t)]);
+  }
+  function zone(z,W=100000,H=100000){
+    const {x,y,w,h,height=0,angle=0,clearance=0}=z;
+    if(![x,y,w,h,height,angle,clearance,W,H].every(Number.isFinite)||x<0||y<0||w<.001||h<.001||
+       w>100000||h>100000||height<0||height>100000||Math.abs(angle)>360||clearance<0||clearance>100000||
+       (z.shape==='circle'&&w!==h))throw Error('Ungültige Maße, Höhe, Drehung oder Zugabe.');
+    const ring=zoneRing(z);
+    const bb=box(ring);
+    if(bb.r>W+eps||bb.b>H+eps)throw Error('Die Sperrfläche liegt außerhalb der Platte.');
+    const s=shape({rings:[ring]},0,false);
+    if(z.shape==='polygon'&&(Math.abs(signed(ring))<1e-7||
+       ring.some((p,i)=>sq(p,ring[(i+1)%ring.length])<1e-14)||proximity(s.tr,s.tr,0,0,eps,true)))
+      throw Error('Das Polygon darf sich nicht selbst schneiden oder doppelte Punkte enthalten.');
+    s.clearance=clearance;
+    return {x,y,s,zone:true};
+  }
   function shape(p,angle,useHoles=true){
     const a=angle*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);
     let rings=p.rings.map(r=>r.map(([x,y])=>[x*cs-y*sn,x*sn+y*cs]));
@@ -208,11 +367,14 @@ function makeGeometry(){
     const solid=useHoles?rings:[rings[0]];
     const holes=solid.slice(1).map((r,i)=>({...box(r),r0:r,area:Math.abs(signed(r)),index:i}));
     const operations=(p.operations||[]).map(t=>({...t,points:t.points.map(([x,y])=>[x*cs-y*sn-b.l,x*sn+y*cs-b.t])}));
-    return {rings,operations,drills:p.drills||[],solid,tr:tree(solid),holes,w:b.w,h:b.h,angle,rect:solid.length===1&&Math.abs(Math.abs(signed(rings[0]))-b.w*b.h)<1e-7};
+    const arcs=p.curves?.map(r=>r?.map(c=>c&&({x:c.x*cs-c.y*sn-b.l,y:c.x*sn+c.y*cs-b.t,r:c.r})));
+    const tr=tree(solid,arcs);
+    const allTree=solid.length<rings.length?tree(rings,arcs):null;
+    return {rings,operations,drills:p.drills||[],solid,tr,allTree,arcs,holes,w:b.w,h:b.h,angle,rect:!arcs?.[0]&&solid.length===1&&Math.abs(Math.abs(signed(rings[0]))-b.w*b.h)<1e-7};
   }
   function collide(a,x,y,b,u,v,gap){
-    const dx=u-x,dy=v-y,g=gap-eps;
-    if(dx>=a.w+g||dx+b.w<=-g||dy>=a.h+g||dy+b.h<=-g)return false;
+    const dx=u-x,dy=v-y,g=gap+(a.clearance||0)+(b.clearance||0)-eps;
+    if(dx+b.tr.l>=a.tr.r+g||dx+b.tr.r<=a.tr.l-g||dy+b.tr.t>=a.tr.b+g||dy+b.tr.b<=a.tr.t-g)return false;
     if(a.rect&&b.rect)return Math.max(0,dx-a.w,-dx-b.w)**2+Math.max(0,dy-a.h,-dy-b.h)**2<g*g;
     if(proximity(a.tr,b.tr,dx,dy,g))return true;
     let [xx,yy]=a.solid[0][0];
@@ -221,7 +383,7 @@ function makeGeometry(){
     return contains(a.solid,xx+dx,yy+dy);
   }
   function valid(a,x,y,list,cfg,except=null){
-    if(!Number.isFinite(x+y)||x<cfg.margin-eps||y<cfg.margin-eps||x+a.w>cfg.w-cfg.margin+eps||y+a.h>cfg.h-cfg.margin+eps)return false;
+    if(!Number.isFinite(x+y)||x+a.tr.l<cfg.margin-eps||y+a.tr.t<cfg.margin-eps||x+a.tr.r>cfg.w-cfg.margin+eps||y+a.tr.b>cfg.h-cfg.margin+eps)return false;
     return !list.some(b=>b!==except&&collide(a,x,y,b.s,b.x,b.y,cfg.gap));
   }
   function host(a,list){
@@ -238,7 +400,7 @@ function makeGeometry(){
   }
   // Largest safe axis-aligned rectangle within the usable area. A sweep-line
   // histogram excludes all part and obstacle bounding boxes expanded by gap.
-  function remnant(page,margin,gap){
+  function remnant(page,margin,gap,minW=0,minH=0){
     const W=page.stock.w-margin,H=page.stock.h-margin;
     const xs=new Set([margin,W]),rows=new Map([[margin,[]],[H,[]]]);
     function event(y,l,r,delta){
@@ -246,8 +408,9 @@ function makeGeometry(){
       rows.get(y).push({l,r,delta});
     }
     for(const a of page.all){
-      const l=Math.max(margin,a.x-gap),r=Math.min(W,a.x+a.s.w+gap);
-      const t=Math.max(margin,a.y-gap),b=Math.min(H,a.y+a.s.h+gap);
+      const pad=gap+(a.s.clearance||0),edge=a.s.tr||{l:0,t:0,r:a.s.w,b:a.s.h};
+      const l=Math.max(margin,a.x+edge.l-pad),r=Math.min(W,a.x+edge.r+pad);
+      const t=Math.max(margin,a.y+edge.t-pad),b=Math.min(H,a.y+edge.b+pad);
       if(l>=r||t>=b)continue;
       xs.add(l);xs.add(r);event(t,l,r,1);event(b,l,r,-1);
     }
@@ -265,13 +428,13 @@ function makeGeometry(){
         while(stack.length&&base[stack.at(-1)]<top){
           const j=stack.pop(),left=stack.length?stack.at(-1)+1:0;
           const h=y-base[j],w=X[k]-X[left],area=w*h;
-          if(area>best.area+eps)best={x:X[left],y:base[j],w,h,area};
+          if(w+eps>=minW&&h+eps>=minH&&area>best.area+eps)best={x:X[left],y:base[j],w,h,area};
         }
         stack.push(k);
       }
     }
     return best;
   }
-  return {remnant,stitch,box,sq,signed,inside,contains,pointSeg,detect,shape,collide,valid,host,lasso};
+  return {closest,line,zoneRing,zone,remnant,stitch,box,sq,signed,inside,contains,pointSeg,detect,shape,collide,valid,host,lasso};
 }
 if(typeof module!=='undefined')module.exports=makeGeometry;

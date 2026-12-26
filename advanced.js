@@ -3,13 +3,13 @@
  * Input coordinates in mm, clockwise angles, origin at the top left of each sheet.
  * This function is self-contained so a dedicated Worker can run or cancel it.
  */
-function advancedNest(parts,cfg,progress=()=>{}){
+function advancedNest(parts,cfg,progress=()=>{},control=null){
   const G=makeGeometry(), eps=1e-7, gap=cfg.gap, margin=cfg.margin;
   const finite=Number.isFinite, integer=Number.isInteger;
   const clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
   const now=()=>globalThis.performance?.now?.()??Date.now();
-  const start=now(), budget=finite(cfg.seconds)?clamp(cfg.seconds,.02,3600)*1000:5000;
-  const deadline=start+budget, timeout=Symbol('timeout');
+  const start=now();let budget=finite(cfg.seconds)?clamp(cfg.seconds,.02,3600)*1000:5000;
+  let deadline=start+budget;const timeout=Symbol('timeout');
   const want=integer(cfg.alternatives)?clamp(cfg.alternatives,1,12):3;
   const goal=cfg.objective||'waste', holes=cfg.holes!==false, multi=cfg.multi!==false;
   const key=(id,copy)=>id+'_'+copy;
@@ -27,11 +27,7 @@ function advancedNest(parts,cfg,progress=()=>{}){
     if(id===undefined||stocks.has(id)||!integer(qty)||qty<0||!finite(price)||price<0||
        !(finite(w)&&w>0&&finite(h)&&h>0))
       throw Error('Plattenformat, Menge, Kennung oder Preis im Lager prüfen.');
-    const zones=(entry.zones||[]).map(({x,y,w:dx,h:dy,height=0})=>{
-      if(![x,y,dx,dy,height].every(finite)||x<0||y<0||dx<=0||dy<=0||height<0||height>100000||x+dx>w+eps||y+dy>h+eps)
-        throw Error('Eine Sperrfläche liegt außerhalb der Platte oder hat ungültige Maße.');
-      return {x,y,s:rect(dx,dy),zone:true};
-    });
+    const zones=(entry.zones||[]).map(z=>G.zone(z,w,h));
     const data={id,materialId,w,h,qty,price,zones,area:w*h,usable:Math.max(0,w-2*margin)*Math.max(0,h-2*margin),
                 opts:{w,h,gap,margin}};
     stocks.set(id,data);
@@ -39,7 +35,7 @@ function advancedNest(parts,cfg,progress=()=>{}){
     materials.get(materialId).push(data);
   }
   let trace=-Infinity, checks=0, timedOut=false,attempts=0,pass=0,portion=0;
-  const nTries=cfg.thorough===false?Math.max(7,2*want):Math.max(12,4*want);
+  let nTries=cfg.thorough===false?Math.max(7,2*want):Math.max(12,4*want);
   function tick(force=false){
     if(!force&&++checks%64)return;
     const t=now();
@@ -136,13 +132,21 @@ function advancedNest(parts,cfg,progress=()=>{}){
     return s;
   }
   const lockCopies=new Set(),fixed=new Map(),reserved=new Map();
+  if(cfg.seedSheets){
+    for(const [i,id] of cfg.seedSheets.entries()){
+      const stock=stocks.get(id),n=(reserved.get(id)||0)+1;
+      if(!stock||!integer(i)||n>stock.qty)throw Error('Die Ausgangsplatten stimmen nicht mit dem Bestand überein.');
+      fixed.set(i,{stock,list:stock.zones.slice(),placements:[]});
+      reserved.set(id,n);
+    }
+  }
   for(const a of cfg.locks||[]){
     const t=types.get(a.id),stock=stocks.get(a.stockId),k=key(a.id,a.copy);
     if(!t||!integer(a.copy)||a.copy<0||a.copy>=t.p.qty||lockCopies.has(k))
       throw Error('Eine Fixierung verweist auf ein fehlendes oder doppelt fixiertes Werkstück.');
     if(!stock||!integer(a.sheet)||a.sheet<0||t.p.materialId!==stock.materialId)
       throw Error('Material oder Plattenformat passt nicht zur Fixierung von Teil '+(a.id+1)+'.');
-    if(!integer(a.angle)||a.angle<0||a.angle>=360||a.angle%t.step||!finite(a.x)||!finite(a.y))
+    if(!finite(a.angle)||a.angle<0||a.angle>=360||((t.p.step||cfg.step>=180)&&a.angle%t.step)||!finite(a.x)||!finite(a.y))
       throw Error('Winkel oder Position einer Fixierung ist nicht mehr erlaubt.');
     if(!fixed.has(a.sheet)){
       const qty=(reserved.get(stock.id)||0)+1;
@@ -225,7 +229,20 @@ function advancedNest(parts,cfg,progress=()=>{}){
     return {sheets,stockIds,missing,method,remnants,
       metrics:{area,net,waste:Math.max(0,area-net),remnant:largest,cost,travel:distance,nested}};
   }
+  const rule=t=>cfg.fillOnly&&cfg.fillRules?.[t.id];
+  const required=t=>{const r=rule(t);return r&&t.copy<r.base+r.min?1:0;};
+  const priority=t=>rule(t)?.priority||0;
   function ranking(p){
+    if(cfg.fillOnly&&cfg.fillRules){
+      const lost=[0,0,0,0];
+      for(const t of p.missing){
+        if(!rule(t))continue;
+        lost[0]+=required(t);
+        lost[4-priority(t)]++;
+      }
+      return [...lost,p.metrics.waste,p.metrics.travel];
+    }
+    if(cfg.seedSheets)return [p.missing.length,-p.metrics.remnant,p.metrics.travel];
     if(cfg.fillOnly)return [p.metrics.waste,p.missing.length,p.metrics.travel];
     const n=p.sheets.length,{waste,remnant,cost,travel,nested}=p.metrics;
     const score={
@@ -313,6 +330,9 @@ function advancedNest(parts,cfg,progress=()=>{}){
         s=shape(t,angle);
         if(s.rect)rectSeen.add(signature);
         function check(x,y){
+          if(!hole&&s.arcs){
+            x=clamp(x,l-s.tr.l,region.r-s.tr.r);y=clamp(y,top-s.tr.t,region.b-s.tr.b);
+          }
           if(x<l-eps||y<top-eps||x>right+eps||y>bottom+eps)return false;
           tick();
           const rank=score(x,y);
@@ -337,13 +357,14 @@ function advancedNest(parts,cfg,progress=()=>{}){
         let irregular=!s.rect;
         for(const b of items){
           if(hole&&(b===region.owner||b.x>region.r+gap||b.y>region.b+gap||b.x+b.s.w<l-gap||b.y+b.s.h<top-gap))continue;
-          xt(b.x);xt(b.x+b.s.w+gap);xt(b.x-w-gap);xt(b.x+b.s.w-w);
-          yt(b.y);yt(b.y+b.s.h+gap);yt(b.y-h-gap);yt(b.y+b.s.h-h);
+          const pad=gap+(b.s.clearance||0);
+          xt(b.x);xt(b.x+b.s.w+pad);xt(b.x-w-pad);xt(b.x+b.s.w-w);
+          yt(b.y);yt(b.y+b.s.h+pad);yt(b.y-h-pad);yt(b.y+b.s.h-h);
           if(!b.s.rect){
             irregular=true;
             const pts=b.s.rings[0];
             if(pts.length<26)for(const p of pts){
-              xt(b.x+p[0]+gap);xt(b.x+p[0]-w-gap);yt(b.y+p[1]+gap);yt(b.y+p[1]-h-gap);
+              xt(b.x+p[0]+pad);xt(b.x+p[0]-w-pad);yt(b.y+p[1]+pad);yt(b.y+p[1]-h-pad);
             }
           }
         }
@@ -364,7 +385,7 @@ function advancedNest(parts,cfg,progress=()=>{}){
         scan(X,Y,j<12?16000:350);
         if((irregular||hole)&&(!hit||items.length<=35)&&j<18){
           if(Math.abs(w-h)<eps)for(const b of items){
-            const u=b.x+b.s.w/2-w/2,v=b.y+b.s.h/2-h/2,R=(b.s.w+w)/2+gap;
+            const u=b.x+b.s.w/2-w/2,v=b.y+b.s.h/2-h/2,R=(b.s.w+w)/2+gap+(b.s.clearance||0);
             if(Math.abs(b.s.w-b.s.h)<eps)for(let k=0;k<12;k++)check(u+R*Math.cos(k*Math.PI/6),v+R*Math.sin(k*Math.PI/6));
           }
           if(hole||!hit||items.length<12){
@@ -399,13 +420,15 @@ function advancedNest(parts,cfg,progress=()=>{}){
   const first=preferences[goal]||'small';
   const stockOrders=[...new Set([first,'small','large','price','rate','fit'])];
   function one(orderIdx,mode,stockMode,deep){
-    const pages=seeds.map(seed=>{
+    const pages=seeds.map((seed,i)=>{
       const page=sheet(seed.stock);
+      const reserve=cfg.fillOnly&&cfg.fillReserves?.[i];
+      if(reserve)page.all.push(G.zone(reserve,seed.stock.w,seed.stock.h));
       for(const row of seed.placements)insert(page,row);
       return page;
     });
     const used=new Map(reserved),missing=[],empty=new Map(),catalog=new Map();
-    const order=remaining.slice().sort((a,b)=>orders[orderIdx](a.t)-orders[orderIdx](b.t)||
+    const order=remaining.slice().sort((a,b)=>required(b)-required(a)||priority(b)-priority(a)||orders[orderIdx](a.t)-orders[orderIdx](b.t)||
       b.t.outer-a.t.outer||a.id-b.id||a.copy-b.copy);
     const needs=new Map();
     for(const task of order){
@@ -466,6 +489,9 @@ function advancedNest(parts,cfg,progress=()=>{}){
     const method=[names[mode],orderNames[orderIdx],...(stocks.size>1?[stockNames[stockMode]]:[])].join(' · ');
     return summarize(pages,missing,method);
   }
+  // The headless solver remains synchronous. In a live worker, yield at
+  // completed layouts to process time extensions without losing the best one.
+  function* search(){
   for(pass=0;pass<nTries;pass++){
     portion=0;
     const idx=pass%12,mode=[0,1,0,5,4,2,3,1,5,4,2,3][idx];
@@ -480,10 +506,32 @@ function advancedNest(parts,cfg,progress=()=>{}){
         if(plans.length>want)plans.pop();
       }
     }
-    if(timedOut||remaining.length===0||(cfg.fillOnly&&plan&&!plan.missing.length))break;
+    if(control){
+      if(plan||pass===0||timedOut)control.snapshot({best:plans[0],attempts,elapsedMs:Math.round(now()-start),variants:plans.length});
+      if(plan||timedOut)yield;
+      if(control.extra>0){
+        const more=Math.min(3600*1000-budget,control.extra*1000);
+        budget+=more;deadline=start+budget;control.extra=0;
+        if(timedOut&&now()<deadline){
+          // Give the interrupted order another chance with the new deadline.
+          timedOut=false;tried.clear();pass--;continue;
+        }
+      }
+    }
+    if(timedOut||remaining.length===0||(cfg.fillOnly&&!cfg.seedSheets&&plan&&!plan.missing.length))break;
     if(now()>=deadline){timedOut=true;break;}
   }
   progress(1);
   return {plans,timedOut,attempts,elapsedMs:Math.round(now()-start)};
+  }
+  const runner=search();
+  if(!control)return runner.next().value;
+  return (async()=>{
+    for(;;){
+      const step=runner.next();
+      if(step.done)return step.value;
+      await new Promise(resolve=>setTimeout(resolve,0));
+    }
+  })();
 }
 if(typeof module!=='undefined')module.exports=advancedNest;

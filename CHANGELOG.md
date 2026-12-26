@@ -1,5 +1,13 @@
 # CM Nesting
 
+## 0.9.5 · 26.12.2026
+
+- Die Bauteilbibliothek speichert eigene Werkstücke, Favoriten und Füllteile. Lege Prioritäten, Mengen und die gewünschte Größe eines freien Reststücks fest.
+- Sperrflächen unterstützen Kreise, Ellipsen, gedrehte Rechtecke und Polygone. Du kannst Vorlagen speichern und zusätzliche Schutzabstände angeben.
+- Bearbeite mehrere Teile gemeinsam, richte sie aus oder optimiere nur die Auswahl. Das Kontextmenü erreichst du per Rechtsklick.
+- Mit „Messen“ prüfst du Abstände und Kreisgrößen. Bekannte Kreisbögen werden bei der Abstandsprüfung berücksichtigt.
+- Verfolge die Optimierung live, verlängere die Suche oder übernimm das beste Zwischenergebnis. Vergleiche die Varianten anhand der Vorschau.
+
 ## 0.9.4 · 26.12.2026
 
 - Der Materialstamm ist nach Materialgruppe, Sorte und Stärke sortiert. Dezimalstärken stehen in der richtigen Reihenfolge.

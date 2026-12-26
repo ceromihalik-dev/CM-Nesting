@@ -1,0 +1,9 @@
+#ribbon #measureButton .ic{color:var(--green)}
+#desk.measuring #tools,#desk.measuring #quick,#desk.measuring #hint{display:none}
+#desk.measuring #stage,#desk.measuring #stage *{cursor:crosshair!important}
+#dimensionBar{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;padding:5px 8px 7px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;box-shadow:0 6px 24px #0002}
+#dimensionBar>div{display:flex;align-items:center;gap:3px}
+#dimensionBar select{flex:1;margin:0;height:32px;font-size:12px;padding:0 4px;max-width:190px}
+#dimensionBar button{padding:0 7px;min-height:31px;color:var(--blue);font-size:12px}
+#dimensionBar small{display:block;color:var(--text);padding:4px 4px 0}
+#dimensionBar #keepMeasure{color:var(--accent)}

@@ -33,14 +33,14 @@ function checkBatch(job){
 function startBatch(label){
   if(worker||batch)throw Error('Bitte die aktuelle Berechnung abschließen.');
   batch={aborted:false,cancel:null};
-  $('body').inert=true;document.querySelector('header').inert=true;
+  $('workspace').inert=true;$('body').inert=true;document.querySelector('header').inert=true;
   $('busyText').textContent=label;$('progress').removeAttribute('value');
   $('busy').hidden=false;
   return batch;
 }
 function finishBatch(job){
   if(batch!==job)return;
-  batch=null;$('busy').hidden=true;$('body').inert=false;document.querySelector('header').inert=false;
+  batch=null;$('busy').hidden=true;$('workspace').inert=false;$('body').inert=false;document.querySelector('header').inert=false;
   $('busyText').textContent='Schnittplan wird berechnet';
 }
 function stopBatch(){

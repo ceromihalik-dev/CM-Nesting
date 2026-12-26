@@ -40,14 +40,13 @@ function stockList(c=cfg,w=work){
 }
 function sheetInfo(i){return stockList().find(s=>s.id===(result?.stockIds?.[i]||'base'))||{...cfg,location:'',material:'',zones:[],price:0,thickness:0};}
 function zoneShapes(s){
-  return s.zones.map(({x,y,w,h})=>({x,y,s:G.shape({rings:[[[0,0],[w,0],[w,h],[0,h]]]},0,false)}));
+  return s.zones.map(z=>G.zone(z,s.w,s.h));
 }
 function fits(s,x,y,a){const b=sheetInfo(sheet);return G.valid(s,x,y,[...current(),...zoneShapes(b)],{...cfg,w:b.w,h:b.h},a);}
 const zoneTypes=['Spannvorrichtung','Ast','Fehlstelle','Spannpratze','Schraube','Sperrfläche'];
 function validZone(z,w,h){
-  return !!z&&zoneTypes.includes(z.type)&&[z.x,z.y,z.w,z.h].every(Number.isFinite)&&
-    z.x>=0&&z.y>=0&&z.w>=.001&&z.h>=.001&&z.x+z.w<=w+1e-7&&z.y+z.h<=h+1e-7&&
-    (z.height===undefined||Number.isFinite(z.height)&&z.height>=0&&z.height<=100000);
+  if(!z||!zoneTypes.includes(z.type))return false;
+  try{G.zone(z,w,h);return true;}catch{return false;}
 }
 function checkWork(w,c,checkBase=true){
   const valid=(n,min=.001,max=1e6)=>Number.isFinite(n)&&n>=min&&n<=max;

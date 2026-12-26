@@ -48,7 +48,7 @@
 #cm3d .v3row.v3off button{opacity:.55}
 #cm3d .v3row.v3selected button{color:var(--accent);font-weight:650}
 #cm3d .v3row.v3selected i{background:var(--accent)!important}
-#cm3d .v3row.v3zone button i{width:17px;background:repeating-linear-gradient(130deg,#ffcf13 0 4px,#171717 4px 8px)!important}
+#cm3d .v3row.v3zone button i{width:17px;background:repeating-linear-gradient(130deg,var(--zoneColor,#ffcf13) 0 4px,#171717 4px 8px)!important}
 #cm3d .v3properties{background:var(--sub);padding-bottom:16px}
 #v3label{font-size:14px;color:var(--title)}
 #v3dims{font-size:13px;margin:9px 0 3px;color:var(--title);line-height:1.4}
@@ -90,3 +90,9 @@
 #v3warning div{display:flex;justify-content:flex-end;gap:12px}
 #v3warning button{min-height:38px;font-size:13px}
 @media(max-width:720px){#cm3d .v3views{overflow-x:auto;scrollbar-width:thin}}
+
+#v3markers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#v3markers span{position:absolute;transform:translate(-50%,-100%);background:#15181fee;padding:3px 6px;border-radius:4px;
+ white-space:nowrap;font:11px Mono,monospace;border:1px solid #fff3}
+#v3markers span:after{position:absolute;content:'';bottom:-8px;left:50%;height:8px;border-left:1.5px solid currentColor}
+#cm3d .v3views,#cm3d .v3zoom{z-index:1}

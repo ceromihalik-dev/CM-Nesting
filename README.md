@@ -6,11 +6,11 @@
 
 ## Installation und Aktualisierung
 
-**Update von 0.9.1, 0.9.2 oder 0.9.3 auf 0.9.4**
+**Update von 0.9.1 bis 0.9.4 auf 0.9.5**
 
 1. Speichere alle Projekte und klicke in der Kopfzeile auf **Updates**.
 2. Wähle **Herunterladen und installieren**. Über die Prozentanzeige kannst du den Download abbrechen.
-3. Nach dem automatischen Neustart sollte in der Kopfzeile **0.9.4** stehen. Klicke auf die Versionsnummer und öffne **Changelog**, um die Änderungen zu lesen.
+3. Nach dem automatischen Neustart sollte in der Kopfzeile **0.9.5** stehen. Klicke auf die Versionsnummer und öffne **Changelog**, um die Änderungen zu lesen.
 
 Ab 0.9.1 prüft CM Nesting auch beim Start, ob eine neue stabile Version vorliegt. Mit **Später** verschiebst du die Installation. Über **Alt → Hilfe → Beim Start nach Updates suchen** schaltest du die automatische Prüfung ein oder aus.
 
@@ -20,21 +20,28 @@ Lade unter **Releases** das Windows-Setup mit der Endung `-Setup-x64.exe` herunt
 
 Die Updateprüfung benötigt Internetzugang, aber weder Konto noch Zugangstoken. Bei fehlender Verbindung kannst du lokal weiterarbeiten. Es werden keine Projektinhalte an GitHub gesendet. Die Anwendung prüft Projektadresse, stabile Versionsnummer, Dateigröße, Format und die von GitHub angegebene SHA-256-Prüfsumme. Die Windows-Dateien sind nicht mit Authenticode signiert.
 
-## Neu in 0.9.4
+## Neu in 0.9.5
 
-**Restflächen füllen** ergänzt auf Wunsch weitere Exemplare auf bereits belegten Platten. Klicke nach der Berechnung auf die Schaltfläche neben der Plattenauswahl. Du kannst einzelne Bauteile und die maximale Zusatzmenge pro Typ vorgeben. Die vorhandenen Auftragsteile bleiben an ihrer Position. Die Suche beginnt keine neue Platte. Auch Teile, die du im Hauptauftrag abgewählt hast, kannst du als Füllteile auswählen.
+### Teile anordnen und bearbeiten
 
-- **Ausprobieren** über **? → Sperrflächen testen → Restflächen füllen**. Wähle die Scheibe und gib 15 als Obergrenze ein. Mit **Flächen füllen** startest du die Suche.
-- **Ergebnis** im Schnittplan und im 3D-Plan türkis. Das F kennzeichnet zusätzliche Teile. Die gewählten Exemplare werden als Teil der Plattengeometrie exportiert. Die Stücklisten zählen den Auftrag und die Zusatzteile getrennt.
-- **Material** ist nach Gruppe, Bezeichnung und numerischer Dicke sortiert. Die bisherigen Materialzuweisungen bleiben erhalten.
-- **Optimierung** lässt sich direkt über **Teile anordnen** einstellen. Das Verschieben eines Reglers aktiviert die optimierte Suche. Zeitlimit und Anzahl der Varianten sind Obergrenzen.
-- **Töne** schaltest du am Lautsprechersymbol oder in den neuen Dialogen ab. Die Einstellung gilt für alle Programmfenster und bleibt beim nächsten Start erhalten.
+- **Live-Vorschau** zeigt die beste gefundene Belegung, Auslastung, Versuche und Restzeit. Bei der optimierten Suche kannst du Zeit hinzufügen oder den Zwischenstand übernehmen. Fehlende Teile werden ausgewiesen. Unter **Varianten** vergleichst du die Pläne als Vorschaubilder.
+- **Strg + Klick** wählt mehrere Teile aus. Verschiebe sie gemeinsam, gib Position und Winkel ein, richte Kanten aus oder verteile Abstände gleichmäßig. Mit **Alt** setzt du den Magnetfang beim Ziehen aus.
+- **Rechtsklick** öffnet die Teiloptimierung. Alle Werkstücke außerhalb der Auswahl behalten ihre Position. Hier kannst du auch fixieren, duplizieren, zwischen passenden Platten wechseln und einzelne Füllteile entfernen. **Strg + Z** und **Strg + Y** machen Bearbeitungen rückgängig und stellen sie wieder her.
 
-Beim Wechsel von 0.9.3 erscheint noch das bisherige Updatefenster. Klicke nach der Installation auf **Updates**, um den neuen Dialog zu sehen.
+### Restflächen und Bibliothek
+
+- Unter **Restflächen füllen** legst du Mindestmenge, Obergrenze und Priorität fest. Gib bei Bedarf ein freies Rechteck je Platte vor, beispielsweise 300 × 200 mm. Reicht der Platz für die Vorgaben nicht, bleibt der Plan unverändert. Die Automatik und der Vergleich der Auslastung helfen bei wiederkehrenden Aufträgen.
+- Die **Bibliothek** speichert 2D-Konturen und Bearbeitungen lokal. Ordne Teile in Kategorien ein, markiere Favoriten und übernimm sie als Auftrags- oder Füllteile. Mit einer **.cmteile**-Datei überträgst du die Bibliothek. Ursprüngliche 3D-Modelle sind darin nicht enthalten.
+
+### Sperrflächen und Abstände
+
+- Zeichne auch Kreise, Ellipsen, gedrehte Rechtecke und freie Polygone. Du kannst Zugaben eintragen, Bereiche spiegeln, duplizieren und als Vorlage speichern. Die 3D-Ansicht unterscheidet Spannmittel und Fehlstellen farblich und zeigt den Überstand an.
+- Mit **Messen** prüfst du den kürzesten Abstand, freie Punktmaße, waagerechte und senkrechte Strecken sowie Durchmesser und Radien bekannter Kreise. **Festhalten** speichert Maße im Plan.
+- Die Abstandsprüfung berücksichtigt bekannte Kreisbögen genauer. Ein älterer Plan mit zu kleinem Kurvenabstand öffnet sich mit einem Hinweis. Die Positionen bleiben erhalten. Korrigiere den Plan vor der Ausgabe.
 
 ## Sperrflächen, Geometrie und DXF
 
-**Direkt ausprobieren.** Klicke auf das Fragezeichen und dann auf **Sperrflächen testen**. Das Beispiel öffnet einen eigenen Reiter. Unter **3D-Plan** siehst du eine Spannvorrichtung mit 145 mm Überstand und eine bündige Astmarkierung. Die beiden Bereiche sind schwarz-gelb gestreift.
+**Direkt ausprobieren.** Klicke auf das Fragezeichen und dann auf **Sperrflächen testen**. Das Beispiel öffnet einen eigenen Reiter. Unter **3D-Plan** siehst du eine Spannvorrichtung mit 145 mm Überstand und eine bündige Astmarkierung. Die Spannvorrichtung ist schwarz-gelb gestreift, die Fehlstelle rot-schwarz.
 
 - **Sperrflächen** per Maus aufziehen, verschieben und skalieren oder X, Y, Breite, Länge und Höhe in Millimetern eintragen. Der Ursprung liegt links oben, Z beginnt auf der Platte. Eine Fläche gilt für das gewählte Plattenformat. Für einen Ast in nur einer Platte verwende **Einzelplatte abtrennen**.
 - **Prüfen** zeigt offene und doppelte Konturen, Überschneidungen, enge Innenecken, kleine Öffnungen, Abstände und Konflikte mit Sperrflächen. Bei passenden Befunden kannst du eine Reparatur im Editor ansehen, rückgängig machen oder übernehmen.

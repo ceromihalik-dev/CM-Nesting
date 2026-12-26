@@ -84,19 +84,16 @@
   // and a fixture starts on the *top* of the material, not the table.
   function obstacle(z,index,id,plate){
     const {w,h,x,y,height=0}=z,base=plate.thickness;
-    const y0=plate.h-y-h,x1=x+w,y1=plate.h-y;
-    const coords=[];
-    for(const level of [base,base+height])
-      coords.push(x,y0,level,x1,y0,level,x1,y1,level,x,y1,level);
-    const faces=[[4,5,6,7]];
-    if(height)faces.push([3,2,1,0],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]);
-    return {id,label:`S${String(index+1).padStart(2,'0')} · ${z.type}`,zone:z,
-      position:new Float64Array(coords),
-      indices:new Uint32Array(faces.flatMap(([a,b,c,d])=>[a,b,c,a,c,d])),
-      triFaces:new Int32Array(faces.flatMap((_,i)=>[i,i])),
-      color:'#ffce19',w,h,depth:height,
+    const ring=G.zoneRing(z);
+    const a={id:0,copy:0,x:0,y:0,s:{w,h,rings:[ring]}};
+    const m=extrude(a,id,{...plate,thickness:height});
+    for(let i=2;i<m.position.length;i+=3)m.position[i]+=base;
+    // Keep the fill of thin defects visible even when material rendering is active.
+    const color=zoneHex(z);
+    return {...m,label:`S${String(index+1).padStart(2,'0')} · ${z.type} · Z ${D(height,3)} mm`,
+      zone:z,color,stripeColor:toRGB(color),
       stripe:Math.max(.001,Math.max(w,h,height)/12,Math.min(w,h)/6),
-      paper:`X ${D(x,3)} · Y ${D(y,3)} mm ab links oben · ${height?'Überstand '+D(height,3)+' mm':'bündig'}`};
+      paper:`${zoneForms[z.shape||'rect']} · ${D(z.angle||0)}° · X ${D(x,3)} · Y ${D(y,3)} mm · ${height?'Überstand '+D(height,3)+' mm':'bündig'} · Abstand ${D(zoneGap(z),3)} mm`};
   }
   function camera(az,el){
     const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
@@ -157,7 +154,7 @@
         }
       }
     }
-    shade(scene,v,org,scale,x0,y0){
+    shade(scene,v,org,scale,x0,y0,fade=false){
       const {z,body,faces,light,w,h,image}=this,pix=image.data;
       const [X,Y,Z]=v,theme=surfaces[scene.finish],wood=scene.board&&theme[2]==='wood';
       const palette=[],fixtures=[],green=[91,213,167],orange=[255,179,93],red=[238,117,99];
@@ -170,6 +167,7 @@
       let at=0;
       for(let y=0;y<h;y++)for(let x=0;x<w;x++,at++){
         const id=body[at],px=at*4;
+        if(fade&&!fixtures[id])continue;
         if(id===-1){pix[px+3]=0;continue;}
         if(scene.proof){
           const rim=(at>=w&&body[at-w]!==id)||(x&&body[at-1]!==id)||(at+w<w*h&&body[at+w]!==id)||(x+1<w&&body[at+1]!==id);
@@ -187,8 +185,8 @@
           const u=org[0]+a*X[0]+b*Y[0]+c*Z[0]-fixture.position[0];
           const t=org[1]+a*X[1]+b*Y[1]+c*Z[1]-fixture.position[1];
           const k=org[2]+a*X[2]+b*Y[2]+c*Z[2]-fixture.position[2];
-          const line=face<2?u-t:face===2?u-k:face===3?t-k:face===4?u+k:t+k;
-          col=Math.floor(line/fixture.stripe)%2?[24,24,23]:[255,211,12];
+          const line=face<2?u-t:u-t-k;
+          col=Math.floor(line/fixture.stripe)%2?[24,24,23]:fixture.stripeColor;
           value=.32+.68*value;
         }else if(wood){
           const a=(x+.5-x0)/scale,b=(y0-y-.5)/scale,c=z[at]/scale;
@@ -201,7 +199,16 @@
         }else if(scene.board&&theme[2]==='metal')value*=.93+.09*Math.sin(.009*x-.004*y);
         const rim=(at>=w&&(body[at-w]!==id||faces[at-w]!==face))||(x&&(body[at-1]!==id||faces[at-1]!==face));
         if(rim)value*=.72;
-        pix[px]=col[0]*value;pix[px+1]=col[1]*value;pix[px+2]=col[2]*value;pix[px+3]=255;
+        if(fade){
+          // The first pass captured all opaque workpieces. Z testing during
+          // this pass rejects obstacles behind those faces. Only the front
+          // side of each visible obstacle contributes to the final pixel.
+          const alpha=rim ? .88 : .46,base=(1-alpha)*pix[px+3]/255;
+          for(let c=0;c<3;c++)pix[px+c]=(col[c]*value*alpha+pix[px+c]*base)/(alpha+base);
+          pix[px+3]=255*(alpha+base);
+        }else{
+          pix[px]=col[0]*value;pix[px+1]=col[1]*value;pix[px+2]=col[2]*value;pix[px+3]=255;
+        }
       }
       this.ctx.putImageData(image,0,0);
     }
@@ -251,7 +258,7 @@
             <div class="v3zoom">
               ${button('out','minus','Verkleinern')}<output id="v3scale">100 %</output>${button('in','plus','Vergrößern')}<span class="sep"></span>${button('fit','fit','Einpassen (F)')}
             </div>
-            <div id="v3hint" role="status" hidden></div>
+            <div id="v3markers" aria-hidden="true"></div><div id="v3hint" role="status" hidden></div>
           </div>
           <div class="v3foot">${svg('orbit')}<span>Ziehen dreht · Umschalt + Ziehen verschiebt · Mausrad zoomt</span></div>
         </div>
@@ -263,7 +270,7 @@
           <div id="v3list">${meshes.map(m=>`<div class="v3row${m.zone?' v3zone':''}" data-id="${m.id}">
             <input type="checkbox" aria-label="${safe(m.label)} einblenden">
             <button type="button" title="${safe(m.label)}">
-              <i style="background:${safe(m.color||swatches[m.id%swatches.length])}"></i>
+              <i style="--zoneColor:${m.zone?m.color:'transparent'};background:${safe(m.color||swatches[m.id%swatches.length])}"></i>
               <span>${safe(m.label)}</span>
             </button></div>`).join('')}</div>
           <div class="v3properties v3block">
@@ -273,7 +280,9 @@
             ${board?`<label class="v3field">Materialansicht
               <select id="v3finish">${Object.entries(surfaces).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select>
               </label><label class="v3check"><input type="checkbox" id="v3frame" checked> Plattenumriss</label>
-              <p>${plate.zones?.length?'Schwarz-gelb markiert Sperrflächen. Die Höhe wird ab der Plattenoberseite gemessen.':'Vorschau der Schnittkonturen in Plattenstärke. Die Ansicht ändert den Zuschnitt nicht.'}</p>`:
+              ${plate.zones?.length?`<label class="v3check"><input type="checkbox" id="v3fade"> Sperrflächen transparent</label>
+              <label class="v3check"><input type="checkbox" id="v3heights" checked> Höhen anzeigen</label>
+              <p>Gelb markiert Spannmittel, Rot markiert Materialfehler. Höhe ab Plattenoberseite.</p>`:'<p>Vorschau der Schnittkonturen in Plattenstärke. Die Ansicht ändert den Zuschnitt nicht.</p>'}`:
               `<div class="v3line v3actions">
                 <button id="v3pick">${svg('face')} Auflage wählen</button>
                 ${button('reset','reset','Flächenauswahl zurücksetzen')}
@@ -348,8 +357,30 @@
       const w=Math.round(W*density),h=Math.round(H*density),v=scene.proof?frame.axes:camera(az,el);
       const px=zoom*Math.min(w*(scene.proof ? .77 : .86)/basex,h*(scene.proof ? .63 : .73)/basey),x0=w/2+panX*density,y0=h/2+panY*density;
       raster.reset(w,h);
-      for(const m of meshes)if(scene.visible.has(m.id)&&(!scene.proof||m.id===scene.selected))raster.renderMesh(m,v,origin,px,x0,y0);
+      const translucent=withZones&&$('#v3fade').checked;
+      for(const m of meshes)if(scene.visible.has(m.id)&&(!scene.proof||m.id===scene.selected)&&(!translucent||!m.zone))
+        raster.renderMesh(m,v,origin,px,x0,y0);
       raster.shade(scene,v,origin,px,x0,y0);
+      if(translucent){
+        for(const m of meshes)if(m.zone&&scene.visible.has(m.id))raster.renderMesh(m,v,origin,px,x0,y0);
+        raster.shade(scene,v,origin,px,x0,y0,true);
+      }
+      if(withZones){
+        const tags=[],boxes=[];
+        if($('#v3heights').checked){
+          const visible=meshes.filter(m=>m.zone&&scene.visible.has(m.id));
+          visible.sort((a,b)=>Number(b.id===scene.selected)-Number(a.id===scene.selected));
+          for(const m of visible){
+            const {lo,hi}=extents(m.projected);
+            const x=(lo[0]+hi[0])/(2*density),y=lo[1]/density-9;
+            const text='Z '+D(m.depth,3)+' mm',half=text.length*3.9+7;
+            if(x<half||x>W-half||y<21||y>H-6||boxes.some(b=>Math.abs(x-b.x)<half+b.half&&Math.abs(y-b.y)<25))continue;
+            boxes.push({x,y,half});
+            tags.push(`<span style="left:${x}px;top:${y}px;color:${m.color}">${text}</span>`);
+          }
+        }
+        $('#v3markers').innerHTML=tags.join('');
+      }
       if(scene.proof)guides(density,px,x0,y0);
       if(board&&$('#v3frame').checked){
         const c=raster.ctx;
@@ -513,6 +544,12 @@
     $('#v3fit').onclick=()=>fit();$('#v3in').onclick=()=>zoomBy(1.25);$('#v3out').onclick=()=>zoomBy(.8);
     if(board){
       $('#v3frame').onchange=()=>fit();
+      if(withZones){
+        $('#v3fade').checked=localRead('transparentZones',false)===true;
+        $('#v3heights').checked=localRead('showZoneHeights',true)!==false;
+        $('#v3fade').onchange=e=>{localWrite('transparentZones',e.target.checked);repaint();};
+        $('#v3heights').onchange=e=>{localWrite('showZoneHeights',e.target.checked);repaint();};
+      }
       $('#v3finish').value=scene.finish;
       $('#v3finish').onchange=e=>{scene.finish=e.target.value;scene.highlight=false;repaint();};
     }else{

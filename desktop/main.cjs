@@ -4,7 +4,7 @@ const path=require('node:path'),fs=require('node:fs/promises');
 const {randomUUID}=require('node:crypto');
 const {pathToFileURL}=require('node:url');
 const page=path.join(__dirname,'cm-nesting.html');
-const allowed=new Set(['cmnest','xlsx','pdf','csv','svg','dxf','zip']);
+const allowed=new Set(['cmnest','cmteile','xlsx','pdf','csv','svg','dxf','zip']);
 const windows=new Set();
 let posFile;
 app.setName('CM Nesting');

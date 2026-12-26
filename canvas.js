@@ -58,18 +58,19 @@ function draw(){
   }
   markup+=`<g transform="translate(${view.x} ${view.y}) scale(${scale})">`;
   const list=src?f.items:L;
+  const picked=new Set(src?[]:manualSelection());
   let i=0;
   for(const a of list){
     const p=src?a:parts[a.id],o=src?p:a.s;
-    const chosen=src?selected===p.id:focus===a;
-    const enabled=!src||p.on,invalid=!src&&gesture?.moving===a&&gesture.invalid;
+    const chosen=src?selected===p.id:picked.has(a);
+    const enabled=!src||p.on,invalid=!src&&chosen&&gesture?.moving&&gesture.invalid;
     const extra=!src&&a.filler,board=wood&&!src&&!extra;
     const fill=invalid?'#ff8e86':!enabled?'var(--inactive)':extra?'#26DCC3':board?'url(#grain)':p.color[0];
     const stroke=invalid?'#fd3a37':chosen?'#ff8024':!enabled?'var(--measure)':extra?'#08655d':board?'#c7965d':p.color[1];
     const labelColor=!enabled?'var(--muted)':extra?'#093536':board?'#553417':p.color[1];
     if(!o.svgPath)o.svgPath=pathD(o.rings);
     const title=(extra?'Füllteil F':'')+code(p.id)+' · '+p.name+' · '+fmt(o.w)+' × '+fmt(o.h)+' mm'+(src?'':' · '+a.angle+'°');
-    markup+=`<g data-piece="${i++}" class="piece" ${extra?'data-filler="true"':''} transform="translate(${a.x} ${a.y})"><title>${esc(title)}</title>
+    markup+=`<g data-piece="${i++}" class="piece" ${chosen?'data-picked="true"':''} ${extra?'data-filler="true"':''} transform="translate(${a.x} ${a.y})"><title>${esc(title)}</title>
       <path d="${o.svgPath}" fill-rule="evenodd" fill="${fill}" stroke="${stroke}" stroke-width="${px(chosen?3:1.1)}" stroke-linejoin="round"/>`;
     for(const t of src?p.operations:(o.operations||[]))markup+=`<polyline points="${t.points.map(q=>q.join(',')).join(' ')}${t.closed?' '+t.points[0].join(','):''}" fill="none" stroke="${t.operation==='pocket'?'#9d54ef':'#027194'}" stroke-width="${px(1.7)}" pointer-events="none"/>`;
     if(!src&&a.locked)markup+=`<circle cx="${o.w/2}" cy="${o.h/2}" r="${px(10)}" fill="none" stroke="#009872" stroke-width="${px(2.5)}" pointer-events="none"/>`;
@@ -82,7 +83,8 @@ function draw(){
   }
   if(src)for(const r of f.open)markup+=`<polyline points="${r.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#c73329" stroke-dasharray="${px(5)} ${px(3)}" stroke-width="${px(1.7)}" pointer-events="none"/>`;
   if(gesture?.line)markup+=`<path d="M${gesture.line.map(p=>p.join(' ')).join('L')}Z" stroke="var(--accent)" stroke-width="${px(2)}" fill="var(--accent)" fill-opacity=".12" stroke-dasharray="${px(5)} ${px(3)}" pointer-events="none"/>`;
-  stage.innerHTML=markup+overlayShapes(src,L,px)+'</g>';
+  const measurements=typeof measureOverlay==='function'?measureOverlay(src,L,px):'';
+  stage.innerHTML=markup+overlayShapes(src,L,px)+manualOverlay(src,L,px)+(measurements||'')+'</g>';
 }
 function tools(){
   const src=mode==='source',f=files[file];
@@ -102,11 +104,7 @@ function tools(){
   $('tools').querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;tools();draw();});
   $('hint').textContent=src?(tool==='lasso'?'Ganz umfahren · Umschalt fügt hinzu':tool==='pan'?'Ziehen zum Verschieben':'Klick wählt ein Teil an oder ab'):'Ziehen verschiebt Teile · Mausrad zoomt';
   if(!src)plainHint();else $('hint').classList.remove('coordinates');
-  $('quick').hidden=!focus||src;
-  if(focus&&!src){
-    $('quick').innerHTML=`<span class="ellipsis">${focus.filler?'Füllteil · ':''}${esc(parts[focus.id].name)} · ${focus.angle}°</span><button id="lock" title="Position bei neuer Suche beibehalten">${focus.locked?'Lösen':'Fixieren'}</button><button id="turn" title="Drehen" ${focus.locked||rotationStep(focus)===360?'disabled':''}>${icon('rotate')}${rotationStep(focus)===360?'':rotationStep(focus)+'°'}</button><button id="deselect" title="Auswahl aufheben">${icon('x')}</button>`;
-    $('lock').hidden=!!focus.filler;$('lock').onclick=lockPart;$('turn').onclick=rotateFocused;$('deselect').onclick=()=>{selected=-1;focus=null;render();};
-  }
+  manualQuick(src);
 }
 function stats(){
   const list=result?.sheets||[],placed=list.flat().length,used=list.flat().reduce((s,a)=>s+parts[a.id].area,0),total=list.reduce((s,L,i)=>{const b=sheetInfo(i);return s+b.w*b.h;},0);
@@ -139,31 +137,12 @@ new ResizeObserver(draw).observe(stage);
 function point(e){
   const r=stage.getBoundingClientRect();return [(e.clientX-r.left-view.x)/view.scale,(e.clientY-r.top-view.y)/view.scale];
 }
-function remember(a,x,y,s){
-  clearSearch();delete result.remnants;historyStack.push({a,x,y,s,sheet});if(historyStack.length>60)historyStack.shift();
-  changed=true;
-}
-function undo(){
-  if(!historyStack.length||mode==='source')return;
-  delete result.remnants;const last=historyStack.pop();sheet=last.sheet;
-  if(last.previousPlan){result=last.previousPlan;focus=null;selected=-1;changed=true;clearSearch();render();return;}
-  focus=last.a;
-  Object.assign(focus,{x:last.x,y:last.y,s:last.s,angle:last.s.angle});selected=focus.id;changed=true;render();
-}
+function undo(){manualUndo(false);}
 $('undo').onclick=undo;
-function rotateFocused(){
-  if(!focus||focus.locked||rotationStep(focus)===360||gesture)return;
-  const a=focus,b=G.shape(parts[a.id],(a.angle+rotationStep(a))%360,cfg.holes);
-  const x=a.x+(a.s.w-b.w)/2,y=a.y+(a.s.h-b.h)/2;
-  const clamp=(v,n)=>Math.max(cfg.margin,Math.min(n-cfg.margin,v));
-  for(let [u,v] of [[clamp(x,sheetInfo(sheet).w-b.w),clamp(y,sheetInfo(sheet).h-b.h)],[a.x,a.y]]){
-    if(!fits(b,u,v,a))continue;
-    remember(a,a.x,a.y,a.s);Object.assign(a,{s:b,x:u,y:v,angle:b.angle});render();return;
-  }
-  toast('Zum Drehen fehlt hier der Platz.');
-}
+function rotateFocused(){manualRotate();}
 stage.onpointerdown=e=>{
   if(gesture||e.button>1||!$('empty').hidden)return;
+  if(typeof measureDown==='function'&&measureDown(e))return;
   const zone=e.target.closest('[data-obstacle]');
   if(zone&&e.button===0){e.preventDefault();openZones(+zone.dataset.obstacle);return;}
   if(document.activeElement?.tagName==='INPUT')document.activeElement.blur();
@@ -173,7 +152,7 @@ stage.onpointerdown=e=>{
   if(src&&tool==='lasso'&&e.button===0){gesture.line=[gesture.start];gesture.add=e.shiftKey;return;}
   if(!a||e.button===1||(src&&tool==='pan')){gesture.pan=true;return;}
   if(src)gesture.pick=a;
-  else{selected=a.id;focus=a;if(!a.locked)Object.assign(gesture,{moving:a,oldX:a.x,oldY:a.y});tools();draw();}
+  else manualPointerStart(e,a);
 };
 stage.onpointermove=e=>{
   const g=gesture;if(!g||g.id!==e.pointerId)return;
@@ -181,22 +160,14 @@ stage.onpointermove=e=>{
   if(Math.abs(dx)+Math.abs(dy)>3)g.drag=true;
   if(g.line){let p=point(e);if(G.sq(g.line.at(-1),p)*view.scale**2>=4)g.line.push(p);}
   else if(g.pan){panX=g.u+dx;panY=g.v+dy;}
-  else if(g.moving&&g.drag){
-    const a=g.moving;
-    a.x=Math.max(cfg.margin,Math.min(sheetInfo(sheet).w-cfg.margin-a.s.w,g.oldX+dx/view.scale));
-    a.y=Math.max(cfg.margin,Math.min(sheetInfo(sheet).h-cfg.margin-a.s.h,g.oldY+dy/view.scale));
-    g.invalid=!fits(a.s,a.x,a.y,a);
-  }
+  else if(g.moving&&g.drag)manualDrag(g,dx/view.scale,dy/view.scale,e.altKey);
   draw();
 };
 function finishGesture(e,cancel=false){
   const g=gesture;if(!g||e.pointerId!==g.id)return;
   gesture=null;
   if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId);
-  if(g.moving){
-    if(g.invalid||cancel){g.moving.x=g.oldX;g.moving.y=g.oldY;if(g.invalid&&!cancel)toast('Abstand unterschritten. Teil wurde zurückgesetzt.');}
-    else if(g.drag)remember(g.moving,g.oldX,g.oldY,g.moving.s);
-  }
+  if(g.moving)manualEnd(g,cancel);
   if(!cancel){
     if(g.pick&&!g.drag){togglePart(g.pick,!g.pick.on);return;}
     if(g.line&&g.line.length>2){
@@ -215,8 +186,12 @@ function finishGesture(e,cancel=false){
 stage.onpointerup=e=>finishGesture(e);stage.onpointercancel=e=>finishGesture(e,true);
 document.addEventListener('keydown',e=>{
   if(document.querySelector("dialog[open]")||worker||batch||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||gesture)return;
+  if(e.defaultPrevented)return;
   if(e.key==='Escape'){focus=null;selected=-1;render();}
-  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}
+  if((e.metaKey||e.ctrlKey)&&['z','y'].includes(e.key.toLowerCase())){
+    e.preventDefault();manualUndo(e.shiftKey||e.key.toLowerCase()==='y');return;
+  }
+  if(manualKey(e))return;
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(!$('save').disabled)saveProject();}
   if(!e.ctrlKey&&!e.metaKey&&e.key.toLowerCase()==='r')rotateFocused();
 });

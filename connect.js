@@ -26,7 +26,7 @@ function commitDrawing(i,paths,title){
     const used=new Set();
     for(let p of next.items){
       const other=f.items.find(q=>!used.has(q)&&q.layer===p.layer&&Math.abs(q.x-p.x)<.001&&Math.abs(q.y-p.y)<.001&&Math.abs(q.w-p.w)<.001&&Math.abs(q.h-p.h)<.001);
-      if(other){used.add(other);for(let key of ['qty','on','name','step','materialId'])p[key]=other[key];}
+      if(other){used.add(other);for(let key of ['qty','on','name','step','materialId','fillRule'])p[key]=other[key];}
     }
     files[i]=next;
   }else{
@@ -143,12 +143,9 @@ function optimizeSettings(){
 }
 function showVariants(){
   if(!variants.length)return optimizeSettings();
-  dialog('Belegungen vergleichen','<p>'+esc(searchInfo)+'</p>'+variants.map((v,i)=>{
-    const m=v.metrics;
-    return `<button data-variant="${i}" class="lineItem"><span>${i+1} · ${esc(v.method)}<small>${v.sheets.length} Platten · ${v.missing.length} fehlen · ${fmt(m.waste/1e6,3)} m² Verschnitt<br>Rest max. ${fmt(m.remnant/1e6,3)} m² · Wege ${fmt(m.travel/1000)} m</small></span><b>${fmt(m.cost)} €</b></button>`;
-  }).join('')+'<p class="muted">Eine Variante anklicken, um sie zu übernehmen. Die Projektdatei enthält den gewählten Plan.</p>',[['Neue Suche',optimizeSettings],['Schließen']]);
+  showPlanGallery();
   document.querySelectorAll('[data-variant]').forEach(b=>b.onclick=()=>{
-    modal.close();result=decodePlan(variants[+b.dataset.variant],parts,cfg);result.remnants=variants[+b.dataset.variant].remnants;sheet=0;selected=-1;historyStack=[];changed=true;setMode('plan');
+    modal.close();result=decodePlan(variants[+b.dataset.variant],parts,cfg);result.remnants=variants[+b.dataset.variant].remnants;sheet=0;selected=-1;historyStack=[];changed=true;setMode('plan');if(typeof autoFillAfterNesting==='function')autoFillAfterNesting();
   });
 }
 function clearSearch(){variants=[];searchInfo='';}
@@ -162,13 +159,8 @@ function overlayShapes(src,L,px){
   let html='';
   const zones=sheetInfo(sheet).zones;
   if(zones.length){
-    const step=px(10);
-    html+=`<defs><pattern id="plateHazard" width="${step}" height="${step}" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
-      <rect width="${step}" height="${step}" fill="#191a1b"/><rect width="${step/2}" height="${step}" fill="#ffcf13"/></pattern></defs>`;
-    zones.forEach((z,i)=>{
-      html+=`<rect data-obstacle="${i}" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="url(#plateHazard)" stroke="#ffcf13" stroke-width="${px(1)}" style="cursor:pointer">
-        <title>S${code(i)} · ${esc(z.type)} · ${fmt(z.w,3)} × ${fmt(z.h,3)} mm · Höhe ${fmt(z.height??0,3)} mm · Zum Ändern anklicken</title></rect>`;
-    });
+    html+=zonePatterns('plateHazard',px(10));
+    zones.forEach((z,i)=>{html+=zonePaint(z,i,'plateHazard',px(1));});
   }
   const r=result?.remnants?.[sheet];
   if(r?.area>0&&r.w>=20&&r.h>=20&&!gesture?.moving)html+=`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#35bb8d" fill-opacity=".10" stroke="#35bb8d" stroke-width="${px(1)}" stroke-dasharray="${px(6)} ${px(4)}"><title>Reststück · ${fmt(r.w)} × ${fmt(r.h)} mm</title></rect>`;

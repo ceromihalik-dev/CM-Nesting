@@ -94,15 +94,15 @@ function boardDefs(){
 }
 stage.addEventListener('pointermove',e=>{
   if(mode!=='plan'||!result||!current().length||gesture)return;
-  const [x,y]=point(e);
-  if(x>=0&&y>=0&&x<=cfg.w&&y<=cfg.h){
-    $('hint').innerHTML=icon('target')+'<span>X '+fmt(x,1)+' &nbsp; Y '+fmt(cfg.h-y,1)+' mm</span>';
+  const [x,y]=point(e),b=sheetInfo(sheet);
+  if(x>=0&&y>=0&&x<=b.w&&y<=b.h){
+    $('hint').innerHTML=icon('target')+'<span>X '+fmt(x,1)+' &nbsp; Y ↑ '+fmt(b.h-y,1)+' mm</span>';
     $('hint').classList.add('coordinates');
   }else plainHint();
 });
 function plainHint(){
   $('hint').classList.remove('coordinates');
-  $('hint').innerHTML=icon('mouse')+'<span>Ziehen zum Verschieben · Mausrad zum Zoomen</span>';
+  $('hint').innerHTML=icon('mouse')+'<span>Strg + Klick für mehrere Teile · Rechtsklick für Aktionen</span>';
 }
 stage.addEventListener('pointerleave',()=>{if(mode==='plan')plainHint();});
 
