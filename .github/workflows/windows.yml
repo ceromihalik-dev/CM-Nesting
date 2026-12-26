@@ -1,0 +1,106 @@
+name: Windows build and release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['release/version.txt']
+permissions:
+  contents: read
+concurrency:
+  group: cm-nesting-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build, test and unpack
+        shell: bash
+        run: |
+          set -euo pipefail
+          v=$(node -p "require('./desktop/package.json').version")
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$v" = "$(cat release/version.txt)"
+          sudo apt-get update -qq
+          sudo apt-get install -y nsis p7zip-full python3-pefile
+          mkdir -p build
+          cp desktop/build-deps/{package.json,package-lock.json} build/
+          npm ci --prefix build --ignore-scripts --no-audit
+          curl --retry 3 -fLsS 'https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip' -o build/electron-v45.8.2-win32-x64.zip
+          python3 build.py
+          node tests/native_test.cjs
+          node tests/update_test.cjs
+          SEVENZIP="$(command -v 7z)" python3 desktop/bundle.py "$PWD/build"
+          /usr/bin/python3 tests/package_check.py "$PWD/build"
+          cd build && sha256sum CM-Nesting-*-Setup-x64.exe > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-setup
+          path: |
+            build/CM-Nesting-*-Setup-x64.exe
+            build/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 3
+  windows:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-setup
+      - name: Install, start and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $install = Get-ChildItem CM-Nesting-*-Setup-x64.exe
+          if ((Get-FileHash $install.FullName).Hash -ne ((Get-Content SHA256SUMS.txt) -split ' ')[0]) { throw 'Wrong installer digest' }
+          $dir = Join-Path $env:LOCALAPPDATA 'Programs\CM Nesting'
+          if (Test-Path $dir) { throw 'Fresh runner required' }
+          $p = Start-Process $install.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw 'Setup failed' }
+          $exe = Join-Path $dir 'CM-Nesting.exe'
+          $app = Start-Process $exe -PassThru
+          for ($i=0; $i -lt 50; $i++) {
+            Start-Sleep -Milliseconds 500
+            $app.Refresh()
+            if ($app.HasExited) { throw 'Application startup failed' }
+            if ($app.MainWindowHandle -ne 0) { break }
+          }
+          if ($app.MainWindowHandle -eq 0) { throw 'Application window missing' }
+          $null = $app.CloseMainWindow()
+          if (!$app.WaitForExit(15000)) { throw 'Application did not close' }
+          $un = Join-Path $dir 'Deinstallieren.exe'
+          $p = Start-Process $un -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or (Test-Path $exe)) { throw 'Uninstall failed' }
+  publish:
+    needs: windows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-setup
+          path: verified
+      - name: Publish new stable version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v=$(cat release/version.txt)
+          cd verified
+          sha256sum --check SHA256SUMS.txt
+          gh release create "v$v" "CM-Nesting-$v-Setup-x64.exe" SHA256SUMS.txt --title "CM Nesting $v" --notes-file ../release/notes.md --target "$GITHUB_SHA"
+
