@@ -126,7 +126,7 @@ function baseName(){
 const globalResult=()=>result;
 function projectJSON(state={title:$('title').value,files,work,cfg,result}){
   const contents=state.files.map(f=>({name:f.name,...(f.bytes?{binary:toBase64(f.bytes),axis:f.axis,faces:f.faces,visible:f.visible}:{text:f.text}),edited:f.edited,details:f.edited?f.details:undefined,tol:f.tol,unit:f.unit,ignoreFrame:f.ignoreFrame,excluded:f.excluded,items:f.items.map(({on,qty,name,materialId,step})=>({on,qty,name,materialId,step}))}));
-  return JSON.stringify({format:'CM-Nesting-3',version:'0.9.1',title:state.title,files:contents,cfg:state.cfg,work:state.work,plan:encodePlan(state.result)});
+  return JSON.stringify({format:'CM-Nesting-3',version:appInfo.version,title:state.title,files:contents,cfg:state.cfg,work:state.work,plan:encodePlan(state.result)});
 }
 async function saveProject(){
   const json=projectJSON();
@@ -201,8 +201,52 @@ function exportChoice(){
   },'primary']]);
 }
 $('export').onclick=exportChoice;
+function showAbout(){
+  const {author,homepage,funding,version}=appInfo;
+  const link=(key,url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"
+    data-info-link="${key}" title="${esc(url)}">${label}${icon('external')}</a>`;
+  dialog('Über CM Nesting',`<div class="aboutApp">
+    <div class="aboutBrand">${document.querySelector('.brand svg').outerHTML}
+      <div><strong>CM Nesting</strong><span>Version ${esc(version)}</span></div>
+    </div>
+    <p>Entwickelt von <strong>${esc(author.name)}</strong></p>
+    <div class="aboutLinks">
+      ${link('profile',author.url,'@'+esc(author.url.split('/').pop()))}
+      ${link('project',homepage,'Projekt auf GitHub')}
+    </div>
+    <div class="aboutSupport">
+      <h3>Freiwillig unterstützen</h3>
+      <p>Wenn dir CM Nesting hilft, kannst du meine Arbeit mit einer Spende unterstützen. Alle Funktionen bleiben kostenlos.</p>
+      ${link('donate',funding.url,icon('heart')+'Mit PayPal spenden')}
+    </div>
+    <div class="muted">© 2026 ${esc(author.name)}</div>
+    <div id="infoLinkError" role="alert"></div>
+  </div>`,[['Changelog',showChangelog],['Schließen',null,'primary']]);
+  if(window.desktopAPI){
+    const error=$('infoLinkError');
+    for(const a of modal.querySelectorAll('[data-info-link]')){
+      a.onclick=async event=>{
+        event.preventDefault();
+        error.textContent='';
+        try{await window.desktopAPI.openInfoLink(a.dataset.infoLink);}
+        catch{error.textContent='Der Browser konnte nicht geöffnet werden. Link zum Kopieren: '+a.href;}
+      };
+    }
+  }
+}
+function showChangelog(){
+  const entries=releaseHistory.map(({version,date,changes})=>`
+    <article class="releaseEntry">
+      <h3>${esc(version)} ${version===appInfo.version?'<span>Installiert</span>':''}<small>${esc(date)}</small></h3>
+      <ul>${changes.map(change=>`<li>${esc(change)}</li>`).join('')}</ul>
+    </article>`).join('');
+  dialog('Changelog',entries,[['Über CM Nesting',showAbout],['Schließen',null,'primary']]);
+}
+$('about').onclick=showAbout;
 $('help').onclick=()=>{
-  dialog('CM Nesting · 0.9.1',`<h3>1. Zeichnungen laden</h3>
+  dialog('CM Nesting · '+appInfo.version,`<div class="helpLinks">
+    <button id="helpAbout">Über CM Nesting</button><button id="helpChangelog">Changelog</button>
+    </div><h3>1. Zeichnungen laden</h3>
     <p>Lade DWG, ASCII-DXF, SVG und STEP oder STP zusammen oder nacheinander. Beim ersten Import wird das unveränderte Beispiel ersetzt. Die Daten bleiben auf deinem Rechner. Über den Regler neben dem Dateinamen stellst du Ebenen, Einheit und die Toleranz zum Verbinden offener Enden ein.</p>
     <p><strong>DWG</strong> · Für den Zuschnitt werden die unterstützten 2D-Elemente des Modellbereichs gelesen. Blende Hilfslinien und Rahmen über die Ebenenauswahl aus. Komplexe Spezialobjekte und 3D-Volumenkörper können fehlen.</p>
     <p><strong>STEP und STP</strong> · Jedes Teil wird für die ebene Bearbeitung projiziert. Kontrolliere die Ansicht in der CAD-Auswahl. Das dritte Maß in der Werkstückliste zeigt die Projektionstiefe. Über XY, XZ und YZ kannst du die Richtung wechseln. Achte auf Durchbrüche, schräge Flächen und die Materialstärke. Taschen oder Senkungen brauchen eine eigene CAM-Bearbeitung.</p>
@@ -227,6 +271,8 @@ $('help').onclick=()=>{
     <p>Beim Start sucht die installierte Anwendung nach einer neueren stabilen Version im öffentlichen GitHub-Projekt. Über „Updates“ kannst du manuell prüfen oder einen Download abbrechen. Alt öffnet das Menü. Unter „Hilfe“ kannst du die Startprüfung ein- und ausschalten. Ohne Internet kannst du weiterarbeiten.</p>
     <details><summary>CAD-Module und Lizenzen</summary>${esc(cadCredits)}</details>
     <details><summary>Schriften · DM Sans und DM Mono</summary>${esc(fontLicense)}</details>`,[['Lautsprecherbox',()=>replaceProject(loadDemo)],['DWG & STEP testen',loadMoreExamples],['Schließen',null,'primary']]);
+  $('helpAbout').onclick=()=>{modal.close();showAbout();};
+  $('helpChangelog').onclick=()=>{modal.close();showChangelog();};
 };
 window.addEventListener('beforeunload',e=>{if(unsavedProjects()){e.preventDefault();e.returnValue='';}});
 initWorkspace();loadDemo();

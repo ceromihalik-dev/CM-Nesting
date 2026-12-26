@@ -15,7 +15,8 @@ BrandingText "CM Nesting  ·  ${APP_VERSION}"
 VIProductVersion "${APP_VERSION}.0"
 VIAddVersionKey /LANG=1031 "ProductName" "CM Nesting"
 VIAddVersionKey /LANG=1031 "FileDescription" "CM Nesting Installation"
-VIAddVersionKey /LANG=1031 "LegalCopyright" "CM Nesting 2026"
+VIAddVersionKey /LANG=1031 "CompanyName" "C. Mihalik"
+VIAddVersionKey /LANG=1031 "LegalCopyright" "© 2026 C. Mihalik"
 VIAddVersionKey /LANG=1031 "FileVersion" "${APP_VERSION}.0"
 !define MUI_ICON "nest.ico"
 !define MUI_UNICON "nest.ico"
@@ -215,6 +216,7 @@ Section "CM Nesting"
   IfErrors undoNew
   WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "${APP_VERSION}"
   IfErrors undoNew
+  WriteRegStr HKCU "${UNKEY}" "Publisher" "C. Mihalik"
   WriteRegDWORD HKCU "${UNKEY}" "EstimatedSize" ${PAYLOAD_SIZE}
   ; An update preserves the user's shortcut choices.
   ${If} $UpdateMode == 0

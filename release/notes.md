@@ -1,12 +1,15 @@
-## CM Nesting 0.9.1 für Windows x64
+## CM Nesting 0.9.2 für Windows x64
 
-- Bis zu 100 CAD-Dateien pro Projekt importieren, speichern und erneut öffnen.
-- Beim Start automatisch nach stabilen GitHub-Versionen suchen. Die Abfrage lässt sich über Alt und das Menü Hilfe deaktivieren.
-- Mit der Schaltfläche **Updates** jederzeit manuell prüfen. Neue Versionen erst nach Bestätigung laden und installieren. Die Prozentanzeige erlaubt den Abbruch.
-- Das Update prüft die SHA-256-Prüfsumme von GitHub, berücksichtigt offene Bearbeitungen in allen Fenstern und startet CM Nesting nach dem Austausch der Dateien neu.
-- Bei Fehlern während des Dateiaustauschs versucht das Setup, den vorherigen Stand wiederherzustellen.
+26. Dezember 2026
 
-**Umstieg von 0.9.0**  
-Speichere deine Projekte, schließe CM Nesting und starte das neue x64-Setup einmal manuell. Eine Deinstallation ist nicht erforderlich. Ab 0.9.1 bietet das Programm spätere Aktualisierungen selbst an.
+- Ein Klick auf die Versionsnummer öffnet **Über CM Nesting** mit dem GitHub-Profil von C. Mihalik, der Projektseite und **Mit PayPal spenden**. Die Spende ist freiwillig. Du kannst alle Funktionen auch ohne Spende nutzen.
+- Das **Changelog** zeigt die Änderungen auch offline. Du findest es im Infofenster, über das Fragezeichen in der Kopfzeile und unter **Alt → Hilfe → Changelog**.
 
-Die Grenzen bleiben bei 25 MB je Quelldatei, insgesamt 65 MB an CAD-Quelldaten und 500 ausgewählten Exemplaren. Die Anwendung und das Setup haben keine Authenticode-Signatur.
+### Update von 0.9.1 testen
+
+1. Speichere alle Projekte und klicke in der Kopfzeile auf **Updates**.
+2. Sobald CM Nesting 0.9.2 anbietet, wähle **Herunterladen und installieren**.
+3. Warte auf den automatischen Neustart. Prüfe, ob die Kopfzeile **0.9.2** zeigt. Klicke auf die Versionsnummer und öffne **Changelog**.
+4. Klicke erneut auf **Updates**. Solange 0.9.2 die neueste stabile Version ist, sollte CM Nesting melden, dass sie aktuell ist.
+
+Für die Erstinstallation oder den Umstieg von 0.9.0 starte `CM-Nesting-0.9.2-Setup-x64.exe` von Hand. Schließe eine laufende Version zuvor. Eine Deinstallation ist nicht erforderlich. Anwendung und Setup haben keine Authenticode-Signatur.

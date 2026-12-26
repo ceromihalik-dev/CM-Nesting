@@ -1,10 +1,12 @@
 /* Optional smoke harness for an installed Electron runner, not part of the application. */
-const {app,dialog}=require('electron');
+const {app,dialog,shell}=require('electron');
 const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const assert=require('node:assert/strict');
 const start=async()=>{
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'cmnest-test-'));
   app.setPath('userData',dir);
+  const links=[];
+  shell.openExternal=async url=>links.push(url);
   let target=path.join(dir,'Paket.cmnest');
   dialog.showSaveDialog=async()=>({filePath:target,canceled:false});
   dialog.showErrorBox=(title,error)=>{console.error(title,error);app.exit(1);};
@@ -18,6 +20,18 @@ const start=async()=>{
         assert.match(stats,/14\s*\/\s*14/);
         const api=await wc.executeJavaScript('typeof window.desktopAPI.save');
         assert.equal(api,'function');
+        const pkg=require(path.resolve(process.argv.at(-1),'package.json'));
+        const version=await wc.executeJavaScript(`(()=>{
+          $('about').click();
+          for(const link of modal.querySelectorAll('[data-info-link]'))link.click();
+          $('modalButtons').firstElementChild.click();
+          const current=modal.querySelector('.releaseEntry h3').firstChild.textContent.trim();
+          $('close').click();
+          return current;
+        })()`);
+        assert.equal(version,pkg.version);
+        assert.deepEqual(links,[pkg.author.url,pkg.homepage,pkg.funding.url]);
+        console.log('PASS Electron about window, link handoff and offline changelog');
         await wc.executeJavaScript('saveProject()');
         const json=JSON.parse(await fs.readFile(target,'utf8'));
         assert.equal(json.plan.sheets[0].length,14);

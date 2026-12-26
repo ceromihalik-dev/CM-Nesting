@@ -117,7 +117,13 @@ function initWorkspace(){
   $('cnc').onclick=cncDialog;$('openReports').onclick=openReports;
   $('baseMat').onchange=e=>{work.defaultMat=e.target.value;changedPlan();};
   $('layouts').onclick=layoutDialog;
-  window.desktopAPI?.onAction(id=>{if(id==='save'&&$('cadEditor'))$('ed-commit')?.click();else if(!blocked())$(id)?.click();});
+  window.desktopAPI?.onAction(id=>{
+    if(id==='save'&&$('cadEditor'))$('ed-commit')?.click();
+    else if(!blocked()){
+      if(id==='changelog')showChangelog();
+      else $(id)?.click();
+    }
+  });
   backupEnabled=localRead('backup',true);
   setInterval(autoSave,60000);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)autoSave();});

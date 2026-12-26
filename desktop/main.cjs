@@ -1,5 +1,5 @@
 'use strict';
-const {app,screen,BrowserWindow,dialog,ipcMain,Menu,session}=require('electron');
+const {app,screen,BrowserWindow,dialog,ipcMain,Menu,session,shell}=require('electron');
 const path=require('node:path'),fs=require('node:fs/promises');
 const {randomUUID}=require('node:crypto');
 const {pathToFileURL}=require('node:url');
@@ -18,6 +18,15 @@ if(process.platform==='win32'&&app.isPackaged){
 }
 const updates=require('./updates-ui.cjs')({app,dialog,windows});
 ipcMain.handle('check-updates',async e=>{const w=sender(e);await updates.check(w,true);});
+// Only named destinations from the local application package may leave the app.
+const {author,homepage,funding}=require('./package.json');
+const infoLinks=new Map([['profile',author.url],['project',homepage],['donate',funding.url]]);
+ipcMain.handle('open-info-link',async(event,key)=>{
+  sender(event);
+  const url=infoLinks.get(key);
+  if(!url)throw Error('Unbekannter Link.');
+  await shell.openExternal(url);
+});
 function sender(event){
   const w=BrowserWindow.fromWebContents(event.sender);
   if(!w||!windows.has(w)||event.senderFrame!==event.sender.mainFrame||event.senderFrame.url!==pathToFileURL(page).href)throw Error('Ungültige Quelle.');
@@ -72,6 +81,7 @@ app.whenReady().then(async()=>{
     {label:'&Datei',submenu:[action('Neuer Projektreiter','addProject','Ctrl+N'),action('Projekt öffnen','load','Ctrl+O'),action('CAD importieren','import','Ctrl+I'),action('Speichern','save','Ctrl+S'),action('Exportieren','export','Ctrl+E'),{type:'separator'},{label:'Neues Fenster',accelerator:'Ctrl+Shift+N',click:(_,w)=>createWindow(w)},{label:'Fenster schließen',role:'close'}]},
     {label:'&Ansicht',submenu:[{label:'Vergrößern',role:'zoomIn'},{label:'Verkleinern',role:'zoomOut'},{label:'Originalgröße',role:'resetZoom'},{label:'Vollbild',role:'togglefullscreen',accelerator:'F11'},action('Layout','layouts')]},
     {label:'&Hilfe',submenu:[action('Anleitung und Beispiele','help','F1'),
+      action('Über CM Nesting','about'),action('Changelog','changelog'),{type:'separator'},
       {label:'Nach Updates suchen',click:(_,w)=>updates.check(w,true)},
       {label:'Beim Start nach Updates suchen',type:'checkbox',checked:updates.state().automatic,click:async item=>{
         try{await updates.setAuto(item.checked);}

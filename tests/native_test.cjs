@@ -66,7 +66,9 @@ async function test(temp){
     whenReady(){return {then(fn){ready=Promise.resolve().then(fn);return ready;}};},
     quit(){quit=true;}
   });
-  const electron={BrowserWindow,ipcRenderer,ipcMain,app,session:{defaultSession},screen,dialog,Menu,contextBridge};
+  const opened=[];
+  const shell={openExternal:async url=>opened.push(url)};
+  const electron={BrowserWindow,ipcRenderer,ipcMain,app,session:{defaultSession},screen,dialog,Menu,contextBridge,shell};
   const original=Module._load;
   try{
     Module._load=function(name,...args){return name==='electron'?electron:original.call(this,name,...args);};
@@ -75,7 +77,7 @@ async function test(temp){
   }finally{Module._load=original;}
   await ready;
   assert.equal(identity,'CM.Nesting.Desktop');assert.equal(windows.length,1);
-  assert.deepEqual(Object.keys(api).sort(),['checkUpdates','newWindow','onAction','onUpdate','save']);
+  assert.deepEqual(Object.keys(api).sort(),['checkUpdates','newWindow','onAction','onUpdate','openInfoLink','save']);
   const w=windows[0];renderer=w.webContents;
   assert.equal(w.file,page);
   assert.equal(w.shown,false);w.emit('ready-to-show');assert(w.shown&&w.isMaximized());
@@ -94,6 +96,18 @@ async function test(temp){
   const actions=[];
   assert.equal(api.onAction((...args)=>actions.push(args)),undefined);
   const byKey=key=>menu.flatMap(x=>x.submenu).find(x=>x.accelerator===key);
+  for(const [label,id] of [['Über CM Nesting','about'],['Changelog','changelog']]){
+    menu.find(x=>x.label==='&Hilfe').submenu.find(x=>x.label===label).click(null,w);
+    assert.deepEqual(actions.pop(),[id]);
+  }
+  for(const key of ['profile','project','donate'])await api.openInfoLink(key);
+  assert.deepEqual(opened,['https://github.com/ceromihalik-dev','https://github.com/ceromihalik-dev/CM-Nesting',
+    'https://www.paypal.com/donate/?hosted_button_id=Y39Q96VMSJWG2']);
+  for(const key of ['https://example.invalid','file:///usr/bin','constructor','__proto__',['donate'],null]){
+    await assert.rejects(api.openInfoLink(key),/Unbekannter Link/);
+  }
+  await assert.rejects(handlers.get('open-info-link')({sender:renderer,senderFrame:{...renderer.mainFrame}},'donate'),/Quelle/);
+  assert.equal(opened.length,3);
   for(const [key,expected] of [['Ctrl+O','load'],['Ctrl+S','save'],['Ctrl+I','import'],['Ctrl+E','export'],['Ctrl+N','addProject'],['F1','help']]){
     byKey(key).click(null,w);
     assert.deepEqual(actions.pop(),[expected]);

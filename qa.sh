@@ -14,6 +14,7 @@ python3 tests/dwg_worker_test.py
 python3 tests/step_test.py --extra
 python3 tests/combined_cad.py
 python3 tests/desktop_test.py
+python3 tests/info_test.py
 python3 tests/advanced_validation.py
 python3 tests/editor_test.py
 python3 tests/viewer_test.py --extra

@@ -35,7 +35,9 @@ h2,h3{color:var(--title);font-weight:700;letter-spacing:-.022em}h2{font-size:17p
 .heading{gap:10px;margin-bottom:17px}.muted,.support{font-size:12px;color:var(--muted)}
 header{height:var(--head);background:var(--nav);padding:0 21px;color:var(--text);gap:22px;border-bottom:1px solid var(--line);position:relative;z-index:2}
 .brand{font-size:19px;gap:11px;letter-spacing:-.6px;white-space:nowrap;color:var(--title)}
-.brand small,.unitTag{display:inline-flex;font:11px Mono,monospace;color:var(--muted);background:var(--sub);padding:2px 6px;border:1px solid var(--line);border-radius:5px;letter-spacing:0}
+.brand #about,.unitTag{display:inline-flex;font:11px Mono,monospace;color:var(--muted);background:var(--sub);padding:2px 6px;border:1px solid var(--line);border-radius:5px;letter-spacing:0}
+.brand #about{min-height:24px}
+.brand #about:hover{color:var(--accent);border-color:var(--accent);background:var(--tint)}
 .project{border-left:1px solid var(--line2);gap:5px;padding-left:22px;flex:1;min-width:0;color:var(--soft)}
 #title{width:100%;max-width:290px;height:31px;background:transparent;color:var(--text);border:1px solid transparent;margin:0;padding:0 4px;letter-spacing:-.06px;text-overflow:ellipsis;font-weight:400}
 #title:focus,#title:hover{background:var(--hover)}
@@ -118,6 +120,28 @@ dialog{padding:0;border:1px solid var(--line2);border-radius:14px;background:var
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#090c127a;backdrop-filter:blur(3px)}
 dialog>.heading{margin:0;border-bottom:1px solid var(--line);padding:15px 20px;justify-content:space-between}
 #modalBody{padding:18px 22px;line-height:1.55;overflow-wrap:anywhere}
+.helpLinks,.aboutLinks,.aboutBrand,.releaseEntry h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.helpLinks button{border:1px solid var(--line2);color:var(--accent)}
+.aboutBrand{gap:14px;margin-bottom:18px}
+.aboutBrand svg{width:50px;height:50px}
+.aboutBrand strong{display:block;color:var(--title);line-height:1.25;font-size:21px;letter-spacing:-.6px}
+.aboutBrand span{color:var(--muted);font:12px Mono,monospace}
+.aboutLinks{gap:0 22px;margin-top:3px}
+.aboutApp a{display:inline-flex;align-items:center;gap:6px;min-height:32px;text-decoration:none;color:var(--blue);font-size:13px;font-weight:700}
+.aboutApp a:hover{text-decoration:underline}
+.aboutApp a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.aboutApp a .ic:last-child{width:14px;height:14px}
+.aboutSupport{padding:15px 17px;margin:17px 0;background:var(--sub);border:1px solid var(--line);border-radius:10px}
+.aboutSupport p{font-size:13px}
+.aboutSupport a{background:var(--tint);color:var(--accent);padding:0 13px;gap:9px;min-height:37px;border:1px solid var(--accent);border-radius:7px;margin-top:13px}
+.aboutSupport a:hover{background:var(--active);text-decoration:none}
+#infoLinkError:not(:empty){font-size:13px;color:var(--accent);margin-top:8px;user-select:text}
+.releaseEntry h3{font:16px Mono,monospace}
+.releaseEntry h3 span{font:700 11px DM,sans-serif;color:var(--green);background:var(--sub);padding:3px 8px;border-radius:6px;letter-spacing:0}
+.releaseEntry h3 small{font:12px DM,sans-serif;color:var(--muted);margin-left:auto}
+.releaseEntry li{font-size:13px;margin-top:5px}
+.releaseEntry li::marker{color:var(--accent)}
+.releaseEntry+.releaseEntry{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
 #modalBody ul{padding-left:21px;margin:5px 0 11px}#modalBody p+p,#modalBody h3:not(:first-child),#modalBody label+label,#modalBody p+label{margin-top:15px}#modalBody h3{margin-bottom:5px}
 #modalBody details{font-size:12px;color:var(--muted);margin-top:15px;white-space:pre-wrap}summary{cursor:pointer}
 #modalButtons{justify-content:flex-end;gap:6px;border-top:1px solid var(--line);padding:12px 19px;flex-wrap:wrap}#modalButtons:empty{display:none}#modalButtons .primary{min-height:36px;font-size:13px;padding:0 16px}
@@ -138,7 +162,7 @@ dialog>.heading{margin:0;border-bottom:1px solid var(--line);padding:15px 20px;j
  #right,#left{border:0}.partRow{padding-inline:20px;gap:12px;min-height:60px}.pname b{font-size:14px}.thumb{width:39px;height:39px}.qty button{width:29px;min-height:32px}.qty input[type=number]{width:31px}
  .inline>.ic{display:block}.unit{width:112px}.inline,.toggle{font-size:14px}.toggle{margin-top:14px}#viewTabs{padding-inline:14px}.stat .ring{display:block}.pcode{display:inline}#expand{display:none}
 }
-@media(max-width:700px){.brand small,.project>.ic,#titleEdit,nav .sep{display:none}.project{padding:0;border:0}header{gap:6px}.brand{font-size:16px;gap:6px}#export span{display:none}nav .export{padding:0 10px;min-height:33px}}
+@media(max-width:700px){.brand #about,.project>.ic,#titleEdit,nav .sep{display:none}.project{padding:0;border:0}header{gap:6px}.brand{font-size:16px;gap:6px}#export span{display:none}nav .export{padding:0 10px;min-height:33px}}
 @media(max-width:520px){
  header{gap:5px;justify-content:space-between;padding-inline:10px}.project{display:none}.brand svg{width:23px}nav button{padding:0 7px}nav .icon{width:29px}nav .export{margin-left:5px}#viewTabs{height:48px;padding:0 8px;gap:1px}
  .mobile button{font-size:12px;gap:5px}.tabs button{font-size:11.5px;padding:0 8px}.tabs .ic{width:15px}#stats{padding:12px 3px;min-height:63px}.stat,.stat+.stat{padding:0 5px}.stat small{font-size:10px}.stat b{font-size:15px}.ring{display:none!important}

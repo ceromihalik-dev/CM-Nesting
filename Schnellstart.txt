@@ -1,9 +1,15 @@
-﻿CM Nesting 0.9.1  |  Windows x64
+﻿CM Nesting 0.9.2  |  Windows x64
 26. Dezember 2026
+
+UPDATE VON 0.9.1
+
+Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.2 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.2 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
 
 UPDATE VON 0.9.0
 
 Speichere deine Projekte, beende alle Fenster von CM Nesting und starte das neue x64-Setup einmal von Hand. Die bisherige Version hat noch keine Updateprüfung. Eine vorherige Deinstallation ist nicht nötig. Das Setup ersetzt die Programmdateien im bestehenden Benutzerprofil.
+
+UPDATEPRÜFUNG
 
 Ab Version 0.9.1 prüft die Software beim Start im Hintergrund die neueste stabile Veröffentlichung von github.com/ceromihalik-dev/CM-Nesting. Der Zugriff auf dieses öffentliche Repository benötigt keine Anmeldung. CAD-Dateien und Projektinhalte werden dabei nicht übertragen. Ohne Internet kannst du normal weiterarbeiten.
 
@@ -12,6 +18,12 @@ Bei einem Update kannst du „Herunterladen und installieren“ oder „Später�
 Über „Updates“ in der Kopfzeile prüfst du jederzeit manuell. Mit Alt erreichst du das Windows-Menü. Dort findest du unter „Hilfe“ die Einstellung „Beim Start nach Updates suchen“. Wenn der Rechner offline ist, erscheint bei der automatischen Abfrage keine Fehlermeldung. Die manuelle Prüfung zeigt den jeweiligen Status.
 
 Die SHA-256-Prüfsumme stammt von GitHub. Eine unabhängige digitale Herausgebersignatur ist nicht vorhanden. Bewahre eigene Projekte außerhalb des Programmverzeichnisses auf.
+
+ERSTELLER UND CHANGELOG
+
+Mit einem Klick auf die Versionsnummer oder über Alt → Hilfe → Über CM Nesting öffnest du das Infofenster. Das Profil von C. Mihalik, die Projektseite auf GitHub und „Mit PayPal spenden“ öffnen sich im Standardbrowser. Die Spende ist freiwillig. Du kannst alle Funktionen auch ohne Spende nutzen.
+
+Das Changelog kannst du offline lesen. Du findest es im Infofenster, über das Fragezeichen in der Kopfzeile und unter Alt → Hilfe → Changelog.
 
 ERSTER START
 

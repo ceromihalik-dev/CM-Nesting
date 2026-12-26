@@ -1,6 +1,6 @@
-# CM Nesting 0.9.1
+# CM Nesting 0.9.2
 
-Diese Ausgabe vereint die Entwicklungsstufen 0.3.0 bis 0.9.0 in einer gemeinsamen Windows-Anwendung. Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter Oberfläche und lokaler CAD-Verarbeitung. Für den Gebrauch sind keine Entwicklerwerkzeuge erforderlich.
+Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter Oberfläche und lokaler CAD-Verarbeitung. Für den Gebrauch sind keine Entwicklerwerkzeuge erforderlich.
 
 ## Aufbau
 
@@ -25,7 +25,7 @@ Im entpackten Hauptordner mit Python 3.12 ausführen.
 
     python3 build.py
 
-Die Datei win/cm-nesting.html wird vollständig lokal aus dem enthaltenen Quelltext erstellt. Sie ist die Oberfläche der Desktop-Anwendung. Für Tests in Chromium verwendet sie einen Download als Ersatz für das native Speichern.
+Beim Erstellen der Oberfläche bettet `build.py` den Versionsverlauf aus `CHANGELOG.md` in `win/cm-nesting.html` ein. So lässt sich das Changelog auch offline lesen. Bei Tests in Chromium verwendet die Oberfläche einen Download als Ersatz für das native Speichern.
 
 ## Windows-Setup bauen
 

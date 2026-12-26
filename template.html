@@ -15,7 +15,7 @@
 </head>
 <body>
 <header>
- <div class="brand"><svg viewBox="0 0 34 34" width="32" height="32"><rect width="34" height="34" rx="8" fill="#ffac55"/><path d="M6 6h6v16h16v6H6ZM15 6h13v6h-7v7h-6ZM24 15h4v4h-4Z" fill="#1c2025"/></svg><strong>CM Nesting</strong><small>0.9.1</small></div>
+ <div class="brand"><svg viewBox="0 0 34 34" width="32" height="32"><rect width="34" height="34" rx="8" fill="#ffac55"/><path d="M6 6h6v16h16v6H6ZM15 6h13v6h-7v7h-6ZM24 15h4v4h-4Z" fill="#1c2025"/></svg><strong>CM Nesting</strong><button id="about" title="Über CM Nesting" aria-label="Über CM Nesting, Version %%VERSION%%">%%VERSION%%</button></div>
  <div class="project"><i data-i="folder"></i><input id="title" maxlength="70" aria-label="Projektname" title="Projektname ändern" value="Lautsprecherbox"><button id="titleEdit" class="icon" title="Projektname ändern"><i data-i="edit"></i></button></div>
  <nav>
   <button id="new" title="Neues Projekt" aria-label="Neues Projekt"><i data-i="new"></i><span>Neu</span></button>
@@ -118,7 +118,7 @@
 <div class="mobile"><button data-pane="left"><i data-i="layers"></i>Teile</button><button class="on" data-pane="main"><i data-i="layout"></i>Plan</button><button data-pane="right"><i data-i="sliders"></i>Platte</button></div>
 <div id="drag" hidden><div><i data-i="import"></i>CAD-Dateien hier ablegen</div></div>
 <input hidden id="cad" type="file" accept=".dxf,.svg,.dwg,.stp,.step" multiple><input hidden id="project" type="file" accept=".json,.cmnest">
-<dialog id="modal"><div class="heading"><h2 id="modalTitle"></h2><button class="icon" id="close" title="Schließen" aria-label="Schließen"><i data-i="x"></i></button></div><div class="scroll" id="modalBody"></div><div id="modalButtons"></div></dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="heading"><h2 id="modalTitle"></h2><button class="icon" id="close" title="Schließen" aria-label="Schließen"><i data-i="x"></i></button></div><div class="scroll" id="modalBody"></div><div id="modalButtons"></div></dialog>
 <div id="busy" hidden><div><strong id="busyText">Schnittplan wird berechnet</strong><progress id="progress" max="1"></progress><button id="cancel">Abbrechen</button></div></div>
 <div id="toast" role="status" hidden></div>
 <script id="worker-dwg" type="application/octet-stream">%%DWG%%</script>

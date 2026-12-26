@@ -1,1 +1,16 @@
-{"name":"cm-nesting","productName":"CM Nesting","description":"CAD und Zuschnittplanung","version":"0.9.1","main":"main.cjs"}
+{
+  "name": "cm-nesting",
+  "productName": "CM Nesting",
+  "description": "CAD und Zuschnittplanung",
+  "version": "0.9.2",
+  "main": "main.cjs",
+  "author": {
+    "name": "C. Mihalik",
+    "url": "https://github.com/ceromihalik-dev"
+  },
+  "homepage": "https://github.com/ceromihalik-dev/CM-Nesting",
+  "funding": {
+    "type": "paypal",
+    "url": "https://www.paypal.com/donate/?hosted_button_id=Y39Q96VMSJWG2"
+  }
+}

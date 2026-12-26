@@ -10,9 +10,10 @@ const res=NtExecutableResource.from(exe);
 const group=Resource.IconGroupEntry.fromEntries(res.entries)[0];
 Resource.IconGroupEntry.replaceIconsForResource(res.entries,group.id,group.lang,Data.IconFile.from(fs.readFileSync(icon)).icons.map(x=>x.data));
 const vi=Resource.VersionInfo.fromEntries(res.entries)[0];
-const version=JSON.parse(fs.readFileSync(new URL('./package.json',import.meta.url),'utf8')).version.split('.').map(Number);
+const pkg=JSON.parse(fs.readFileSync(new URL('./package.json',import.meta.url),'utf8'));
+const version=pkg.version.split('.').map(Number);
 vi.setFileVersion(...version,0,1033);vi.setProductVersion(...version,0,1033);
-vi.setStringValues({lang:1033,codepage:1200},{FileDescription:'CM Nesting',ProductName:'CM Nesting',InternalName:'CM-Nesting',OriginalFilename:'CM-Nesting.exe',CompanyName:'CM Nesting',LegalCopyright:'CM Nesting 2026 | Electron contributors'});
+vi.setStringValues({lang:1033,codepage:1200},{FileDescription:'CM Nesting',ProductName:'CM Nesting',InternalName:'CM-Nesting',OriginalFilename:'CM-Nesting.exe',CompanyName:pkg.author.name,LegalCopyright:'© 2026 '+pkg.author.name+' | Electron contributors'});
 vi.outputToResourceEntries(res.entries);res.outputResource(exe);
 fs.writeFileSync(output,Buffer.from(exe.generate()));
 
