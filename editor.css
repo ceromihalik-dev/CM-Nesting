@@ -1,0 +1,107 @@
+
+/* Scoped to the CAD workspace. */
+#cadEditor {
+  --edLilac:#cea9ff;--edPink:#e98bbd;
+  width:calc(100vw - 32px);max-width:100vw;height:calc(100dvh - 32px);max-height:100dvh;
+  overflow:hidden;box-shadow:0 24px 96px #0006;isolation:isolate;
+}
+.light #cadEditor{--edLilac:#754abc;--edPink:#b13c70}
+#cadEditor .edGrow{flex:1}
+#cadEditor :is(.edHead,.edToolbar,.edFoot,.edBody,.edRow,.edControls,.edTabs,.edLayer){display:flex;align-items:center;gap:8px;min-width:0}
+#cadEditor .edHead{padding:10px 16px;flex-shrink:0;background:var(--nav);border-bottom:1px solid var(--line)}
+#cadEditor .edHead h2{display:flex;align-items:center;gap:9px;color:var(--title);font-size:16px;letter-spacing:-.3px;white-space:nowrap}
+#cadEditor .edHead h2 svg{color:var(--accent);height:22px;width:22px}
+#cadEditor .edHead i,#cadEditor .edToolbar i{display:block;width:1px;height:20px;background:var(--line2);margin:0 5px}
+#cadEditor #ed-name{margin:0;width:clamp(120px,24vw,365px);height:34px;background:transparent;border-color:transparent;text-overflow:ellipsis;font-size:14px}
+#cadEditor #ed-name:is(:hover,:focus){border-color:var(--line2);background:var(--field)}
+#cadEditor button{gap:6px;min-height:34px;padding:0 10px}
+#cadEditor .primary{padding:0 14px;min-height:36px;font-size:13px}
+#cadEditor .edToolbar{padding:8px 12px;gap:5px;border-bottom:1px solid var(--line);overflow-x:auto;flex-shrink:0}
+#cadEditor .edToolbar button{color:var(--muted);gap:7px;flex-shrink:0;font-size:13px}
+#cadEditor .edToolbar button.on{background:var(--tint);color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+#cadEditor .edToolbar button:not(.on):hover{background:var(--hover);color:var(--title)}
+#cadEditor .edBody{min-height:0;flex:1;align-items:stretch;gap:0}
+#cadEditor .edViewport{position:relative;flex:1;min-width:0;overflow:hidden;background:var(--desk);user-select:none}
+#cadEditor #ed-stage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;outline:none}
+#cadEditor #ed-stage.edPointer{cursor:default}
+#cadEditor #ed-stage.edPan{cursor:grab}
+#cadEditor #ed-stage.edPan:active{cursor:grabbing}
+#cadEditor #ed-stage *{pointer-events:none}
+#cadEditor #ed-gridBG text{fill:var(--measure);font:10px Mono,monospace}
+#cadEditor .edDim{fill:none;stroke:var(--measure);stroke-width:1}
+#cadEditor .edLabel{font:12px Mono,monospace;fill:var(--title);stroke:var(--desk);stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+#cadEditor .edPreview{stroke:var(--accent);stroke-width:1.75;stroke-dasharray:6 4;fill:var(--tint)}
+#cadEditor .edGuide,#cadEditor #ed-alert,#cadEditor .edControls{
+  position:absolute;border:1px solid var(--line);background:var(--panel);box-shadow:0 3px 14px #0001;border-radius:9px;
+  line-height:1.45;font-size:12px;color:var(--muted)
+}
+#cadEditor .edGuide,#cadEditor #ed-alert{pointer-events:none;padding:7px 12px;overflow-wrap:anywhere}
+#cadEditor .edGuide{top:12px;left:14px;max-width:calc(100% - 28px)}
+#cadEditor #ed-alert{bottom:42px;left:14px;max-width:calc(100% - 225px);color:var(--green);font-weight:700}
+#cadEditor #ed-alert.edError{color:var(--accent)}
+#cadEditor .edControls{right:12px;bottom:32px;gap:3px;padding:3px}
+#cadEditor .edControls button{padding:0 8px;min-height:30px}
+#cadEditor .edControls #ed-fit{border-left:1px solid var(--line2);border-radius:0 6px 6px 0}
+#cadEditor #ed-zoom{min-width:50px;text-align:center;font:12px Mono,monospace;color:var(--text)}
+#cadEditor .edSide{display:flex;flex-direction:column;border-left:1px solid var(--line);width:clamp(286px,23vw,344px)}
+#cadEditor .edTabs{padding:9px;gap:4px;border-bottom:1px solid var(--line)}
+#cadEditor .edTabs button{flex:1;font-size:12px;color:var(--muted);min-height:30px}
+#cadEditor .edTabs .on{color:var(--title);background:var(--hover)}
+#cadEditor #ed-form{flex:1;padding:16px;display:flex;flex-direction:column;gap:11px;overflow-wrap:anywhere;line-height:1.5}
+#cadEditor #ed-form>*{flex-shrink:0}
+#cadEditor #ed-form p{font-size:12px;color:var(--muted);margin:0}
+#cadEditor #ed-form h3{font-size:14px;color:var(--title);font-weight:700;margin:5px 0 0}
+#cadEditor #ed-form h3:first-child{margin:0}
+#cadEditor #ed-form h3:not(:first-child){border-top:1px solid var(--line);padding-top:16px}
+#cadEditor #ed-form strong{font:19px Mono,monospace;color:var(--accent)}
+#cadEditor #ed-form button{font-size:12px;border:1px solid var(--line2);background:var(--sub)}
+#cadEditor #ed-form button:enabled:hover{background:var(--hover)}
+#cadEditor #ed-form .primary{border:none;background:#ffac55;font-size:13px}
+#cadEditor #ed-form .primary:enabled:hover{color:#211910;background:#ffc079}
+#cadEditor #ed-form .edRow{align-items:flex-end}
+#cadEditor #ed-form .edRow>*{flex:1;min-width:0}
+#cadEditor #ed-form label{font-size:12px}
+#cadEditor #ed-form :is(select,input:not([type=checkbox])){height:34px;margin-top:4px;padding:0 8px}
+#cadEditor #ed-form dl{display:grid;grid-template-columns:1fr auto;gap:7px;margin:0;font-size:12px;color:var(--muted)}
+#cadEditor #ed-form dd{margin:0;text-align:right;font-family:Mono,monospace;color:var(--text)}
+#cadEditor .edLayer button{justify-content:space-between;flex:1}
+#cadEditor .edLayer button span{overflow:hidden;text-overflow:ellipsis}
+#cadEditor .edLayer button b{font:12px Mono,monospace;color:var(--muted)}
+#cadEditor #ed-result{font-size:13px}
+#cadEditor .edSummary{padding:12px 14px;color:var(--muted);border-top:1px solid var(--line);font-size:12px}
+#cadEditor .edFoot{padding:6px 16px;gap:19px;border-top:1px solid var(--line);background:var(--nav)}
+#cadEditor .edFoot label{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:12px}
+#cadEditor .edFoot select{width:auto;margin:0;height:29px;font-size:12px;padding:0 5px}
+#cadEditor #ed-pos{font:12px Mono,monospace;color:var(--dim);text-align:right;white-space:pre}
+#cadEditor #ed-question{padding:20px;gap:16px;font-size:14px;line-height:1.5}
+#cadEditor #ed-question>.edRow{justify-content:flex-end}
+#cadEditor #ed-question h3{font-size:17px}
+@media(max-width:1120px){
+  #cadEditor{width:100vw;height:100dvh;border:none;border-radius:0}
+  #cadEditor .edToolbar{gap:3px}
+  #cadEditor .edToolbar button{flex-direction:column;gap:4px;font-size:11px;min-height:47px;flex:1;padding:0 3px}
+}
+@media(max-width:740px){
+  #cadEditor .edHead{padding:6px;gap:4px}
+  #cadEditor .edHead h2,#cadEditor .edHead i,#cadEditor .edToolbar button span,#cadEditor .edFoot label>span{display:none}
+  #cadEditor .edToolbar{padding:5px}
+  #cadEditor .edToolbar button{min-width:28px;min-height:34px}
+  #cadEditor .edSide{width:239px}
+  #cadEditor #ed-form{padding:9px}
+  #cadEditor .edFoot{padding:4px;gap:6px}
+  #cadEditor .edFoot label{font-size:11px}
+  #cadEditor #ed-pos{font-size:11px;white-space:normal}
+  #cadEditor #ed-alert{bottom:73px;max-width:calc(100% - 28px)}
+  #cadEditor .edRow .ic{display:none}
+}
+@media(max-width:565px){
+  #cadEditor .edBody{flex-direction:column}
+  #cadEditor .edSide{width:100%;height:42%;border-top:1px solid var(--line);border-left:none}
+  #cadEditor .edTabs{padding:4px}
+  #cadEditor .edGuide{font-size:10px;padding:3px 5px;top:3px;left:4px;max-width:calc(100% - 8px)}
+  #cadEditor .edSummary{display:none}
+  #cadEditor #ed-name{width:17vw;padding:0 3px}
+  #cadEditor .edHead button{padding:0 4px;font-size:11px}
+  #cadEditor .edFoot svg{display:none}
+}
+

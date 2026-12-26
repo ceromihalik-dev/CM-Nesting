@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+export CHROME_BIN="${CHROME_BIN:-$(command -v chromium || true)}"
+python3 build.py
+node tests/dxf.test.js
+node tests/regressions.js
+node tests/native_test.cjs
+python3 tests/svg_test.py --reference
+python3 tests/nest_validation.py
+python3 tests/export_test.py
+python3 tests/interaction.py
+python3 tests/demo_test.py
+python3 tests/dwg_worker_test.py
+python3 tests/step_test.py --extra
+python3 tests/combined_cad.py
+python3 tests/desktop_test.py
+python3 tests/advanced_validation.py
+python3 tests/editor_test.py
+python3 tests/viewer_test.py --extra
+python3 tests/viewer_integration.py
+python3 tests/reports_test.py
+python3 tests/production_test.py
+python3 tests/operation_test.py
+python3 tests/workspace_test.py

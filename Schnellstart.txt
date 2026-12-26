@@ -1,0 +1,55 @@
+﻿CM Nesting 0.9.0  |  Windows x64
+25. Dezember 2026
+
+ERSTER START
+
+Die Installation richtet das Programm unter „Programme“ im lokalen Benutzerprofil ein. Desktop und Startmenü erhalten eine Verknüpfung. CM Nesting enthält seine Laufzeit und verarbeitet die CAD-Dateien lokal. Du brauchst weder einen eigenen Browser noch ein CAD-Programm. Dieses Setup hat keine digitale Signatur.
+
+Zum Ausprobieren öffnet sich die Lautsprecherbox. Alle 14 Teile liegen auf einer Platte, acht davon in Ausschnitten. Schalte rechts „Ausschnitte nutzen“ aus und klicke auf „Teile anordnen“. Vergleiche den neuen Bedarf mit dem Ausgangsplan. Das Beispiel lässt sich über die Hilfe erneut öffnen. Dort liegt auch das Beispiel mit DWG- und STEP-Dateien.
+
+EIGENES PROJEKT
+
+1. Klicke neben dem Projektreiter auf „+“. Gib oben den Projektnamen ein. „Neu“ ersetzt das Projekt im aktuellen Reiter. Speichere jeden Reiter separat mit Strg+S.
+
+2. Lege unter „Material“ die passenden Werkstoffe und Preise an. Wähle rechts Standardmaterial und Plattenformat. Die enthaltenen Preise, Bestandsmengen, Vorschübe und Werkzeugwerte sind Beispiele. Für ein reales Projekt musst du sie anpassen.
+
+3. Ziehe eine oder mehrere DWG-, ASCII-DXF-, SVG-, STEP- oder STP-Dateien in das Fenster. Beim ersten Import im unveränderten Beispiel ersetzt du dessen Teile. Ohne Zeichnungsdatei kannst du über „Zeichnen“ eigene Formen erstellen.
+
+4. Unter „CAD-Auswahl“ schaltest du ein Teil durch Anklicken ein oder aus. Das Lasso nimmt vollständig umschlossene Teile auf. Umschalt ergänzt die Auswahl. Der Regler neben dem Dateinamen öffnet Ebenen, Einheiten und Einstellungen. Blende Rahmen, Bemaßungen und Hilfslinien aus. Kontrolliere Breite, Höhe und Anzahl der Bauteile.
+
+5. Wähle eine STEP-Datei und „3D-Modell“. Prüfe Bauteile, Auflagefläche, Durchbrüche und Projektionstiefe. Die Tiefe dient als Vorschlag für die Materialstärke. Die Software übernimmt die Werkstoffart des Standardmaterials. Ordne abweichende Werkstoffe über den Namen des Teils zu. Lege im Lager einen passenden Bestand je Material und Stärke an. Eine neue Projektion ersetzt die bisherige 2D-Bearbeitung dieser Datei.
+
+6. Ein Klick auf den Teilenamen öffnet Bezeichnung, Menge, Material und erlaubte Drehungen. Wähle bei gerichteter Maserung 180° oder keine Drehung. Dies setzt voraus, dass die Zeichnungen schon richtig zur Platte ausgerichtet sind.
+
+7. Öffne „Lager“. Die Standardplatte kann auf eine bestimmte Anzahl begrenzt oder deaktiviert werden. Weitere Formate und Reststücke erhalten eigene Mengen, Lagerorte und Preise. Unter dem jeweiligen Format lassen sich rechteckige Fehlstellen, Schrauben und Spannpratzen aussparen. Die Koordinaten beziehen sich auf die linke obere Ecke. Wenn nur eine Platte eine Beschädigung hat, lege sie als eigenes Format mit Menge 1 an.
+
+8. Stelle Rand, Abstand zwischen Nennkonturen und Drehschritt ein. Unter „CNC“ kannst du den Mindestabstand an den gewählten Fräser koppeln. „Teile anordnen“ startet die Suche. „Optimieren“ erlaubt Ziel, Zeitlimit und Anzahl der Varianten. Priorität hat die Zahl der platzierten Teile. Das Zeitlimit ist ein Richtwert für die Suche. Aufbereitung und Endprüfung brauchen zusätzliche Zeit. Es gibt keine Garantie für das globale Optimum.
+
+9. Vergleiche unter „Varianten“ Verbrauch, Kosten, Leerwege und die größte rechteckige Restfläche. Ziehe Teile mit der Maus. R dreht das markierte Teil, Strg+Z macht eine Bewegung oder Drehung rückgängig. „Fixieren“ erhält diese Lage bei erneuter Suche. Änderungen an Materialbestand, Teilezahl, Platten- oder Geometriedaten verwerfen den bisherigen Plan samt Fixierungen. „3D-Plan“ zeigt die aktuelle Platte.
+
+10. „Exportieren“ schreibt DXF, SVG und CSV, wahlweise als ZIP für alle Platten. „Ausgabe“ erzeugt die Werkstattunterlagen als PDF oder Excel. Für QR-Etiketten das A4-PDF bei 100 % auf einem passenden 2 × 7-Bogen drucken. Jedes Feld misst 94 × 37 mm. Zuerst eine Probe auf Normalpapier drucken.
+
+2D-EDITOR UND FRÄSVORBEREITUNG
+
+„2D-Editor“ bearbeitet die gewählte Zeichnung. „Zeichnen“ beginnt eine neue Datei. Neben Formen und Linienzügen gibt es Objektfang, Knoten, Gruppierung, Bearbeitung von Ebenen, Maße, Konturversatz und Reparaturfunktionen. Der CAD-Import bleibt im Projekt erhalten. Manuelle Änderungen liegen als eigene 2D-Fassung darüber. Kontrolliere nach dem Übernehmen die Zuordnung und Mengen, insbesondere bei geänderten Außenmaßen.
+
+Lege die Funktion jeder Linie fest. INNEN und AUSSEN sind durchgehende Schnitte. BOHRUNG ist ein geschlossener Durchbruch. TASCHE und GRAVUR bleiben eigene Ebenen ohne Tiefeninformation. Hilfslinien werden ausgelassen. Eigene Exporte können anhand dieser DXF-Ebenen bzw. SVG-Klassen wieder eingelesen werden. Achte auch bei Fremddateien auf gleich benannte Ebenen. Eine offene Schnittlinie ist kein fertiges Teil. Prüfe alle Einlesehinweise.
+
+Dogbone und T-Bone ändern die Zeichnung an geeigneten rechtwinkligen Innenecken. Kontrolliere Durchmesser und Lage vor der Übernahme. „CNC“ zeigt eine Schnittfolge und Vorschläge für Haltestege auf geeigneten geraden Außenkanten. Die Software priorisiert Bearbeitungen innerhalb eines Ausschnitts vor dessen Umriss. Ohne Fräserkorrektur werden die Nennkonturen exportiert. Es gibt keine Maschinensteuerung und keinen G-Code. Prüfe im CAM unter anderem Nullpunkt, Fräserbahn, Stege, Einspannung, Durchgänge und Schnittfolge. Sägezuschnitte mit ausschließlich durchgehenden geraden Schnitten sind kein eigener Planungsmodus.
+
+Die Kalkulation berechnet ganze Platten und schätzt Laufzeit aus Konturlänge, Durchgängen, Vorschub und Leerfahrt. Sie setzt einen Umlauf für Taschen und Gravuren an. Einstechen, Beschleunigung, Rüstzeit und das Ausräumen von Taschen fehlen. Die Kosten dienen der Planung.
+
+LAGER UND SICHERUNG
+
+Der Bestand gehört zum Projekt. Eine Neuberechnung zieht keine Ware ab. Unter „Lager“ und „Vorlage“ speicherst du Bestand, Plattenformat und Werkzeuge für das nächste leere Projekt. Bei Bedarf ziehst du dort die geplanten Platten ab und übernimmst ausgewählte rechteckige Reste. Übernimm sie erst nach dem tatsächlichen Zuschnitt und kontrolliere die Maße. Wiederholtes Speichern derselben Vorlage aus verschiedenen Projekten ersetzt ihren Inhalt. Das Lager ist lokal und kein gemeinsamer Mehrbenutzerbestand.
+
+„Ansicht“ verwaltet Layouts, zusätzliche Fenster und lokale Sicherungen. Doppelklick auf eine Seitenüberschrift löst die Leiste oder dockt sie an. Im Windows-Menü mit Alt erreichst du die Skalierung und weitere Befehle. Ein zusätzliches Fenster führt eigene Projekte.
+
+Automatische Sicherungen speichern geänderte Projekte mit Zeichnungen im lokalen Profil im Abstand von etwa einer Minute, sofern die Anwendung frei ist. Ein offener Editor muss zuerst übernommen werden. Unter „Ansicht“ und „Lokale Sicherungen“ kannst du wiederherstellen, löschen oder die Funktion abschalten. Die Sicherung ersetzt keine eigene Projektdatei. Bewahre wichtige .cmnest-Dateien in deinem Projektordner auf. Ein Projekt enthält die Ausgangszeichnungen und den gewählten Plan. Version 0.9 liest die alten Projektformate 1 und 2 und speichert Format 3. Bewahre die alte Datei auf, falls du sie mit der alten Version öffnen möchtest.
+
+GRENZEN
+
+Pro Projekt gelten höchstens 50 Zeichnungen, 25 MB je Quelldatei, insgesamt 65 MB Quelldaten und 500 ausgewählte Exemplare. Unterstützt werden 2D-Elemente im Modellbereich von DWG, ASCII-DXF und SVG sowie unkomprimierte STEP-Dateien mit projizierbaren Körpern. Texte vorher in Konturen umwandeln. Sonderobjekte, komplexe Freiformflächen, schräg liegende Bohrungen und nicht geschlossene Schalen sind kritisch. Die STEP-Projektion ist keine automatische Erkennung aller Bearbeitungsschritte. Kurven werden in Liniensegmente umgerechnet. Prüfe Maßstab, Werkstoff, Ausrichtung, Öffnungen und Vollständigkeit mit einer bekannten Referenz.
+
+Entfernen kannst du CM Nesting über die installierten Apps in Windows. Eigene Projekte und Profildaten bleiben erhalten.
+

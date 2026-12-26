@@ -1,0 +1,72 @@
+/* Compact command band, active job strip and dockable sidebars. */
+:root{--band:76px}
+#workspace{height:var(--band);background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-direction:column;position:relative;z-index:1}
+#body{height:calc(100% - var(--head) - var(--band) - var(--mobile))}
+#ribbon,#projectBar,#projectTabs,#projectTabs>div{display:flex;align-items:center}
+#ribbon{gap:4px;padding:0 12px;min-height:42px;overflow-x:auto;scrollbar-width:thin}
+#ribbon button{color:var(--text);min-height:31px;font-size:12px;padding:0 8px;gap:6px;flex-shrink:0}
+#ribbon button .ic{width:16px;height:16px;color:var(--blue)}
+#ribbon #optimize .ic,#ribbon #compare .ic{color:var(--accent)}
+#ribbon #cnc .ic,#ribbon #openReports .ic{color:var(--green)}
+#ribbon .sep{height:17px;margin-inline:4px;flex:none}
+#ribbon #layouts{margin-left:auto}
+#projectBar{height:33px;padding:0 12px;background:var(--desk);border-top:1px solid var(--line);gap:8px;min-width:0}
+#projectTabs{overflow-x:auto;scrollbar-width:thin}
+#projectTabs>div{border-right:1px solid var(--line);color:var(--muted)}
+#projectTabs .activeTab{color:var(--title);background:var(--panel);box-shadow:inset 0 2px var(--accent)}
+#projectBar button{font-size:12px;padding:0 9px;min-height:30px}
+#projectBar button.ellipsis{display:block;max-width:250px}
+#projectBar button .ic{width:14px;height:14px}
+#jobStatus{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#baseMat{margin:0 0 9px;font-size:12px;height:33px}
+#shopInfo p{margin:5px 0}
+#modal:has(.lineItem,#zones,.grid2){width:min(610px,94vw)}
+#modalBody .lineItem{width:100%;display:flex;align-items:center;text-align:left;justify-content:space-between;gap:10px;padding:11px 9px;white-space:normal;line-height:1.35;border-bottom:1px solid var(--line);border-radius:0;font-size:13px;font-weight:400}
+.lineItem span{flex:1}
+.lineItem b{color:var(--accent);white-space:nowrap}
+.lineItem small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+#modalBody .grid2,#modalBody .zoneRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#modalBody .zoneRow{grid-template-columns:2fr repeat(4,1fr) 26px;gap:5px;align-items:end}
+#modalBody .grid2 label,#modalBody .zoneRow label{margin:0;min-width:0}
+#modalBody .zoneRow input,#modalBody .zoneRow select{padding-inline:6px}
+#modalBody .toggle{margin:14px 0;gap:10px}
+#modalBody+.scroll{min-height:0}
+#modalBody .toggle input{flex-shrink:0}
+#modalBody .lineItem+label{margin-top:10px}
+#modalBody .lineItem+button:not(.lineItem){margin-top:10px}
+#quick button{padding-inline:7px}
+#quick span{max-width:120px}
+@media(min-width:950px){
+ #body:not(.right):not(.left)>main{grid-column:2;grid-row:1}
+ #body>#left{grid-column:1;grid-row:1}
+ #body>#right{grid-column:3;grid-row:1}
+ body.wide #body:not(.right):not(.left)>main{grid-column:1}
+ body.swapPanels #body:not(.left):not(.right){grid-template-columns:var(--right) minmax(0,1fr) var(--left)}
+ body.swapPanels #body>#left{grid-column:3}
+ body.swapPanels #body>#right{grid-column:1}
+ body.swapPanels.wide #body:not(.left):not(.right){grid-template-columns:1fr}
+ #body aside.floatingPane{position:fixed;z-index:9;border:1px solid var(--line2);border-radius:11px;box-shadow:0 8px 44px #0005;resize:both;min-width:250px;min-height:300px;max-width:85vw;max-height:85vh;overflow:hidden}
+ .floatingPane h2{cursor:move;touch-action:none}
+ #body aside .dockBtn{min-height:24px;width:23px}
+ .dockBtn .ic{width:15px;height:15px}
+ body:has(#busy:not([hidden])) #workspace{pointer-events:none}
+}
+@media(max-width:1320px){#ribbon{gap:2px;padding:0 5px}#ribbon button{padding:0 6px;gap:4px}#ribbon .sep{margin-inline:2px}}
+@media(max-width:1200px){#ribbon button .ic{display:none}#ribbon button{font-size:12px}}
+@media(max-width:949px){.dockBtn{display:none}#jobStatus{display:none}#workspace{overflow:hidden}}
+@media(max-width:640px){#modalBody .zoneRow{grid-template-columns:1fr 1fr 1fr}#modalBody .zoneRow button{min-width:22px}#quick span{max-width:62px}}
+
+@media(min-width:950px) and (max-height:900px){
+ #right section{padding-block:14px}
+ #right .heading{margin-bottom:10px}
+ #right .toggle{margin-top:11px}
+ #right .pair{margin-top:10px}
+ #right .plateInfo{margin-top:10px}
+ #right .formatRow select,#right .pair input,#right #step{height:34px}
+}
+@media(min-width:950px) and (max-height:790px){
+ #right .plateInfo{display:none}
+ #right section{padding-block:11px}
+ #right .inline+.inline,#right .toggle{margin-top:8px}
+ #right .heading,#right h3{margin-bottom:8px}
+}

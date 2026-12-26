@@ -1,0 +1,64 @@
+# CM Nesting 0.9.0
+
+Diese Ausgabe vereint die Entwicklungsstufen 0.3.0 bis 0.9.0 in einer gemeinsamen Windows-Anwendung. Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter Oberfläche und lokaler CAD-Verarbeitung. Für den Gebrauch sind keine Entwicklerwerkzeuge erforderlich.
+
+## Aufbau
+
+| Bereich | Dateien |
+|---|---|
+| 0.3 · Material, Formate, Reststücke und Sperrflächen | work.js |
+| 0.4 · Geometrie, Basissuche, erweiterte Optimierung und Varianten | geometry.js, nest.js, advanced.js, connect.js |
+| 0.5 · Werkzeugdaten, Bearbeitungsfolge, Stege, Zeit- und Kostenansatz | cnc.js, editor.js, export.js |
+| 0.6 · Zeichnung, Bearbeitung, Fang und Reparatur | editor.js, editor.css |
+| 0.7 · STEP, Auflage und 3D-Plattenansicht | viewer.js, viewer.css, step-worker.js, vendor/step, vendor/viewer |
+| 0.8 · Werkstattberichte, QR-Etiketten, XLSX, DXF, SVG, CSV und ZIP | reports.js, export.js, vendor/reports |
+| 0.9 · Reiter, Fenster, Sicherung und Installation | workspace.js, workspace.css, desktop |
+| CAD-Eingabe und persistente Projektdaten | cad.js, dxf.js, svg.js, dwg-worker.js, vendor/dwg, app.js, connect.js |
+| Gemeinsame Oberfläche | template.html, style.css, ui.js, canvas.js, design.js, fonts |
+| Beispiele, Tests und Nachweise | demos, demo.py, tests, Pruefungen |
+
+Das Projektformat CM-Nesting-3 hält die ursprünglichen CAD-Dateien, die bearbeitete Fassung, Projektionen, Material- und Werkzeugdaten, Stückzahlen und den ausgewählten Plan zusammen. Alte Formate 1 und 2 können eingelesen werden. Beim Öffnen werden Geometrie und zulässige Positionen erneut geprüft. Bei alten Projekten ohne Werkstoffangabe gilt das Standardmaterial als Ausgangspunkt.
+
+## Oberfläche erstellen
+
+Im entpackten Hauptordner mit Python 3.12 ausführen.
+
+    python3 build.py
+
+Die Datei win/cm-nesting.html wird vollständig lokal aus dem enthaltenen Quelltext erstellt. Sie ist die Oberfläche der Desktop-Anwendung. Für Tests in Chromium verwendet sie einen Download als Ersatz für das native Speichern.
+
+## Windows-Setup bauen
+
+Getestet wurde der Paketbau auf Linux x86-64 mit Python 3.12, Node.js 24, NSIS 3.11 und 7-Zip 25.01. Der Installer selbst ist ein NSIS-Bootstrapper für das enthaltene Windows-x64-Programm. Voraussetzung sind die Unicode-Module von NSIS einschließlich MUI2 und x64.nsh. Der Ordner für den Build muss ein eigenes Arbeitsverzeichnis sein. Die Unterordner payload und inspect werden beim Bauen neu angelegt. Bestehende Inhalte dieser beiden Unterordner werden entfernt.
+
+1. Starte build.py und lege einen leeren Build-Ordner an. Die App-Ressourcen liegen in desktop/nest.ico. Bei Bedarf erzeugt python3 desktop/icon.py sie neu.
+2. Lade die offizielle Datei electron-v45.8.2-win32-x64.zip von https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip in den Build-Ordner. desktop/bundle.py vergleicht den SHA-256-Wert mit dem beim Bau geprüften Wert.
+3. Kopiere desktop/build-deps/package.json und package-lock.json in den Build-Ordner und führe dort npm ci --ignore-scripts aus. resedit 2.0.3 und pe-library 1.0.1 werden nur zum Anpassen der PE-Ressourcen benötigt.
+4. Stelle makensis und 7zz über PATH bereit oder setze MAKENSIS und SEVENZIP auf die ausführbaren Dateien. Bei lokaler NSIS-Installation muss NSISDIR auf das Verzeichnis mit Include und Stubs zeigen. Starte im Quellordner den folgenden Befehl.
+
+    python3 desktop/bundle.py /absoluter/pfad/zum/buildordner
+
+Das Skript prüft das Laufzeitarchiv, setzt Symbol und Versionsdaten, bündelt die Anwendung, erstellt eine Deinstallationsliste, baut das Setup und vergleicht nach dem Entpacken jede Nutzdatei bytegenau über SHA-256. Es erzeugt kein Signaturzertifikat. Zeitstempel im frisch gebauten Installer können abweichen.
+
+## Tests
+
+Benötigt werden Python, Node.js, Playwright, Shapely, svgpathtools, cadquery, ezdxf, PyMuPDF, Pillow, openpyxl, zxing-cpp und Chromium. CHROME_BIN auf dessen ausführbare Datei setzen. Die Tests im Stammordner starten.
+
+    bash qa.sh
+
+Die Datei tests/native_test.cjs prüft die Prozessschnittstelle mit simulierten Electron-Ereignissen und echten temporären Dateien. tests/native_smoke.cjs ist ein zusätzlicher Test für eine echte Electron-Laufzeit. Übergebe als letztes Argument den absoluten Pfad zum entpackten Ordner resources/app. Der Test ersetzt den Speicherdialog durch temporäre Ziele und prüft das Öffnen des Fensters, CAD-Worker, Neuberechnung und Schreiben aller Dateitypen. Dieser Test wird separat gestartet.
+
+    electron tests/native_smoke.cjs /absoluter/pfad/zu/resources/app
+
+Der optionale DWG-Formattest verwendet python3 tests/dwg_worker_test.py --matrix PFAD mit den Testdateien aus GNU LibreDWG 0.15. Externe Testzeichnungen sind nicht enthalten. Die eigenen Dateien werden in tests/fixture_dwgs.py und tests/step_examples.py beschrieben.
+
+## Drittkomponenten
+
+Hinweise.txt und die Ordner unter vendor enthalten Lizenztexte, Bibliotheksquellen, Wiederherstellungsskripte und Herkunftsangaben. Die Windows-Laufzeit wird separat vom offiziellen Anbieter geladen, ihre Lizenztexte werden beim Paketbau mitgeliefert. Die Anwendung lädt im Betrieb keine CAD-Module nach.
+
+
+Die optionale Prüfung der Paketstruktur benötigt das Python-Paket pefile. Nach dem Paketbau im Quellordner aufrufen.
+
+    python3 tests/package_check.py /absoluter/pfad/zum/buildordner
+
+Ausführungsprotokolle der 20 Testgruppen und positive Ergebniszeilen der ergänzenden Prüfungen sind unter Pruefungen abgelegt. Der Prüfbericht beschreibt die Einschränkungen des Linux-Testlaufs.

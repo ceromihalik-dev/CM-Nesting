@@ -1,0 +1,229 @@
+/* Project, calculation and file operations. Only explicit exports write files. */
+function decodePlan(raw,items,c,w=work){
+  if(!raw)return null;
+  if(!Array.isArray(raw.sheets)||!Array.isArray(raw.missing)||raw.sheets.length>500||(!c.multi&&raw.sheets.length>1))throw Error('Ungültiger Plattenplan.');
+  const used=new Set(),variants=new Map();
+  function ref(a){
+    if(!Number.isInteger(a.id)||!items[a.id]?.on||!Number.isInteger(a.copy)||a.copy<0||a.copy>=items[a.id].qty)throw Error('Ungültige Teilezuordnung.');
+    let k=a.id+'_'+a.copy;
+    if(used.has(k))throw Error('Doppelt platziertes Werkstück.');used.add(k);
+  }
+  const stocks=stockList(c,w),qty=new Map(stocks.map(s=>[s.id,s.qty]));
+  const stockIds=raw.stockIds||raw.sheets.map(()=>'base');
+  if(!Array.isArray(stockIds)||stockIds.length!==raw.sheets.length)throw Error('Ungültige Lagerzuordnung.');
+  const sheets=raw.sheets.map((L,i)=>{
+    const stock=stocks.find(s=>s.id===stockIds[i]);
+    if(!stock||!qty.get(stock.id))throw Error('Platte nicht im Bestand.');
+    qty.set(stock.id,qty.get(stock.id)-1);
+    const obstacles=zoneShapes(stock);
+    if(!Array.isArray(L)||!L.length)throw Error('Leere Platte im Plan.');
+    let out=[];
+    for(const a of L){
+      ref(a);
+      if(!Number.isFinite(a.angle)||a.angle<0||a.angle>=360||a.angle%(items[a.id].step||c.step)||!Number.isFinite(a.x)||!Number.isFinite(a.y))throw Error('Ungültige Position oder Drehung.');
+      const key=a.id+'_'+a.angle;
+      if(!variants.has(key))variants.set(key,G.shape(items[a.id],a.angle,c.holes));
+      const s=variants.get(key);
+      if((items[a.id].materialId||w.defaultMat)!==stock.materialId)throw Error('Material passt nicht zur Platte.');
+      if(!G.valid(s,a.x,a.y,out.concat(obstacles),{...c,w:stock.w,h:stock.h}))throw Error('Überschneidung oder unzulässiger Abstand im Plan.');
+      out.push({id:a.id,copy:a.copy,angle:a.angle,x:a.x,y:a.y,s,locked:a.locked===true});
+    }
+    return out;
+  });
+  const missing=raw.missing.map(a=>{ref(a);return {id:a.id,copy:a.copy,oversize:!!a.oversize,...(typeof a.reason==="string"?{reason:a.reason}:{})};});
+  if(used.size!==items.reduce((s,p)=>s+(p.on?p.qty:0),0))throw Error('Im Plan fehlen Teile.');
+  return {sheets,missing,stockIds};
+}
+function encodePlan(result=globalResult()){
+  if(!result)return null;
+  return {sheets:result.sheets.map(L=>L.map(({id,copy,x,y,angle,locked})=>({id,copy,x,y,angle,...(locked?{locked:true}:{})}))),missing:result.missing,...(result.stockIds.some(s=>s!=='base')?{stockIds:result.stockIds}:{})};
+}
+function endWork(){
+  worker?.terminate();worker=null;$('busy').hidden=true;$('body').inert=false;document.querySelector('header').inert=false;
+}
+function failed(msg){endWork();dialog('Berechnung gestoppt',esc(msg),[['Schließen']]);}
+function calculate(){
+  if(worker||batch||!validateSettings()||!count())return;
+  showPane('main');
+  try{checkWork(work,cfg);}catch(e){dialog('Einstellungen prüfen',esc(e.message));return;}
+  if(work.protect&&cfg.gap<toolDiameter())return dialog('Werkzeugabstand','Der Teileabstand ist kleiner als der Werkzeugdurchmesser.',[['Zurück'],['Abstand anpassen',()=>{$('gap').value=toolDiameter();readSettings();calculate();},'primary']]);
+  const settings=runOptions();
+  const advanced=work.advanced||cfg.step<45||settings.locks.length||!work.useBase||work.zones.length||work.stocks.length||work.baseQty!==500||parts.some(p=>p.on&&(p.step||(p.materialId&&p.materialId!==work.defaultMat)));
+  const source=[makeGeometry.toString(),nest.toString(),advancedNest.toString(),`self.onmessage=e=>{
+    try{const r=(e.data.advanced?advancedNest:nest)(e.data.parts,e.data.cfg,progress=>postMessage({progress}));postMessage({result:r});}
+    catch(e){postMessage({error:e.message});}
+  };`].join('\n');
+  const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+  try{
+    worker=new Worker(url);$('progress').value=0;$('busy').hidden=false;$('body').inert=true;document.querySelector('header').inert=true;
+    worker.onerror=e=>failed(e.message||'Die lokale Berechnung ist in diesem Browser nicht verfügbar.');
+    worker.onmessage=e=>{
+      if(e.data.error)return failed(e.data.error);
+      if('progress'in e.data){$('progress').value=e.data.progress;return;}
+      try{
+        const raw=e.data.result;
+        if(raw.plans&&!raw.plans.length)throw Error('Keine Variante berechnet. Bitte das Zeitlimit erhöhen.');
+        const best=raw.plans?raw.plans[0]:raw;
+        const r=decodePlan(best,parts,cfg);
+        variants=raw.plans||[];r.remnants=best.remnants;
+        searchInfo=raw.plans?raw.attempts+' Versuche · '+fmt(raw.elapsedMs/1000)+' s'+(raw.timedOut?' · Zeitlimit erreicht':''):'';
+        if(searchInfo)toast(searchInfo+' · '+variants.length+' Varianten');
+        result=r;dirtyPlan=false;historyStack=[];sheet=0;selected=-1;file=Math.max(0,file);if(!demo)changed=true;
+        endWork();setMode('plan');
+      }catch(err){failed(err.message);}
+    };
+    worker.postMessage({parts:parts.map(p=>({w:p.w,h:p.h,qty:p.on?p.qty:0,rings:p.on?p.rings:[],step:p.step||cfg.step,materialId:p.materialId||work.defaultMat})),cfg:settings,advanced:!!advanced});
+  }catch(e){failed(e.message);}finally{URL.revokeObjectURL(url);}
+}
+$('run').onclick=calculate;
+$('cancel').onclick=()=>{if(batch)return stopBatch();endWork();render();toast('Berechnung abgebrochen.');};
+function loadDemo(){
+  work=newWork();clearSearch();resetProjectKey();
+  const q={Schallwand:2,Seitenwand:1,Boden:2,Verstrebung:1,Adapterring:2,Standfuss:2,Winkel:2,Scheibe:2};
+  files=example.map(item=>makeFile(item));
+  files.forEach(f=>f.items.forEach(p=>{p.qty=q[p.name]||1;if(p.name==='Standfuss')p.name='Standfuß';}));
+  $('title').value='Beispiel · Lautsprecherbox';updateTitle();
+  cfg={...defaults};demo=true;changed=false;historyStack=[];file=0;sheet=0;result=null;focus=null;
+  indexParts();setControls();resetView();mode='plan';showPane('main');
+  try{result=decodePlan(examplePlan,parts,cfg);render();}catch(e){render();calculate();}
+}
+function newProject(){
+  work=newWork();clearSearch();resetProjectKey();
+  files=[];indexParts();file=sheet=0;historyStack=[];result=null;cfg={...defaults};fromCatalog();setControls();
+  demo=false;changed=false;$('title').value='Neues Projekt';updateTitle();setMode('plan');showPane('main');
+}
+function replaceProject(action){
+  if(changed)confirmAction('Projekt wechseln?','Ungespeicherte Änderungen gehen verloren. Du kannst dein Projekt vorher über „Speichern“ sichern.','Wechseln',action);
+  else action();
+}
+$('new').onclick=()=>replaceProject(newProject);
+function openCAD(){$('cad').click();}
+$('import').onclick=openCAD;
+$('cad').onchange=e=>{const pick=[...e.target.files];e.target.value='';importFiles(pick);};
+let dragDepth=0;
+document.addEventListener('dragenter',e=>{
+  if(e.dataTransfer?.types.includes('Files')&&!modal.open&&!worker&&!batch){e.preventDefault();dragDepth++;$('drag').hidden=false;}
+});
+document.addEventListener('dragleave',()=>{if(--dragDepth<=0){dragDepth=0;$('drag').hidden=true;}});
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{
+  e.preventDefault();$('drag').hidden=true;dragDepth=0;
+  if(!modal.open&&!worker&&!batch)importFiles([...e.dataTransfer.files]);
+});
+async function download(name,data,type){
+  if(window.desktopAPI){
+    try{return await window.desktopAPI.save(name,typeof data==='string'?new TextEncoder().encode(data):new Uint8Array(data));}
+    catch(e){dialog('Speichern fehlgeschlagen',esc(e.message),[['OK']]);return false;}
+  }
+  const href=URL.createObjectURL(new Blob([data],{type}));
+  const a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),30000);return true;
+}
+function baseName(){
+  let s=$('title').value.trim().normalize('NFC').replace(/[^\p{L}0-9._-]+/gu,'-').replace(/^[.-]+|[.-]+$/g,'').slice(0,70);
+  return 'CM-'+(s||'Nesting');
+}
+const globalResult=()=>result;
+function projectJSON(state={title:$('title').value,files,work,cfg,result}){
+  const contents=state.files.map(f=>({name:f.name,...(f.bytes?{binary:toBase64(f.bytes),axis:f.axis,faces:f.faces,visible:f.visible}:{text:f.text}),edited:f.edited,details:f.edited?f.details:undefined,tol:f.tol,unit:f.unit,ignoreFrame:f.ignoreFrame,excluded:f.excluded,items:f.items.map(({on,qty,name,materialId,step})=>({on,qty,name,materialId,step}))}));
+  return JSON.stringify({format:'CM-Nesting-3',version:'0.9.0',title:state.title,files:contents,cfg:state.cfg,work:state.work,plan:encodePlan(state.result)});
+}
+async function saveProject(){
+  const json=projectJSON();
+  if(new Blob([json]).size>limits.project)return dialog('Projekt zu groß','Bitte Zeichnungen auf kleinere Projekte aufteilen.');
+  if(await download(baseName()+'.cmnest',json,'application/octet-stream')){
+    changed=false;renderTabs();toast('Projektdatei mit Zeichnungen und Einstellungen erstellt.');
+  }
+}
+$('save').onclick=saveProject;
+$('load').onclick=()=>$('project').click();
+$('project').onchange=e=>{const [f]=e.target.files;e.target.value='';if(f)replaceProject(()=>loadProject(f));};
+async function loadProject(input,restored=false){
+  if(worker||batch)return;
+  const job=startBatch('Projekt wird geöffnet');
+  try{
+    if(input.size>limits.project)throw Error('Die Projektdatei ist zu groß.');
+    const data=JSON.parse(await input.text());
+    if(!['CM-Nesting-1','CM-Nesting-2','CM-Nesting-3'].includes(data.format)||!Array.isArray(data.files)||data.files.length>50||!data.files.length)throw Error('Keine gültige CM-Nesting-Datei.');
+    const options=Object.fromEntries(configKeys.map(k=>[k,data.cfg[k]])),err=cfgError(options);
+    if(err)throw Error(err);
+    const list=[];let total=0;
+    for(const entry of data.files){
+      checkBatch(job);
+      $('busyText').textContent=`${list.length+1} / ${data.files.length} · ${entry.name}`;
+      const f=await prepareFile(entry,job);
+      total+=sizeOf(f);fileBudget(list.length+1,total);
+      if(!Array.isArray(entry.items)||f.items.length!==entry.items.length)throw Error('Beim Einlesen von '+f.name+' hat sich die Zahl der Konturen verändert. Bitte das Original separat öffnen.');
+      list.push(f);
+    }
+    checkBatch(job);
+    const all=list.flatMap(f=>f.items);
+    if(all.reduce((n,p)=>n+(p.on?p.qty:0),0)>500)throw Error('Mehr als 500 Werkstücke ausgewählt.');
+    if(data.format==='CM-Nesting-3'&&!data.work)throw Error('Materialbestand fehlt.');
+    const model=data.work||newWork();
+    checkWork(model,options);
+    for(const p of all){
+      if(!data.work){p.materialId='';p.step=0;if(p.depth)p.materialId=model.defaultMat;}
+      if(!materialFor(p,model)||(p.step&&!rotations.includes(p.step)))throw Error('Ungültige Werkstückeigenschaften.');
+    }
+    const loaded=decodePlan(data.plan,all,options,model);
+    work=model;clearSearch();resetProjectKey();
+    cfg=options;files=list;indexParts();result=loaded;historyStack=[];sheet=0;file=0;
+    $('title').value=String(data.title||'Projekt').slice(0,70);updateTitle();demo=false;changed=restored;setControls();setMode(loaded?'plan':'source');showPane('main');toast('Projekt geladen.');
+  }catch(err){if(!job.aborted)dialog('Projekt konnte nicht geöffnet werden',esc(err.message),[['Schließen']]);}
+  finally{finishBatch(job);}
+}
+function exportChoice(){
+  if(!result?.sheets.length)return;
+  let missing=result.missing.length;
+  const opts=[
+    ['zip','Komplettpaket · ZIP','DXF und SVG für jede Platte sowie eine gemeinsame CSV-Liste.'],
+    ['dxf','DXF · Platte '+(sheet+1),'Polylinien in mm. Separate Ebenen für Schnitt, Gravur, Bohrung und Tasche.'],
+    ['svg','SVG · Platte '+(sheet+1),'Vektorkonturen in Originalgröße ohne Rand und Beschriftung.'],
+    ['csv','Stückliste · CSV','Alle platzierten Teile mit Maßen, Position und Drehung.']
+  ];
+  let alerts=files.some(f=>f.warnings.length)?'<p class="caution">Importhinweise vorhanden. Bitte die übernommenen Konturen kontrollieren.</p>':'';
+  if(missing)alerts+=`<p class="caution"><strong>${missing} Teile fehlen im Export.</strong> Es werden nur die platzierten Teile gespeichert.</p>`;
+  dialog('Schnittplan exportieren',alerts+opts.map(([id,n,t],i)=>`<label class="choice"><input type="radio" name="ex" value="${id}" ${i===0?'checked':''}><span><strong>${n}</strong><small>${t}</small></span></label>`).join('')+'<p class="muted">Die Dateien enthalten Nennkonturen. Kurven sind durch Linien angenähert. Werkzeugkorrektur, Stege und Schnittfolge im CAM festlegen und prüfen.</p>',[['Abbrechen'],[missing?'Unvollständig exportieren':'Exportieren',()=>{
+    try{
+      decodePlan(encodePlan(),parts,cfg);
+      const n=baseName(),key=document.querySelector('input[name=ex]:checked').value;
+      const filename=(i,k)=>n+'-Platte-'+code(i)+'.'+k;
+      const csv=()=>Exports.csv(result.sheets,cfg,parts,sheetInfo);
+      if(key==='zip'){
+        const entries=[{name:n+'-Stueckliste.csv',text:csv()}];
+        result.sheets.forEach((L,i)=>{for(const t of ['svg','dxf'])entries.push({name:filename(i,t),text:Exports[t](L,sheetInfo(i),parts)});});
+        download(n+'-Schnittplan.zip',Exports.zip(entries),'application/zip');
+      }else if(key==='csv')download(n+'-Stueckliste.csv',csv(),'text/csv;charset=utf-8');
+      else download(filename(sheet,key),Exports[key](current(),sheetInfo(sheet),parts),key==='svg'?'image/svg+xml':'application/dxf');
+    }catch(e){dialog('Export fehlgeschlagen',esc(e.message));}
+  },'primary']]);
+}
+$('export').onclick=exportChoice;
+$('help').onclick=()=>{
+  dialog('CM Nesting · 0.9.0',`<h3>1. Zeichnungen laden</h3>
+    <p>Lade DWG, ASCII-DXF, SVG und STEP oder STP zusammen oder nacheinander. Beim ersten Import wird das unveränderte Beispiel ersetzt. Die Daten bleiben auf deinem Rechner. Über den Regler neben dem Dateinamen stellst du Ebenen, Einheit und die Toleranz zum Verbinden offener Enden ein.</p>
+    <p><strong>DWG</strong> · Für den Zuschnitt werden die unterstützten 2D-Elemente des Modellbereichs gelesen. Blende Hilfslinien und Rahmen über die Ebenenauswahl aus. Komplexe Spezialobjekte und 3D-Volumenkörper können fehlen.</p>
+    <p><strong>STEP und STP</strong> · Jedes Teil wird für die ebene Bearbeitung projiziert. Kontrolliere die Ansicht in der CAD-Auswahl. Das dritte Maß in der Werkstückliste zeigt die Projektionstiefe. Über XY, XZ und YZ kannst du die Richtung wechseln. Achte auf Durchbrüche, schräge Flächen und die Materialstärke. Taschen oder Senkungen brauchen eine eigene CAM-Bearbeitung.</p>
+    <h3>2. Werkstücke prüfen</h3>
+    <p>Geschlossene Konturen werden automatisch ausgewählt. Eine innenliegende Kontur gilt als Ausschnitt, die nächste darin als eigenes Teil. Einen einzelnen äußeren Zeichnungsrahmen kannst du über die Importeinstellungen ignorieren. Bemaßungen vorher entfernen. Offene Schnittlinien erscheinen rot gestrichelt und fehlen im Export. Offene Gravuren im Editor ausdrücklich als Gravur kennzeichnen.</p>
+    <p>In der CAD-Auswahl schaltet ein Klick ein Teil ein oder aus. Mit dem Lasso umschließt du alle gewünschten Teile einer Datei. Halte die Umschalttaste, um zur Auswahl hinzuzufügen. „Alle“ neben dem Lasso gilt für die aktuelle Datei. In der Teileliste kannst du die Anzahl ändern oder mit einem Klick auf den Namen das Teil umbenennen.</p>
+    <h3>3. Platte einstellen</h3>
+    <p>Maße und Mindestabstände gelten in mm, jeweils zwischen den Konturen. Verwende für gleiche Faserrichtung 0° und 180°, wenn die Zeichnungen schon gleich ausgerichtet sind. Bei erlaubten Ausschnitten nutzt die Suche auch Löcher in anderen Teilen.</p>
+    <h3>4. Anordnen und prüfen</h3>
+    <p>„Teile anordnen“ berechnet den Plan neu. Fixiere einzelne Positionen vor einer erneuten Suche. Änderungen an Geometrie, Mengen, Bestand oder Plattenmaßen verwerfen den bisherigen Plan samt Fixierungen. Die gründliche Suche probiert vier Sortierungen. Identische Suchläufe fallen aus. Eine optimale Lösung ist nicht garantiert. Die Auslastung teilt die Nettofläche aller platzierten Werkstücke durch die gesamte Plattenfläche.</p>
+    <p>Ziehe Teile im Plan an eine freie Stelle. Klicke ein Teil an und drücke R zum Drehen. Strg+Z macht eine Verschiebung oder Drehung rückgängig. Das Mausrad zoomt, Ziehen auf freier Fläche verschiebt die Ansicht.</p>
+    <p>„Holz“ wechselt zur farbigen Ansicht und „Farben“ zurück zur Holzvorschau. Die dargestellte Maserung ist nur eine Ansichtshilfe. Die Lupe filtert die Liste, ohne die Auswahl zu ändern. Mit der Schaltfläche ganz rechts über dem Plan blendest du die Seitenleisten aus. Esc holt sie zurück.</p>
+    <h3>5. Werkstatt</h3>
+    <p>Über den Namen eines Werkstücks änderst du Material, Stärke, Menge und erlaubte Drehungen. In „Lager“ erfasst du zusätzliche Platten und Sperrflächen. STEP-Tiefen werden der Standardmaterialart zugeordnet. Ergänze für abweichende Stärken das passende Plattenformat. Die Zuordnung ist vorläufig.</p>
+    <p>„Optimieren“ vergleicht auf Wunsch mehrere Belegungen. „CNC“ zeigt den eingerichteten Fräser und Vorschläge für Reihenfolge und Stege. „Ausgabe“ erzeugt PDF, QR-Etiketten und Excel. Kosten und Zeit basieren auf deinen Angaben und sind Schätzungen.</p>
+    <p>„+“ öffnet ein weiteres Projekt. „Ansicht“ verwaltet Fenster, Leisten und lokale Sicherungen. Mit Alt erreichst du das Windows-Menü. Vor dem Schließen des Editors die Zeichnung übernehmen.</p>
+    <h3>6. Projekt und Ausgabe</h3>
+    <p>„Speichern“ sichert eine .cmnest-Datei mit den Zeichnungen, Mengen, Einstellungen und Positionen. „Öffnen“ lädt sie wieder. Bei einem Neustart wird das Beispiel geladen. Im Export stehen DXF, SVG und CSV bereit.</p>
+    <p>Die Ausgabe enthält gerade Segmente, auch bei Kreisen und Bögen. Prüfe Maßstab, Werkzeugdurchmesser, Fräserkorrektur, Haltestege und Bearbeitungsfolge im CAM. Kleine Teile innerhalb von Ausschnitten zuerst bearbeiten. Diese Software erzeugt keinen G-Code.</p>
+    <p class="muted">Bis zu 50 Dateien und 500 ausgewählte Exemplare. Maximal 25 MB je Datei und 65 MB pro Projekt an Quelldaten. Texte bitte in Konturen umwandeln.</p>
+    <details><summary>CAD-Module und Lizenzen</summary>${esc(cadCredits)}</details>
+    <details><summary>Schriften · DM Sans und DM Mono</summary>${esc(fontLicense)}</details>`,[['Lautsprecherbox',()=>replaceProject(loadDemo)],['DWG & STEP testen',loadMoreExamples],['Schließen',null,'primary']]);
+};
+window.addEventListener('beforeunload',e=>{if(unsavedProjects()){e.preventDefault();e.returnValue='';}});
+initWorkspace();loadDemo();

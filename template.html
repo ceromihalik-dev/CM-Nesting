@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CM Nesting</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='8' fill='%23ffac55'/%3E%3Cpath d='M6 6h6v16h16v6H6ZM15 6h13v6h-7v7h-6ZM24 15h4v4h-4Z' fill='%231c2025'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:DM;src:url(data:font/ttf;base64,%%REGULAR%%)}
+@font-face{font-family:DM;src:url(data:font/ttf;base64,%%BOLD%%);font-weight:700}
+@font-face{font-family:Mono;src:url(data:font/ttf;base64,%%MONO%%)}
+%%CSS%%
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 34 34" width="32" height="32"><rect width="34" height="34" rx="8" fill="#ffac55"/><path d="M6 6h6v16h16v6H6ZM15 6h13v6h-7v7h-6ZM24 15h4v4h-4Z" fill="#1c2025"/></svg><strong>CM Nesting</strong><small>0.9</small></div>
+ <div class="project"><i data-i="folder"></i><input id="title" maxlength="70" aria-label="Projektname" title="Projektname ändern" value="Lautsprecherbox"><button id="titleEdit" class="icon" title="Projektname ändern"><i data-i="edit"></i></button></div>
+ <nav>
+  <button id="new" title="Neues Projekt" aria-label="Neues Projekt"><i data-i="new"></i><span>Neu</span></button>
+  <button id="load" title="Gespeichertes Projekt öffnen" aria-label="Projekt öffnen"><i data-i="folder"></i><span>Öffnen</span></button>
+  <button id="save" title="Projekt speichern · Strg+S" aria-label="Projekt speichern"><i data-i="save"></i><span>Speichern</span></button>
+  <span class="sep"></span>
+  <button id="theme" class="icon" title="Helles Design" aria-label="Helles Design"><i data-i="sun"></i></button>
+  <button id="help" class="icon" title="Hilfe und Beispiele" aria-label="Hilfe"><i data-i="help"></i></button>
+  <button id="export" class="export"><i data-i="download"></i><span>Exportieren</span></button>
+ </nav>
+</header>
+<div id="workspace">
+<div id="ribbon"><button id="drawNew" title="Zeichnen"><i data-i="new"></i>Zeichnen</button><button id="editor" title="2D-Editor"><i data-i="edit"></i>2D-Editor</button><button id="viewer" title="3D-Modell"><i data-i="box"></i>3D-Modell</button><button id="board3D" title="3D-Plan"><i data-i="layers"></i>3D-Plan</button><span class="sep"></span><button id="properties" title="Eigenschaften"><i data-i="sliders"></i>Eigenschaften</button><button id="materialLibrary" title="Material"><i data-i="wood"></i>Material</button><button id="stock" title="Lager"><i data-i="layers"></i>Lager</button><span class="sep"></span><button id="optimize" title="Optimieren"><i data-i="auto"></i>Optimieren</button><button id="compare" title="Varianten"><i data-i="swap"></i>Varianten</button><span class="sep"></span><button id="cnc" title="CNC"><i data-i="target"></i>CNC</button><button id="openReports" title="Ausgabe"><i data-i="tag"></i>Ausgabe</button><span class="sep"></span><button id="layouts" title="Ansicht"><i data-i="layout"></i>Ansicht</button></div>
+<div id="projectBar"><div id="projectTabs"></div><button id="addProject" title="Neuer Projektreiter"><i data-i="add"></i></button><span id="jobStatus"></span></div>
+</div>
+<div id="body">
+ <aside id="left">
+  <div class="leftTop">
+   <div class="heading"><h2>Werkstücke</h2><span class="badge" id="partCount">0</span><button class="icon" id="search" title="Teile suchen" aria-label="Teile suchen"><i data-i="search"></i></button></div>
+   <div id="find" hidden><input type="search" id="filter" placeholder="Teil oder Datei suchen" aria-label="Teil oder Datei suchen"></div>
+   <button id="import" class="outline full"><i data-i="import"></i>CAD-Dateien laden</button>
+   <div class="support">DWG <em>·</em> DXF <em>·</em> STEP <em>·</em> STP <em>·</em> SVG</div>
+  </div>
+  <div id="issues"></div>
+  <div class="fileList scroll" id="files"></div>
+  <div id="selection"><span id="selectionText"></span><button id="all" class="link">Alle</button><button id="none" class="link">Keine</button></div>
+ </aside>
+ <main>
+  <div id="viewTabs">
+   <div class="tabs">
+    <button id="plan"><i data-i="layout"></i>Schnittplan</button>
+    <button id="source"><i data-i="lasso"></i>CAD-Auswahl</button>
+   </div>
+   <div class="spacer"></div>
+   <button id="undo" class="icon" title="Letzte Verschiebung oder Drehung rückgängig machen" aria-label="Rückgängig"><i data-i="undo"></i></button>
+   <button id="labels" class="icon" title="Nummern ein- und ausblenden" aria-label="Nummern"><i data-i="tag"></i></button>
+   <button id="wood" title="Materialansicht umschalten" aria-label="Ansicht wechseln"><i data-i="wood"></i><span>Holz</span></button>
+   <span class="sep"></span>
+   <button id="expand" class="icon" title="Arbeitsfläche vergrößern" aria-label="Arbeitsfläche vergrößern"><i data-i="expand"></i></button>
+  </div>
+  <div id="desk">
+   <div id="tools"></div>
+   <div id="projector" hidden></div>
+   <svg id="stage" xmlns="http://www.w3.org/2000/svg" aria-label="Interaktive Arbeitsfläche"></svg>
+   <div id="empty" hidden></div>
+   <div id="quick" hidden></div>
+   <div class="floating" id="zoom"><button id="minus" title="Verkleinern" aria-label="Verkleinern"><i data-i="minus"></i></button><span id="pct">100 %</span><button id="plus" title="Vergrößern" aria-label="Vergrößern"><i data-i="add"></i></button><button id="fit" title="Ansicht einpassen" aria-label="Einpassen"><i data-i="fit"></i></button></div>
+   <div id="hint"></div>
+  </div>
+  <div id="report"></div>
+  <div id="stats"></div>
+ </main>
+ <aside id="right">
+  <div class="scroll">
+   <section>
+    <div class="heading"><h2>Standardplatte</h2><span class="spacer"></span><span class="unitTag">mm</span></div>
+    <select id="baseMat" aria-label="Standardmaterial"></select><div class="formatRow"><i data-i="layers"></i>
+     <select id="format" aria-label="Plattenformat">
+      <option value="custom">Eigenes Format</option>
+      <option value="1200x800">1.200 × 800 mm</option>
+      <option value="1220x610">1.220 × 610 mm</option>
+      <option value="1250x1250">1.250 × 1.250 mm</option>
+      <option value="2440x1220">2.440 × 1.220 mm</option>
+      <option value="2500x1250">2.500 × 1.250 mm</option>
+      <option value="2800x2070">2.800 × 2.070 mm</option>
+     </select>
+    </div>
+    <div class="pair">
+     <label>Breite<input id="w" type="number" step="any" min="1" max="100000"></label>
+     <button id="swap" class="icon" title="Breite und Höhe tauschen" aria-label="Platte drehen"><i data-i="swap"></i></button>
+     <label>Höhe<input id="h" type="number" step="any" min="1" max="100000"></label>
+    </div>
+    <div class="plateInfo"><i data-i="surface"></i><span>Plattenfläche</span><b id="surface"></b></div>
+   </section>
+   <section>
+    <h3>Abstände</h3>
+    <label class="inline"><i data-i="margin"></i>Zum Rand<span class="unit"><input id="margin" aria-label="Randabstand in mm" type="number" min="0" step="any"><span>mm</span></span></label>
+    <label class="inline"><i data-i="gaps"></i>Zwischen Teilen<span class="unit"><input id="gap" aria-label="Teileabstand in mm" type="number" min="0.01" step="any"><span>mm</span></span></label>
+   </section>
+   <section>
+    <h3>Anordnung</h3>
+    <label>Erlaubte Drehung
+     <select id="step">
+      <option value="90">In 90°-Schritten</option>
+      <option value="180">0° und 180° · Maserung</option>
+      <option value="360">Keine Drehung</option>
+      <option value="45">In 45°-Schritten</option><option value="30">In 30°-Schritten</option><option value="15">In 15°-Schritten</option><option value="10">In 10°-Schritten</option><option value="5">In 5°-Schritten</option><option value="2">In 2°-Schritten</option><option value="1">In 1°-Schritten</option>
+     </select>
+    </label>
+    <label class="toggle">Ausschnitte nutzen<input id="holes" type="checkbox" role="switch"></label>
+    <label class="toggle">Weitere Platten zulassen<input id="multi" type="checkbox" role="switch"></label>
+    <label class="toggle" title="Bis zu vier Sortierungen vergleichen und das beste Ergebnis wählen">Gründliche Suche<input id="thorough" type="checkbox" role="switch"></label>
+   </section>
+   <section id="shopInfo"></section>
+  </div>
+  <div class="action"><div id="invalid" role="alert"></div><button id="run" class="primary full"><i data-i="nest"></i>Teile anordnen</button></div>
+ </aside>
+</div>
+<div class="mobile"><button data-pane="left"><i data-i="layers"></i>Teile</button><button class="on" data-pane="main"><i data-i="layout"></i>Plan</button><button data-pane="right"><i data-i="sliders"></i>Platte</button></div>
+<div id="drag" hidden><div><i data-i="import"></i>CAD-Dateien hier ablegen</div></div>
+<input hidden id="cad" type="file" accept=".dxf,.svg,.dwg,.stp,.step" multiple><input hidden id="project" type="file" accept=".json,.cmnest">
+<dialog id="modal"><div class="heading"><h2 id="modalTitle"></h2><button class="icon" id="close" title="Schließen" aria-label="Schließen"><i data-i="x"></i></button></div><div class="scroll" id="modalBody"></div><div id="modalButtons"></div></dialog>
+<div id="busy" hidden><div><strong id="busyText">Schnittplan wird berechnet</strong><progress id="progress" max="1"></progress><button id="cancel">Abbrechen</button></div></div>
+<div id="toast" role="status" hidden></div>
+<script id="worker-dwg" type="application/octet-stream">%%DWG%%</script>
+<script id="worker-step" type="application/octet-stream">%%STEP%%</script>
+%%LIBS%%
+<script>
+%%SCRIPTS%%
+</script>
+</body>
+</html>

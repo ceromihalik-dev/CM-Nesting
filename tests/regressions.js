@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict');
+const makeGeometry=global.makeGeometry=require('../geometry.js'),G=makeGeometry(),nest=require('../nest.js');
+function rect(x,y,w,h){return [[x,y],[x+w,y],[x+w,y+h],[x,y+h]];}
+const path=points=>({points,closed:true,layer:'0'});
+const small=G.detect([path(rect(0,0,100,.5))],.5);
+assert.equal(small.parts[0].area,50);
+const frame=G.detect([path(rect(0,0,300,300)),path(rect(53,57,22,150))]);
+assert.equal(frame.parts.length,1);
+assert.ok(frame.hasFrame);
+const inner=G.detect([path(rect(0,0,300,300)),path(rect(53,57,22,150))],.02,true);
+assert.equal(inner.parts[0].area,3300);
+const plank=G.detect([path(rect(0,0,140,12).map(([x,y])=>[(x-y)/Math.SQRT2,(x+y)/Math.SQRT2]))]).parts[0];
+const p=nest([frame.parts[0],plank].map(a=>({...a,qty:1})),{w:320,h:320,margin:10,gap:5,step:45,holes:true,multi:false,thorough:true});
+assert.ok(!p.missing.length&&p.sheets[0].length===2);
+const s=G.shape({rings:[rect(0,0,8,8)]},0);
+assert.ok(!G.collide(s,0,0,s,11,12,5));
+assert.ok(G.collide(s,0,0,s,11,11.99,5));
+const lasso=G.lasso([[-5,-5],[105,-5],[105,110],[55,110],[55,10],[45,10],[45,110],[-5,110]]);
+const part=G.detect([path(rect(0,0,100,100))]).parts[0];
+assert.ok(!lasso(part));
+assert.ok(G.lasso(rect(-10,-10,120,120))(part));
+console.log('PASS: closed slot, drawing frame, diagonal pocket, corner gaps, lasso boundary');
