@@ -81,7 +81,7 @@ function properties(p){
    <div class="grid2">${field('partQty','Stückzahl',p.qty)}${choose('partRotation','Drehschritt',{'0':'Wie Projekt',...Object.fromEntries(rotations.map(n=>[n,n===360?'Gesperrt':n+'°']))},p.step||0)}</div>
    ${flag('sameFile','Material für alle Teile dieser Datei',false)}<p class="muted">Bei gerichteter Maserung 180° oder gesperrt wählen. Abweichende STEP-Tiefen vor dem Zuschnitt prüfen.</p>`,[['Abbrechen'],['Übernehmen',()=>{
     const qty=readNum('partQty'),mat=$('partMat').value,st=+$('partRotation').value;
-    if(!Number.isInteger(qty)||qty<1||qty>500)return toast('1 bis 500 Stück angeben.');
+    if(!Number.isInteger(qty)||qty<1||qty>groups099.max)return toast('Bitte 1 bis 5.000 Stück angeben.');
     const reset=qty!==p.qty||mat!==(p.materialId||'')||st!==(p.step||0)||$('sameFile').checked;
     Object.assign(p,{name:$('rename').value.trim()||p.name,qty,materialId:mat,step:st});
     if($('sameFile').checked)files[p.fi].items.forEach(q=>q.materialId=mat);
@@ -119,7 +119,7 @@ function stockDialog(){
     ${inventory098.enabled()?'<button id="manageOffcuts">'+icon('library')+'Reststückverwaltung</button>':''}
     ${row({qty:work.useBase?work.baseQty:0,w:cfg.w,h:cfg.h,location:'Standard',zones:work.zones},-1)}
     ${work.stocks.map(row).join('')}
-    <p class="muted">Unter „Standard“ kannst du die Hauptplatte sperren, ihre Menge begrenzen oder Sperrflächen eintragen. 500 Stück entsprechen dem Projektlimit.</p>`,
+    <p class="muted">Unter „Standard“ kannst du die Hauptplatte sperren, ihre Menge begrenzen oder Sperrflächen eintragen. Je Format sind bis zu 500 Platten möglich.</p>`,
     [['Vorlage',inventoryDialog],['Format hinzufügen',()=>editStock(work.stocks.length)],['Reststück',()=>editStock(work.stocks.length,true)],['Fertig',null,'primary']]);
   if($('manageOffcuts'))$('manageOffcuts').onclick=inventory098.open;
   document.querySelectorAll('[data-stock]').forEach(b=>b.onclick=()=>editStock(+b.dataset.stock));

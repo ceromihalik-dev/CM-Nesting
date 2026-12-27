@@ -580,12 +580,12 @@
   "id": "estlcam",
   "title": "Trimite un DXF la Estlcam",
   "keywords": "Estlcam Plus CAM trimite instrument deschis adâncime strat nume de origine secvență T02 tăietor",
-  "intro": "Profilul Estlcam utilizează ASCII DXF R12 în milimetri cu o origine de jos-stânga. Schița foilor și etichetele încep să fie dezactivate. Estlcam Plus poate adăuga, de asemenea, instrumente și adâncime la numele straturilor.",
+  "intro": "„Estlcam standard” scrie DXF ASCII R12 în milimetri, cu originea în stânga jos. Conturul plăcii și etichetele sunt inițial dezactivate. „Estlcam cu date despre scule” poate adăuga scula și adâncimea în numele stratului.",
   "topics": [
    {
     "title": "Atribuiți unelte și adâncimi",
     "steps": [
-     "Deschide DXF și alege Estlcam Plus. Verificați originea piesei de lucru din profilul mașinii împotriva vizorului. Comparați gama de coordonate cu configurația prevăzută.",
+     "În DXF alegeți „Estlcam cu date despre scule”. Verificați originea piesei la reticul și comparați coordonatele cu prinderea prevăzută.",
      "Unelte deschise şi adâncimi. Alege un cutter pentru fiecare operatie si permite detalii despre numele stratului dorit. Cu adâncimi activate, tăieturi goale și adâncimi găuri folosesc grosimea foii. Introduceți valori separate pentru a include adâncimi pentru buzunare, gravuri și text.",
      "Citește AUSSEN_T02_D3P175_Z18 ca profil exterior, instrument 2, diametru 3,175 mm și adâncime 18 mm. Redă secvenţa de tăiere sugerată sau inspectează-o pas cu pas."
     ]
@@ -707,9 +707,9 @@
  },
  {
   "id": "professional",
-  "title": "Estlcam Professional după contur",
-  "keywords": "DXF instrument schimbare adâncime de frezare buzunar CAD strat profil contur",
-  "intro": "Deschide DXF și selectați profilul Estlcam Professional. De exemplu, se atribuie adâncimi separate de 4 mm și 9 mm la două buzunare pe același panou.",
+  "title": "Estlcam cu setări pentru fiecare contur",
+  "keywords": "Estlcam Professional DXF instrument schimbare adâncime de frezare buzunar CAD strat profil contur",
+  "intro": "În DXF alegeți „Estlcam cu setări pentru fiecare contur” pentru a distinge două buzunare de 4 mm și 9 mm pe același panou.",
   "topics": [
    {
     "title": "Atribuirea operațiunilor",
@@ -774,6 +774,75 @@
      "Selectaţi Deschide pentru versiunea dorită. Se deschide într-o filă separată. Revizuiți-l și salvați sub un nume diferit pentru a păstra fișierul original."
     ],
     "note": "Previziunile sunt simplificate. Arhivele şi copiile de recuperare sunt stocate pe acest computer. Înapoi proiecte importante ca fișiere separate. Ștergerea unei versiuni de arhivă nu șterge un fișier de proiect."
+   }
+  ]
+ },
+ {
+  "id": "import099",
+  "title": "Previzualizare DXF și straturi",
+  "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Atribuirea operațiilor Exemplu de arcadă",
+  "intro": "Deschideți previzualizarea DXF sub butonul de import CAD. Alegeți fișierul. Comparați culorile și numărul pieselor cu desenul.",
+  "topics": [
+   {
+    "title": "Atribuirea operațiilor",
+    "steps": [
+     "Verificați atribuirea automată. Folosiți contururi pentru margini și decupaje străpunse. Separați găurile, buzunarele și gravurile. Marcați reperele ca linii auxiliare.",
+     "Aplicați la toate fișierele doar dacă straturile cu același nume au același rol. Verificați celelalte desene înainte de confirmare."
+    ]
+   },
+   {
+    "title": "Exemplu de arcadă",
+    "steps": [
+     "Atribuiți stratul GRAVUR_040 gravării. Stelele și cercurile închise rămân pe arcadă. Păstrați AUSSEN și INNEN drept contururi.",
+     "O arcadă cu 19 decupaje și 93 de elemente gravate este o singură piesă. Dacă stelele apar separat, corectați atribuirea. Păstrați și gravurile deschise."
+    ],
+    "note": "Verificați operațiile neatribuite, mai ales canelurile de la margine. Stabiliți adâncimile în CAM."
+   }
+  ]
+ },
+ {
+  "id": "back099",
+  "title": "Asocierea feței și a spatelui",
+  "keywords": "DXF P2_U.dxf _unten _back X Y CAD Asocierea desenelor Exportarea ambelor fețe",
+  "intro": "Două desene pot reprezenta o piesă. Spatele asociat ocupă aceeași poziție și nu crește cantitatea.",
+  "topics": [
+   {
+    "title": "Asocierea desenelor",
+    "steps": [
+     "Încărcați împreună P2.dxf și P2_U.dxf. În fila pentru spate verificați perechile propuse pentru _U, _unten și _back sau alegeți manual fișierul.",
+     "Folosiți o piesă pe desenul feței și o referință comună. Alegeți axa de întoarcere X sau Y conform desenului. Marcați cadrul de referință ca auxiliar."
+    ]
+   },
+   {
+    "title": "Exportarea ambelor fețe",
+    "steps": [
+     "În DXF salvați fața și selectați spatele. Pentru placă verificați axa de întoarcere a plăcii. Piesa individuală păstrează orientarea importată.",
+     "Salvați spatele separat. Acesta conține doar operațiile din spate cu numele originale ale straturilor CAD. Tăierea exterioară rămâne pe față."
+    ],
+    "note": "După întoarcere verificați axa, referința și poziția unei găuri excentrice. Stabiliți ordinea în CAM."
+   }
+  ]
+ },
+ {
+  "id": "groups099",
+  "title": "Liste CSV și comenzi mari",
+  "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Încărcarea listei Verificare și aranjare",
+  "intro": "Fișierul CSV atribuie cantități și materiale. Opt copii ale unui model înseamnă opt piese.",
+  "topics": [
+   {
+    "title": "Încărcarea listei",
+    "steps": [
+     "La importul DXF deschideți lista de piese și încărcați CSV. Folosiți Datei, Anzahl, Material și Stärke. Pentru A.dxf introduceți de exemplu 8, Plop și 6 pentru opt piese de 6 mm.",
+     "Datei vorn sau ID pot înlocui Datei, iar Einkauf mm poate înlocui Stärke. Folosiți punct sau virgulă. Werkstück și Datei unten sunt opționale."
+    ]
+   },
+   {
+    "title": "Verificare și aranjare",
+    "steps": [
+     "Comparați asocierile, materialul, grosimea și totalul cu lista. Verificați stocul. Materialele noi preiau dimensiunile plăcii implicite.",
+     "Porniți aranjarea. Peste 500 de exemplare programul creează grupe după material, cu maximum 500 de piese fiecare. Un proiect admite până la 5000 de exemplare."
+    ],
+    "note": "Verificați piesele lipsă și necesarul de material. Numărul desenelor este independent de cantitatea comandată."
    }
   ]
  }

@@ -580,12 +580,12 @@
     "id": "estlcam",
     "title": "DXF átadása az Estlcamnak",
     "keywords": "Estlcam Plus CAM átadás megnyitás szerszám mélység rétegnév sorrend nullpont T02 maró",
-    "intro": "Az Estlcam profil ASCII DXF R12 formátumot használ milliméterben, bal alsó nullponttal. A lapkeret és a feliratok kezdetben kikapcsoltak. Az Estlcam Plus a szerszámot és mélységet is a rétegnévbe írhatja.",
+    "intro": "Az „Estlcam alapbeállításokkal” profil milliméteres ASCII DXF R12 fájlt készít bal alsó nullponttal. A lapkeret és a feliratok kezdetben ki vannak kapcsolva. Az „Estlcam szerszámadatokkal” a szerszámot és a mélységet is a rétegnévbe írhatja.",
     "topics": [
       {
         "title": "Szerszámok és mélységek",
         "steps": [
-          "Nyisd meg a DXF-et, válaszd az Estlcam Plus profilt. A célkeresztnél ellenőrizd a gépprofil munkadarab-nullpontját. Hasonlítsd össze a koordinátákat a tervezett befogással.",
+          "A DXF ablakban válaszd az „Estlcam szerszámadatokkal” profilt. A célkeresztnél ellenőrizd a munkadarab nullpontját. Vesd össze a koordinátákat a tervezett befogással.",
           "Nyisd meg a szerszámokat és mélységeket. Műveletenként válassz marót és engedélyezd a kívánt rétegnévadatokat. Bekapcsolt mélységnél a vágások és furatok üres mezője a lapvastagságot használja. Zsebhez, gravírozáshoz és szöveghez külön értéket adj meg.",
           "Az AUSSEN_T02_D3P175_Z18 külső kontúrt, 2-es szerszámot, 3,175 mm átmérőt és 18 mm mélységet jelöl. Játszd le a javasolt vágási sorrendet vagy vizsgáld meg lépésenként."
         ]
@@ -707,9 +707,9 @@
   },
   {
     "id": "professional",
-    "title": "Kontúronkénti beállítások az Estlcam Professional profilban",
-    "keywords": "DXF szerszámcsere marási mélység zseb CAD réteg profil kontúr",
-    "intro": "Nyisd meg a „DXF” ablakot, és válaszd az „Estlcam Professional” profilt. Így például ugyanazon az előlapon külön jelölheted a 4 mm és a 9 mm mély zsebet.",
+    "title": "Estlcam kontúronkénti beállításokkal",
+    "keywords": "Estlcam Professional DXF szerszámcsere marási mélység zseb CAD réteg profil kontúr",
+    "intro": "A DXF ablakban válaszd az „Estlcam kontúronkénti beállításokkal” profilt. Így például ugyanazon az előlapon külön jelölheted a 4 mm és a 9 mm mély zsebet.",
     "topics": [
       {
         "title": "Műveletek hozzárendelése",
@@ -774,6 +774,75 @@
           "A kívánt verziónál kattints a „Megnyitás” gombra. A verzió saját fülön nyílik meg. Ellenőrizd, és ha meg szeretnéd őrizni a régi fájlt, mentsd más néven."
         ],
         "note": "Az előnézeti képek egyszerűsítettek. Az archívum és a biztonsági mentések ezen a gépen találhatók. Fontos projektjeidet külön fájlba is mentsd el. Egy archivált verzió törlése nem törli a projektfájlt."
+      }
+    ]
+  },
+  {
+    "id": "import099",
+    "title": "DXF-előnézet és rétegek",
+    "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Műveletek rétegenként Példa egy boltívre",
+    "intro": "Nyisd meg a DXF-előnézetet a CAD-betöltő gomb alatt. Válassz fájlt, és vesd össze a színes előnézetet és az alkatrészek számát a rajzzal.",
+    "topics": [
+      {
+        "title": "Műveletek rétegenként",
+        "steps": [
+          "Ellenőrizd az automatikus hozzárendelést. A külső élekhez és az átmenő kivágásokhoz használj kontúrt. Külön add meg a furatokat, a zsebeket és a gravírozást. A segédvonalak kimaradnak a megmunkálásból.",
+          "Csak akkor alkalmazd az összes fájlra, ha az azonos nevű rétegek szerepe is azonos. Jóváhagyás előtt nézd át a többi rajzot."
+        ]
+      },
+      {
+        "title": "Példa egy boltívre",
+        "steps": [
+          "A GRAVUR_040 réteghez rendelj gravírozást. A zárt csillagok és körök is a boltíven maradnak. Az AUSSEN és az INNEN maradjon kontúr.",
+          "A boltív 19 kivágással és 93 gravírozott elemmel egy alkatrész. Ha a csillagok külön alkatrészként jelennek meg, javítsd a hozzárendelést. A nyitott gravírvonalakat is tartsd meg."
+        ],
+        "note": "Ellenőrizd a be nem sorolt műveleteket, különösen a peremig érő hornyokat. A tényleges mélységeket a CAM-programban állítsd be."
+      }
+    ]
+  },
+  {
+    "id": "back099",
+    "title": "Elő- és hátoldal párosítása",
+    "keywords": "DXF P2_U.dxf _unten _back X Y CAD Rajzok összekapcsolása A két oldal exportálása",
+    "intro": "Két rajz ugyanazt az alkatrészt is ábrázolhatja. A hozzárendelt hátoldal az előoldal helyét foglalja el, és nem növeli a darabszámot.",
+    "topics": [
+      {
+        "title": "Rajzok összekapcsolása",
+        "steps": [
+          "Töltsd be együtt a P2.dxf és a P2_U.dxf fájlt. A hátoldal lapján ellenőrizd az _U, _unten és _back végződésekhez javasolt párokat, vagy válassz fájlt kézzel.",
+          "Egy előoldali rajz egy alkatrészt tartalmazzon. A két nézethez használj közös viszonyítási pontot. Válaszd az X vagy Y átfordítási tengelyt a rajz szerint. A referencia-keret legyen segédvonal."
+        ]
+      },
+      {
+        "title": "A két oldal exportálása",
+        "steps": [
+          "A DXF ablakban mentsd az előoldalt, majd válaszd a hátoldalt. Táblánál ellenőrizd a tábla átfordítási tengelyét. Egyetlen alkatrésznél a betöltött tájolás érvényes.",
+          "A hátoldalt külön mentsd. Csak a hátoldali műveletek szerepelnek rajta az eredeti CAD-rétegnevekkel. A külső vágás az előoldalon marad."
+        ],
+        "note": "Átfordítás után egy aszimmetrikus részleten, például eltolt furaton ellenőrizd a tengelyt, a viszonyítási pontot és a helyzetet. A műveleti sorrendet a CAM-ban állítsd be."
+      }
+    ]
+  },
+  {
+    "id": "groups099",
+    "title": "CSV-darabjegyzék és nagy tételek",
+    "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 A lista betöltése Mennyiségek és elrendezés",
+    "intro": "A CSV-darabjegyzék mennyiséget és anyagot rendel a rajzokhoz. Egy alkatrésztípus nyolc példánya nyolc darabnak számít.",
+    "topics": [
+      {
+        "title": "A lista betöltése",
+        "steps": [
+          "DXF-importáláskor nyisd meg a darabjegyzéket, majd töltsd be a CSV-t. Használd a Datei, Anzahl, Material és Stärke oszlopokat. Az A.dxf után például 8, Nyárfa és 6 szerepelhet nyolc 6 mm-es darabhoz.",
+          "A Datei helyett Datei vorn vagy ID, a Stärke helyett Einkauf mm is állhat. A millimétert tizedesvesszővel vagy ponttal add meg. A Werkstück és a Datei unten nem kötelező."
+        ]
+      },
+      {
+        "title": "Mennyiségek és elrendezés",
+        "steps": [
+          "Vesd össze a párosítást, az anyagot, a vastagságot és az összes darabszámot a listával. Ellenőrizd a méreteket és a készletet. Az új anyagok az alapértelmezett táblaméretet kapják.",
+          "Kattints az „Alkatrészek elrendezése” gombra. 500 példány felett a program anyagonként legfeljebb 500 darabos csoportokat képez. Egy projektben legfeljebb 5000 példány lehet."
+        ],
+        "note": "Ellenőrizd a hiányzó darabokat és a szükséges anyagmennyiséget. A rajzok száma független a rendelt darabszámtól."
       }
     ]
   }

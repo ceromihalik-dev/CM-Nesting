@@ -1,4 +1,4 @@
-# CM Nesting 0.9.8
+# CM Nesting 0.9.9
 
 Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter Oberfläche und lokaler CAD-Verarbeitung. Für den Gebrauch sind keine Entwicklerwerkzeuge erforderlich.
 
@@ -9,6 +9,14 @@ Die Offline-Anwendung bündelt Kapitel aus guide/ und Oberflächentexte aus lang
 Die deutschen Texte sind die Referenz. Für Teile der Übersetzungen kamen lokal ausgeführte Argos-Translate-Modelle und eine anschließende Begriffsprüfung zum Einsatz. Bei Änderungen immer Platzhalter, Kapitelkennungen, Maßangaben und die Zuordnung zwischen Bedienoberfläche und Handbuch kontrollieren. Die Texte der Werkstattberichte, das Changelog und bestehende Bezeichnungen in Projekten behalten ihre Originalsprache.
 
 Für einen zusätzlichen Desktoptest kann ein lokales Electron 45.8.2 den Test tests/shell097.cjs mit dem absoluten Pfad zum entpackten resources/app ausführen. Er verwendet ein temporäres Profil und prüft das Öffnen per Dateipfad, den PDF-Export sowie die Leistungsdaten.
+
+## Änderungen ab 0.9.9
+
+`import099.js` zeigt die DXF-Vorschau, ordnet Ebenen zu und liest die CSV-Stückliste. Eine importierte Vorderseite speichert die ursprünglichen DXF-Daten, explizite Ebenenregeln und optional eine einzige rückseitige Zeichnung mit Wendeachse. Ältere Projekte ohne diese Angaben behalten die bisherige Erkennung. Die Bearbeitungen werden beim Laden neu aus den Quelldaten gebildet. Bei überstehenden Taschen wird nur die Kollisionsprüfung erweitert. Die eigentliche Schnittkante bleibt erhalten.
+
+`groups099.js` verwaltet Berechnungsgruppen, Materialbestände sowie die Rückübersetzung der lokalen Kopienummern. `export.js` und `dxf-panel.js` behandeln die gesonderte Rückseitenausgabe. Die gespeicherten Estlcam-Profilkennungen bleiben unverändert.
+
+Die Prüfungen `tests/import099.py`, `tests/groups099.py` und `tests/reverse099.py` verwenden synthetische Eingaben. Sie prüfen unter anderem fehlerhafte Zuordnungen, Projektübernahme, Platten- und Materialgrenzen sowie Drehung und Spiegelung beim Export.
 
 ## Änderungen ab 0.9.8
 
@@ -39,7 +47,7 @@ Für das Online-Handbuch aus den Kapiteldateien nutze `node docs/handbuch.cjs --
 | Mehrkernsuche und fortlaufende Optimierung | pool.js, advanced.js, nest.js, live.js, connect.js |
 | Maschinenprofile und Aufspannung | machines.js, machines.css, work.js, cnc.js |
 | Startseite, Vorlagen und letzte Projekte | home.js, home.css, desktop/main.cjs, desktop/preload.cjs |
-| Estlcam Plus und Schnittfolge | estlcam.js, estlcam.css, dxf-panel.js, export.js, desktop/main.cjs |
+| Estlcam-Profile und Schnittfolge | estlcam.js, estlcam.css, dxf-panel.js, export.js, desktop/main.cjs |
 | Bauteilbibliothek, Import und Export | library.js, library.css, desktop/main.cjs |
 | Interaktive Planbearbeitung und Bemaßung | manual.js, measure.js, canvas.js, geometry.js |
 | Zwischenstände und Variantenvergleich | live.js, live.css, advanced.js, app.js, connect.js |

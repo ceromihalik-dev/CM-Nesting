@@ -8,7 +8,7 @@ const isBinaryCAD=f=>/\.(stp|step|dwg)$/i.test(f.name);
 const limits={count:100,file:25000000,total:65000000,project:145000000};
 const axisNames={auto:'Automatisch',xy:'XY · Oben',xz:'XZ · Vorn',yz:'YZ · Seite'};
 let batch=null;
-function sizeOf(f){return (f.bytes?.byteLength??new TextEncoder().encode(f.text).length)+(f.edited?new TextEncoder().encode(JSON.stringify(f.edited)).length:0);}
+function sizeOf(f){return (f.import099?new TextEncoder().encode(JSON.stringify(f.import099)).length:0)+(f.bytes?.byteLength??new TextEncoder().encode(f.text).length)+(f.edited?new TextEncoder().encode(JSON.stringify(f.edited)).length:0);}
 function toBase64(bytes){
   let out='';
   for(let i=0;i<bytes.length;i+=24576)out+=btoa(String.fromCharCode(...bytes.subarray(i,i+24576)));
@@ -113,19 +113,21 @@ function decodeText(name,bytes){
     return new TextDecoder('windows-1252').decode(bytes);
   }
 }
+function sheetSources(list=files){return list.length+list.filter(f=>f.import099?.back).length;}
 function fileBudget(number,bytes){
   if(number>limits.count)throw Error('Bis zu '+limits.count+' CAD-Dateien pro Projekt.');
   if(bytes>limits.total)throw Error('Das Projekt überschreitet insgesamt 65 MB an CAD-Quelldaten.');
 }
 async function importFiles(input,exampleTitle=''){
   if(!input.length||worker||batch)return;
+  if(!exampleTitle&&import099.requests(input))return import099.open(input);
   if(input.length===1&&/\.(json|cmnest)$/i.test(input[0].name))return replaceProject(()=>loadProject(input[0]));
   const imported=[],errors=[];
   const job=startBatch('Zeichnungen werden geladen');
   const useDemo=!!exampleTitle;
   let size=0;
   try{
-    fileBudget(input.length+(demo||useDemo?0:files.length),0);
+    fileBudget(input.length+(demo||useDemo?0:sheetSources()),0);
     for(const entry of input){
       checkBatch(job);
       $('busyText').textContent=`${imported.length+errors.length+1} / ${input.length} · ${entry.name}`;
@@ -135,7 +137,7 @@ async function importFiles(input,exampleTitle=''){
         fileBudget(0,size+entry.size);
         const bytes=new Uint8Array(await entry.arrayBuffer());checkBatch(job);
         const data=isBinaryCAD(entry)?{bytes}:{text:decodeText(entry.name,bytes)};
-        const f=await prepareFile({name:entry.name,...data},job);
+        const f=await prepareFile({name:entry.name,...data,...(cadExtension(entry.name)==='dxf'?{import099:{map:[]}}:{})},job);
         fileBudget(0,size+sizeOf(f));imported.push(f);size+=sizeOf(f);
       }catch(err){checkBatch(job);errors.push(entry.name+' · '+err.message);}
     }
@@ -143,9 +145,10 @@ async function importFiles(input,exampleTitle=''){
   }catch(e){if(!job.aborted)errors.push(e.message);}
   finally{finishBatch(job);}
   if(job.aborted)return;
+  if(!useDemo&&!errors.length&&import099.special(imported))return import099.review(imported);
   function commit(keep){
     if(imported.length){
-      try{fileBudget(imported.length+(keep?files.length:0),size+(keep?files.reduce((s,f)=>s+sizeOf(f),0):0));}
+      try{fileBudget(imported.length+(keep?sheetSources():0),size+(keep?files.reduce((s,f)=>s+sizeOf(f),0):0));}
       catch(e){dialog('Import nicht übernommen',esc(e.message));return;}
       if(!keep){files=[];if(useDemo)work=newWork();if($('title').value.startsWith('Beispiel'))$('title').value='Neues Projekt';}
       if(!files.length&&$('title').value==='Neues Projekt')$('title').value=imported[0].name.replace(/\.[^.]+$/,'').slice(0,68);
@@ -163,7 +166,7 @@ async function rereadDrawing(i,options){
   const job=startBatch('Konturen werden neu eingelesen');
   const f=files[i];
   try{
-    const updated=await prepareFile({name:f.name,text:f.text,bytes:f.bytes,...options},job);checkBatch(job);
+    const updated=await prepareFile({name:f.name,text:f.text,bytes:f.bytes,import099:f.import099,...options},job);checkBatch(job);
     files[i]=updated;indexParts();file=i;mode='source';resetView();changedPlan();showPane('main');
     toast(updated.items.length+' Werkstücke erkannt.');
   }catch(e){if(!job.aborted)dialog('Einlesen fehlgeschlagen',esc(e.message));}

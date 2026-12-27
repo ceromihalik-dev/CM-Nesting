@@ -580,12 +580,12 @@
     "id": "estlcam",
     "title": "Transmettre un DXF à Estlcam",
     "keywords": "Estlcam Plus FAO transfert ouvrir outil profondeur calque séquence origine T02 fraise",
-    "intro": "Le profil Estlcam utilise le DXF ASCII R12 en millimètres, origine en bas à gauche. Le contour du panneau et les annotations sont désactivés au départ. Estlcam Plus peut aussi inscrire l’outil et la profondeur dans les noms de calques.",
+    "intro": "« Estlcam standard » produit un DXF ASCII R12 en millimètres, origine en bas à gauche. Le cadre et les annotations sont désactivés au départ. « Estlcam avec données d’outil » peut indiquer l’outil et la profondeur dans les noms de calques.",
     "topics": [
       {
         "title": "Affecter les outils et profondeurs",
         "steps": [
-          "Ouvrez « DXF » et choisissez « Estlcam Plus ». Vérifiez au réticule l’origine pièce issue du profil machine. Comparez les coordonnées avec le bridage prévu.",
+          "Dans DXF, choisissez « Estlcam avec données d’outil ». Vérifiez au réticule l’origine de la pièce et comparez les coordonnées au montage prévu.",
           "Ouvrez les outils et profondeurs. Choisissez une fraise par opération et activez les mentions voulues dans les noms de calques. Pour les coupes et perçages, un champ vide reprend l’épaisseur si les profondeurs sont activées. Pour les poches, gravures et textes, indiquez vos propres valeurs.",
           "AUSSEN_T02_D3P175_Z18 désigne un contour extérieur, l’outil 2, le diamètre 3,175 mm et une profondeur de 18 mm. Lancez l’animation de la séquence proposée ou examinez chaque étape."
         ]
@@ -707,9 +707,9 @@
   },
   {
     "id": "professional",
-    "title": "Estlcam Professional par contour",
-    "keywords": "DXF changement outil fraise profondeur poche CAO calque profil contour",
-    "intro": "Ouvrez « DXF » et choisissez le profil « Estlcam Professional ». Vous pouvez ainsi distinguer deux poches sur la même façade, l’une de 4 mm de profondeur, l’autre de 9 mm.",
+    "title": "Estlcam avec réglages par contour",
+    "keywords": "Estlcam Professional DXF changement outil fraise profondeur poche CAO calque profil contour",
+    "intro": "Dans DXF, choisissez « Estlcam avec réglages par contour » pour distinguer, par exemple, deux poches de 4 mm et 9 mm sur une même façade.",
     "topics": [
       {
         "title": "Affecter les usinages",
@@ -774,6 +774,75 @@
           "Cliquez sur « Ouvrir » pour la version souhaitée. Elle apparaît dans un nouvel onglet. Vérifiez-la et enregistrez-la sous un autre nom si vous souhaitez conserver le fichier actuel."
         ],
         "note": "Les aperçus sont simplifiés. Les archives et les sauvegardes se trouvent sur ce PC. Conservez aussi les projets importants dans des fichiers séparés. Supprimer une version archivée ne supprime pas le fichier projet."
+      }
+    ]
+  },
+  {
+    "id": "import099",
+    "title": "Aperçu DXF et calques",
+    "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Définir les opérations par calque Exemple d’une arcade",
+    "intro": "Ouvrez l’aperçu DXF sous le bouton d’importation CAO. Sélectionnez le fichier. Comparez les couleurs et le nombre de pièces au dessin.",
+    "topics": [
+      {
+        "title": "Définir les opérations par calque",
+        "steps": [
+          "Vérifiez les affectations automatiques. Utilisez les contours pour le bord extérieur et les découpes traversantes. Distinguez perçages, poches et gravures. Réservez les lignes auxiliaires aux repères à exclure.",
+          "Appliquez le réglage à tous les fichiers uniquement si les calques de même nom ont le même rôle. Vérifiez les autres dessins avant de valider."
+        ]
+      },
+      {
+        "title": "Exemple d’une arcade",
+        "steps": [
+          "Affectez GRAVUR_040 à la gravure. Les étoiles et cercles fermés restent sur l’arcade. Conservez AUSSEN et INNEN comme contours.",
+          "Une arcade avec 19 découpes et 93 éléments de gravure forme une seule pièce. Si les étoiles sont comptées comme pièces, corrigez le calque. Gardez aussi les gravures ouvertes."
+        ],
+        "note": "Vérifiez les opérations non affectées, notamment les rainures de bord. Définissez les profondeurs dans le logiciel de FAO."
+      }
+    ]
+  },
+  {
+    "id": "back099",
+    "title": "Associer le recto et le verso",
+    "keywords": "DXF P2_U.dxf _unten _back X Y CAD Associer les dessins Exporter les deux faces",
+    "intro": "Deux dessins peuvent représenter une seule pièce. Le verso associé occupe le même emplacement que le recto et n’augmente pas la quantité.",
+    "topics": [
+      {
+        "title": "Associer les dessins",
+        "steps": [
+          "Chargez P2.dxf et P2_U.dxf ensemble. Dans l’onglet du verso, contrôlez les associations proposées pour _U, _unten et _back ou choisissez le fichier manuellement.",
+          "Utilisez une seule pièce par recto et une référence commune aux deux vues. Sélectionnez l’axe de retournement X ou Y prévu au dessin. Marquez les cadres de référence comme lignes auxiliaires."
+        ]
+      },
+      {
+        "title": "Exporter les deux faces",
+        "steps": [
+          "Dans DXF, enregistrez le recto. Choisissez ensuite le verso. Pour un panneau, vérifiez l’axe de retournement du panneau. Une pièce isolée conserve son orientation à l’importation.",
+          "Enregistrez le verso séparément. Il contient uniquement les opérations au dos, avec leurs noms de calques CAO d’origine. La découpe extérieure reste au recto."
+        ],
+        "note": "Repérez un détail asymétrique tel qu’un trou décentré. Vérifiez l’axe, le repère et la position après retournement. Définissez l’ordre des opérations en FAO."
+      }
+    ]
+  },
+  {
+    "id": "groups099",
+    "title": "Listes CSV et grandes séries",
+    "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Importer la liste Vérifier et placer les pièces",
+    "intro": "Une liste CSV associe quantités et matériaux aux dessins. Un modèle à huit exemplaires ajoute huit pièces à la commande.",
+    "topics": [
+      {
+        "title": "Importer la liste",
+        "steps": [
+          "Dans l’import DXF, ouvrez la liste des pièces et chargez le CSV. Utilisez les colonnes Datei, Anzahl, Material et Stärke. Pour A.dxf, entrez par exemple 8, Peuplier et 6 pour huit pièces en peuplier de 6 mm.",
+          "Datei vorn ou ID peut remplacer Datei, et Einkauf mm peut remplacer Stärke. Pour les millimètres, utilisez un point ou une virgule. Werkstück et Datei unten sont facultatifs."
+        ]
+      },
+      {
+        "title": "Vérifier et placer les pièces",
+        "steps": [
+          "Comparez les associations, les matériaux, les épaisseurs et le total à la liste. Vérifiez les formats et le stock. Les nouveaux matériaux reprennent les dimensions du panneau par défaut.",
+          "Lancez le placement. Au-delà de 500 exemplaires, le logiciel crée des groupes de 500 pièces au maximum par matériau. Un projet peut compter jusqu’à 5 000 exemplaires."
+        ],
+        "note": "Vérifiez les pièces manquantes et la quantité de matière à prévoir. Le nombre de dessins est indépendant de la quantité commandée."
       }
     ]
   }

@@ -45,7 +45,7 @@ const CMPartsLibrary=(()=>{
   }
   function parse(item){
     validate(item&&text(item.name)&&text(item.folder)&&text(item.category)&&typeof item.favorite==='boolean'&&
-      Number.isInteger(item.qty)&&item.qty>=1&&item.qty<=500&&(item.step===0||rotations.includes(item.step))&&
+      Number.isInteger(item.qty)&&item.qty>=1&&item.qty<=groups099.max&&(item.step===0||rotations.includes(item.step))&&
       Array.isArray(item.paths)&&item.paths.length>=1&&item.paths.length<=6000);
     const record={id:uid(),name:clean(item.name),folder:clean(item.folder),category:clean(item.category),
       favorite:item.favorite,qty:item.qty,step:item.step,material:copyMat(item.material),paths:item.paths.map(cleanPath)};
@@ -97,7 +97,8 @@ const CMPartsLibrary=(()=>{
     return work.materials.find(a=>a.kind===m.kind&&a.name===m.name&&Math.abs(a.thickness-m.thickness)<1e-8)?.id;
   }
   function insert(item,n,filler,matId){
-    if(!Number.isInteger(n)||n<1||n>500||n+count()>500)throw Error('Auftrag und zusätzliche Exemplare dürfen 500 Teile nicht überschreiten.');
+    if(!Number.isInteger(n)||n<1||n+count()>(filler?groups099.limit:groups099.max))
+      throw Error(filler?'Maximal 500 Teile einschließlich Füllteilen.':'Bitte höchstens 5.000 Teile auswählen.');
     const model=structuredClone(work);
     if(!matId){
       matId=uid();
@@ -107,7 +108,7 @@ const CMPartsLibrary=(()=>{
     const next=asFile(item,matId,!filler,n);
     const size=sizeOf(next);
     if(size>limits.file)throw Error('Bauteil größer als 25 MB.');
-    fileBudget(files.length+1,size+files.reduce((sum,f)=>sum+sizeOf(f),0));
+    fileBudget(sheetSources()+1,size+files.reduce((sum,f)=>sum+sizeOf(f),0));
     if(filler)next.items[0].fillRule={min:0,max:n,priority:2};
     const commit=()=>{
       work=model;demo=false;changed=true;file=files.length;files.push(next);indexParts();
@@ -170,7 +171,7 @@ const CMPartsLibrary=(()=>{
     };
     const setEnabled=()=>{
       const n=readNumIfPresent();
-      for(const b of $('modalButtons').querySelectorAll('.primary,.libAsExtra'))b.disabled=!chosen||!Number.isInteger(n)||n<1||n>500;
+      for(const b of $('modalButtons').querySelectorAll('.primary,.libAsExtra'))b.disabled=!chosen||!Number.isInteger(n)||n<1||n>(fromFill||b.classList.contains('libAsExtra')?groups099.limit:groups099.max);
     };
     function readNumIfPresent(){return $('libQty')?readNum('libQty'):0;}
     function redraw(){
@@ -190,7 +191,7 @@ const CMPartsLibrary=(()=>{
       '<div class="libAssign">'+choose('libMat','Material und Stärke',mat,match||'')+
       field('libQty',fromFill?'Max. extra':'Stückzahl',item.qty)+'</div>'+
       '<small>Als Füllteil gilt die Menge als Obergrenze.</small>';
-      $('libQty').step='1';$('libQty').min=1;$('libQty').max=500;
+      $('libQty').step='1';$('libQty').min=1;$('libQty').max=fromFill?groups099.limit:groups099.max;
       $('libQty').oninput=setEnabled;
       $('libEdit').onclick=()=>edit(state,item,fromFill);
       $('libRemove').onclick=()=>confirmAction('Bauteil löschen?',item.name+' aus der Bibliothek entfernen? Projekte bleiben unverändert.','Löschen',async()=>{
@@ -270,7 +271,7 @@ const CMPartsLibrary=(()=>{
       flag('libFav','Als Favorit markieren',item?.favorite||false)+'</div></div>'+
       '<small>Die Konturen und Bearbeitungen werden unabhängig vom Projekt als 2D-Bauteil gespeichert.</small>'+
       '<p id="libError" role="alert"></p></div>',[['Zurück',()=>open(fromFill,item?.id)],['Speichern',null,'primary']]);
-    $('libDefault').min=1;$('libDefault').max=500;$('libDefault').step=1;
+    $('libDefault').min=1;$('libDefault').max=groups099.max;$('libDefault').step=1;
     $('libFolderName').setAttribute('list','libFolderChoices');$('libCatName').setAttribute('list','libCatChoices');
     const source=()=>item||parts[+$('libSource').value];
     function current(){
@@ -290,7 +291,7 @@ const CMPartsLibrary=(()=>{
         save.disabled=true;
         const p=source(),material=work.materials.find(m=>m.id===$('libMaterial').value)||item?.material;
         validate(text($('libName').value)&&text($('libFolderName').value)&&text($('libCatName').value),'Bitte Bezeichnung, Ordner und Kategorie eintragen.');
-        validate($('libDefault').checkValidity()&&Number.isInteger(readNum('libDefault')),'Die Standardmenge muss zwischen 1 und 500 liegen.');
+        validate($('libDefault').checkValidity()&&Number.isInteger(readNum('libDefault')),'Bitte 1 bis 5.000 Stück angeben.');
         const entry=parse({name:$('libName').value,folder:$('libFolderName').value,category:$('libCatName').value,
           favorite:$('libFav').checked,qty:readNum('libDefault'),step:p.step||0,material,paths:item?item.paths:paths(p)});
         const next=item?state.entries.map(r=>r===item?entry:r):state.entries.concat(entry);

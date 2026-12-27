@@ -57,6 +57,7 @@ function refreshWorkspace(){
   const available=new Set(stockList().filter(s=>s.qty).map(s=>s.materialId));
   const need=parts.filter(active).filter(p=>!available.has(p.materialId||work.defaultMat));
   const texts=[work.useBase?'Standardbestand · '+work.baseQty:'Standardplatte deaktiviert',work.stocks.length+' weitere Formate · '+objectives[work.objective], 'Fräser · Ø '+fmt(toolDiameter())+' mm'];
+  if(count()>groups099.limit&&count()<=groups099.max)texts.push(groups099.size()+' Gruppen · Zeitlimit je Gruppe');
   $('shopInfo').innerHTML='<h3>Planung</h3>'+texts.map(t=>'<p class="muted">'+esc(t)+'</p>').join('')+(need.length?'<button class="link" id="requireStock">Material ergänzen · '+need.length+' Positionen</button>':'')+(work.protect&&cfg.gap<toolDiameter()?'<p class="caution">Abstand kleiner als Fräser-Ø</p>':'');
   if($('requireStock'))$('requireStock').onclick=()=>editStock(work.stocks.length,false,{id:uid(),w:cfg.w,h:cfg.h,materialId:need[0].materialId||work.defaultMat,qty:1,location:'',price:null,rest:false,zones:[]});
   if(typeof machineRefresh==='function')machineRefresh();
@@ -79,6 +80,8 @@ async function autoSave(){
   captureTab();
   for(let s of tabsOpen.filter(s=>s.changed&&s.files.length&&!cfgError(s.cfg,s.work))){
     try{
+      // Do not replace a usable backup with a project that cannot be reopened.
+      if(s.parts.reduce((n,p)=>n+(p.on?p.qty:0),0)>groups099.max)continue;
       const data=projectJSON(s);
       if(data===s.lastBackup||new Blob([data]).size>limits.project)continue;
       // Capture the preview before yielding. The tab may be edited during disk IO.

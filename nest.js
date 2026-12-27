@@ -55,7 +55,7 @@ function nest(parts,cfg,progress=()=>{}){
         }
         // Inside a cutout keep candidates compact near its top left edge.
         function check(x,y){
-          if(!hole&&s.arcs){
+          if(!hole&&(s.arcs||task.p.envelope099)){
             x=Math.max(l-s.tr.l,Math.min(x,cfg.w-m-s.tr.r));
             y=Math.max(t-s.tr.t,Math.min(y,cfg.h-m-s.tr.b));
           }
@@ -81,6 +81,10 @@ function nest(parts,cfg,progress=()=>{}){
         let irregular=!s.rect;
         for(let b of items){
           if(hole&&(b===region.owner || b.x>r+w+g||b.y>d+h+g||b.x+b.s.w<l-g||b.y+b.s.h<t-g))continue;
+          if(task.p.envelope099||b.s.tr.l<-eps||b.s.tr.t<-eps||b.s.tr.r>b.s.w+eps||b.s.tr.b>b.s.h+eps){
+            xt(b.x+b.s.tr.r+g-s.tr.l);xt(b.x+b.s.tr.l-s.tr.r-g);
+            yt(b.y+b.s.tr.b+g-s.tr.t);yt(b.y+b.s.tr.t-s.tr.b-g);
+          }
           xt(b.x);xt(b.x+b.s.w+g);xt(b.x-w-g);xt(b.x+b.s.w-w);
           yt(b.y);yt(b.y+b.s.h+g);yt(b.y-h-g);yt(b.y+b.s.h-h);
           if(!b.s.rect){

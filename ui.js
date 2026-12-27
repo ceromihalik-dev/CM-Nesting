@@ -106,7 +106,7 @@ function cfgError(c,w=null){
 }
 function validateSettings(){
   $('surface').textContent=cfgError(cfg)?'–':fmt(cfg.w*cfg.h/1e6,4)+' m²';
-  const issue=cfgError(cfg,work)||(count()>500?'Bitte höchstens 500 Teile pro Durchgang auswählen.':'');
+  const issue=cfgError(cfg,work)||(count()>groups099.max?'Bitte höchstens 5.000 Teile auswählen.':'');
   $('invalid').textContent=issue;
   $('run').disabled=!!issue||!count();$('save').disabled=!!issue||!files.length;
   return !issue;
@@ -131,13 +131,14 @@ function updateTitle(){
   $('title').style.width=Math.max(55,Math.min(290,$('title').value.length*6.65+14))+'px';
   document.title=($('title').value.trim()||'Neues Projekt')+' · CM Nesting';
 }
-function makeFile(data,decoded=null){
+function makeFile(data,decoded=null,backRaw=null){
   const name=String(data.name).slice(0,200),ext=name.split('.').pop().toLowerCase();
   if(!supported.includes(ext))throw Error('Bitte eine DWG-, DXF-, STEP-, STP- oder SVG-Datei wählen.');
   if(!decoded&&(typeof data.text!=='string'||data.text.length>limits.file||isBinaryCAD(data)))throw Error('Datei fehlt oder ist größer als 25 MB.');
   const unit=data.unit||'auto',tol=data.tol??.02;
   if(!['auto','mm','cm','m','in'].includes(unit)||![.001,.02,.1,.5].includes(tol))throw Error('Unbekannte Einheit oder Toleranz.');
-  const input=decoded||(ext==='svg'?readSVG:readDXF)(data.text,unit);
+  const raw=decoded||(ext==='svg'?readSVG:readDXF)(data.text,unit);
+  const input=data.import099&&!data.edited?import099.marked(raw,data.import099.map):raw;
   if(!input.paths.length)throw Error(input.warnings.join(' ')||'Keine 2D-Kontur gefunden.');
   let layers=[...new Set(input.paths.map(p=>p.layer))];
   const excluded=Array.isArray(data.excluded)?data.excluded.filter(x=>layers.includes(x)):[];
@@ -148,19 +149,21 @@ function makeFile(data,decoded=null){
   const items=detected.parts.map((p,i)=>{
     const stored=data.items?.[i],layer=p.layer&&p.layer!=='0'?p.layer:'Teil '+code(i);
     const qty=stored?.qty??1;
-    if(!Number.isInteger(qty)||qty<1||qty>500)throw Error('Ungültige Stückzahl.');
+    if(!Number.isInteger(qty)||qty<1||qty>groups099.max)throw Error('Ungültige Stückzahl.');
     const meta=input.details?.find(x=>x.layer===p.layer);
     const title=meta&&input.details.length===1&&/^Körper [0-9]+$/.test(layer)?name.replace(/\.[^.]+$/,''):layer;
     return {...p,...(typeof readFillRule==="function"?readFillRule(stored?.fillRule):{}),materialId:stored?.materialId||"",step:stored?.step||0,depth:meta?.depth,plane:meta?.plane,originalName:String(title).slice(0,72),on:stored?.on!==false,qty,name:String(stored?.name||title).slice(0,72),file:name};
   });
   const warnings=[...input.warnings,...detected.warnings];
-  attachOperations(items,paths,warnings);
+  attachOperations(items,paths,warnings,!!data.import099);
   Exports.trackCurves?.(items,paths);
   if(!items.length)warnings.push('Keine geschlossenen Werkstücke erkannt.');
   let bb={l:Infinity,t:Infinity,r:-Infinity,b:-Infinity};
   for(let path of paths)for(let [x,y] of path.points){bb.l=Math.min(bb.l,x);bb.r=Math.max(bb.r,x);bb.t=Math.min(bb.t,y);bb.b=Math.max(bb.b,y);}
   bb.w=Math.max(.1,bb.r-bb.l);bb.h=Math.max(.1,bb.b-bb.t);
-  return {drawingPaths:input.paths,edited:data.edited,faces:data.faces,visible:data.visible,details:input.details,name,text:data.text,bytes:data.bytes,axis:data.axis,info:data.info,version:data.version,unit,tol,excluded,items,bb,open:detected.open,layers,warnings,sourceUnit:input.unit,hasFrame:detected.hasFrame,ignoreFrame:data.ignoreFrame===true};
+  const f={import099:data.import099,drawingPaths:input.paths,edited:data.edited,faces:data.faces,visible:data.visible,details:input.details,name,text:data.text,bytes:data.bytes,axis:data.axis,info:data.info,version:data.version,unit,tol,excluded,items,bb,open:detected.open,layers,warnings,sourceUnit:input.unit,hasFrame:detected.hasFrame,ignoreFrame:data.ignoreFrame===true};
+  if(data.import099)import099.connectBack(f,data.import099.back,backRaw);
+  return f;
 }
 function indexParts(){
   parts=files.flatMap((f,fi)=>f.items.map(p=>{p.fi=fi;return p;}));
@@ -206,7 +209,7 @@ function togglePart(p,val){
   p.on=val;selected=p.id;if(file!==p.fi)resetView();file=p.fi;changedPlan();
 }
 function setQty(p,n){
-  if(!Number.isInteger(n)||n<1||n>500){toast('Bitte 1 bis 500 Stück angeben.');renderList();return;}
+  if(!Number.isInteger(n)||n<1||n>groups099.max){toast('Bitte 1 bis 5.000 Stück angeben.');renderList();return;}
   p.qty=n;p.on=true;selected=p.id;changedPlan();
 }
 function renderList(keepList=false){
@@ -217,14 +220,14 @@ function renderList(keepList=false){
   $('all').disabled=!parts.length;$('none').disabled=!parts.length;
   if(keepList)return;
   $('files').innerHTML=files.length?files.map((f,i)=>`<div class="fileGroup" data-group="${i}"><div class="fileRow ${mode==='source'&&file===i?'currentFile':''}">
-    <button class="fileName" data-file="${i}" title="${esc(f.name)} in der CAD-Auswahl öffnen"><span class="ext ext-${cadExtension(f.name)}">${esc(cadExtension(f.name).toUpperCase())}</span><span class="ellipsis">${esc(f.name)}</span></button>
+    <button class="fileName" data-file="${i}" title="${esc(f.name)} in der CAD-Auswahl öffnen"><span class="ext ext-${cadExtension(f.name)}">${esc(cadExtension(f.name).toUpperCase())}</span><span class="ellipsis">${esc(f.name)}</span>${f.import099?.back?'<span class="ixLinked" translate="no" title="'+esc(f.import099.back.name)+'">↩</span>':''}</button>
     <button class="icon" data-settings="${i}" title="Importeinstellungen und Projektion" aria-label="Importeinstellungen">${icon('sliders')}</button>
     <button class="icon" data-remove="${i}" title="Datei entfernen" aria-label="Datei entfernen">${icon('x')}</button></div>
     ${f.items.map(p=>`<div class="partRow ${p.on?'':'off'} ${selected===p.id?'selected':''}" data-row="${p.id}" title="Teil ${code(p.id)} · ${esc(p.name)} · ${units.size(p.w,p.h)}${p.plane?` · ${esc(p.plane)} · Projektionstiefe ${units.length(p.depth)}`:''}">
       <input type="checkbox" data-enable="${p.id}" aria-label="${esc(p.name)} auswählen" ${p.on?'checked':''}>
       <svg class="thumb" viewBox="${-p.w*.07} ${-p.h*.07} ${p.w*1.14} ${p.h*1.14}"><path fill-rule="evenodd" d="${pathD(p.rings)}" fill="${p.color[0]}" stroke="${p.color[1]}" stroke-width=".85" vector-effect="non-scaling-stroke"/></svg>
       <div class="pname"><b class="ellipsis" data-rename="${p.id}" title="Eigenschaften und Material bearbeiten"><span class="pcode">${code(p.id)} </span>${esc(p.name)}</b><small title="${esc(matLabel(materialFor(p)))}">${units.size(p.w,p.h,1,p.plane?p.depth:null)}</small></div>
-      <div class="qty"><button data-dec="${p.id}" title="Ein Stück weniger" ${p.qty===1?'disabled':''}>−</button><input data-count="${p.id}" min="1" max="500" type="number" aria-label="Anzahl ${esc(p.name)}" value="${p.qty}"><button data-inc="${p.id}" title="Ein Stück mehr">+</button></div>
+      <div class="qty"><button data-dec="${p.id}" title="Ein Stück weniger" ${p.qty===1?'disabled':''}>−</button><input data-count="${p.id}" min="1" max="${groups099.max}" type="number" aria-label="Anzahl ${esc(p.name)}" value="${p.qty}"><button data-inc="${p.id}" title="Ein Stück mehr">+</button></div>
     </div>`).join('')}</div>`).join(''):'<p class="muted" style="padding:16px 21px">Hier erscheinen deine Werkstücke mit Maßen und Stückzahlen.</p>';
   filterParts();$('files').scrollTop=scroll;
   const issues=files.reduce((s,f)=>s+f.warnings.length,0);
@@ -254,7 +257,7 @@ $('files').onclick=e=>{
 $('files').oninput=e=>{
   const id=e.target.dataset.count;if(id===undefined)return;
   const p=parts[id],n=+e.target.value,row=e.target.closest('.partRow');
-  if(!Number.isInteger(n)||n<1||n>500)return;
+  if(!Number.isInteger(n)||n<1||n>groups099.max)return;
   p.qty=n;p.on=true;
   row.classList.remove('off');row.querySelector('[data-enable]').checked=true;
   row.querySelector('[data-dec]').disabled=n===1;changedPlan(true);
@@ -262,7 +265,7 @@ $('files').oninput=e=>{
 $('files').addEventListener('focusout',e=>{
   const id=e.target.dataset.count;
   if(id===undefined||!parts[id])return;
-  if(+e.target.value!==parts[id].qty)toast('Bitte 1 bis 500 Stück angeben. Die letzte gültige Menge bleibt erhalten.');
+  if(+e.target.value!==parts[id].qty)toast('Bitte 1 bis 5.000 Stück angeben. Die letzte gültige Menge bleibt erhalten.');
   e.target.value=parts[id].qty;
 });
 $('issues').onclick=showWarnings;

@@ -580,12 +580,12 @@
   "id": "estlcam",
   "title": "Poslat DXF do Estlcam",
   "keywords": "Estlcam Plus CAM odeslat otevřené nástroje hloubka vrstva název sekvence původ T02 fréza",
-  "intro": "Profil Estlcam využívá ASCII DXF R12 v milimetrech s levým dnem. Nákres a štítky na listu začínají vypnuty. Estlcam Plus může také přidat nástroj a hloubku do názvy vrstvy.",
+  "intro": "„Estlcam standardní“ zapisuje ASCII DXF R12 v milimetrech s počátkem vlevo dole. Obrys desky a popisy jsou zpočátku vypnuté. „Estlcam s údaji o nástroji“ může přidat nástroj a hloubku do názvu vrstvy.",
   "topics": [
    {
     "title": "Přiřadit nástroje a hloubky",
     "steps": [
-     "Otevřít DXF a vybrat Estlcam Plus. Zkontrolujte původ obrobku z profilu stroje na kříži. Porovnejte rozsah souřadnic s zamýšleným nastavením.",
+     "V DXF zvolte „Estlcam s údaji o nástroji“. Zaměřovacím křížem ověřte nulový bod obrobku a porovnejte souřadnice s upnutím.",
      "Otevřené nástroje a hloubky. Pro každou operaci zvolte řezačku a uveďte požadované údaje o názvu vrstvy. S povolenou hloubkou, bezproblémovým řezem a hloubkami otvoru se používá tloušťka plechu. Zadejte samostatné hodnoty, které zahrnují hloubky kapes, rytin a textu.",
      "Přečtěte si AUSSEN_T02_D3P175_Z18 jako vnější profil, nástroj 2, průměr 3,175 mm a hloubka 18 mm. Přehraj navrhovanou sekvenci stříhání nebo ji postupně zkontroluj."
     ]
@@ -707,9 +707,9 @@
  },
  {
   "id": "professional",
-  "title": "Estlcam Profesionální podle obrysu",
-  "keywords": "DXF nástroj pro změnu hloubky frézování kapsy CAD profilu",
-  "intro": "Otevřít DXF a vyberte profil Estlcam Professional. Například přiložte na stejný panel oddělené hloubky 4 mm a 9 mm dvěma kapsami.",
+  "title": "Estlcam s nastavením pro každý obrys",
+  "keywords": "Estlcam Professional DXF nástroj pro změnu hloubky frézování kapsy CAD profilu",
+  "intro": "V DXF zvolte „Estlcam s nastavením pro každý obrys“ například pro rozlišení dvou kapes hlubokých 4 mm a 9 mm na jedné desce.",
   "topics": [
    {
     "title": "Přiřazování operací",
@@ -774,6 +774,75 @@
      "Vyberte Otevřít pro požadovanou verzi. Otevírá se to na samostatném účtu. Prohlédněte si ho a uložte pod jiným názvem, aby byl zachován původní soubor."
     ],
     "note": "Náhledy jsou zjednodušeny. Archivy a kopie na zotavení jsou uloženy na tomto počítači. Podporovat důležité projekty jako samostatné soubory. Smazání archivní verze nemaže soubor projektu."
+   }
+  ]
+ },
+ {
+  "id": "import099",
+  "title": "Náhled DXF a vrstvy",
+  "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Přiřazení operací Příklad oblouku",
+  "intro": "Otevřete náhled DXF pod tlačítkem načtení CAD. Vyberte soubor a porovnejte barvy a počet dílů s výkresem.",
+  "topics": [
+   {
+    "title": "Přiřazení operací",
+    "steps": [
+     "Ověřte automatické přiřazení. Pro vnější hrany a průchozí výřezy použijte obrysy. Rozlište vrtání, kapsy a gravírování. Referenční čáry označte jako pomocné.",
+     "Použijte změny na všechny soubory jen tehdy, mají-li stejnojmenné vrstvy shodný účel. Před potvrzením zkontrolujte ostatní výkresy."
+    ]
+   },
+   {
+    "title": "Příklad oblouku",
+    "steps": [
+     "Vrstvě GRAVUR_040 přiřaďte gravírování. Uzavřené hvězdy a kruhy zůstanou na oblouku. AUSSEN a INNEN ponechte jako obrysy.",
+     "Oblouk s 19 výřezy a 93 gravírovanými prvky je jeden díl. Pokud se hvězdy počítají zvlášť, opravte přiřazení. Ponechte i otevřené gravírovací čáry."
+    ],
+    "note": "Prověřte nepřiřazené operace, zejména drážky na okraji. Hloubky nastavte v CAM."
+   }
+  ]
+ },
+ {
+  "id": "back099",
+  "title": "Propojení přední a zadní strany",
+  "keywords": "DXF P2_U.dxf _unten _back X Y CAD Párování výkresů Výstup obou stran",
+  "intro": "Dva výkresy mohou představovat jeden díl. Propojená zadní strana zaujímá stejnou polohu a nezvyšuje počet kusů.",
+  "topics": [
+   {
+    "title": "Párování výkresů",
+    "steps": [
+     "Načtěte P2.dxf a P2_U.dxf společně. Na kartě zadní strany ověřte navržené dvojice pro _U, _unten a _back nebo vyberte soubor ručně.",
+     "Na každý líc použijte jeden díl a pro obě strany společnou základnu. Podle výkresu zvolte osu převrácení X nebo Y. Referenční rám označte jako pomocný."
+    ]
+   },
+   {
+    "title": "Výstup obou stran",
+    "steps": [
+     "V DXF uložte líc a zvolte rub. U desky ověřte osu převrácení desky. Samostatný díl zachová orientaci při načtení.",
+     "Rub uložte zvlášť. Obsahuje pouze operace zadní strany s původními názvy vrstev CAD. Vnější řez zůstává na líci."
+    ],
+    "note": "Po převrácení ověřte osu, základnu a polohu otvoru mimo střed. Pořadí určete v CAM."
+   }
+  ]
+ },
+ {
+  "id": "groups099",
+  "title": "Kusovníky CSV a velké zakázky",
+  "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Načtení kusovníku Kontrola a rozmístění",
+  "intro": "CSV přiřadí výkresům množství a materiál. Osm kopií jednoho typu znamená osm kusů.",
+  "topics": [
+   {
+    "title": "Načtení kusovníku",
+    "steps": [
+     "V importu DXF otevřete kusovník a načtěte CSV. Použijte sloupce Datei, Anzahl, Material a Stärke. Pro A.dxf zadejte například 8, Topol a 6 pro osm kusů o tloušťce 6 mm.",
+     "Místo Datei lze použít Datei vorn nebo ID a místo Stärke lze použít Einkauf mm. Desetinná místa oddělte tečkou nebo čárkou. Werkstück a Datei unten jsou volitelné."
+    ]
+   },
+   {
+    "title": "Kontrola a rozmístění",
+    "steps": [
+     "Porovnejte přiřazení, materiál, tloušťku a součet s kusovníkem. Zkontrolujte zásoby. Nové materiály mají výchozí rozměry desky.",
+     "Spusťte rozmístění. Nad 500 kusů program vytváří skupiny podle materiálu o nejvýše 500 kusech. Projekt pojme až 5000 kusů."
+    ],
+    "note": "Ověřte chybějící díly a spotřebu materiálu. Počet výkresů nezávisí na objednaném množství."
    }
   ]
  }

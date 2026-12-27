@@ -128,6 +128,8 @@ const cadRevision098=(()=>{
       const keep=same||isStep(old)&&isStep(record);
       const data={name:record.name,tol:old.tol,...(binary?{bytes}:{text}),...(keep?{
         axis:old.axis,faces:old.faces,visible:old.visible,ignoreFrame:old.ignoreFrame,unit:old.unit,excluded:old.excluded}:{})};
+      if(old.import099?.back&&!same)throw Error('Verknüpfte Rückseite zuerst im DXF-Import prüfen.');
+      if(cadExtension(record.name)==='dxf')data.import099=old.import099||{map:[]};
       const next=await prepareFile(data,job);checkBatch(job);
       if(!next.items.length)throw Error('Keine geschlossenen Werkstücke erkannt.');
       fileBudget(files.length,files.reduce((sum,f)=>sum+sizeOf(f===old?next:f),0));
@@ -264,7 +266,7 @@ const cadRevision098=(()=>{
         if(Number.isInteger(src.id))translate.set(src.id,k);
       });
       const qty=items.map(p=>p.on?p.qty:0);
-      if(qty.reduce((a,b)=>a+b,0)>500)throw Error('Bitte maximal 500 Werkstücke wählen.');
+      if(qty.reduce((a,b)=>a+b,0)>groups099.max)throw Error('Bitte höchstens 5.000 Teile auswählen.');
       checkWork(model,cfg);
       async function install(plan){
         const job=startBatch('Bisherigen Projektstand sichern');
@@ -287,7 +289,7 @@ const cadRevision098=(()=>{
       const settings={...runOptions(),revision:true,continuous:false,locks:[],seedSheets:result.stockIds.slice()};
       const key=a=>a.id+'_'+a.copy;
       const extras=new Set(),movable=new Set(),pins=new Map();
-      const input=items.map((p,id)=>({w:p.w,h:p.h,qty:qty[id],rings:p.rings,step:p.step||0,curves:p.curves,materialId:p.materialId||model.defaultMat}));
+      const input=items.map((p,id)=>({w:p.w,h:p.h,qty:qty[id],protect099:p.protect099,envelope099:p.envelope099,rings:p.rings,step:p.step||0,curves:p.curves,materialId:p.materialId||model.defaultMat}));
       const seeds=result.sheets.map((list,page)=>{
         const stock=settings.stocks.find(s=>s.id===result.stockIds[page]);
         if(!stock)throw Error('Bestand und Arbeitsraum prüfen.');
@@ -343,7 +345,8 @@ const cadRevision098=(()=>{
         install(installed);
       }
       const total=input.reduce((n,p)=>n+p.qty,0);
-      if(total>500)throw Error('Maximal 500 Teile einschließlich Füllteilen.');
+      if(total>(extras.size?groups099.limit:groups099.max))
+        throw Error(extras.size?'Maximal 500 Teile einschließlich Füllteilen.':'Bitte höchstens 5.000 Teile auswählen.');
       if(total===settings.locks.length)return accept({sheets:seeds,stockIds:settings.seedSheets,missing:[]});
       startPacking(settings,true,input,'Geänderte Teile anordnen',raw=>{
         endWork();

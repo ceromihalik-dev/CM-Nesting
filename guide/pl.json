@@ -580,12 +580,12 @@
   "id": "estlcam",
   "title": "Wyślij DXF do Estlcam",
   "keywords": "Estlcam Plus CAM wysyła otwarty narzędzie głębokość warstwy nazwa sekwencji pochodzenia T02 frez",
-  "intro": "Profil Estlcam wykorzystuje ASCII DXF R12 w milimetrach z lewym dolnym polem. Obrys arkusza i etykiety zaczynają się wyłączać. Estlcam Plus może również dodać narzędzie i głębokość do nazw warstw.",
+  "intro": "„Estlcam standardowy” tworzy plik ASCII DXF R12 w milimetrach z początkiem układu w lewym dolnym rogu. Obrys arkusza i etykiety są domyślnie wyłączone. „Estlcam z danymi narzędzi” może dodać narzędzie i głębokość do nazw warstw.",
   "topics": [
    {
     "title": "Przydzielanie narzędzi i głębokości",
     "steps": [
-     "Otwórz DXF i wybierz Estlcam Plus. Sprawdź pochodzenie obrabianego elementu z profilu maszyny w stosunku do krzywizny. Porównaj zakres współrzędnych z planowaną konfiguracją.",
+     "W oknie DXF wybierz „Estlcam z danymi narzędzi”. Sprawdź punkt zerowy na celowniku i porównaj współrzędne z mocowaniem.",
      "Otwarte narzędzia i głębokość. Wybierz przecinek dla każdej operacji i uaktywnij żądane szczegóły nazwy warstwy. Przy włączonych głębokościach, pustych cięciach i otworów głębokość arkusza. Wprowadź oddzielne wartości, aby uwzględnić głębokość kieszeni, rycin i tekstu.",
      "Przeczytaj AUSSEN_T02_D3P175_Z18 jako profil zewnętrzny, narzędzie 2, średnica 3,175 mm i głębokość 18 mm. Odtwarzać sugerowaną sekwencję cięcia lub sprawdzić go krok po kroku."
     ]
@@ -707,9 +707,9 @@
  },
  {
   "id": "professional",
-  "title": "Estlcam Profesjonalne kontury",
-  "keywords": "DXF zmiana narzędzia frezowanie głębokość kieszeni CAD warstwa kontur profil",
-  "intro": "Otwórz DXF i wybierz profil Estlcam Professional. Na przykład, przyporządkować oddzielne głębokości 4 mm i 9 mm do dwóch kieszeni na tym samym panelu.",
+  "title": "Estlcam z ustawieniami dla każdego konturu",
+  "keywords": "Estlcam Professional DXF zmiana narzędzia frezowanie głębokość kieszeni CAD warstwa kontur profil",
+  "intro": "Wybierz w DXF „Estlcam z ustawieniami dla każdego konturu”, aby rozróżnić np. dwie kieszenie o głębokości 4 mm i 9 mm na jednym panelu.",
   "topics": [
    {
     "title": "Przydzielanie operacji",
@@ -774,6 +774,75 @@
      "Wybierz Otwórz dla żądanej wersji. Otwiera się w osobnej zakładce. Przejrzyj go i zapisz pod inną nazwą, aby zachować oryginalny plik."
     ],
     "note": "Podglądy są uproszczone. Archiwa i kopie odzyskiwania są przechowywane na tym komputerze. Kopia zapasowa ważnych projektów jako oddzielne pliki. Usuwanie wersji archiwalnej nie usuwa pliku projektu."
+   }
+  ]
+ },
+ {
+  "id": "import099",
+  "title": "Podgląd DXF i warstwy",
+  "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Przypisywanie operacji Przykład łuku",
+  "intro": "Otwórz podgląd DXF pod przyciskiem importu CAD. Wybierz plik. Porównaj kolory i liczbę części z rysunkiem.",
+  "topics": [
+   {
+    "title": "Przypisywanie operacji",
+    "steps": [
+     "Sprawdź przypisania automatyczne. Użyj konturów dla krawędzi i wycięć przelotowych. Odróżnij otwory, kieszenie i grawerowanie. Linie odniesienia oznacz jako pomocnicze.",
+     "Zastosuj do wszystkich plików tylko wtedy, gdy warstwy o tej samej nazwie mają to samo zadanie. Sprawdź pozostałe rysunki przed zatwierdzeniem."
+    ]
+   },
+   {
+    "title": "Przykład łuku",
+    "steps": [
+     "Przypisz GRAVUR_040 do grawerowania. Zamknięte gwiazdy i okręgi pozostaną na łuku. Pozostaw AUSSEN i INNEN jako kontury.",
+     "Łuk z 19 wycięciami i 93 elementami grawerowanymi to jedna część. Jeśli program zlicza gwiazdy osobno, popraw przypisanie. Zachowaj też otwarte linie grawerowania."
+    ],
+    "note": "Sprawdź nieprzypisane operacje, zwłaszcza rowki przy krawędzi. Głębokości ustaw w CAM."
+   }
+  ]
+ },
+ {
+  "id": "back099",
+  "title": "Powiązanie przodu i tyłu",
+  "keywords": "DXF P2_U.dxf _unten _back X Y CAD Łączenie rysunków Eksport obu stron",
+  "intro": "Dwa rysunki mogą przedstawiać jedną część. Powiązany tył zajmuje to samo miejsce i nie zwiększa liczby sztuk.",
+  "topics": [
+   {
+    "title": "Łączenie rysunków",
+    "steps": [
+     "Wczytaj razem P2.dxf i P2_U.dxf. Na karcie tylnej strony sprawdź pary sugerowane dla _U, _unten i _back lub wybierz plik ręcznie.",
+     "Użyj jednej części na rysunek przodu i wspólnego punktu odniesienia. Wybierz oś odwracania X lub Y zgodnie z rysunkiem. Ramkę odniesienia oznacz jako pomocniczą."
+    ]
+   },
+   {
+    "title": "Eksport obu stron",
+    "steps": [
+     "W DXF zapisz przód i wybierz tył. Dla arkusza sprawdź oś odwracania arkusza. Pojedyncza część zachowuje orientację z importu.",
+     "Zapisz tył oddzielnie. Zawiera tylko operacje tylnej strony z oryginalnymi nazwami warstw CAD. Cięcie zewnętrzne pozostaje z przodu."
+    ],
+    "note": "Po odwróceniu sprawdź oś, bazę i położenie otworu poza środkiem. Ustal kolejność w CAM."
+   }
+  ]
+ },
+ {
+  "id": "groups099",
+  "title": "Listy CSV i duże zlecenia",
+  "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Wczytywanie listy Kontrola i rozmieszczenie",
+  "intro": "Plik CSV przypisuje ilości i materiały do rysunków. Osiem kopii modelu oznacza osiem sztuk.",
+  "topics": [
+   {
+    "title": "Wczytywanie listy",
+    "steps": [
+     "W imporcie DXF otwórz listę części i wczytaj CSV. Użyj kolumn Datei, Anzahl, Material i Stärke. Dla A.dxf wpisz np. 8, Topola i 6 dla ośmiu sztuk o grubości 6 mm.",
+     "Zamiast Datei użyj też Datei vorn lub ID, zamiast Stärke użyj Einkauf mm. Dopuszczalny jest przecinek lub kropka. Werkstück i Datei unten są opcjonalne."
+    ]
+   },
+   {
+    "title": "Kontrola i rozmieszczenie",
+    "steps": [
+     "Porównaj przypisania, materiał, grubość i sumę z listą. Sprawdź stan magazynu. Nowe materiały otrzymują wymiary arkusza domyślnego.",
+     "Rozpocznij rozmieszczanie. Powyżej 500 sztuk program tworzy grupy według materiału, do 500 sztuk w grupie. Projekt mieści do 5000 sztuk."
+    ],
+    "note": "Sprawdź brakujące części i zapotrzebowanie na materiał. Liczba rysunków jest niezależna od liczby zamówionych sztuk."
    }
   ]
  }

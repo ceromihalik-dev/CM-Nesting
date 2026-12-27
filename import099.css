@@ -1,0 +1,45 @@
+#preview099{display:flex;gap:7px;align-items:center;justify-content:center;margin-top:8px;min-height:32px;height:auto;white-space:normal;background:var(--sub);color:var(--text);border:1px solid var(--line);font-size:12px}
+#preview099:hover{border-color:var(--accent);color:var(--accent)}
+#modal:has(#ixPanel){width:min(1120px,96vw);max-height:95dvh}
+#modal:has(#ixPanel) #modalBody{padding:0 20px 14px}
+#ixPanel{--ixViolet:#cf9cff;display:flex;flex-direction:column;gap:12px}
+.light #ixPanel{--ixViolet:#8828bd}
+.ixTools,.ixKey,.ixCsv,#ixTotals,.ixLayers label,.ixMaterials>div{display:flex;align-items:center;gap:9px}
+.ixTools{justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.ixTools>label{display:flex;align-items:center;flex:1;min-width:190px;gap:12px}
+.ixTools select{width:min(390px,78%);min-width:0}
+.ixTools .tabs{max-width:100%;height:auto;flex-wrap:wrap}
+.ixTools .tabs button{white-space:normal;height:auto;min-height:32px;max-width:100%}
+.ixGrid{display:grid;grid-template-columns: minmax(0,1.68fr) minmax(310px,1fr);gap:14px}
+.ixArt,#ixEdit{min-width:0;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.ixArt{display:flex;flex-direction:column;background:var(--desk)}
+#ixView{position:relative;flex:1;min-height:185px;overflow:hidden;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(0deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+#ixView svg{position:absolute;width:100%;height:100%;left:0;top:0;padding:7px 8px 26px}
+.ixSize{position:absolute;bottom:6px;left:12px;font:11px Mono,monospace;color:var(--muted)}
+.ixKey{padding:11px 15px;gap:7px 15px;flex-wrap:wrap;background:var(--sub);border-top:1px solid var(--line);font-size:12px}
+#ixPanel i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+#ixEdit{padding:14px;background:var(--sub);height:clamp(248px,43vh,474px);overflow-y:auto}
+#ixEdit label{min-width:0}
+#ixEdit p,#ixEdit pre{font-size:12px;color:var(--muted);margin:10px 0}
+#ixEdit pre{font-family:Mono,monospace;white-space:pre-wrap}
+#ixEdit h3{margin:0 0 11px;font-size:15px}
+#ixEdit select{min-width:0;max-width:100%;padding-inline-start:8px}
+.ixLayers label{justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;margin:0!important;font-size:12px;color:var(--text)}
+.ixLayers select{max-width:58%!important;width:180px;flex-shrink:0;font-size:12px}
+.ixLayers small{font:11px Mono,monospace;color:var(--soft)}
+#ixEdit .full{margin-top:9px;min-height:34px;height:auto;white-space:normal}
+.ixCsv{margin-block:8px}
+.ixMaterials>div{justify-content:space-between;gap:10px;padding-block:4px;border-bottom:1px solid var(--line);font-size:12px}
+.ixMaterials b{font:12px Mono,monospace;white-space:nowrap}
+#ixReport{max-height:14vh;overflow-y:auto;font-size:12px;color:var(--accent)}
+#ixReport:empty{display:none}
+#ixReport details{margin-top:0;color:var(--accent)}
+#ixReport .link{max-width:100%;height:auto;white-space:normal;text-align:left}
+#ixTotals{justify-content:space-around;border-top:1px solid var(--line);padding-top:10px;flex-wrap:wrap}
+#ixTotals div{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+#ixTotals b{font:600 16px Mono,monospace;color:var(--title)}
+@media(max-width:740px){.ixGrid{grid-template-columns:1fr}#ixEdit{height:auto;max-height:35vh}.ixTools>label{flex-basis:100%}.ixTools select{flex:1}}
+
+.ixRow:not(:empty){padding:8px 10px;margin:6px 0;background:var(--active);border-radius:6px;color:var(--accent);font-size:12px}
+.ixRow b{display:block;color:var(--title)}
+.ixLinked{color:var(--accent);font-size:15px}

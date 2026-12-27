@@ -580,12 +580,12 @@
   "id": "estlcam",
   "title": "Send en DXF til Estlcam",
   "keywords": "Estlcam Plus CAM sender åbent værktøj dybde lag navn sekvens oprindelse T02 cutter",
-  "intro": "Estlcam-profilen bruger ASCII DXF R12 i mm med en bund- venstre oprindelse. Ark omrids og etiketter starter deaktiveret. Estlcam Plus kan også tilføje værktøj og dybde til lagnavne.",
+  "intro": "»Estlcam standard« skriver ASCII DXF R12 i millimeter med nulpunkt nederst til venstre. Pladekant og mærkning er slået fra som udgangspunkt. »Estlcam med værktøjsdata« kan tilføje værktøj og dybde til lagnavne.",
   "topics": [
    {
     "title": "Tildel værktøj og dybder",
     "steps": [
-     "Åbn DXF og vælg Estlcam Plus. Kontroller arbejdsartens oprindelse fra maskinens profil mod krydsfeltet. Sammenlign koordinatområdet med den planlagte indstilling.",
+     "Vælg »Estlcam med værktøjsdata« i DXF. Kontrollér emnets nulpunkt ved trådkorset, og sammenlign koordinaterne med opspændingen.",
      "Åbne værktøjer og dybder. Vælg en cutter for hver operation og aktivér de ønskede lagnavnoplysninger. Med dybder aktiveret, blank snit og huldybder bruger pladetykkelse. Indtast separate værdier for at inkludere dybder til lommer, stik og tekst.",
      "Læs AUSSEN_T02_D3P175_Z18 som ydre profil, værktøj 2, diameter 3,175 mm og dybde 18 mm. Spil den foreslåede skæring sekvens eller inspicere det trin for trin."
     ]
@@ -707,9 +707,9 @@
  },
  {
   "id": "professional",
-  "title": "Estlcam Professionel af kontur",
-  "keywords": "DXF værktøj ændre fræsning dybde lomme CAD-lag profil kontur",
-  "intro": "Åbn DXF og vælg Estlcam Professional profil. For eksempel tildele separate dybder på 4 mm og 9 mm til to lommer på samme panel.",
+  "title": "Estlcam med indstillinger pr. kontur",
+  "keywords": "Estlcam Professional DXF værktøj ændre fræsning dybde lomme CAD-lag profil kontur",
+  "intro": "Vælg »Estlcam med indstillinger pr. kontur« i DXF for f.eks. at skelne mellem to lommer på 4 mm og 9 mm i samme plade.",
   "topics": [
    {
     "title": "Tildel operationer",
@@ -774,6 +774,75 @@
      "Vælg Åbn for den ønskede version. Den åbner i en separat fane. Gennemgå det og gemme under et andet navn for at bevare den oprindelige fil."
     ],
     "note": "Forhåndsvisninger er forenklet. Arkiver og recovery kopier er gemt på denne computer. Sikkerhedskopiér vigtige projekter som separate filer. Sletning af arkivversion sletter ikke en projektfil."
+   }
+  ]
+ },
+ {
+  "id": "import099",
+  "title": "DXF-visning og lag",
+  "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Vælg bearbejdning pr. lag Eksempel med en bue",
+  "intro": "Åbn DXF-visningen under knappen til CAD-import. Vælg filen. Sammenlign farver og antal emner med tegningen.",
+  "topics": [
+   {
+    "title": "Vælg bearbejdning pr. lag",
+    "steps": [
+     "Kontrollér de automatiske valg. Brug konturer til yderkanter og gennemgående udskæringer. Skeln mellem boringer, lommer og gravering. Markér referencer som hjælpelinjer.",
+     "Anvend kun på alle filer, hvis ens lagnavne har samme funktion. Gennemgå de øvrige tegninger, inden du godkender."
+    ]
+   },
+   {
+    "title": "Eksempel med en bue",
+    "steps": [
+     "Vælg gravering for GRAVUR_040. Lukkede stjerner og cirkler bliver på buen. Behold AUSSEN og INNEN som konturer.",
+     "En bue med 19 udskæringer og 93 graveringselementer tæller som ét emne. Ret valget, hvis stjerner tæller særskilt. Behold også åbne graveringslinjer."
+    ],
+    "note": "Kontrollér manglende tildelinger, især noter ved kanten. Angiv dybder i CAM."
+   }
+  ]
+ },
+ {
+  "id": "back099",
+  "title": "Forbind forside og bagside",
+  "keywords": "DXF P2_U.dxf _unten _back X Y CAD Par tegningerne Eksportér begge sider",
+  "intro": "To tegninger kan vise samme emne. En tilknyttet bagside får samme placering og øger ikke antallet.",
+  "topics": [
+   {
+    "title": "Par tegningerne",
+    "steps": [
+     "Indlæs P2.dxf og P2_U.dxf sammen. Kontrollér forslag til _U, _unten og _back på fanen for bagsiden, eller vælg filen manuelt.",
+     "Brug ét emne pr. forside og en fælles reference. Vælg X eller Y som vendeakse efter tegningen. Markér referencerammen som hjælpelinje."
+    ]
+   },
+   {
+    "title": "Eksportér begge sider",
+    "steps": [
+     "Gem forsiden i DXF, og vælg bagsiden. Kontrollér pladens vendeakse ved pladeeksport. Et enkelt emne bruger den importerede retning.",
+     "Gem bagsiden separat. Den indeholder kun bagsidens bearbejdninger med de oprindelige CAD-lagnavne. Det ydre snit forbliver på forsiden."
+    ],
+    "note": "Kontrollér aksen, referencen og et forskudt hul efter vending. Fastlæg rækkefølgen i CAM."
+   }
+  ]
+ },
+ {
+  "id": "groups099",
+  "title": "CSV-styklister og store ordrer",
+  "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Indlæs listen Kontrollér og placér",
+  "intro": "CSV knytter antal og materialer til tegninger. Otte kopier af en model giver otte emner.",
+  "topics": [
+   {
+    "title": "Indlæs listen",
+    "steps": [
+     "Åbn styklistefanen i DXF-importen, og indlæs CSV. Brug Datei, Anzahl, Material og Stärke. Til A.dxf kan du f.eks. angive 8, Poppel og 6 for otte emner på 6 mm.",
+     "Datei vorn eller ID kan erstatte Datei og Einkauf mm kan erstatte Stärke. Brug komma eller punktum. Werkstück og Datei unten er valgfrie."
+    ]
+   },
+   {
+    "title": "Kontrollér og placér",
+    "steps": [
+     "Sammenlign tilknytninger, materiale, tykkelse og total med listen. Kontrollér lageret. Nye materialer får standardpladens mål.",
+     "Start placeringen. Over 500 eksemplarer danner programmet grupper efter materiale med op til 500 emner hver. Et projekt kan have op til 5000 eksemplarer."
+    ],
+    "note": "Kontrollér manglende emner og materialebehov. Antallet af tegninger er uafhængigt af det bestilte antal."
    }
   ]
  }

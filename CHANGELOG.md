@@ -1,5 +1,11 @@
 # CM Nesting
 
+## 0.9.9 · 27.12.2026
+- Der DXF-Import zeigt die Bearbeitung je Ebene in Farbe. Korrigiere erkannte Gravuren, Taschen und Bohrungen vor der Übernahme.
+- Verknüpfe die Rückseite mit dem zugehörigen Werkstück und gib beide Seiten getrennt als DXF aus.
+- Übernimm Stückzahlen und Material aus einer CSV-Stückliste. Große Aufträge werden in Gruppen von bis zu 500 Exemplaren berechnet.
+- Die drei DXF-Profile heißen jetzt Estlcam Standard, Estlcam mit Werkzeugdaten und Estlcam mit individueller Konturzuordnung.
+
 ## 0.9.8 · 27.12.2026
 - In den Einstellungen lässt sich die projektübergreifende Reststückverwaltung einschalten. Sie ist zunächst aus. Reserviere Reste und buche sie erst nach dem Zuschnitt.
 - Estlcam Professional ergänzt Werkzeuge und Tiefen pro Kontur, CAD-Ebenen, Werkzeugwechsel und eine farbige Vorschau.

@@ -1,4 +1,4 @@
-# CM Nesting 0.9.8 · Benutzerhandbuch
+# CM Nesting 0.9.9 · Benutzerhandbuch
 
 Zum Nachschlagen am Bildschirm oder in der Werkstatt. Mit **F1** öffnest du die durchsuchbare Fassung in CM Nesting. Über **Als PDF speichern** erhältst du alle Kapitel zum Ausdrucken.
 
@@ -36,9 +36,12 @@ Zum Nachschlagen am Bildschirm oder in der Werkstatt. Mit **F1** öffnest du die
 26. [Hilfe und Tastenkürzel](#shortcuts)
 27. [Wenn etwas nicht funktioniert](#troubleshooting)
 28. [Reststücke gemeinsam verwalten](#offcuts)
-29. [Estlcam Professional pro Kontur](#professional)
+29. [Estlcam mit individueller Konturzuordnung](#professional)
 30. [Geänderte CAD-Dateien übernehmen](#revisions)
 31. [Projektarchiv und Versionsvergleich](#history)
+32. [DXF-Vorschau und Ebenen](#import099)
+33. [Vorderseite und Rückseite verknüpfen](#back099)
+34. [CSV-Stücklisten und große Aufträge](#groups099)
 
 <a id="start"></a>
 
@@ -167,7 +170,7 @@ Beginne mit einer Zeichnung, deren Außenmaß du kennst. Bei einer falschen Einh
 ### Werkstücke auswählen
 
 1. Klicke auf den Dateinamen und öffne „CAD-Auswahl“. Ein Klick schaltet ein Teil ein oder aus. Das Lasso nimmt vollständig umschlossene Teile auf. Halte Umschalt gedrückt, um weitere hinzuzufügen.
-2. Überprüfe die Verschachtelung. Eine geschlossene Kontur im Teil zählt als Ausschnitt, eine weitere darin als eigenes Teil. Offene Schnitte erscheinen rot gestrichelt und fehlen im Export.
+2. Prüfe die Schnittkonturen. Eine geschlossene Schnittkontur im Teil zählt als Ausschnitt, eine weitere darin als eigenes Teil. Offene Schnitte erscheinen rot gestrichelt und fehlen im Export. Ordne Gravuren über „DXF mit Vorschau“ zu.
 
 [Zum Inhaltsverzeichnis](#inhalt)
 
@@ -246,7 +249,7 @@ Die Liste links beschreibt die bestellten Teile. Ein Häkchen bestimmt, ob eine 
 
 ### Mengen und Drehungen einstellen
 
-1. Klicke auf einen Teilenamen oder öffne „Eigenschaften“. Trage Bezeichnung, Stückzahl und bei Bedarf ein abweichendes Material ein. „Wie Standardplatte“ folgt der Materialwahl rechts.
+1. Klicke auf einen Teilenamen oder öffne „Eigenschaften“. Trage Bezeichnung, Stückzahl und bei Bedarf ein abweichendes Material ein. „Wie Standardplatte“ folgt der Materialwahl rechts. Für große Aufträge siehe Kapitel 34.
 2. Wähle rechts unter „Erlaubte Drehung“ die Vorgabe für das Projekt. Für gleich ausgerichtete Holzfronten erlaubt 180° das Umdrehen in der Ebene, aber keine Vierteldrehung. Bei einem gerichteten Muster wähle „Keine Drehung“.
 3. Über den Drehschritt in den Eigenschaften gibst du einzelnen Teilen eine eigene Regel. „Wie Projekt“ übernimmt wieder die globale Einstellung. Die Holzansicht erkennt keine Faserrichtung.
 
@@ -488,7 +491,7 @@ Füllteile nutzen freie Bereiche bereits belegter Platten. Die bestellten Teile 
 ### Zusätzliche Exemplare einplanen
 
 1. Soll ein Teil nur als Zusatz dienen, entferne vor dem Anordnen sein Häkchen in der Werkstückliste. Ordne den Auftrag an. Öffne neben der Plattenauswahl „Restflächen füllen“.
-2. Wähle die aktuelle oder alle belegten Platten. Markiere zum Beispiel eine Scheibe mit Minimum 0, Maximum 15 und hoher Priorität. Mindestmengen werden zuerst berücksichtigt. Insgesamt sind höchstens 500 Teile möglich.
+2. Wähle die aktuelle oder alle belegten Platten. Markiere zum Beispiel eine Scheibe mit Minimum 0, Maximum 15 und hoher Priorität. Mindestmengen werden zuerst berücksichtigt. Für diese Funktion gilt eine Grenze von 500 Teilen einschließlich der Füllteile.
 3. Halte unter „Reststück je Platte“ bei Bedarf ein Rechteck von beispielsweise 300 × 200 mm frei. 0 × 0 mm hebt die Reserve auf. Klicke auf „Flächen füllen“. Sind die Vorgaben unerfüllbar, reduziere Mindestmengen oder Reserve.
 
 ### Ergebnis kontrollieren oder entfernen
@@ -561,11 +564,11 @@ Unter „CNC“ bereitest du den Zuschnitt vor und erhältst eine Schätzung. Di
 
 ## 24 · DXF an Estlcam übergeben
 
-Das Profil „Estlcam“ nutzt ASCII-DXF R12 in Millimetern mit Nullpunkt links unten. Plattenumriss und Beschriftungen sind anfangs aus. „Estlcam Plus“ kann zusätzlich Werkzeug und Tiefe im Ebenennamen vermerken.
+„Estlcam Standard“ gibt ASCII-DXF R12 in Millimetern mit Nullpunkt links unten aus. Plattenumriss und Beschriftungen sind anfangs aus. „Estlcam mit Werkzeugdaten“ kann Werkzeug und Tiefe im Ebenennamen vermerken.
 
 ### Werkzeuge und Tiefen zuordnen
 
-1. Öffne „DXF“ und wähle „Estlcam Plus“. Prüfe den Werkstücknullpunkt aus dem Maschinenprofil am Fadenkreuz. Vergleiche den Koordinatenbereich mit der geplanten Aufspannung.
+1. Öffne „DXF“ und wähle „Estlcam mit Werkzeugdaten“. Prüfe den Werkstücknullpunkt am Fadenkreuz und vergleiche die Koordinaten mit der Aufspannung.
 2. Öffne „Werkzeuge und Tiefen“. Wähle je Bearbeitung einen Fräser und aktiviere die gewünschten Angaben im Ebenennamen. Bei aktiver Tiefenangabe verwenden Schnitte und Bohrungen bei leerem Feld die Materialstärke. Taschen, Gravuren und Text benötigen einen eigenen Wert für die Tiefenangabe.
 3. Lies AUSSEN_T02_D3P175_Z18 als Außenkontur, Werkzeug 2, Durchmesser 3,175 mm und Tiefe 18 mm. Spiele über „Schnittfolge“ die vorgeschlagene Reihenfolge ab oder prüfe sie schrittweise.
 
@@ -668,13 +671,13 @@ Die gemeinsame Reststückverwaltung ist zunächst aus. Sie gilt für die Projekt
 
 <a id="professional"></a>
 
-## 29 · Estlcam Professional pro Kontur
+## 29 · Estlcam mit individueller Konturzuordnung
 
-Öffne „DXF“ und wähle das Profil „Estlcam Professional“. Damit kannst du beispielsweise zwei Taschen derselben Front mit 4 mm und 9 mm Tiefe getrennt kennzeichnen.
+Wähle unter „DXF“ das Profil „Estlcam mit individueller Konturzuordnung“. Damit kannst du zwei Taschen auf derselben Front mit 4 mm und 9 mm Tiefe getrennt kennzeichnen.
 
 ### Bearbeitungen zuordnen
 
-1. Wähle Werkstück und Kontur oder klicke direkt auf die Kontur in der Vorschau. „Im Plan zeigen“ markiert den zugehörigen Schritt in der Vorschau. Offene Gravurlinien ordnest du zuvor im 2D-Editor zu.
+1. Wähle Werkstück und Kontur oder klicke direkt auf die Kontur in der Vorschau. „Im Plan zeigen“ markiert den zugehörigen Schritt in der Vorschau. Offene Gravurlinien kannst du schon beim Import oder später im 2D-Editor zuweisen.
 2. Wähle unter „Änderungen für“ die Option „Diese Kontur“. Stelle Bearbeitung, Fräser und Tiefe ein. Die Angaben gelten für alle Exemplare des Werkstücks. Wiederhole den Vorgang für die zweite Tasche.
 3. „CAD-Ebene“ betrifft gleichnamige Ebenen auch in anderen Zeichnungen. Prüfe bei aktiver Ebenenerkennung die erkannten Werte. Leere Felder können Vorgaben aus „Werkzeuge und Tiefen“ übernehmen.
 
@@ -729,5 +732,68 @@ Wenn die Zeichnung geändert wurde, kannst du sie mit der Projektfassung verglei
 
 > **Hinweis**
 > Die Vorschaubilder sind vereinfacht. Archiv und Sicherungen liegen auf diesem Rechner. Sichere wichtige Projekte zusätzlich als eigene Dateien. Das Löschen eines Archivstands entfernt keine Projektdatei.
+
+[Zum Inhaltsverzeichnis](#inhalt)
+
+<a id="import099"></a>
+
+## 32 · DXF-Vorschau und Ebenen
+
+Öffne „DXF mit Vorschau“ unter „CAD-Dateien laden“. Wähle im Dialog „DXF-Import“ die Datei. Vergleiche die farbige Vorschau und die Anzahl der Werkstücke mit der Zeichnung.
+
+### Bearbeitung je Ebene festlegen
+
+1. Prüfe unter „Ebenen“ die automatische Zuordnung. Verwende „Kontur“ für Außenkanten und Durchbrüche. Ordne Bohrungen, Taschen und Gravuren jeweils die passende Bearbeitung zu. „Hilfslinie“ lässt eine Ebene beim Zuschnitt weg.
+2. Wähle „Auf alle Dateien anwenden“ nur, wenn gleichnamige Ebenen in jeder Datei dieselbe Aufgabe haben. Kontrolliere vor „Import übernehmen“ auch die anderen Zeichnungen.
+
+### Beispiel mit einer Arkade
+
+1. Ordne GRAVUR_040 der „Gravur“ zu. Auch geschlossene Sterne und Kreise sollen auf der Arkade bleiben. Lass AUSSEN und INNEN als Konturen stehen.
+2. Eine Arkade mit 19 Ausschnitten und 93 Gravurelementen ergibt ein Werkstück. Werden Sterne als Teile gezählt, korrigiere die Zuordnung. Behalte auch offene Gravurlinien.
+
+> **Hinweis**
+> Prüfe Warnungen zu nicht zugeordneten Bearbeitungen, besonders bei Nuten am Rand. Die Zuordnung setzt keine Frästiefe in der CAM-Software.
+
+[Zum Inhaltsverzeichnis](#inhalt)
+
+<a id="back099"></a>
+
+## 33 · Vorderseite und Rückseite verknüpfen
+
+Zu einem Werkstück können zwei Zeichnungen gehören. Jede verknüpfte Rückseite belegt denselben Platz wie ihre Vorderseite und erhöht die Stückzahl nicht.
+
+### Zeichnungen paaren
+
+1. Lade zum Beispiel P2.dxf und P2_U.dxf zusammen. Kontrolliere unter „Rückseite“ die Vorschläge für _U, _unten und _back oder wähle die Datei von Hand.
+2. Verwende pro Vorderseite ein Werkstück und für beide Ansichten denselben Bezug. Wähle unter „Wenden um“ die X- oder Y-Achse passend zur Zeichnung. Belasse einen reinen Bezugsrahmen als Hilfslinie.
+
+### Beide Seiten ausgeben
+
+1. Öffne „DXF“ und speichere die „Vorderseite“. Wähle unter „Seite“ die „Rückseite“. Prüfe bei einer Platte „Platte wenden um“. Für ein Einzelteil gilt die importierte Ausrichtung.
+2. Speichere die Rückseite getrennt. Sie enthält nur die rückseitigen Bearbeitungen mit den ursprünglichen CAD-Ebenennamen. Die äußere Schnittkontur bleibt auf der Vorderseite.
+
+> **Hinweis**
+> Prüfe vor der Bearbeitung eine asymmetrische Stelle, etwa eine versetzte Bohrung. Stimmen Achse, Bezug und Lage nach dem Wenden? Lege die Arbeitsfolge im CAM fest.
+
+[Zum Inhaltsverzeichnis](#inhalt)
+
+<a id="groups099"></a>
+
+## 34 · CSV-Stücklisten und große Aufträge
+
+Eine CSV-Stückliste ordnet den Zeichnungen Mengen und Material zu. So wird aus einem Werkstücktyp mit acht Exemplaren ein Auftrag über acht Teile.
+
+### Stückliste einlesen
+
+1. Öffne im „DXF-Import“ den Reiter „Stückliste“ und klicke auf „CSV laden“. Verwende die Spalten „Datei“, „Anzahl“, „Material“ und „Stärke“. Für A.dxf kannst du beispielsweise 8, Pappelsperrholz und 6 eintragen.
+2. „Datei vorn“ oder „ID“ kann „Datei“ ersetzen, „Einkauf mm“ die „Stärke“. Gib Millimeter mit Komma oder Punkt ein. „Werkstück“ und „Datei unten“ sind optional.
+
+### Mengen prüfen und Teile anordnen
+
+1. Vergleiche Zuordnung, Material, Stärke und Summe mit der Liste. Kontrolliere die Plattenmaße und den Bestand. Die Maße der Standardplatte dienen für neues Material als Vorgabe.
+2. Klicke auf „Teile anordnen“. Bei mehr als 500 Exemplaren bildet das Programm automatisch Gruppen nach Material mit jeweils höchstens 500 Teilen. Pro Projekt sind bis zu 5.000 Exemplare möglich.
+
+> **Hinweis**
+> Prüfe im Ergebnis die fehlenden Teile und den tatsächlichen Materialbedarf. Die Zahl der Zeichnungen ist unabhängig von der bestellten Menge.
 
 [Zum Inhaltsverzeichnis](#inhalt)

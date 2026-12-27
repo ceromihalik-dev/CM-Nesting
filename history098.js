@@ -66,7 +66,7 @@ const projectHistory098=(()=>{
     const picture=new Blob([JSON.stringify({plates,shapes})]);
     return {project:s.archiveId,title:s.title,qty:quantity,used,cost,extras,plateCount:plates.length,picture,
       missing:quantity-(used-extras),percent:area?100*net/area:null,
-      features:{title:s.title,files:fingerprint(s.files.map(f=>[f.name,f.items.map(p=>[p.rings,p.operations])])),
+      features:{title:s.title,files:fingerprint(s.files.map(f=>[f.name,f.items.map(p=>[p.rings,p.operations,p.back])])),
         parts:fingerprint(items.map(p=>[p.name,p.qty,p.on,p.step,p.materialId])),
         cfg:fingerprint(s.cfg),work:fingerprint(s.work),plan:fingerprint(encodePlan(r))}};
   }

@@ -580,12 +580,12 @@
   "id": "estlcam",
   "title": "Stuur een DXF naar Estlcam",
   "keywords": "Estlcam Plus CAM stuur open gereedschap diepte laag naam volgorde oorsprong T02 cutter",
-  "intro": "Het Estlcam-profiel gebruikt ASCII DXF R12 in millimeters met een linksonder. Sheet outline en labels starten uitgeschakeld. Estlcam Plus kan ook gereedschap en diepte toevoegen aan laagnamen.",
+  "intro": "‘Estlcam standaard’ schrijft ASCII DXF R12 in millimeters met het nulpunt linksonder. Plaatrand en labels staan eerst uit. ‘Estlcam met gereedschapsgegevens’ kan gereedschap en diepte in de laagnaam opnemen.",
   "topics": [
    {
     "title": "Gereedschappen en diepten toewijzen",
     "steps": [
-     "Open DXF en kies Estlcam Plus. Controleer de oorsprong van het werkstuk uit het machineprofiel tegen het kruisdraad. Vergelijk het coördinatenbereik met de beoogde instelling.",
+     "Kies in DXF ‘Estlcam met gereedschapsgegevens’. Controleer het werkstuknulpunt bij het dradenkruis en vergelijk de coördinaten met de opspanning.",
      "Open gereedschappen en diepten. Kies een snijplotter voor elke bewerking en activeer de gewenste laagnaam details. Met dieptes ingeschakeld, blanco snede en gatdieptes gebruiken bladdikte. Voer aparte waarden in om dieptes voor zakken, gravures en tekst te omvatten.",
      "Lees AUSSEN_T02_D3P175_Z18 als buitenprofiel, gereedschap 2, diameter 3,175 mm en diepte 18 mm. Speel de voorgestelde snijsequentie of inspecteer het stap voor stap."
     ]
@@ -707,9 +707,9 @@
  },
  {
   "id": "professional",
-  "title": "Estlcam Professional op contour",
-  "keywords": "DXF gereedschap wijzigen freesdiepte zak CAD laag profiel contour",
-  "intro": "Open DXF en selecteer het Estlcam Professional profiel. Stel bijvoorbeeld aparte diepten van 4 mm en 9 mm vast aan twee zakken op hetzelfde paneel.",
+  "title": "Estlcam met instellingen per contour",
+  "keywords": "Estlcam Professional DXF gereedschap wijzigen freesdiepte zak CAD laag profiel contour",
+  "intro": "Kies in DXF ‘Estlcam met instellingen per contour’ voor bijvoorbeeld twee kamers van 4 mm en 9 mm diep in één paneel.",
   "topics": [
    {
     "title": "Opdrachten toewijzen",
@@ -774,6 +774,75 @@
      "Selecteer Openen voor de gewenste versie. Het opent in een aparte tab. Bekijk het en sla op onder een andere naam om het oorspronkelijke bestand te behouden."
     ],
     "note": "Voorvertoningen zijn vereenvoudigd. Archieven en recovery kopieën worden opgeslagen op deze computer. Een back-up van belangrijke projecten als aparte bestanden. Een archiefversie verwijderen verwijdert geen projectbestand."
+   }
+  ]
+ },
+ {
+  "id": "import099",
+  "title": "DXF-voorbeeld en lagen",
+  "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Bewerkingen per laag Voorbeeld met een boog",
+  "intro": "Open het DXF-voorbeeld onder de knop voor CAD-bestanden. Kies het bestand en vergelijk de kleuren en het aantal onderdelen met de tekening.",
+  "topics": [
+   {
+    "title": "Bewerkingen per laag",
+    "steps": [
+     "Controleer de automatische toewijzing. Gebruik contouren voor buitenranden en doorgaande uitsparingen. Wijs boringen, kamers en gravures apart toe. Gebruik hulplijnen voor referenties.",
+     "Pas dit alleen op alle bestanden toe als gelijknamige lagen overal hetzelfde doel hebben. Controleer de andere tekeningen voordat je bevestigt."
+    ]
+   },
+   {
+    "title": "Voorbeeld met een boog",
+    "steps": [
+     "Wijs GRAVUR_040 toe aan graveren. Gesloten sterren en cirkels blijven op de boog. Behoud AUSSEN en INNEN als contouren.",
+     "Eén boog met 19 uitsparingen en 93 graveerelementen telt als één onderdeel. Wijzig de toewijzing als sterren apart meetellen. Behoud ook open graveerlijnen."
+    ],
+    "note": "Controleer niet-toegewezen bewerkingen, vooral sleuven aan de rand. Stel de diepte in CAM in."
+   }
+  ]
+ },
+ {
+  "id": "back099",
+  "title": "Voor- en achterkant koppelen",
+  "keywords": "DXF P2_U.dxf _unten _back X Y CAD Tekeningen koppelen Beide kanten exporteren",
+  "intro": "Twee tekeningen kunnen één onderdeel vormen. De gekoppelde achterkant krijgt dezelfde positie en verhoogt het aantal niet.",
+  "topics": [
+   {
+    "title": "Tekeningen koppelen",
+    "steps": [
+     "Laad P2.dxf en P2_U.dxf samen. Controleer op het tabblad voor de achterkant de suggesties voor _U, _unten en _back of kies zelf een bestand.",
+     "Gebruik één onderdeel per voorkant en een gedeeld referentiepunt. Kies de X- of Y-as voor het omdraaien. Markeer een referentiekader als hulplijn."
+    ]
+   },
+   {
+    "title": "Beide kanten exporteren",
+    "steps": [
+     "Sla in DXF de voorkant op en kies de achterkant. Controleer bij een plaat de draaias van de plaat. Een los onderdeel behoudt de ingevoerde oriëntatie.",
+     "Bewaar de achterkant apart. Deze bevat alleen de bewerkingen voor die kant met de oorspronkelijke CAD-laagnamen. De buitencontour blijft aan de voorkant."
+    ],
+    "note": "Controleer na het omdraaien de as, het referentiepunt en een niet-gecentreerd gat. Bepaal de volgorde in CAM."
+   }
+  ]
+ },
+ {
+  "id": "groups099",
+  "title": "CSV-stuklijsten en grote orders",
+  "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Stuklijst laden Controleren en plaatsen",
+  "intro": "Een CSV koppelt aantallen en materialen aan tekeningen. Acht exemplaren van één model tellen als acht onderdelen.",
+  "topics": [
+   {
+    "title": "Stuklijst laden",
+    "steps": [
+     "Open bij DXF-import de stuklijst en laad de CSV. Gebruik Datei, Anzahl, Material en Stärke. Voor A.dxf geef je bijvoorbeeld 8, Populier en 6 op voor acht stuks van 6 mm.",
+     "Datei vorn of ID kan Datei vervangen, Einkauf mm kan Stärke vervangen. Gebruik een punt of komma voor millimeters. Werkstück en Datei unten zijn optioneel."
+    ]
+   },
+   {
+    "title": "Controleren en plaatsen",
+    "steps": [
+     "Vergelijk toewijzingen, materiaal, dikte en totaal met de lijst. Controleer de voorraad. Nieuwe materialen krijgen de standaardplaatafmetingen.",
+     "Start de indeling. Boven 500 exemplaren maakt het programma per materiaal groepen van maximaal 500 stuks. Per project zijn maximaal 5000 exemplaren mogelijk."
+    ],
+    "note": "Controleer de ontbrekende onderdelen en het materiaalverbruik. Het aantal tekeningen staat los van het bestelde aantal."
    }
   ]
  }

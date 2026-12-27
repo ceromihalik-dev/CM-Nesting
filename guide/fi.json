@@ -580,12 +580,12 @@
   "id": "estlcam",
   "title": "Lähetä DXF Estlcamille",
   "keywords": "Estlcam Plus CAM lähettää avoimen työkalun syvyys kerros nimi sarjan alkuperä T02 leikkuri",
-  "intro": "Estlcam-profiilissa käytetään ASCII DXF R12 -mittaa millimetreinä, joista on peräisin alavasemmalla. Levyn ääriviivat ja tarrat alkavat käytöstä. Estlcam Plus voi myös lisätä työkalun ja syvyyden kerrosnimiin.",
+  "intro": "”Estlcam-perusprofiili” luo ASCII DXF R12 -tiedoston millimetreinä. Nollapiste on vasemmassa alakulmassa. Levyn rajat ja tekstit ovat aluksi pois käytöstä. ”Estlcam työkalutiedoilla” voi lisätä työkalun ja syvyyden tason nimeen.",
   "topics": [
    {
     "title": "Työkalut ja syvyys",
     "steps": [
-     "Avaa DXF ja valitse Estlcam Plus. Tarkista työkappaleen alkuperä koneen profiilia vasten tähtäimessä. Vertaa koordinaattialuetta suunniteltuun asennukseen.",
+     "Valitse DXF-ikkunassa ”Estlcam työkalutiedoilla”. Tarkista työkappaleen nollapiste tähtäimestä ja vertaa koordinaatteja kiinnitykseen.",
      "Avaa työkalut ja syvyys. Valitse leikkuri kullekin toiminnolle ja ota käyttöön haluamasi kerroksen nimitiedot. Kun syvyys on käytössä, tyhjä leikkaus ja reiän syvyys käyttävät arkin paksuus. Anna erilliset arvot, joihin sisältyy taskujen, kaiverrusten ja tekstin syvyys.",
      "Lue AUSSEN_T02_D3P175_Z18 ulkoprofiilina, työkalu 2, halkaisija 3,175 mm ja syvyys 18 mm. Pelaa ehdotettu leikkaussarja tai tarkastaa se askel askeleelta."
     ]
@@ -707,9 +707,9 @@
  },
  {
   "id": "professional",
-  "title": "Estlcam Professional ääriviivojen mukaan",
-  "keywords": "DXF työkalun muutos jyrsintä syvyys tasku CAD kerros profiilin ääriviiva",
-  "intro": "Avaa DXF ja valitse Estlcam Professional profiili. Esimerkiksi samasta paneelista on annettava erilliset syvyys 4 mm ja 9 mm kahdelle taskulle.",
+  "title": "Estlcam ääriviivakohtaisilla asetuksilla",
+  "keywords": "Estlcam Professional DXF työkalun muutos jyrsintä syvyys tasku CAD kerros profiilin ääriviiva",
+  "intro": "Valitse DXF-ikkunassa ”Estlcam ääriviivakohtaisilla asetuksilla”, jos haluat erottaa esimerkiksi saman levyn 4 mm ja 9 mm syvät taskut.",
   "topics": [
    {
     "title": "Määrittele toiminnot",
@@ -774,6 +774,75 @@
      "Valitse haluamasi version avoin. Se aukeaa erillisellä välilehdellä. Tarkista se ja tallenna toisella nimellä säilyttää alkuperäinen tiedosto."
     ],
     "note": "Ennakkokatselmuksia yksinkertaistetaan. Arkistot ja palautus kopiot tallennetaan tähän tietokoneeseen. Varmista tärkeät projektit erillisinä tiedostoina. Arkistoversion poistaminen ei poista projektitiedostoa."
+   }
+  ]
+ },
+ {
+  "id": "import099",
+  "title": "DXF-esikatselu ja tasot",
+  "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Tason työstötavan valinta Esimerkki kaaresta",
+  "intro": "Avaa DXF-esikatselu CAD-tuontipainikkeen alta. Valitse tiedosto. Vertaa värejä ja osien määrää piirustukseen.",
+  "topics": [
+   {
+    "title": "Tason työstötavan valinta",
+    "steps": [
+     "Tarkista automaattiset valinnat. Käytä ääriviivoja ulkoreunoille ja läpileikkauksille. Erottele poraukset, taskut ja kaiverrukset. Merkitse viitteet apuviivoiksi.",
+     "Käytä valintaa kaikissa tiedostoissa vain, jos samannimisillä tasoilla on sama tehtävä. Tarkista muut piirustukset ennen hyväksyntää."
+    ]
+   },
+   {
+    "title": "Esimerkki kaaresta",
+    "steps": [
+     "Valitse GRAVUR_040-tasolle kaiverrus. Suljetut tähdet ja ympyrät jäävät kaareen. Säilytä AUSSEN ja INNEN ääriviivoina.",
+     "Kaari, jossa on 19 aukkoa ja 93 kaiverruselementtiä, on yksi osa. Korjaa valinta, jos tähdet lasketaan erikseen. Säilytä avoimetkin kaiverrusviivat."
+    ],
+    "note": "Tarkista kohdistamattomat työstöt, etenkin reunaurat. Määritä syvyydet CAM-ohjelmassa."
+   }
+  ]
+ },
+ {
+  "id": "back099",
+  "title": "Etu- ja takapuolen yhdistäminen",
+  "keywords": "DXF P2_U.dxf _unten _back X Y CAD Piirustusten yhdistäminen Molempien puolien vienti",
+  "intro": "Kaksi piirustusta voi kuvata yhtä osaa. Liitetty takapuoli on samassa paikassa eikä lisää kappalemäärää.",
+  "topics": [
+   {
+    "title": "Piirustusten yhdistäminen",
+    "steps": [
+     "Lataa P2.dxf ja P2_U.dxf yhdessä. Tarkista takapuolen välilehdellä päätteiden _U, _unten ja _back ehdotetut parit tai valitse tiedosto itse.",
+     "Käytä yhtä osaa etupuolta kohti ja samaa vertailupistettä. Valitse piirustuksen mukainen kääntöakseli X tai Y. Merkitse viitekehys apuviivaksi."
+    ]
+   },
+   {
+    "title": "Molempien puolien vienti",
+    "steps": [
+     "Tallenna etupuoli DXF-ikkunassa ja valitse takapuoli. Tarkista levyn kääntöakseli. Yksittäinen osa käyttää tuotua suuntaa.",
+     "Tallenna takapuoli erikseen. Se sisältää vain takapuolen työstöt alkuperäisillä CAD-tasojen nimillä. Ulkoleikkaus pysyy etupuolella."
+    ],
+    "note": "Tarkista käännön jälkeen akseli, vertailupiste ja epäkeskisen reiän sijainti. Aseta järjestys CAM-ohjelmassa."
+   }
+  ]
+ },
+ {
+  "id": "groups099",
+  "title": "CSV-osaluettelot ja suuret tilaukset",
+  "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Luettelon lataus Tarkistus ja sijoittelu",
+  "intro": "CSV yhdistää määrät ja materiaalit piirustuksiin. Kahdeksan kopiota tarkoittaa kahdeksaa osaa.",
+  "topics": [
+   {
+    "title": "Luettelon lataus",
+    "steps": [
+     "Avaa DXF-tuonnin osaluettelo ja lataa CSV. Käytä sarakkeita Datei, Anzahl, Material ja Stärke. Esimerkiksi A.dxf, 8, Poppeli ja 6 tarkoittavat kahdeksaa 6 mm:n osaa.",
+     "Datei voidaan korvata nimellä Datei vorn tai ID ja Stärke nimellä Einkauf mm. Käytä desimaalipistettä tai pilkkua. Werkstück ja Datei unten ovat valinnaisia."
+    ]
+   },
+   {
+    "title": "Tarkistus ja sijoittelu",
+    "steps": [
+     "Vertaa kohdistuksia, materiaalia, paksuutta ja kokonaismäärää luetteloon. Tarkista varasto. Uudet materiaalit saavat oletuslevyn mitat.",
+     "Käynnistä sijoittelu. Yli 500 kappaletta jaetaan materiaaleittain enintään 500 osan ryhmiin. Projektissa voi olla enintään 5000 kappaletta."
+    ],
+    "note": "Tarkista puuttuvat osat ja materiaalitarve. Piirustusten määrä on riippumaton tilausmäärästä."
    }
   ]
  }

@@ -580,12 +580,12 @@
   "id": "estlcam",
   "title": "Kirim DXF ke Estlcam",
   "keywords": "Estlcam Plus CAM kirim alat yang terbuka nama lapisan kedalaman urutan asal T02 cutter",
-  "intro": "Profil Estlcam menggunakan ASCII DXF R12 dalam milimeter dengan asal kiri botol. Garis depan dan label tidak aktif. Estlcam Plus juga dapat menambahkan alat dan kedalaman ke nama lapis.",
+  "intro": "“Estlcam standar” membuat ASCII DXF R12 dalam milimeter dengan titik nol di kiri bawah. Garis tepi lembar dan label awalnya tidak aktif. “Estlcam dengan data alat” dapat menambahkan alat dan kedalaman ke nama lapisan.",
   "topics": [
    {
     "title": "Atur alat dan kedalaman",
     "steps": [
-     "Buka DXF dan pilih Estlcam Plus. Periksa asal kerja dari profil mesin terhadap crosshair. Bandingkan kisaran koordinat dengan pengaturan yang dimaksudkan.",
+     "Di DXF pilih “Estlcam dengan data alat”. Periksa titik nol benda kerja pada tanda bidik dan bandingkan koordinat dengan posisi penjepitan.",
      "Buka alat dan kedalaman. Pilih cutter untuk setiap operasi dan aktifkan rincian nama lapis yang diinginkan. Dengan kedalaman yang diaktifkan, luka kosong dan kedalaman lubang menggunakan ketebalan lembaran. Masukkan nilai-nilai terpisah untuk menyertakan kedalaman bagi saku, ukiran, dan teks.",
      "Baca AUSSEN_T02_D3P175_Z18 sebagai profil luar, alat 2, diameter 3,175 mm dan kedalaman 18 mm. Mainkan urutan pemotongan yang disarankan atau periksa langkah demi langkah."
     ]
@@ -707,9 +707,9 @@
  },
  {
   "id": "professional",
-  "title": "Estlcam Profesional oleh kontur",
-  "keywords": "DXF tool change milling depth pocket CAD layer profile contour",
-  "intro": "Buka DXF dan pilih profil Profesional Estlcam. Misalnya, menugaskan kedalaman yang terpisah dari 4 mm dan 9 mm ke dua kantong pada panel yang sama.",
+  "title": "Estlcam dengan pengaturan per kontur",
+  "keywords": "Estlcam Professional DXF tool change milling depth pocket CAD layer profile contour",
+  "intro": "Di DXF pilih “Estlcam dengan pengaturan per kontur” untuk membedakan, misalnya, dua saku sedalam 4 mm dan 9 mm di panel yang sama.",
   "topics": [
    {
     "title": "Operasi assign",
@@ -774,6 +774,75 @@
      "Pilih Buka untuk versi yang diinginkan. Ini dibuka dalam tab terpisah. Ulas dan simpan dengan nama yang berbeda untuk melestarikan berkas asli."
     ],
     "note": "Preview disederhanakan. Salinan arsip dan pemulihan disimpan di komputer ini. Back up proyek penting sebagai file terpisah. Menghapus suatu versi archive tidak menghapus berkas projek."
+   }
+  ]
+ },
+ {
+  "id": "import099",
+  "title": "Pratinjau DXF dan lapisan",
+  "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Menetapkan operasi per lapisan Contoh lengkungan",
+  "intro": "Buka pratinjau DXF di bawah tombol impor CAD. Pilih berkas. Bandingkan warna dan jumlah komponen dengan gambar.",
+  "topics": [
+   {
+    "title": "Menetapkan operasi per lapisan",
+    "steps": [
+     "Periksa penetapan otomatis. Gunakan kontur untuk tepi luar dan potongan tembus. Bedakan pengeboran, saku, dan ukiran. Tandai acuan sebagai garis bantu.",
+     "Terapkan ke semua berkas hanya jika lapisan bernama sama punya fungsi yang sama. Periksa gambar lain sebelum menyetujui."
+    ]
+   },
+   {
+    "title": "Contoh lengkungan",
+    "steps": [
+     "Pilih ukiran untuk GRAVUR_040. Bintang dan lingkaran tertutup tetap pada lengkungan. Pertahankan AUSSEN dan INNEN sebagai kontur.",
+     "Lengkungan dengan 19 bukaan dan 93 elemen ukiran dihitung satu komponen. Perbaiki penetapan jika bintang dihitung terpisah. Pertahankan juga garis ukiran terbuka."
+    ],
+    "note": "Periksa operasi yang belum ditetapkan, terutama alur di tepi. Atur kedalaman di CAM."
+   }
+  ]
+ },
+ {
+  "id": "back099",
+  "title": "Menghubungkan sisi depan dan belakang",
+  "keywords": "DXF P2_U.dxf _unten _back X Y CAD Memasangkan gambar Mengekspor kedua sisi",
+  "intro": "Dua gambar dapat mewakili satu komponen. Sisi belakang yang terhubung menempati posisi yang sama tanpa menambah jumlah.",
+  "topics": [
+   {
+    "title": "Memasangkan gambar",
+    "steps": [
+     "Muat P2.dxf dan P2_U.dxf bersama. Di tab sisi belakang, periksa pasangan untuk _U, _unten dan _back atau pilih berkas secara manual.",
+     "Gunakan satu komponen per gambar depan dan acuan yang sama. Pilih sumbu balik X atau Y sesuai gambar. Tandai bingkai acuan sebagai garis bantu."
+    ]
+   },
+   {
+    "title": "Mengekspor kedua sisi",
+    "steps": [
+     "Di DXF simpan sisi depan lalu pilih sisi belakang. Untuk lembar, periksa sumbu pembalikan lembar. Komponen tunggal memakai orientasi saat diimpor.",
+     "Simpan sisi belakang terpisah. Isinya hanya operasi sisi belakang dengan nama lapisan CAD asli. Potongan luar tetap di depan."
+    ],
+    "note": "Setelah membalik, periksa sumbu, acuan dan posisi lubang di luar pusat. Tentukan urutan di CAM."
+   }
+  ]
+ },
+ {
+  "id": "groups099",
+  "title": "Daftar CSV dan pesanan besar",
+  "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Memuat daftar Memeriksa dan menata",
+  "intro": "CSV menetapkan jumlah dan bahan pada gambar. Delapan salinan satu model berarti delapan komponen.",
+  "topics": [
+   {
+    "title": "Memuat daftar",
+    "steps": [
+     "Di impor DXF buka daftar komponen dan muat CSV. Gunakan kolom Datei, Anzahl, Material dan Stärke. Untuk A.dxf, isi misalnya 8, Poplar dan 6 untuk delapan komponen setebal 6 mm.",
+     "Datei vorn atau ID dapat menggantikan Datei, dan Einkauf mm dapat menggantikan Stärke. Gunakan titik atau koma desimal. Werkstück dan Datei unten opsional."
+    ]
+   },
+   {
+    "title": "Memeriksa dan menata",
+    "steps": [
+     "Cocokkan pasangan, bahan, ketebalan dan jumlah dengan daftar. Periksa stok. Bahan baru memakai ukuran lembar bawaan.",
+     "Mulai penataan. Di atas 500 salinan, program membagi komponen menurut bahan dalam kelompok berisi maksimal 500 komponen. Proyek dapat memuat hingga 5000 salinan."
+    ],
+    "note": "Periksa komponen yang belum ditempatkan dan kebutuhan bahan. Jumlah gambar terpisah dari jumlah pesanan."
    }
   ]
  }

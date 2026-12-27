@@ -4,12 +4,17 @@
 #modal:has(#dxPanel){width:min(1090px,96vw);max-height:96dvh}
 #modal:has(#dxPanel)>.heading{padding:9px 18px}
 #modal:has(#dxPanel) #modalBody{padding:0}
-#dxPanel{display:grid;grid-template-columns:322px minmax(0,1fr);height:clamp(360px,calc(93dvh - 116px),720px);font-size:13px}
+#dxPanel{display:grid;grid-template-columns:355px minmax(0,1fr);height:clamp(360px,calc(93dvh - 116px),720px);font-size:13px}
 #dxSetup{background:var(--panel);border-right:1px solid var(--line);padding:17px 18px}
 #dxPanel .dxPair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #dxPanel #dxSetup label{margin:0;min-width:0;font-size:12px}
-#dxSetup>label,#dxPick,#dxSetup>.dxPair:not(:first-child),#dxLabelField{display:block;padding-top:10px}
+#dxSetup>label:not(:first-child),#dxPick,#dxTurn,#dxSetup>.dxPair:not(:first-child),#dxLabelField{display:block;padding-top:10px}
 #dxPanel #dxSetup :is(input:not([type=checkbox]),select){height:33px;padding:0 8px;font-size:13px;margin:4px 0 0}
+#dxPanel #dxSetup #dxProfile{font-size:12px}
+#dxSetup>.dxPair:has(#dxVersion):not(:has(#dxSide)){grid-template-columns:minmax(0,1fr)}
+#dxPanel.dxBack #dxSetup :is(label:has(#dxProfile),#dxPro,#dxLayers,#dxMachining,.dxPresets,#dxStored,.dxGroup>:not(:has(#dxCurves))){display:none}
+#dxPanel.dxBack #dxHint,#dxPanel.dxBack #dxSide{color:var(--accent)}
+#dxPanel.dxBack #dxStage{overflow:auto}
 #dxPanel #dxSetup input[type=number]{font-size:12px}
 #dxHint{margin-top:7px;line-height:1.45}
 .dxGroup{border-top:1px solid var(--line);margin-top:14px;padding:9px 0}
@@ -61,4 +66,8 @@
   #dxCanvas{min-height:200px}
   #dxPanel .dxHeader{gap:4px}
   #dxPanel #dxSize{font-size:10px}
+}
+@media(max-width:360px){
+  #dxPanel #dxSetup{padding-inline:10px}
+  #dxPanel #dxSetup #dxProfile{font-size:11px;padding-inline:5px}
 }

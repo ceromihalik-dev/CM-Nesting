@@ -49,7 +49,7 @@ js+=const('appInfo',{key:package[key] for key in ('version','author','homepage',
 js+=const('releaseHistory',history)
 def lexicon(lang):
     catalog={}
-    for file in sorted((base/'languages').glob('*-'+lang+'.json'),key=lambda f:('auto','tools','core','more','release').index(f.name.split('-')[0])):
+    for file in sorted((base/'languages').glob('*-'+lang+'.json'),key=lambda f:('auto','tools','core','more','release','import').index(f.name.split('-')[0])):
         catalog.update(json.loads(file.read_text(encoding="utf-8")))
     return catalog
 language_names=json.loads(read('languages/names.json'))
@@ -59,7 +59,7 @@ assert langs[0]=='de' and set(langs)==set(json.loads(read('desktop/native.json')
 guides={lang:json.loads(read('guide/'+lang+'.json')) for lang in langs}
 js+=const('guideBooks',guides)+const('localeTables',{lang:lexicon(lang) for lang in langs[1:]})
 js+=const('fontLicense',read('fonts/OFL.txt')+'\n'+read('fonts/Mono-OFL.txt'))+const('cadCredits',credits)
-js+='\n'.join(read(f+'.js') for f in ['dxf','svg','geometry','nest','export','ui','cad','canvas','design','advanced','work','zones','connect','cnc','reports','editor','viewer','workspace','checks','dxf-panel','fillers','library','manual','measure','live','machines','estlcam','pool','home','locale','performance','book-pdf','handbook','units','history098','inventory098','revision098','app','closing','settings'])
+js+='\n'.join(read(f+'.js') for f in ['dxf','svg','geometry','nest','export','ui','cad','canvas','design','advanced','work','zones','connect','cnc','reports','editor','viewer','workspace','checks','dxf-panel','fillers','library','manual','measure','live','machines','estlcam','pool','home','locale','performance','book-pdf','handbook','units','history098','inventory098','revision098','import099','groups099','app','closing','settings'])
 assert '</script' not in js.lower()
 libs=''
 for data in [read('vendor/step/lib/clipper.js'),bundle('viewer'),read('vendor/reports/qrcode.js'),read('vendor/reports/pdf-lib.min.js')]:
@@ -67,7 +67,7 @@ for data in [read('vendor/step/lib/clipper.js'),bundle('viewer'),read('vendor/re
     libs+='<script>\n'+data+'\n</script>\n'
 (base/'win').mkdir(exist_ok=True)
 html=read('template.html').replace('%%VERSION%%',version)
-for key,data in [('LIBS',libs),('CSS','\n'.join(read(k+'.css') for k in ['style','workspace','editor','viewer','checks','dxf-panel','fillers','library','manual','measure','live','zones095','machines','estlcam','pool','home','closing','handbook','units','history098','inventory098','revision098'])),('REGULAR',encoded('fonts/DMSans_400Regular.ttf')),('BOLD',encoded('fonts/DMSans_700Bold.ttf')),('MONO',encoded('fonts/DMMono_400Regular.ttf')),('SCRIPTS',js),('DWG',bundle('dwg')),('STEP',bundle('step'))]:
+for key,data in [('LIBS',libs),('CSS','\n'.join(read(k+'.css') for k in ['style','workspace','editor','viewer','checks','dxf-panel','fillers','library','manual','measure','live','zones095','machines','estlcam','pool','home','closing','handbook','units','history098','inventory098','revision098','import099'])),('REGULAR',encoded('fonts/DMSans_400Regular.ttf')),('BOLD',encoded('fonts/DMSans_700Bold.ttf')),('MONO',encoded('fonts/DMMono_400Regular.ttf')),('SCRIPTS',js),('DWG',bundle('dwg')),('STEP',bundle('step'))]:
     assert html.count('%%'+key+'%%')==1
     html=html.replace('%%'+key+'%%',data)
 (base/'win'/'cm-nesting.html').write_bytes(html.encode('utf-8'))

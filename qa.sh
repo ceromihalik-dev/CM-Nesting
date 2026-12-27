@@ -53,3 +53,6 @@ python3 tests/inventory098.py
 node tests/revision_native098.cjs
 python3 tests/revision098.py
 python3 tests/estlcam098.py
+python3 tests/reverse099.py
+python3 tests/import099.py
+python3 tests/groups099.py

@@ -40,6 +40,8 @@
    <div class="heading"><h2>Werkstücke</h2><span class="badge" id="partCount">0</span><button class="icon" id="search" title="Teile suchen" aria-label="Teile suchen"><i data-i="search"></i></button></div>
    <div id="find" hidden><input type="search" id="filter" placeholder="Teil oder Datei suchen" aria-label="Teil oder Datei suchen"></div>
    <button id="import" class="outline full"><i data-i="import"></i>CAD-Dateien laden</button>
+   <button id="preview099" class="full"><i data-i="layers"></i>DXF mit Vorschau</button>
+   <input type="file" id="ixPick" hidden accept=".dxf,.csv" multiple>
    <div class="support">DWG <em>·</em> DXF <em>·</em> STEP <em>·</em> STP <em>·</em> SVG</div>
   </div>
   <div id="issues"></div>
@@ -138,7 +140,7 @@
 <div class="mobile"><button data-pane="left"><i data-i="layers"></i>Teile</button><button class="on" data-pane="main"><i data-i="layout"></i>Plan</button><button data-pane="right"><i data-i="sliders"></i>Platte</button></div>
 <footer id="performanceBar" translate="no"><button id="showStats"></button></footer>
 <div id="drag" hidden><div><i data-i="import"></i>CAD-Dateien hier ablegen</div></div>
-<input hidden id="cad" type="file" accept=".dxf,.svg,.dwg,.stp,.step" multiple><input hidden id="project" type="file" accept=".json,.cmnest">
+<input hidden id="cad" type="file" accept=".dxf,.svg,.dwg,.stp,.step,.csv" multiple><input hidden id="project" type="file" accept=".json,.cmnest">
 <dialog id="modal" aria-labelledby="modalTitle"><div class="heading"><h2 id="modalTitle"></h2><button class="icon" id="close" title="Schließen" aria-label="Schließen"><i data-i="x"></i></button></div><div class="scroll" id="modalBody"></div><div id="modalButtons"></div></dialog>
 <div id="busy" hidden><div><strong id="busyText">Schnittplan wird berechnet</strong><progress id="progress" max="1"></progress><button id="cancel">Abbrechen</button></div></div>
 <div id="toast" role="status" hidden></div>

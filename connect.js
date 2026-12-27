@@ -19,8 +19,8 @@ function editedFile(data){
 }
 function commitDrawing(i,paths,title){
   const f=files[i],name=f?.name||(String(title||'Zeichnung').slice(0,70)+'.svg');
-  const next=editedFile({name,text:f?.text??'',bytes:f?.bytes,axis:f?.axis,info:f?.info,faces:f?.faces,visible:f?.visible,details:f?.details,edited:paths,excluded:f?.excluded,ignoreFrame:f?.ignoreFrame,tol:f?.tol||.02});
-  fileBudget(files.length+(f?0:1),sizeOf(next)+files.reduce((s,q)=>s+(q===f?0:sizeOf(q)),0));
+  const next=editedFile({name,import099:f?.import099,text:f?.text??'',bytes:f?.bytes,axis:f?.axis,info:f?.info,faces:f?.faces,visible:f?.visible,details:f?.details,edited:paths,excluded:f?.excluded,ignoreFrame:f?.ignoreFrame,tol:f?.tol||.02});
+  fileBudget(sheetSources()+(f?0:1),sizeOf(next)+files.reduce((s,q)=>s+(q===f?0:sizeOf(q)),0));
   if(!next.items.length)throw Error('Die Zeichnung braucht mindestens eine gültige geschlossene Schnittkontur.');
   if(f){
     const used=new Set();
@@ -36,7 +36,7 @@ function commitDrawing(i,paths,title){
   file=i;demo=false;indexParts();mode='source';resetView();changedPlan();showPane('main');
   if(next.warnings.length)toast('Zeichnung übernommen. Bitte die Importhinweise prüfen.');
 }
-function attachOperations(items,paths,warnings){
+function attachOperations(items,paths,warnings,mapped=false){
   for(const p of items){p.operations=[];p.drills=[];}
   for(const q of paths){
     if(q.operation==='drill'){
@@ -70,6 +70,7 @@ function attachOperations(items,paths,warnings){
       if(q.operation==='pocket'&&(!q.closed||local.length<3))continue;
       p.operations.push({points:local,closed:!!q.closed,operation:q.operation,layer:q.layer});found=true;break;
     }
+    if(!found&&mapped)found=import099.crossing(items,q);
     if(!found)warnings.push((q.operation==='engrave'?'Gravur':'Tasche')+' ist offen oder keinem Werkstück eindeutig zuzuordnen. Sie fehlt im Export.');
   }
 }
@@ -81,7 +82,7 @@ function lockPart(){
 // The quick solver cannot preserve these constraints. Its menu entry is
 // disabled whenever the calculation needs the full solver regardless of mode.
 function needsOptimization(){
-  return cfg.step<45||!work.useBase||work.zones.length>0||work.stocks.length>0||work.baseQty!==500||
+  return count()>groups099.limit||cfg.step<45||!work.useBase||work.zones.length>0||work.stocks.length>0||work.baseQty!==500||
     !!result?.sheets.some(list=>list.some(a=>a.locked))||
     parts.some(p=>p.on&&(p.step||(p.materialId&&p.materialId!==work.defaultMat)));
 }
@@ -109,10 +110,10 @@ function syncOptimization(editing=null){
   goal.value=on?work.objective:'quick';
   goal.title=goal.selectedOptions[0].title+(required?' · Die aktuelle Planung benötigt die Optimierung.':'');
   $('optimization').classList.toggle('quickMode',!on);
-  const looping=on&&work.continuous===true;
+  const grouped=count()>groups099.limit,looping=on&&!grouped&&work.continuous===true;
   $('optimization').classList.toggle('continuous',looping);
   const label=$('timeRange').parentElement.querySelector('label');
-  if(label)label.textContent=looping?'Je Runde ∞':'Zeitlimit';
+  if(label)label.textContent=looping?'Je Runde ∞':grouped?'Je Gruppe':'Zeitlimit';
   for(const {key,range,field,values} of searchTools){
     const n=work[key];
     if(field!==editing)field.value=n;
@@ -145,12 +146,17 @@ function optimizeSettings(){
      <p class="muted">Materialkosten beziehen sich auf ganze Platten. „Kurze Fahrwege“ schätzt Leerfahrten zwischen den Konturen. Ein großes Reststück ist eine freie rechteckige Fläche.</p>`,
     [['Abbrechen'],['Übernehmen',()=>updateSearch()],['Jetzt suchen',()=>{if(updateSearch())calculate();},'primary']]);
   initCpuSettings();
+  const grouped=count()>groups099.limit;
+  if(grouped){
+    $('keepSearching').checked=false;$('keepSearching').disabled=true;
+    $('cpuConfig').lastElementChild.textContent='Das Zeitlimit gilt je Gruppe. Die fortlaufende Suche pausiert.';
+  }
   function updateSearch(){
     const p={mode:$('cpuMode').value,count:readNum('threadCount')};
     if(!changeWork(w=>{
       w.objective=$('objective').value;w.seconds=readNum('seconds');
       w.alternatives=readNum('altCount');w.advanced=true;
-      if($('keepSearching').checked)w.continuous=true;else delete w.continuous;
+      if(!grouped){if($('keepSearching').checked)w.continuous=true;else delete w.continuous;}
     },false))return false;
     localWrite('cpu',p);return true;
   }

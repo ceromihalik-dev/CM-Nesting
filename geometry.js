@@ -368,13 +368,18 @@ function makeGeometry(){
     let rings=p.rings.map(r=>r.map(([x,y])=>[x*cs-y*sn,x*sn+y*cs]));
     const b=box(rings[0]);
     rings=rings.map(r=>r.map(([x,y])=>[x-b.l,y-b.t]));
-    const solid=useHoles?rings:[rings[0]];
+    let solid=useHoles&&!p.protect099?rings:[rings[0]];
+    // Preserve the actual cut for export. The larger oriented blank is only a collision mask.
+    if(p.envelope099){
+      const {l,t,r,b:bottom}=p.envelope099;
+      solid=[[[l,t],[r,t],[r,bottom],[l,bottom]].map(([x,y])=>[x*cs-y*sn-b.l,x*sn+y*cs-b.t])];
+    }
     const holes=solid.slice(1).map((r,i)=>({...box(r),r0:r,area:Math.abs(signed(r)),index:i}));
     const operations=(p.operations||[]).map(t=>({...t,points:t.points.map(([x,y])=>[x*cs-y*sn-b.l,x*sn+y*cs-b.t])}));
     const arcs=p.curves?.map(r=>r?.map(c=>c&&({x:c.x*cs-c.y*sn-b.l,y:c.x*sn+c.y*cs-b.t,r:c.r})));
-    const tr=tree(solid,arcs);
+    const tr=tree(solid,p.envelope099?null:arcs);
     const allTree=solid.length<rings.length?tree(rings,arcs):null;
-    return {rings,operations,drills:p.drills||[],solid,tr,allTree,arcs,holes,w:b.w,h:b.h,angle,rect:!arcs?.[0]&&solid.length===1&&Math.abs(Math.abs(signed(rings[0]))-b.w*b.h)<1e-7};
+    return {rings,operations,drills:p.drills||[],solid,tr,allTree,arcs,holes,w:b.w,h:b.h,angle,rect:!p.envelope099&&!arcs?.[0]&&solid.length===1&&Math.abs(Math.abs(signed(rings[0]))-b.w*b.h)<1e-7};
   }
   function collide(a,x,y,b,u,v,gap){
     const dx=u-x,dy=v-y,g=gap+(a.clearance||0)+(b.clearance||0)-eps;

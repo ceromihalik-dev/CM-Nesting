@@ -142,7 +142,17 @@ const Estlcam=(()=>{
           const repeat=occurrences.get(stem)||0;occurrences.set(stem,repeat+1);
           const key=stem+'/'+repeat;
           const allowed=base==='AUSSEN'?['AUSSEN']:closed?['INNEN','BOHRUNG','TASCHE','GRAVUR']:['GRAVUR'];
-          const row={key,group,layer,base,allowed,hints:layerHints(layer),id:p.id,index:entries.length};
+          const hints=layerHints(layer);
+          // A CAD bore code such as BOHRUNG_D34 can mean a 3.4 mm
+          // feature. Do not invent a decimal place or demand a 34 mm tool
+          // for a smaller hole. Keep explicit T/D/Z tool rules unchanged.
+          if(base==='BOHRUNG'&&hints.D!==undefined&&hints.T===undefined&&hints.Z===undefined){
+            const box=G.box(points);
+            if(hints.D>Math.max(box.w,box.h)+.05){
+              delete hints.D;hints.boreLabel=true;
+            }
+          }
+          const row={key,group,layer,base,allowed,hints,id:p.id,index:entries.length};
           byKey.set(key,row);bySource.set(points,row);entries.push(row);
           if(!groups.has(group))groups.set(group,[]);
           groups.get(group).push(row);
@@ -263,7 +273,7 @@ const Estlcam=(()=>{
       if(depth!==null&&!(Number.isFinite(depth)&&depth>=.001&&depth<=100000))fail('Tiefe in mm prüfen.');
       const d=work.tools[index].d;
       const suffix='_T'+code(index)+'_D'+number(d)+(depth!==null?'_Z'+number(depth):'');
-      return {key,index,depth,d,suffix,row,incompatible};
+      return {key,index,depth,d,suffix,row,incompatible,boreLabel:!explicit&&hint.boreLabel};
     }
     function route(c,b,routing){
       if(stale||broken)throw Error(status.textContent);
@@ -363,6 +373,12 @@ const Estlcam=(()=>{
     return {enable,scope,route,summary,pick,active:()=>!view.hidden};
   }
   function render(boards,opts){
+    if(opts.back){
+      // Front operations use their own order, layer overrides and tool rules.
+      // The reverse drawing instead carries its own machining layers.
+      const data=Exports.makeDxf(boards,parts,{...opts,sequence:true});
+      return {...data,camWarnings:[]};
+    }
     const {tools,depths,rules}=opts.routing;
     const routed=tools!=='none'||depths;
     const stock=boards.map(b=>{
@@ -388,6 +404,7 @@ const Estlcam=(()=>{
       for(const s of data.steps){
         const rule=s.job?{depth:s.job.depth,tool:{d:s.job.d}}:rules[s.key],thickness=boardsById.get(s.board).thickness;
         if(s.job?.incompatible)warnings.add('CAD-Ebene · '+s.job.row.layer+' · Bearbeitungsart passt nicht zur Kontur.');
+        if(s.job?.boreLabel)warnings.add('CAD-Ebene · '+s.job.row.layer+' · Bohrungsmaß ist keine Werkzeugvorgabe. Fräser prüfen.');
         if(s.job&&!through(s.key)&&rule.depth===null)
           warnings.add(s.layer+' · Tiefe fehlt. In Estlcam festlegen.');
         if(depths&&rule.depth!==null&&rule.depth>thickness+1e-8)

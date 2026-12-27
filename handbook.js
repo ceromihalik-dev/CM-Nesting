@@ -1,10 +1,12 @@
 /* Help runs in a separate dialog. F1 never replaces a user's open form. */
 function helpContext(){
-  if(worker)return 'performance';
+  if(worker)return typeof groups099!=='undefined'&&count()>500?'groups099':'performance';
   if($('measureButton')?.classList.contains('on'))return 'measure';
   if($('cadEditor'))return 'editor';
   if($('cm3d'))return 'viewer';
   if(modal.open){
+    if($('ixPanel'))return ['import099','back099','groups099'][+$('ixPanel').dataset.tab]||'import099';
+    if($('dxSide')?.value==='back')return 'back099';
     if($('dxPro')&&!$('dxPro').hidden)return 'professional';
     if($('dxProfile')?.value.startsWith('estlcam'))return 'estlcam';
     const match=[

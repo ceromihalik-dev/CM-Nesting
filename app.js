@@ -1,13 +1,13 @@
 /* Project, calculation and file operations. Only explicit exports write files. */
 function decodePlan(raw,items,c,w=work,reading=false){
   if(!raw)return null;
-  if(!Array.isArray(raw.sheets)||!Array.isArray(raw.missing)||raw.sheets.length>500||(!c.multi&&raw.sheets.length>1))throw Error('Ungültiger Plattenplan.');
+  if(!Array.isArray(raw.sheets)||!Array.isArray(raw.missing)||raw.sheets.length>groups099.max||(!c.multi&&raw.sheets.length>1))throw Error('Ungültiger Plattenplan.');
   const used=new Set(),variants=new Map(),extras=new Map();
   const ordered=items.reduce((n,p)=>n+(p.on?p.qty:0),0);
   let fillCount=0,review=false;
   function ref(a,placed=false){
     const p=items[a?.id],q=p?.on?p.qty:0;
-    if(!Number.isInteger(a?.id)||!p||!Number.isInteger(a.copy)||a.copy<0||a.copy>=500)throw Error('Ungültige Teilezuordnung.');
+    if(!Number.isInteger(a?.id)||!p||!Number.isInteger(a.copy)||a.copy<0||a.copy>=groups099.max)throw Error('Ungültige Teilezuordnung.');
     if(a.filler===true){
       if(!placed||a.locked||a.copy<q||++fillCount+ordered>500)throw Error('Ungültiges Füllteil.');
       extras.set(a.id,(extras.get(a.id)||0)+1);
@@ -83,7 +83,7 @@ function calculate(replaceFill=false){
     const best=raw.plans?raw.plans[0]:raw;
     const r=decodePlan(best,parts,cfg);
     variants=raw.plans||[];r.remnants=best.remnants;
-    searchInfo=raw.plans?raw.attempts+(raw.attempts===1?' Versuch · ':' Versuche · ')+fmt(raw.elapsedMs/1000)+' s'+(raw.threads?' · '+raw.threads+(raw.threads===1?' Thread':' Threads'):'')+(raw.timedOut?' · Zeitlimit erreicht':''):'';
+    searchInfo=raw.plans?(raw.groups?raw.groups+' Gruppen · ':'')+raw.attempts+(raw.attempts===1?' Versuch · ':' Versuche · ')+fmt(raw.elapsedMs/1000)+' s'+(raw.threads?' · '+raw.threads+(raw.threads===1?' Thread':' Threads'):'')+(raw.timedOut?' · Zeitlimit erreicht':''):'';
     if(searchInfo)toast(searchInfo+' · '+variants.length+' Varianten');
     result=r;dirtyPlan=false;historyStack=[];sheet=0;selected=-1;file=Math.max(0,file);if(!demo)changed=true;
     endWork();setMode('plan');if(typeof autoFillAfterNesting==='function')autoFillAfterNesting();
@@ -92,19 +92,20 @@ function calculate(replaceFill=false){
 function packingInput(limits=[]){
   return parts.map((p,id)=>{
     const qty=(p.on?p.qty:0)+(limits[id]||0);
-    return {w:p.w,h:p.h,qty,rings:qty?p.rings:[],step:p.step||0,curves:p.curves,materialId:p.materialId||work.defaultMat};
+    return {w:p.w,h:p.h,qty,protect099:p.protect099,envelope099:p.envelope099,rings:qty?p.rings:[],step:p.step||0,curves:p.curves,materialId:p.materialId||work.defaultMat};
   });
 }
 function startPacking(settings,advanced,input,caption,finish){
   $('busyText').textContent=caption;
-  const watch=advanced&&!settings.fillOnly&&!settings.revision;
+  const grouped=input.reduce((n,p)=>n+p.qty,0)>groups099.limit;
+  const watch=!grouped&&advanced&&!settings.fillOnly&&!settings.revision;
   try{
-    worker=packingPool(settings,advanced,input,watch,finish);
+    worker=grouped?groups099.pool(settings,input,finish):packingPool(settings,advanced,input,watch,finish);
     worker.caption=caption;
     $('progress').value=0;$('busy').hidden=false;
     $('workspace').inert=true;$('body').inert=true;document.querySelector('header').inert=true;
     if(watch)liveStart(settings,finish,worker);
-    worker.start();performanceBar.start(worker);
+    worker.start();if(worker)performanceBar.start(worker);
   }catch(e){failed(e.message);}
 }
 $('run').onclick=calculate;
@@ -157,7 +158,7 @@ function baseName(){
 }
 const globalResult=()=>result;
 function projectJSON(state={title:$('title').value,files,work,cfg,result,archiveId}){
-  const contents=state.files.map(f=>({name:f.name,...(f.bytes?{binary:toBase64(f.bytes),axis:f.axis,faces:f.faces,visible:f.visible}:{text:f.text}),edited:f.edited,details:f.edited?f.details:undefined,tol:f.tol,unit:f.unit,ignoreFrame:f.ignoreFrame,excluded:f.excluded,items:f.items.map(({on,qty,name,materialId,step,fillRule})=>({on,qty,name,materialId,step,...(fillRule?{fillRule}:{})}))}));
+  const contents=state.files.map(f=>({name:f.name,...(f.bytes?{binary:toBase64(f.bytes),axis:f.axis,faces:f.faces,visible:f.visible}:{text:f.text}),import099:f.import099,edited:f.edited,details:f.edited?f.details:undefined,tol:f.tol,unit:f.unit,ignoreFrame:f.ignoreFrame,excluded:f.excluded,items:f.items.map(({on,qty,name,materialId,step,fillRule})=>({on,qty,name,materialId,step,...(fillRule?{fillRule}:{})}))}));
   return JSON.stringify({format:'CM-Nesting-3',version:appInfo.version,archiveId:state.archiveId,title:state.title,files:contents,cfg:state.cfg,work:state.work,plan:encodePlan(state.result)});
 }
 async function saveProject(){
@@ -188,7 +189,7 @@ async function loadProject(input,restored=false,template=false){
     if(input.size>limits.project)throw Error('Die Projektdatei ist zu groß.');
     const data=JSON.parse(await input.text());
     if(!['CM-Nesting-1','CM-Nesting-2','CM-Nesting-3'].includes(data.format)||!Array.isArray(data.files)||!data.files.length)throw Error('Keine gültige CM-Nesting-Datei.');
-    fileBudget(data.files.length,0);
+    fileBudget(data.files.length+data.files.filter(f=>f?.import099?.back).length,0);
     const options=Object.fromEntries(configKeys.map(k=>[k,data.cfg[k]])),err=cfgError(options);
     if(err)throw Error(err);
     const list=[];let total=0;
@@ -202,7 +203,7 @@ async function loadProject(input,restored=false,template=false){
     }
     checkBatch(job);
     const all=list.flatMap(f=>f.items);
-    if(all.reduce((n,p)=>n+(p.on?p.qty:0),0)>500)throw Error('Mehr als 500 Werkstücke ausgewählt.');
+    if(all.reduce((n,p)=>n+(p.on?p.qty:0),0)>groups099.max)throw Error('Bitte höchstens 5.000 Teile auswählen.');
     if(data.format==='CM-Nesting-3'&&!data.work)throw Error('Materialbestand fehlt.');
     const model=data.work||newWork();
     checkWork(model,options);

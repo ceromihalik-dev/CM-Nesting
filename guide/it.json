@@ -580,12 +580,12 @@
   "id": "estlcam",
   "title": "Invia un DXF a Estlcam",
   "keywords": "Estlcam Plus CAM invia la sequenza di nome di strato di profondità dello strumento aperto origine T02 taglierina",
-  "intro": "Il profilo Estlcam utilizza ASCII DXF R12 in millimetri con un'origine inferiore sinistra. La sagoma e le etichette dei fogli iniziano a disabilitare. Estlcam Plus può anche aggiungere strumenti e profondità ai nomi di strati.",
+  "intro": "«Estlcam standard» scrive DXF ASCII R12 in millimetri con origine in basso a sinistra. Bordo del pannello ed etichette sono inizialmente disattivati. «Estlcam con dati utensile» può aggiungere utensile e profondità al nome del livello.",
   "topics": [
    {
     "title": "Assegnare strumenti e profondità",
     "steps": [
-     "Apri DXF e scegli Estlcam Plus. Controllare l'origine del pezzo dal profilo della macchina contro il crosshair. Confrontare l'intervallo di coordinate con la configurazione prevista.",
+     "In DXF scegli «Estlcam con dati utensile». Controlla l’origine del pezzo sul mirino e confronta le coordinate con il fissaggio previsto.",
      "Aprire strumenti e profondità. Scegli una taglierina per ogni operazione e abilita i dettagli del nome del layer desiderato. Con profondità abilitate, taglio vuoto e profondità fori utilizzano spessore foglio. Inserisci valori separati per includere profondità per tasche, incisioni e testo.",
      "Leggi AUSSEN_T02_D3P175_Z18 come profilo esterno, utensile 2, diametro 3,175 mm e profondità 18 mm. Giocare la sequenza di taglio suggerita o ispezionare passo dopo passo."
     ]
@@ -707,9 +707,9 @@
  },
  {
   "id": "professional",
-  "title": "Estlcam Professional per conto",
-  "keywords": "DXF strumento di cambiamento profondità di fresatura tasca profilo CAD strato profilo contour",
-  "intro": "Aprire DXF e selezionare il profilo professionale Estlcam. Ad esempio, assegnare profondità separate di 4 mm e 9 mm a due tasche sullo stesso pannello.",
+  "title": "Estlcam con impostazioni per contorno",
+  "keywords": "Estlcam Professional DXF strumento di cambiamento profondità di fresatura tasca profilo CAD strato profilo contour",
+  "intro": "In DXF scegli «Estlcam con impostazioni per contorno» per distinguere, ad esempio, due tasche profonde 4 mm e 9 mm sullo stesso pannello.",
   "topics": [
    {
     "title": "Operazioni di assegnazione",
@@ -774,6 +774,75 @@
      "Selezionare Apri per la versione desiderata. Si apre in una scheda separata. Esaminalo e salva sotto un nome diverso per preservare il file originale."
     ],
     "note": "Le anteprime sono semplificate. Archivi e copie di recupero sono memorizzati su questo computer. Rispondete a progetti importanti come file separati. Cancellare una versione di archivio non cancella un file di progetto."
+   }
+  ]
+ },
+ {
+  "id": "import099",
+  "title": "Anteprima DXF e livelli",
+  "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Assegnare le lavorazioni Esempio di un arco",
+  "intro": "Apri l’anteprima DXF sotto il pulsante di caricamento CAD. Seleziona un file e confronta i colori e il numero di pezzi con il disegno.",
+  "topics": [
+   {
+    "title": "Assegnare le lavorazioni",
+    "steps": [
+     "Controlla le assegnazioni automatiche. Usa i contorni per i bordi e i tagli passanti. Distingui fori, tasche e incisioni. Assegna i riferimenti alle linee ausiliarie.",
+     "Applica le modifiche a tutti i file solo se i livelli omonimi hanno la stessa funzione. Controlla gli altri disegni prima di confermare."
+    ]
+   },
+   {
+    "title": "Esempio di un arco",
+    "steps": [
+     "Assegna GRAVUR_040 all’incisione. Stelle e cerchi chiusi restano sull’arco. Mantieni AUSSEN e INNEN come contorni.",
+     "Un arco con 19 aperture e 93 elementi incisi conta come un pezzo. Se le stelle diventano pezzi, correggi l’assegnazione. Conserva anche le incisioni aperte."
+    ],
+    "note": "Controlla le operazioni non assegnate, soprattutto le scanalature sul bordo. Imposta le profondità nel CAM."
+   }
+  ]
+ },
+ {
+  "id": "back099",
+  "title": "Collegare fronte e retro",
+  "keywords": "DXF P2_U.dxf _unten _back X Y CAD Abbinare i disegni Esportare le due facce",
+  "intro": "Due disegni possono rappresentare un solo pezzo. Il retro collegato occupa la stessa posizione e non aumenta la quantità.",
+  "topics": [
+   {
+    "title": "Abbinare i disegni",
+    "steps": [
+     "Carica insieme P2.dxf e P2_U.dxf. Nella scheda del retro controlla le coppie suggerite per _U, _unten e _back o scegli il file manualmente.",
+     "Usa un pezzo per ciascun fronte e un riferimento comune. Scegli l’asse di ribaltamento X o Y secondo il disegno. Assegna la cornice di riferimento alle linee ausiliarie."
+    ]
+   },
+   {
+    "title": "Esportare le due facce",
+    "steps": [
+     "In DXF salva il fronte e seleziona il retro. Per il pannello verifica l’asse di ribaltamento. Il pezzo singolo conserva l’orientamento importato.",
+     "Salva il retro a parte. Contiene solo le lavorazioni posteriori con i nomi originali dei livelli CAD. Il taglio esterno resta sul fronte."
+    ],
+    "note": "Dopo il ribaltamento controlla un foro decentrato, l’asse e il riferimento. Definisci l’ordine nel CAM."
+   }
+  ]
+ },
+ {
+  "id": "groups099",
+  "title": "Distinte CSV e ordini grandi",
+  "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Caricare la distinta Controllare e disporre",
+  "intro": "Il CSV associa quantità e materiali ai disegni. Otto copie di un modello valgono otto pezzi.",
+  "topics": [
+   {
+    "title": "Caricare la distinta",
+    "steps": [
+     "Nell’importazione DXF apri la distinta e carica il CSV. Usa Datei, Anzahl, Material e Stärke. Per A.dxf indica ad esempio 8, Pioppo e 6 per otto pezzi da 6 mm.",
+     "Puoi sostituire Datei con Datei vorn o ID e Stärke con Einkauf mm. Per i millimetri usa il punto o la virgola. Werkstück e Datei unten sono facoltativi."
+    ]
+   },
+   {
+    "title": "Controllare e disporre",
+    "steps": [
+     "Confronta abbinamenti, materiale, spessore e totale con la distinta. Controlla le scorte. I nuovi materiali usano le dimensioni del pannello predefinito.",
+     "Avvia la disposizione. Oltre 500 copie il programma crea gruppi per materiale di massimo 500 pezzi. Il progetto può contenere fino a 5000 copie."
+    ],
+    "note": "Verifica i pezzi mancanti e il materiale necessario. Il numero di disegni è indipendente dalla quantità ordinata."
    }
   ]
  }

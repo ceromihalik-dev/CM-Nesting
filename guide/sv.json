@@ -580,12 +580,12 @@
   "id": "estlcam",
   "title": "Skicka en DXF till Estlcam",
   "keywords": "Estlcam Plus CAM skickar öppet verktygsdjupskiktsnamnssekvens ursprung T02-skärare",
-  "intro": "Estlcam-profilen använder ASCII DXF R12 i millimeter med ett nedifrån-vänster ursprung. Arkivkontakt och etiketter börjar inaktiveras. Estlcam Plus kan också lägga till verktyg och djup till lagernamn.",
+  "intro": "”Estlcam standard” skapar ASCII DXF R12 i millimeter med nollpunkt nere till vänster. Skivkant och märkning är avstängda från början. ”Estlcam med verktygsdata” kan lägga till verktyg och djup i lagernamnen.",
   "topics": [
    {
     "title": "Tilldela verktyg och djup",
     "steps": [
-     "Öppna DXF och välj Estlcam Plus. Kontrollera arbetsstycket ursprung från maskinprofilen mot korsningen. Jämför samordningsintervallet med den avsedda installationen.",
+     "Välj ”Estlcam med verktygsdata” i DXF. Kontrollera arbetsstyckets nollpunkt vid hårkorset och jämför koordinaterna med uppspänningen.",
      "Öppna verktyg och djup. Välj en skärare för varje operation och aktivera önskade lagernamnsuppgifter. Med djup aktiverade, tomma skär och hål djup använder ark tjocklek. Ange separata värden för att inkludera djup för fickor, gravyrer och text.",
      "Läs AUSSEN_T02_D3P175_Z18 som yttre profil, verktyg 2, diameter 3,175 mm och djup 18 mm. Spela den föreslagna skärsekvensen eller inspektera det steg för steg."
     ]
@@ -707,9 +707,9 @@
  },
  {
   "id": "professional",
-  "title": "Estlcam Professional genom kontur",
-  "keywords": "DXF verktyg förändring fräsning djup ficka CAD lager profil kontur",
-  "intro": "Öppna DXF och välj Estlcam Professional-profilen. Till exempel tilldela separata djup av 4 mm och 9 mm till två fickor på samma panel.",
+  "title": "Estlcam med inställningar per kontur",
+  "keywords": "Estlcam Professional DXF verktyg förändring fräsning djup ficka CAD lager profil kontur",
+  "intro": "Välj ”Estlcam med inställningar per kontur” i DXF för att t.ex. skilja två fickor med djupen 4 mm och 9 mm i samma skiva.",
   "topics": [
    {
     "title": "Tilldela verksamhet",
@@ -774,6 +774,75 @@
      "Välj Öppna för önskad version. Den öppnas i en separat flik. Granska den och spara under ett annat namn för att bevara den ursprungliga filen."
     ],
     "note": "Förhandsvisningar förenklas. Arkiv och återställning kopior lagras på denna dator. Backup viktiga projekt som separata filer. Att ta bort en arkivversion tar inte bort en projektfil."
+   }
+  ]
+ },
+ {
+  "id": "import099",
+  "title": "DXF-förhandsvisning och lager",
+  "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Välj bearbetning per lager Exempel med en båge",
+  "intro": "Öppna DXF-förhandsvisningen under knappen för CAD-import. Välj filen. Jämför färger och antal delar med ritningen.",
+  "topics": [
+   {
+    "title": "Välj bearbetning per lager",
+    "steps": [
+     "Kontrollera de automatiska valen. Använd konturer för ytterkanter och genomgående urtag. Skilj på borrning, fickor och gravyr. Markera referenser som hjälplinjer.",
+     "Tillämpa på alla filer endast om lager med samma namn har samma funktion. Kontrollera övriga ritningar innan du bekräftar."
+    ]
+   },
+   {
+    "title": "Exempel med en båge",
+    "steps": [
+     "Välj gravyr för GRAVUR_040. Slutna stjärnor och cirklar sitter kvar på bågen. Behåll AUSSEN och INNEN som konturer.",
+     "En båge med 19 urtag och 93 gravyrelement räknas som en del. Ändra valet om stjärnor räknas separat. Behåll även öppna gravyrlinjer."
+    ],
+    "note": "Granska otilldelade bearbetningar, särskilt spår vid kanten. Ange djupen i CAM."
+   }
+  ]
+ },
+ {
+  "id": "back099",
+  "title": "Koppla fram- och baksida",
+  "keywords": "DXF P2_U.dxf _unten _back X Y CAD Para ihop ritningar Exportera båda sidorna",
+  "intro": "Två ritningar kan visa en del. En kopplad baksida får samma placering och ökar inte antalet.",
+  "topics": [
+   {
+    "title": "Para ihop ritningar",
+    "steps": [
+     "Läs in P2.dxf och P2_U.dxf tillsammans. Kontrollera förslagen för _U, _unten och _back på baksidesfliken eller välj filen manuellt.",
+     "Använd en del per framsida och en gemensam referens. Välj vändaxel X eller Y enligt ritningen. Markera referensramen som hjälplinje."
+    ]
+   },
+   {
+    "title": "Exportera båda sidorna",
+    "steps": [
+     "Spara framsidan i DXF och välj baksidan. Kontrollera skivans vändaxel vid skivexport. En enskild del behåller sin importerade orientering.",
+     "Spara baksidan separat. Den innehåller endast baksidans bearbetningar med ursprungliga CAD-lagernamn. Ytterkonturen ligger kvar på framsidan."
+    ],
+    "note": "Kontrollera axeln, referensen och ett förskjutet hål efter vändning. Bestäm ordningen i CAM."
+   }
+  ]
+ },
+ {
+  "id": "groups099",
+  "title": "CSV-stycklistor och stora order",
+  "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Läs in listan Kontrollera och placera",
+  "intro": "CSV kopplar antal och material till ritningar. Åtta kopior av en modell ger åtta delar.",
+  "topics": [
+   {
+    "title": "Läs in listan",
+    "steps": [
+     "Öppna stycklistan i DXF-importen och läs in CSV. Använd Datei, Anzahl, Material och Stärke. För A.dxf kan du ange 8, Poppel och 6 för åtta delar med 6 mm tjocklek.",
+     "Datei vorn eller ID kan ersätta Datei och Einkauf mm kan ersätta Stärke. Använd punkt eller komma. Werkstück och Datei unten är valfria."
+    ]
+   },
+   {
+    "title": "Kontrollera och placera",
+    "steps": [
+     "Jämför kopplingar, material, tjocklek och totalsumma med listan. Kontrollera lagret. Nya material får standardskivans mått.",
+     "Starta placeringen. Vid fler än 500 exemplar bildar programmet grupper efter material med högst 500 delar i varje. Projektet kan ha upp till 5000 exemplar."
+    ],
+    "note": "Kontrollera saknade delar och materialbehov. Antalet ritningar är oberoende av beställt antal."
    }
   ]
  }

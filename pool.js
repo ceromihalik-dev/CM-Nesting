@@ -58,7 +58,7 @@ function planSignature(plan){
   return JSON.stringify(plan.sheets.map((L,i)=>[plan.stockIds?.[i],
     L.map(a=>[a.id,+a.x.toFixed(5),+a.y.toFixed(5),a.angle]).sort()]));
 }
-function packingPool(settings,advanced,input,watch,finish){
+function packingPool(settings,advanced,input,watch,finish,series=null){
   const src=[makeGeometry.toString(),nest.toString(),advancedNest.toString(),`let input,control;
     self.onmessage=async({data})=>{
       if(data.incumbent){if(control)control.incumbent=data.incumbent;return;}
@@ -86,7 +86,12 @@ function packingPool(settings,advanced,input,watch,finish){
     },
     start:()=>launch(size)
   };
-  const error=message=>{if(!done&&worker===pool)failed(message);};
+  const current=()=>worker===(series||pool);
+  const progress=()=>{
+    const value=lanes.reduce((n,l)=>n+l.progress,0)/lanes.length;
+    if(series)series.progress(value);else $('progress').value=value;
+  };
+  const error=message=>{if(!done&&current())failed(message);};
   function consider(plan,origin){
     if(!plan)return;
     const sig=planSignature(plan);
@@ -103,18 +108,18 @@ function packingPool(settings,advanced,input,watch,finish){
   }
   function status(){
     pool.active=lanes.filter(l=>!l.finished).length;
-    $('progress').value=lanes.reduce((n,l)=>n+l.progress,0)/lanes.length;
+    progress();
     const total=attempts+lanes.reduce((n,l)=>n+l.tries,0);
     if(watch)liveUpdate({best:top[0]?.plan,attempts:total});
     else $('busyText').textContent=pool.caption+' · '+pool.active+' / '+pool.size+(pool.size===1?' Thread':' Threads');
     return total;
   }
   function receive(lane,data){
-    if(done||lane.finished||worker!==pool)return;
+    if(done||lane.finished||!current())return;
     if(data.error)return error(data.error);
     if('progress'in data){
       lane.progress=data.progress;
-      $('progress').value=lanes.reduce((n,l)=>n+l.progress,0)/lanes.length;
+      progress();
       return;
     }
     if(data.snapshot){

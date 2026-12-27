@@ -337,12 +337,13 @@ function manualPack(action='optimize',target=sheet){
   const L=manualSelection();
   if(!L.length||worker||batch||gesture)return;
   if(action!=='copy'&&!manualCanEdit(L))return;
-  if(action==='copy'&&count()+fillerCount()+L.length>500)return toast('Maximal 500 Teile einschließlich Füllteilen.');
+  if(action==='copy'&&count()+fillerCount()+L.length>(fillerCount()?groups099.limit:groups099.max))
+    return toast(fillerCount()?'Maximal 500 Teile einschließlich Füllteilen.':'Bitte höchstens 5.000 Teile auswählen.');
   if(work.protect&&cfg.gap<toolDiameter())return toast('Der Teileabstand ist kleiner als der Werkzeugdurchmesser.');
   const stock=sheetInfo(target),settings=runOptions();
   settings.seedSheets=[stock.id];settings.fillOnly=true;settings.fillPage=0;
   settings.stocks=[{...stock,qty:1}];settings.locks=[];
-  const input=parts.map(p=>({w:p.w,h:p.h,qty:0,rings:[],curves:p.curves,step:p.step||0,materialId:p.materialId||work.defaultMat}));
+  const input=parts.map(p=>({w:p.w,h:p.h,qty:0,rings:[],protect099:p.protect099,envelope099:p.envelope099,curves:p.curves,step:p.step||0,materialId:p.materialId||work.defaultMat}));
   const add=q=>{const p=input[q.id];p.rings=parts[q.id].rings;return p.qty++;};
   for(const q of result.sheets[target]){
     if(action==='optimize'&&L.includes(q))continue;

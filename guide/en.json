@@ -580,12 +580,12 @@
     "id": "estlcam",
     "title": "Send a DXF to Estlcam",
     "keywords": "Estlcam Plus CAM send open tool depth layer name sequence origin T02 cutter",
-    "intro": "The Estlcam profile uses ASCII DXF R12 in millimetres with a bottom-left origin. Sheet outline and labels start disabled. Estlcam Plus can also add tool and depth to layer names.",
+    "intro": "“Estlcam Standard” writes ASCII DXF R12 in millimetres with the origin at the bottom left. Sheet outline and labels are initially off. “Estlcam with tool data” can include the tool and depth in layer names.",
     "topics": [
       {
         "title": "Assign tools and depths",
         "steps": [
-          "Open DXF and choose Estlcam Plus. Check the workpiece origin from the machine profile against the crosshair. Compare the coordinate range with the intended setup.",
+          "Open DXF and choose “Estlcam with tool data”. Check the workpiece origin at the crosshair and compare the coordinates with the planned setup.",
           "Open tools and depths. Choose a cutter for each operation and enable the desired layer name details. With depths enabled, blank cut and hole depths use sheet thickness. Enter separate values to include depths for pockets, engravings and text.",
           "Read AUSSEN_T02_D3P175_Z18 as outer profile, tool 2, diameter 3.175 mm and depth 18 mm. Play the suggested cutting sequence or inspect it step by step."
         ]
@@ -707,9 +707,9 @@
   },
   {
     "id": "professional",
-    "title": "Estlcam Professional by contour",
-    "keywords": "DXF tool change milling depth pocket CAD layer profile contour",
-    "intro": "Open DXF and select the Estlcam Professional profile. For example, assign separate depths of 4 mm and 9 mm to two pockets on the same panel.",
+    "title": "Estlcam with per-contour settings",
+    "keywords": "Estlcam Professional DXF tool change milling depth pocket CAD layer profile contour",
+    "intro": "Select “Estlcam with per-contour settings” in DXF. You can label two pockets on the same panel separately, for example at depths of 4 mm and 9 mm.",
     "topics": [
       {
         "title": "Assign operations",
@@ -774,6 +774,75 @@
           "Select Open for the desired version. It opens in a separate tab. Review it and save under a different name to preserve the original file."
         ],
         "note": "Previews are simplified. Archives and recovery copies are stored on this computer. Back up important projects as separate files. Deleting an archive version does not delete a project file."
+      }
+    ]
+  },
+  {
+    "id": "import099",
+    "title": "DXF preview and layers",
+    "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD layer assignment colour import engraving operation pocket drill Assign operations by layer An arch with decorative details",
+    "intro": "Open the DXF preview below the CAD import button. Choose a file. Compare the colour preview and the part count with your drawing.",
+    "topics": [
+      {
+        "title": "Assign operations by layer",
+        "steps": [
+          "Check the automatic assignments in Layers. Use contours for outer edges and through cuts. Assign drilling, pocketing and engraving separately. Use the guide setting for construction lines that should be left out.",
+          "Only apply changes to all files if identically named layers serve the same purpose. Review the other drawings before confirming the import."
+        ]
+      },
+      {
+        "title": "An arch with decorative details",
+        "steps": [
+          "Assign GRAVUR_040 to engraving. Closed stars and circles should remain on the arch. Keep AUSSEN and INNEN as contours.",
+          "One arch with 19 cutouts and 93 engraving elements counts as one part. If stars count as parts, correct the assignment. Keep open engraving lines too."
+        ],
+        "note": "Review any warnings about unassigned operations, especially slots at an edge. Assign the actual depths in your CAM software."
+      }
+    ]
+  },
+  {
+    "id": "back099",
+    "title": "Link the front and back of a part",
+    "keywords": "DXF P2_U.dxf _unten _back X Y CAD back front underside flip mirror rear axis double sided Pair drawings Export both sides",
+    "intro": "One part can have two drawings. A linked back occupies the same space as the front and does not increase the quantity.",
+    "topics": [
+      {
+        "title": "Pair drawings",
+        "steps": [
+          "Load P2.dxf and P2_U.dxf together. In the back-side tab, check the suggested pairs for _U, _unten and _back, or select a file manually.",
+          "Use one part per front drawing and a common reference for both views. Choose X or Y as the flip axis to match your drawing. Mark reference outlines as guides."
+        ]
+      },
+      {
+        "title": "Export both sides",
+        "steps": [
+          "Open DXF and save the front. Select the back under Side. For a sheet, check the sheet flip axis. A single part uses its imported orientation.",
+          "Save the back separately. It contains only the back operations with their original CAD layer names. The outer cut stays on the front."
+        ],
+        "note": "Check an asymmetric detail such as an offset hole. Verify the axis, reference and position after flipping. Set the order of operations in CAM."
+      }
+    ]
+  },
+  {
+    "id": "groups099",
+    "title": "CSV parts lists and large orders",
+    "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 parts list order quantity batches group limit Read the list Check quantities and arrange parts",
+    "intro": "A CSV parts list assigns quantities and materials to drawings. One part type with eight copies adds eight parts to the order.",
+    "topics": [
+      {
+        "title": "Read the list",
+        "steps": [
+          "In the DXF import, open the parts list tab and load the CSV. Use the headings Datei, Anzahl, Material and Stärke. For A.dxf, enter 8, Pappel and 6 for eight copies in 6 mm poplar.",
+          "Datei vorn or ID can replace Datei, and Einkauf mm can replace Stärke. Enter millimetres with a decimal point or comma. Werkstück and Datei unten are optional."
+        ]
+      },
+      {
+        "title": "Check quantities and arrange parts",
+        "steps": [
+          "Compare the matches, material, thickness and total with the list. Check sheet sizes and stock. New materials start with the default sheet dimensions.",
+          "Click Arrange parts. Above 500 copies, the program groups parts by material with up to 500 copies per group. A project can contain up to 5,000 copies."
+        ],
+        "note": "Check for missing parts and review the material needed. The number of drawings is independent of the order quantity."
       }
     ]
   }

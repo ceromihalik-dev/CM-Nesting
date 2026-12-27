@@ -580,12 +580,12 @@
   "id": "estlcam",
   "title": "Enviar um DXF para Estlcam",
   "keywords": "Estlcam Plus CAM envia a ferramenta aberta profundidade camada nome sequência origem cortador T02",
-  "intro": "O perfil de Estlcam usa ASCII DXF R12 em milímetros com origem inferior esquerda. O contorno da folha e as legendas começam desactivadas. O Estlcam Plus também pode adicionar ferramenta e profundidade aos nomes de camadas.",
+  "intro": "«Estlcam padrão» cria DXF ASCII R12 em milímetros com origem no canto inferior esquerdo. O contorno da placa e as etiquetas começam desativados. «Estlcam com dados da ferramenta» pode incluir ferramenta e profundidade no nome da camada.",
   "topics": [
    {
     "title": "Atribuir ferramentas e profundidades",
     "steps": [
-     "Abra o DXF e escolha Estlcam Plus. Verifique a origem da peça de trabalho a partir do perfil da máquina contra a mira. Compare o intervalo de coordenadas com a configuração pretendida.",
+     "Em DXF escolha «Estlcam com dados da ferramenta». Verifique a origem da peça na mira e compare as coordenadas com a fixação prevista.",
      "Ferramentas e profundidades abertas. Escolha um cortador para cada operação e habilite os detalhes desejados do nome da camada. Com profundidades habilitadas, corte em branco e profundidades de furo usar espessura da folha. Insira valores separados para incluir profundidades para bolsos, gravuras e texto.",
      "Leia AUSSEN_T02_D3P175_Z18 como perfil externo, ferramenta 2, diâmetro 3,175 mm e profundidade 18 mm. Jogue a sequência de corte sugerida ou inspecione-a passo."
     ]
@@ -707,9 +707,9 @@
  },
  {
   "id": "professional",
-  "title": "Estlcam Professional por contorno",
-  "keywords": "DXF ferramenta de mudança de profundidade de moagem bolso CAD perfil de camada contorno",
-  "intro": "Abra o DXF e selecione o perfil Estlcam Professional. Por exemplo, atribuir profundidades separadas de 4 mm e 9 mm a dois bolsos no mesmo painel.",
+  "title": "Estlcam com definições por contorno",
+  "keywords": "Estlcam Professional DXF ferramenta de mudança de profundidade de moagem bolso CAD perfil de camada contorno",
+  "intro": "Em DXF escolha «Estlcam com definições por contorno» para identificar, por exemplo, duas cavidades de 4 mm e 9 mm no mesmo painel.",
   "topics": [
    {
     "title": "Atribuir operações",
@@ -774,6 +774,75 @@
      "Selecione Abrir para a versão desejada. Abre numa página separada. Revise-o e salve-o sob um nome diferente para preservar o arquivo original."
     ],
     "note": "As antevisão são simplificadas. Arquivos e cópias de recuperação são armazenados neste computador. Faça backup de projetos importantes como arquivos separados. A exclusão de uma versão de arquivo não exclui um arquivo de projeto."
+   }
+  ]
+ },
+ {
+  "id": "import099",
+  "title": "Pré-visualização DXF e camadas",
+  "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Atribuir operações Exemplo de um arco",
+  "intro": "Abra a pré-visualização DXF abaixo do botão de importação CAD. Escolha um ficheiro e compare as cores e o número de peças com o desenho.",
+  "topics": [
+   {
+    "title": "Atribuir operações",
+    "steps": [
+     "Verifique as atribuições automáticas. Use contornos para os limites e os cortes passantes. Distinga furos, cavidades e gravações. Marque as referências como linhas auxiliares.",
+     "Aplique a todos os ficheiros apenas se as camadas com o mesmo nome tiverem a mesma função. Verifique os restantes desenhos antes de confirmar."
+    ]
+   },
+   {
+    "title": "Exemplo de um arco",
+    "steps": [
+     "Atribua GRAVUR_040 à gravação. As estrelas e os círculos fechados ficam no arco. Mantenha AUSSEN e INNEN como contornos.",
+     "Um arco com 19 aberturas e 93 elementos de gravação conta como uma peça. Se as estrelas surgirem como peças, corrija a atribuição. Mantenha as gravações abertas."
+    ],
+    "note": "Verifique as operações sem atribuição, sobretudo as ranhuras nas bordas. Defina as profundidades no CAM."
+   }
+  ]
+ },
+ {
+  "id": "back099",
+  "title": "Associar frente e verso",
+  "keywords": "DXF P2_U.dxf _unten _back X Y CAD Associar desenhos Exportar as duas faces",
+  "intro": "Dois desenhos podem representar uma peça. O verso associado ocupa o mesmo lugar e não aumenta a quantidade.",
+  "topics": [
+   {
+    "title": "Associar desenhos",
+    "steps": [
+     "Carregue P2.dxf e P2_U.dxf juntos. No separador do verso verifique os pares sugeridos para _U, _unten e _back ou escolha o ficheiro manualmente.",
+     "Use uma peça por frente e uma referência comum. Escolha o eixo de viragem X ou Y conforme o desenho. Defina a moldura de referência como auxiliar."
+    ]
+   },
+   {
+    "title": "Exportar as duas faces",
+    "steps": [
+     "Em DXF guarde a frente e selecione o verso. Para uma placa verifique o eixo de viragem. A peça individual usa a orientação importada.",
+     "Guarde o verso à parte. Contém só as operações do verso com os nomes originais das camadas CAD. O corte exterior fica na frente."
+    ],
+    "note": "Após a viragem verifique um furo descentrado, o eixo e a referência. Defina a sequência no CAM."
+   }
+  ]
+ },
+ {
+  "id": "groups099",
+  "title": "Listas CSV e grandes encomendas",
+  "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Carregar a lista Verificar e dispor",
+  "intro": "O CSV associa quantidades e materiais aos desenhos. Oito cópias de um modelo contam como oito peças.",
+  "topics": [
+   {
+    "title": "Carregar a lista",
+    "steps": [
+     "Na importação DXF abra a lista de peças e carregue o CSV. Use Datei, Anzahl, Material e Stärke. Para A.dxf indique por exemplo 8, Choupo e 6 para oito peças de 6 mm.",
+     "Datei vorn ou ID podem substituir Datei e Einkauf mm pode substituir Stärke. Use ponto ou vírgula nos milímetros. Werkstück e Datei unten são opcionais."
+    ]
+   },
+   {
+    "title": "Verificar e dispor",
+    "steps": [
+     "Compare as correspondências, o material, a espessura e o total com a lista. Verifique as existências. Os novos materiais usam o tamanho da placa predefinida.",
+     "Inicie a disposição. Acima de 500 cópias o programa cria grupos por material até 500 peças cada. Cada projeto admite até 5000 cópias."
+    ],
+    "note": "Verifique as peças em falta e o material necessário. O número de desenhos independe da quantidade pedida."
    }
   ]
  }

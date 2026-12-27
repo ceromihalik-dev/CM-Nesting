@@ -33,8 +33,6 @@
   #dxStage .dxZeroRow{flex-wrap:wrap}
 }
 /* The professional profile edits a shared source contour across all copies. */
-#dxPanel:has(#dxPro:not([hidden])){grid-template-columns:355px minmax(0,1fr)}
-#dxPanel:has(#dxPro:not([hidden])) #dxSetup>.dxPair:first-child{grid-template-columns:minmax(0,1fr) 118px}
 #dxPanel #dxPro{margin-top:12px;padding:12px;border:1px solid var(--line2);border-radius:8px;background:var(--sub)}
 #dxPanel #dxPro>label{display:block;margin-top:8px}
 #dxPanel #dxPro .dxPair,#dxPanel #dxPro .dxProCut{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}

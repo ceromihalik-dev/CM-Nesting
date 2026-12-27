@@ -266,6 +266,41 @@
     }
     return null;
   }
+  // The drawing already shows the back. Undo its local flip, place the
+  // resulting front coordinates at the same anchor as G.shape, then flip
+  // the ENTIRE sheet. For a single unplaced part keep the drawing as is.
+  function* rearContours(board,parts,axis,guides,left,top){
+    if(!['x','y','part'].includes(axis))throw Error('Die Wendeachse der Rückseite fehlt.');
+    const reflect=([x,y],a,w,h)=>a==='x'?[x,h-y]:[w-x,y];
+    for(const {x,y,id,copy,filler,s,angle=s.angle||0} of board.sheet){
+      const part=parts[id],back=part.back;
+      if(!back)continue;
+      if(!['x','y'].includes(back.axis))throw Error('Die Wendeachse der Rückseite fehlt.');
+      if(!Array.isArray(back.operations)||!back.operations.length)throw Error('Die Rückseite enthält keine gültigen Bearbeitungen.');
+      const turn=axis==='part'?back.axis:axis;
+      const sheetPoint=point=>reflect(point,turn,board.w,board.h);
+      // Dashed outlines in the preview are not DXF entities.
+      guides.push(s.rings[0].map(([u,v])=>{
+        const [px,py]=sheetPoint([x+u,y+v]);
+        return [left+px,top-py];
+      }));
+      const [ax,ay]=part.rings[0][0],[bx,by]=s.rings[0][0];
+      const co=Math.cos(angle*Math.PI/180),si=Math.sin(angle*Math.PI/180);
+      const transform=point=>{
+        const [u,v]=reflect(point,back.axis,part.w,part.h);
+        return sheetPoint([x+bx+co*(u-ax)-si*(v-ay),y+by+si*(u-ax)+co*(v-ay)]);
+      };
+      for(const op of back.operations){
+        const layer=op.operation==='pocket'?'TASCHE':op.operation==='engrave'?'GRAVUR':op.operation==='drill'?'BOHRUNG':null;
+        if(!layer||!Array.isArray(op.points)||op.points.length<(op.closed?3:2)||
+            (layer!=='GRAVUR'&&!op.closed))throw Error('Die Rückseite enthält keine gültigen Bearbeitungen.');
+        // Two reflections compose to a rotation. Preserve source arc spans.
+        yield {id,copy,filler,x:0,y:0,layer,sourceLayer:op.layer,closed:!!op.closed,source:op.points,
+          angle:axis==='part'?0:(turn===back.axis?0:180)-angle,
+          ring:axis==='part'?op.points:op.points.map(transform)};
+      }
+    }
+  }
   function makeDxf(boards,parts,options={}){
     const {version='R2000',origin='bl',spacing=50,labelHeight=5,curves=true}=options;
     const r12=version==='R12';
@@ -275,9 +310,10 @@
       throw Error('Plattenabstand oder Schrifthöhe prüfen.');
     if(!boards.length||boards.some(b=>!(b.w>0&&b.h>0&&Number.isFinite(b.w+b.h))))
       throw Error('Keine gültige Platte ausgewählt.');
+    const reverse=options.back===true;
     const layers={},names=new Set(['0','DEFPOINTS']);
     for(const [key,def] of Object.entries(layerDefaults)){
-      const opt={...def,...options.layers?.[key]};
+      const opt=reverse?def:{...def,...options.layers?.[key]};
       if(typeof opt.name!=='string'||!/^[A-Za-z0-9_-]+$/.test(opt.name)||opt.name.length>(r12?31:255))
         throw Error('Ungültiger Ebenenname für '+key+'.');
       const upper=opt.name.toUpperCase();
@@ -291,11 +327,28 @@
     const minX=origin==='center'?-W/2:origin.endsWith('r')?-W:0;
     const minY=origin==='center'?-H/2:origin.startsWith('t')?-H:0;
     const bounds={minX,minY,maxX:minX+W,maxY:minY+H};
-    const entities=[],warnings=new Set(),positions=new WeakMap(),steps=[];
+    const entities=[],warnings=new Set(),positions=new WeakMap(),steps=[],guides=[];
     // One layer per role and requested combination of tool and cutting depth.
     // These are descriptive names only. DXF geometry stays strictly planar.
     const used=new Map();
-    const routed=!!options.routeContour||boards.some(b=>b.layerSuffixes);
+    const routed=reverse||!!options.routeContour||boards.some(b=>b.layerSuffixes);
+    const backLayers=new Map();
+    function originalLayer(key,raw){
+      const source=String(raw||'0'),id=key+'\n'+source;
+      if(backLayers.has(id))return backLayers.get(id);
+      const cap=r12?31:255;
+      const clean=source.replace(/[^A-Za-z0-9_-]/g,'_');
+      const stem=['0','DEFPOINTS'].includes(clean.toUpperCase())?key:clean;
+      const base=(r12?stem.toUpperCase():stem).slice(0,cap);
+      let n=1,name=base;
+      while(used.has(name.toUpperCase())){
+        const suffix='_'+(++n);
+        name=base.slice(0,cap-suffix.length)+suffix;
+      }
+      if(name!==(r12?source.toUpperCase():source))warnings.add('Ebenenname für DXF angepasst. '+source+' → '+name);
+      const entry={...layers[key],name};
+      backLayers.set(id,entry);return entry;
+    }
     let activeLayers;
     function nextLayer(key,suffix){
       const base=layers[key],name=base.name+suffix;
@@ -321,15 +374,15 @@
     }
     for(const board of boards){
       const top=minY+board.h;
-      activeLayers=layers;
-      if(board.layerSuffixes){
+      activeLayers=reverse?{...layers}:layers;
+      if(!reverse&&board.layerSuffixes){
         activeLayers={...layers};
         for(const [key,suffix] of Object.entries(board.layerSuffixes)){
           if(!Object.hasOwn(layers,key)||typeof suffix!=='string')throw Error('Ungültige Werkzeugzuordnung.');
           if(layers[key].enabled)activeLayers[key]=nextLayer(key,suffix);
         }
       }
-      if((options.names||options.numbers)&&layers.TEXT.enabled)for(const {x,y,id,copy,s,filler} of board.sheet){
+      if(!reverse&&(options.names||options.numbers)&&layers.TEXT.enabled)for(const {x,y,id,copy,s,filler} of board.sheet){
         const code=n=>String(n+1).padStart(2,'0');
         const index=(filler?'F':'')+code(id)+(Number.isInteger(copy)?'.'+code(copy):'');
         const label=[options.numbers?index:'',options.names?parts[id]?.name:''].filter(Boolean).join(' ').toUpperCase().trim();
@@ -356,13 +409,15 @@
           entity('TEXT',pts,closed);
         }
       }
-      for(const contour of contours(board.sheet,parts,board.order)){
+      const paths=reverse?rearContours(board,parts,options.flip,guides,left,top):contours(board.sheet,parts,board.order);
+      for(const contour of paths){
         const {x,y,ring,source,angle,closed=true,id,copy,filler}=contour;
-        const job=options.routeContour?.(contour,board);
+        const job=reverse?null:options.routeContour?.(contour,board);
         const layer=job?.key??contour.layer;
         if(!Object.hasOwn(layers,layer))throw Error('Ungültige Konturzuordnung.');
         if(!layers[layer].enabled)continue;
-        if(job)activeLayers[layer]=nextLayer(layer,job.suffix);
+        if(reverse)activeLayers[layer]=originalLayer(layer,contour.sourceLayer);
+        else if(job)activeLayers[layer]=nextLayer(layer,job.suffix);
         step(board,layer,id,copy,filler,job);
         if((total+=ring.length)>1500000)
           throw Error('DXF mit zu vielen Punkten. Bitte die Platten einzeln exportieren.');
@@ -370,7 +425,7 @@
         if(curves&&source)splitCurves(points,closed,source,angle,(p,c,arc)=>entity(layer,p,c,arc));
         else entity(layer,points,closed);
       }
-      if(options.outline&&layers.PLATTE.enabled)entity('PLATTE',[
+      if(!reverse&&options.outline&&layers.PLATTE.enabled)entity('PLATTE',[
         [left,minY],[left+board.w,minY],[left+board.w,top],[left,top]
       ],true);
       left+=board.w+spacing;
@@ -379,7 +434,7 @@
     const table=routed?[...used.values()]:Object.values(layers).filter(l=>l.enabled);
     if(table.length>32766)throw Error('Zu viele DXF-Ebenen. Bitte die Ausgabe aufteilen.');
     const text=writeDxf(entities,bounds,table,r12);
-    return {text,entities,bounds,warnings:[...warnings],steps};
+    return {text,entities,bounds,warnings:[...warnings],steps,...(reverse?{guides}:{})};
   }
   function dxf(sheet,cfg,parts){
     return makeDxf([{sheet,w:cfg.w,h:cfg.h}],parts,{curves:false,keepPolylines:true}).text;

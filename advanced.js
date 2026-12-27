@@ -109,8 +109,10 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
   }
   const inBox=(d,w,h)=>d.w<=w+eps&&d.h<=h+eps;
   const forSheet=(d,s)=>inBox(d,s.w-2*margin,s.h-2*margin);
+  // Carried placements are fixed obstacles. The group budget applies to new work.
+  const taskLimit=cfg.group099?Math.min(5000,500+(cfg.locks?.length||0)):500;
   parts.forEach((p,id)=>{
-    if(!integer(p.qty)||p.qty<0||tasks.length+p.qty>500)throw Error('Bitte maximal 500 Werkstücke wählen.');
+    if(!integer(p.qty)||p.qty<0||tasks.length+p.qty>taskLimit)throw Error('Bitte maximal 500 Werkstücke wählen.');
     if(!p.qty)return;
     const step=(p.step===0?cfg.step:p.step)??cfg.step??90;
     if(!integer(step)||step<1||step>360)throw Error('Bitte eine Drehung von 1° bis 360° wählen.');
@@ -173,6 +175,7 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
   if(!multi&&fixed.size>1)throw Error('Für die Fixierungen werden mehrere Platten benötigt.');
   const seeds=[...fixed.entries()].sort((a,b)=>a[0]-b[0]).map(e=>e[1]);
   const remaining=tasks.filter(x=>!lockCopies.has(key(x.id,x.copy)));
+  const stripPass=()=>cfg.group099&&pass<2&&remaining.length>=20&&!cfg.fillOnly&&!cfg.seedSheets;
 
   function sheet(stock){
     return {stock,all:stock.zones.slice(),items:[],pockets:[],failed:new Set(),r:margin,b:margin,net:0};
@@ -334,8 +337,52 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
       }
     }
   }
+  // On large jobs first establish a complete, conservative candidate.
+  // Partition free rectangles around actual bounds (including pockets that
+  // extend off the blank), clamps and carried locks. Later passes can also
+  // exploit the true outlines and internal cutouts. Verify every candidate.
+  function stripFit(page,t,mode){
+    const stock=page.stock,side=mode===1;
+    const free=page.strips??=[{l:margin,t:margin,r:stock.w-margin,b:stock.h-margin}];
+    const add=(l,t,r,b)=>{if(r>l+eps&&b>t+eps)free.push({l,t,r,b});};
+    for(let i=page.processed||0;i<page.all.length;i++){
+      const a=page.all[i],tr=a.s.tr,pad=gap+(a.s.clearance||0);
+      const l=a.x+tr.l-pad,r=a.x+tr.r+pad,top=a.y+tr.t-pad,b=a.y+tr.b+pad;
+      let write=0;
+      const before=free.length;
+      for(let j=0;j<before;j++){
+        const f=free[j];
+        if(l>=f.r||r<=f.l||top>=f.b||b<=f.t){free[write++]=f;continue;}
+        if(side){
+          add(f.l,f.t,l,f.b);add(r,f.t,f.r,f.b);
+          add(Math.max(l,f.l),f.t,Math.min(r,f.r),top);add(Math.max(l,f.l),b,Math.min(r,f.r),f.b);
+        }else{
+          add(f.l,f.t,f.r,top);add(f.l,b,f.r,f.b);
+          add(f.l,Math.max(top,f.t),l,Math.min(b,f.b));add(r,Math.max(top,f.t),f.r,Math.min(b,f.b));
+        }
+      }
+      free.copyWithin(write,before);free.length=write+free.length-before;
+    }
+    page.processed=page.all.length;
+    let best;
+    for(const d of t.rot){
+      if(d.angle%90!==0||!forSheet(d,stock))continue;
+      const s=shape(t,d.angle),tr=s.tr;
+      const w=tr.r-tr.l,h=tr.b-tr.t;
+      for(const f of free){
+        if(f.r-f.l+eps<w||f.b-f.t+eps<h)continue;
+        const x=f.l-tr.l,y=f.t-tr.t;
+        const rank=side?[f.l+w,y,w,d.angle]:[f.t+h,x,h,d.angle];
+        if(best&&cmp(best.rank,rank)<=0)continue;
+        if(G.valid(s,x,y,page.all,stock.opts))best={s,x,y,rank};
+      }
+    }
+    if(!best)page.failed.add(t.id);
+    return best;
+  }
   function fit(page,t,mode,thorough){
     if(page.failed.has(t.id))return null;
+    if(stripPass())return stripFit(page,t,mode);
     const stock=page.stock,items=page.all;
     const quick=remaining.length>=80&&pass<2;
     // Long runs of identical blanks are common. Seed two complete layouts
@@ -381,7 +428,7 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
         s=shape(t,angle);
         if(s.rect)rectSeen.add(signature);
         function check(x,y){
-          if(!hole&&s.arcs){
+          if(!hole&&(s.arcs||t.p.envelope099)){
             x=clamp(x,l-s.tr.l,region.r-s.tr.r);y=clamp(y,top-s.tr.t,region.b-s.tr.b);
           }
           if(x<l-eps||y<top-eps||x>right+eps||y>bottom+eps)return false;
@@ -409,6 +456,10 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
         for(const b of items){
           if(hole&&(b===region.owner||b.x>region.r+gap||b.y>region.b+gap||b.x+b.s.w<l-gap||b.y+b.s.h<top-gap))continue;
           const pad=gap+(b.s.clearance||0);
+          if(t.p.envelope099||b.s.tr.l<-eps||b.s.tr.t<-eps||b.s.tr.r>b.s.w+eps||b.s.tr.b>b.s.h+eps){
+            xt(b.x+b.s.tr.r+pad-s.tr.l);xt(b.x+b.s.tr.l-s.tr.r-pad);
+            yt(b.y+b.s.tr.b+pad-s.tr.t);yt(b.y+b.s.tr.t-s.tr.b-pad);
+          }
           xt(b.x);xt(b.x+b.s.w+pad);xt(b.x-w-pad);xt(b.x+b.s.w-w);
           yt(b.y);yt(b.y+b.s.h+pad);yt(b.y-h-pad);yt(b.y+b.s.h-h);
           if(!b.s.rect){
@@ -540,7 +591,7 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
         (useRests&&pass%3!==2&&Number(b.preferRest)-Number(a.preferRest))||cmp(rank(a),rank(b)));
       catalog.set(t.id,list);keys.push(list.map(s=>s.id));
     }
-    const code=JSON.stringify([order.map(v=>v.id),mode,keys,deep,remaining.length>=80&&pass<2]);
+    const code=JSON.stringify([order.map(v=>v.id),mode,keys,deep,stripPass()||remaining.length>=80&&pass<2]);
     if(!tried.has(code))tried.set(code,{owner:tried.size%lanes,done:false});
     const trial=tried.get(code);
     if(trial.owner!==lane||trial.done)return null;

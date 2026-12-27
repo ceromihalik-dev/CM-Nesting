@@ -580,12 +580,12 @@
   "id": "estlcam",
   "title": "Estlcam'a bir DXF gönder",
   "keywords": "Estlcam Plus CAM açık araç derinliği katmanı adı sıra kökeni T02 kesici",
-  "intro": "Estlcam profili, alt sol bir kökenle milimetrelerde ASCII DXF R12 kullanır. Form ve etiketler devre dışı başlar. Estlcam Plus ayrıca plaka isimlerine araç ve derinlik ekleyebilir.",
+  "intro": "“Estlcam Standart” sol alt köşeyi sıfır noktası alarak milimetre cinsinden ASCII DXF R12 oluşturur. Levha sınırı ve etiketler başlangıçta kapalıdır. “Estlcam takım bilgileriyle” katman adlarına takım ve derinlik ekleyebilir.",
   "topics": [
    {
     "title": "Assign araçları ve derinlikleri",
     "steps": [
-     "Open DXF ve Estlcam Plus'ı seçin. Pasaja karşı makine profilinden iş parçası kökenine göz atın. Hedeflenen kurulumla koordinat aralığıyla karşılaştırın.",
+     "DXF içinde “Estlcam takım bilgileriyle” seçin. Artı işaretinde parça sıfırını kontrol edin ve koordinatları bağlama düzeniyle karşılaştırın.",
      "Açık araçlar ve derinlikler. Her işlem için bir kesici seçin ve istenen tabaka adı ayrıntıları etkinleştirin. derinlikler etkinleştirilir, boş kes ve delik derinliği sayfa kalınlığı kullanır. Cepler, engravings ve metin için derinlikleri içerecek ayrı değerler girin.",
      "AUSSEN_T02_D3P175_Z18 dış profil olarak, araç 2, çapında 3,175 mm ve derinlik 18 mm. Önerilen kesme sırasını oynayın veya adıma doğru bir şekilde denetim edin."
     ]
@@ -707,9 +707,9 @@
  },
  {
   "id": "professional",
-  "title": "Estlcam Mesleki Tarafından Kons",
-  "keywords": "DXF aracı, derinlemesine cep CAD katmanı profili kondu",
-  "intro": "Open DXF ve Estlcam Profesyonel profili seçin. Örneğin, aynı panelde 4 mm ve 9 mm'nin ayrı derinliklerini tayin edin.",
+  "title": "Estlcam kontura özel ayarlarla",
+  "keywords": "Estlcam Professional DXF aracı, derinlemesine cep CAD katmanı profili kondu",
+  "intro": "DXF içinde “Estlcam kontura özel ayarlarla” seçerek aynı panelde örneğin 4 mm ve 9 mm derinliğindeki iki cebi ayrı ayrı belirtin.",
   "topics": [
    {
     "title": "Assign operations",
@@ -774,6 +774,75 @@
      "İstenen sürüm için Open seçin. Ayrı bir sekmede açılır. Bunu gözden geçirin ve orijinal dosyayı korumak için farklı bir isim altında tasarruf edin."
     ],
     "note": "Previews basitleştirilmiştir. Arşivler ve kurtarma kopyaları bu bilgisayarda depolanır. Farklı dosyalar olarak önemli projeler geri dönün. Bir arşiv sürümünü bitirmek bir proje dosyasını silmek değildir."
+   }
+  ]
+ },
+ {
+  "id": "import099",
+  "title": "DXF önizlemesi ve katmanlar",
+  "keywords": "DXF Import GRAVUR_040 AUSSEN INNEN CAD Katmana göre işlem Kemer örneği",
+  "intro": "CAD yükleme düğmesinin altındaki DXF önizlemesini açın. Dosyayı seçip renkleri ve parça sayısını çizimle karşılaştırın.",
+  "topics": [
+   {
+    "title": "Katmana göre işlem",
+    "steps": [
+     "Otomatik atamaları kontrol edin. Dış kenarlar ve tam kesimler için kontur kullanın. Delik, cep ve kazıma işlemlerini ayırın. Referansları yardımcı çizgi olarak işaretleyin.",
+     "Yalnızca aynı adlı katmanların işlevleri aynıysa tüm dosyalara uygulayın. Onaylamadan önce diğer çizimleri inceleyin."
+    ]
+   },
+   {
+    "title": "Kemer örneği",
+    "steps": [
+     "GRAVUR_040 için kazımayı seçin. Kapalı yıldızlar ve daireler kemerde kalır. AUSSEN ve INNEN kontur olarak kalsın.",
+     "19 açıklığı ve 93 kazıma öğesi olan kemer tek parçadır. Yıldızlar ayrı sayılıyorsa atamayı düzeltin. Açık kazıma çizgilerini de koruyun."
+    ],
+    "note": "Atanmamış işlemleri, özellikle kenar kanallarını kontrol edin. Derinlikleri CAM içinde ayarlayın."
+   }
+  ]
+ },
+ {
+  "id": "back099",
+  "title": "Ön ve arka yüzü bağlama",
+  "keywords": "DXF P2_U.dxf _unten _back X Y CAD Çizimleri eşleştirme İki yüzü dışa aktarma",
+  "intro": "İki çizim tek parçayı gösterebilir. Bağlanan arka yüz aynı konumu kullanır ve adedi artırmaz.",
+  "topics": [
+   {
+    "title": "Çizimleri eşleştirme",
+    "steps": [
+     "P2.dxf ve P2_U.dxf dosyalarını birlikte yükleyin. Arka yüz sekmesinde _U, _unten ve _back eşleşmelerini kontrol edin veya elle dosya seçin.",
+     "Her ön yüzde tek parça ve iki yüzde ortak referans kullanın. Çizime göre X veya Y çevirme eksenini seçin. Referans çerçevesini yardımcı çizgi yapın."
+    ]
+   },
+   {
+    "title": "İki yüzü dışa aktarma",
+    "steps": [
+     "DXF içinde ön yüzü kaydedip arka yüzü seçin. Levha için çevirme eksenini kontrol edin. Tek parça içe aktarılan yönü korur.",
+     "Arka yüzü ayrı kaydedin. Yalnızca arka yüz işlemlerini özgün CAD katman adlarıyla içerir. Dış kesim ön yüzde kalır."
+    ],
+    "note": "Çevirdikten sonra ekseni, referansı ve merkezden uzak bir deliğin konumunu kontrol edin. Sırayı CAM içinde belirleyin."
+   }
+  ]
+ },
+ {
+  "id": "groups099",
+  "title": "CSV parça listeleri ve büyük siparişler",
+  "keywords": "CSV Datei Datei vorn ID Anzahl Material Stärke Einkauf mm Werkstück Datei unten 500 5000 Liste yükleme Kontrol ve yerleştirme",
+  "intro": "CSV, çizimlere adet ve malzeme atar. Bir modelin sekiz kopyası sekiz parçadır.",
+  "topics": [
+   {
+    "title": "Liste yükleme",
+    "steps": [
+     "DXF içe aktarımında parça listesini açıp CSV yükleyin. Datei, Anzahl, Material ve Stärke sütunlarını kullanın. A.dxf için 8, Kavak ve 6 değerleri, 6 mm kalınlığında sekiz parçayı belirtir.",
+     "Datei yerine Datei vorn veya ID, Stärke yerine Einkauf mm kullanılabilir. Ondalık nokta veya virgül kullanın. Werkstück ve Datei unten isteğe bağlıdır."
+    ]
+   },
+   {
+    "title": "Kontrol ve yerleştirme",
+    "steps": [
+     "Eşleşmeleri, malzemeyi, kalınlığı ve toplamı listeyle karşılaştırın. Stoku kontrol edin. Yeni malzemeler varsayılan levha boyutlarını alır.",
+     "Yerleştirmeyi başlatın. 500 adet aşıldığında malzemeye göre en çok 500 parçalık gruplar oluşturulur. Projeye en çok 5000 adet eklenebilir."
+    ],
+    "note": "Eksik parçaları ve malzeme ihtiyacını kontrol edin. Çizim sayısı sipariş adedinden bağımsızdır."
    }
   ]
  }

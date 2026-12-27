@@ -46,7 +46,7 @@ function fillOptions(){
 function fillDialog(preselect,draft){
   if(!result?.sheets.length||blocked())return;
   if(result.missing.length)return dialog('Restflächen füllen','<p>Es fehlen noch Teile aus dem Auftrag. Platziere zuerst alle bestellten Teile.</p>',[['Schließen']]);
-  if(count()>=500)return dialog('Restflächen füllen','Es sind bereits 500 Werkstücke eingeplant. Die Obergrenze ist erreicht.',[['Schließen']]);
+  if(count()>=500)return dialog('Restflächen füllen','Maximal 500 Teile einschließlich Füllteilen.',[['Schließen']]);
   const all=result.sheets.length>1,extras=fillerCount();
   const options=fillOptions();
   const rows=parts.map(p=>{

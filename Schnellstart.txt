@@ -1,13 +1,28 @@
-﻿CM Nesting 0.9.8  |  Windows x64
+﻿CM Nesting 0.9.9  |  Windows x64
 27. Dezember 2026
 
-UPDATE VON 0.9.1 BIS 0.9.7
+UPDATE VON 0.9.1 BIS 0.9.8
 
-Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.8 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.8 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
+Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.9 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.9 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
 
 Beim Wechsel aus einer älteren Version siehst du noch deren Updatefenster. Nach dem Neustart zeigt „Updates“ den neuen Dialog im gewählten Design. Eine Abfrage beim Schließen nennt alle betroffenen Reiter mit ungespeicherten Änderungen. Mit „Zurück“ kannst du die Projekte erst speichern.
 
-NEU IN 0.9.8
+NEU IN 0.9.9
+
+1. Klicke links auf „DXF mit Vorschau“. Wähle die Vorderseiten und, falls vorhanden, die zugehörigen Rückseiten aus. Kontrolliere den farbigen Plan und die Anzahl der Bauteile. Eine Ebene wie GRAVUR_040 soll auch bei geschlossenen Linien eine Gravur bleiben. Korrigiere die Zuordnung unter „Ebenen“. „Auf alle Dateien anwenden“ überträgt manuelle Änderungen auf Ebenen gleichen Namens.
+
+2. Unter „Rückseite“ wählst du bei Bedarf die zugehörige Datei und die Wendeachse. Front.dxf und Front_U.dxf werden als Paar vorgeschlagen. Beide Zeichnungen brauchen denselben Bezug. Eine Rückseite belegt keinen weiteren Platz. Kontrolliere besonders den Überstand von Taschen am Rand.
+
+3. Unter „Stückliste“ kannst du über „CSV laden“ die Mengen, Materialnamen und Stärken übernehmen. Ein Beispiel für eine Datei mit zwei Zeilen
+
+Datei;Anzahl;Material;Stärke
+Front.dxf;8;Pappelsperrholz;6
+
+4. Kontrolliere die Werte und wähle „Import übernehmen“. Prüfe unter „Lager“ die Formate und Mengen der Platten. Für neue Materialien können die Maße der Standardplatte als Ausgangswert dienen. Ab 501 Exemplaren teilt „Teile anordnen“ den Auftrag in Gruppen mit je bis zu 500 Exemplaren nach Material. Das Zeitlimit gilt für jede Gruppe. Die fortlaufende Suche pausiert. Prüfe die Anzahl fehlender Teile nach der Berechnung.
+
+5. Öffne „DXF“. Mit „Estlcam Standard“ erhältst du R12 in Millimetern. „Estlcam mit Werkzeugdaten“ ergänzt Angaben pro Bearbeitungsart. „Estlcam mit individueller Konturzuordnung“ kann verschiedene Tiefen für einzelne Taschen oder Ebenen kennzeichnen. Gib bei beidseitigen Bauteilen beide Seiten als eigene Dateien aus. Kontrolliere den Bezug und die Wendeachse vor der Bearbeitung im CAM.
+
+WEITERE FUNKTIONEN
 
 Die Reststückverwaltung ist standardmäßig ausgeschaltet. Aktiviere sie bei Bedarf über „Einstellungen“ und „Übernehmen“. Unter „Lager“ findest du dann das gemeinsame Reststücklager für dieses Windows-Benutzerkonto. Reserviere ein Reststück und speichere das Projekt. Wähle „Zuschnitt buchen“ erst, wenn die betreffende Platte tatsächlich gefertigt ist. Miss vorgeschlagene Reste nach. Schalte die Funktion aus, bleiben der Bestand und bestehende Reservierungen erhalten.
 
@@ -15,7 +30,7 @@ Die Reststückverwaltung ist standardmäßig ausgeschaltet. Aktiviere sie bei Be
 
 Klicke zum Vergleichen einer geänderten Zeichnung auf den kreisförmigen Pfeil neben „CAD-Dateien laden“. Wähle eine Datei aus oder verknüpfe eine lokale Quelle. Prüfe alte und neue Geometrie, Zuordnung und Stückzahlen vor dem Übernehmen. Das vorgeschaltete Archiv speichert den letzten Stand. Bei einer separaten Kopie derselben Projektdatei bleibt die Projektkennung gleich. Verwende für einen eigenständigen Auftrag ein neues Projekt oder eine Vorlage.
 
-Unter „DXF“ öffnet „Estlcam Professional“ die Zuordnung für einzelne Konturen und CAD-Ebenen. Markiere eine Kontur in der Vorschau, prüfe Werkzeug und Tiefe und wähle „Im Projekt speichern“. Speichere danach das Projekt selbst. Prüfe alle Angaben, Werkzeugwege, Stege und Tiefen vor dem Fräsen im CAM.
+Unter „DXF“ öffnet „Estlcam mit individueller Konturzuordnung“ die Zuordnung für einzelne Konturen und CAD-Ebenen. Markiere eine Kontur in der Vorschau, prüfe Werkzeug und Tiefe und wähle „Im Projekt speichern“. Speichere danach das Projekt selbst. Prüfe alle Angaben, Werkzeugwege, Stege und Tiefen vor dem Fräsen im CAM.
 
 HILFE, EINSTELLUNGEN UND PROJEKTDATEIEN
 
@@ -139,7 +154,7 @@ Wähle eine Platte, alle Platten als einzelne Dateien im ZIP oder eine Gesamtzei
 
 Das Profil „Estlcam“ verwendet ASCII-DXF R12 in mm, Nullpunkt links unten und echte Kreise und Bögen, soweit ihre Herkunft bekannt ist. Es blendet Plattenrand und zusätzliche Beschriftungen zunächst aus. Das Profil richtet kein externes Programm ein. Wähle beim Import in Estlcam Millimeter und prüfe eine bekannte Länge, Lage, Nullpunkt und Zuordnung der Konturen. Lege Bearbeitungsarten, Fräser, Zustellungen, Stege, Tiefen und Reihenfolge im CAM fest.
 
-Das zusätzliche Profil „Estlcam Plus“ übernimmt den Werkstücknullpunkt des Maschinenprofils. Prüfe im DXF-Dialog Nullpunkt und Koordinatenbereich. Unter „Werkzeuge und Tiefen“ ordnest du jeder Bearbeitungsart ein Werkzeug und bei Bedarf eine Tiefe zu. AUSSEN_T02_D3P175_Z18 bedeutet Außenkontur, Werkzeug 2, Durchmesser 3,175 mm und Tiefe 18 mm. Die Angaben sind Bestandteil des Ebenennamens. Im CAM sind die Bearbeitungswerte und Tiefen separat zuzuweisen.
+Das zusätzliche Profil „Estlcam mit Werkzeugdaten“ übernimmt den Werkstücknullpunkt des Maschinenprofils. Prüfe im DXF-Dialog Nullpunkt und Koordinatenbereich. Unter „Werkzeuge und Tiefen“ ordnest du jeder Bearbeitungsart ein Werkzeug und bei Bedarf eine Tiefe zu. AUSSEN_T02_D3P175_Z18 bedeutet Außenkontur, Werkzeug 2, Durchmesser 3,175 mm und Tiefe 18 mm. Die Angaben sind Bestandteil des Ebenennamens. Im CAM sind die Bearbeitungswerte und Tiefen separat zuzuweisen.
 
 Mit „Schnittfolge“ siehst du die vorgesehene Reihenfolge in der Vorschau. Spiele sie ab oder gehe die Schritte einzeln durch. Der tatsächliche Werkzeugweg wird erst im CAM berechnet. „In Estlcam öffnen“ steht für einzelne DXF-Dateien bereit. Wähle die installierte Estlcam-CAM-Anwendung, anschließend den Speicherort der Zeichnung. CM Nesting startet sie mit der DXF als Dateiargument. Übernimmt die Version die Datei nicht automatisch, öffne die gespeicherte Zeichnung in Estlcam. Es wird kein Maschinenprogramm gestartet.
 
@@ -189,7 +204,7 @@ Automatische Sicherungen speichern geänderte Projekte mit Zeichnungen im lokale
 
 GRENZEN
 
-Pro Projekt gelten höchstens 100 Zeichnungen, 25 MB je Quelldatei, insgesamt 65 MB Quelldaten und 500 ausgewählte Exemplare. Unterstützt werden 2D-Elemente im Modellbereich von DWG, ASCII-DXF und SVG sowie unkomprimierte STEP-Dateien mit projizierbaren Körpern. Texte vorher in Konturen umwandeln. Sonderobjekte, komplexe Freiformflächen, schräg liegende Bohrungen und nicht geschlossene Schalen sind kritisch. Die STEP-Projektion ist keine automatische Erkennung aller Bearbeitungsschritte. Die Planung nähert Kurven mit Liniensegmenten an. Prüfe Maßstab, Werkstoff, Ausrichtung, Öffnungen und Vollständigkeit mit einer bekannten Referenz.
+Pro Projekt gelten höchstens 100 Zeichnungen, 25 MB je Quelldatei, insgesamt 65 MB Quelldaten und 5.000 ausgewählte Exemplare. Unterstützt werden 2D-Elemente im Modellbereich von DWG, ASCII-DXF und SVG sowie unkomprimierte STEP-Dateien mit projizierbaren Körpern. Texte vorher in Konturen umwandeln. Sonderobjekte, komplexe Freiformflächen, schräg liegende Bohrungen und nicht geschlossene Schalen sind kritisch. Die STEP-Projektion ist keine automatische Erkennung aller Bearbeitungsschritte. Die Planung nähert Kurven mit Liniensegmenten an. Prüfe Maßstab, Werkstoff, Ausrichtung, Öffnungen und Vollständigkeit mit einer bekannten Referenz.
 
 Entfernen kannst du CM Nesting über die installierten Apps in Windows. Eigene Projekte und Profildaten bleiben erhalten.
 
