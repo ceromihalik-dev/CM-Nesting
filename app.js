@@ -70,6 +70,7 @@ function calculate(replaceFill=false){
   if(worker||batch||!validateSettings()||!count())return;
   showPane('main');
   try{checkWork(work,cfg);}catch(e){dialog('Einstellungen prüfen',esc(e.message));return;}
+  if(typeof machineCanNest==='function'&&!machineCanNest())return;
   if(work.protect&&cfg.gap<toolDiameter())return dialog('Werkzeugabstand','Der Teileabstand ist kleiner als der Werkzeugdurchmesser.',[['Zurück'],['Abstand anpassen',()=>{$('gap').value=toolDiameter();readSettings();calculate();},'primary']]);
   if(replaceFill!==true&&!work.fillOptions?.auto&&fillerCount())return confirmAction('Teile neu anordnen?',
     'Die neue Berechnung entfernt die Füllteile. Danach kannst du die Restflächen wieder füllen.','Neu anordnen',()=>calculate(true));
@@ -80,7 +81,7 @@ function calculate(replaceFill=false){
     const best=raw.plans?raw.plans[0]:raw;
     const r=decodePlan(best,parts,cfg);
     variants=raw.plans||[];r.remnants=best.remnants;
-    searchInfo=raw.plans?raw.attempts+(raw.attempts===1?' Versuch · ':' Versuche · ')+fmt(raw.elapsedMs/1000)+' s'+(raw.timedOut?' · Zeitlimit erreicht':''):'';
+    searchInfo=raw.plans?raw.attempts+(raw.attempts===1?' Versuch · ':' Versuche · ')+fmt(raw.elapsedMs/1000)+' s'+(raw.threads?' · '+raw.threads+(raw.threads===1?' Thread':' Threads'):'')+(raw.timedOut?' · Zeitlimit erreicht':''):'';
     if(searchInfo)toast(searchInfo+' · '+variants.length+' Varianten');
     result=r;dirtyPlan=false;historyStack=[];sheet=0;selected=-1;file=Math.max(0,file);if(!demo)changed=true;
     endWork();setMode('plan');if(typeof autoFillAfterNesting==='function')autoFillAfterNesting();
@@ -95,32 +96,14 @@ function packingInput(limits=[]){
 function startPacking(settings,advanced,input,caption,finish){
   $('busyText').textContent=caption;
   const watch=advanced&&!settings.fillOnly;
-  const source=[makeGeometry.toString(),nest.toString(),advancedNest.toString(),`let control;
-  self.onmessage=async e=>{
-    if(e.data.extend){if(control)control.extra+=e.data.extend;return;}
-    try{
-      control=e.data.watch?{extra:0,snapshot:data=>postMessage({snapshot:data})}:null;
-      const r=await (e.data.advanced?advancedNest:nest)(e.data.parts,e.data.cfg,progress=>postMessage({progress}),control);
-      postMessage({result:r});
-    }catch(e){postMessage({error:e.message});}
-  };`].join('\n');
-  const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
   try{
-    worker=new Worker(url);$('progress').value=0;$('busy').hidden=false;$('workspace').inert=true;$('body').inert=true;document.querySelector('header').inert=true;
-    const currentWorker=worker;
-    if(watch)liveStart(settings,finish,currentWorker);
-    worker.onerror=e=>currentWorker===worker&&failed(e.message||'Die lokale Berechnung ist in diesem Browser nicht verfügbar.');
-    worker.onmessage=e=>{
-      if(currentWorker!==worker)return;
-      if(e.data.snapshot){liveUpdate(e.data.snapshot);return;}
-      if(e.data.error)return failed(e.data.error);
-      if('progress'in e.data){$('progress').value=e.data.progress;return;}
-      try{
-        finish(e.data.result);
-      }catch(err){failed(err.message);}
-    };
-    worker.postMessage({parts:input,cfg:settings,advanced:!!advanced,watch});
-  }catch(e){failed(e.message);}finally{URL.revokeObjectURL(url);}
+    worker=packingPool(settings,advanced,input,watch,finish);
+    worker.caption=caption;
+    $('progress').value=0;$('busy').hidden=false;
+    $('workspace').inert=true;$('body').inert=true;document.querySelector('header').inert=true;
+    if(watch)liveStart(settings,finish,worker);
+    worker.start();
+  }catch(e){failed(e.message);}
 }
 $('run').onclick=calculate;
 $('cancel').onclick=()=>{if(batch)return stopBatch();endWork();render();toast('Berechnung abgebrochen.');};
@@ -146,7 +129,7 @@ function replaceProject(action){
 $('new').onclick=()=>replaceProject(newProject);
 function openCAD(){$('cad').click();}
 $('import').onclick=openCAD;
-$('cad').onchange=e=>{const pick=[...e.target.files];e.target.value='';importFiles(pick);};
+$('cad').onchange=e=>{const pick=[...e.target.files];e.target.value='';startPage.accept(pick);};
 let dragDepth=0;
 document.addEventListener('dragenter',e=>{
   if(!document.body.inert&&e.dataTransfer?.types.includes('Files')&&!modal.open&&!worker&&!batch){e.preventDefault();dragDepth++;$('drag').hidden=false;}
@@ -155,7 +138,7 @@ document.addEventListener('dragleave',()=>{if(--dragDepth<=0){dragDepth=0;$('dra
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{
   e.preventDefault();$('drag').hidden=true;dragDepth=0;
-  if(!document.body.inert&&!modal.open&&!worker&&!batch)importFiles([...e.dataTransfer.files]);
+  if(!document.body.inert&&!modal.open&&!worker&&!batch)startPage.accept([...e.dataTransfer.files]);
 });
 async function download(name,data,type){
   if(window.desktopAPI){
@@ -179,13 +162,20 @@ async function saveProject(){
   if(!validateSettings())return;
   const json=projectJSON();
   if(new Blob([json]).size>limits.project)return dialog('Projekt zu groß','Bitte Zeichnungen auf kleinere Projekte aufteilen.');
-  if(await download(baseName()+'.cmnest',json,'application/octet-stream')){
-    changed=false;renderTabs();toast('Projektdatei mit Zeichnungen und Einstellungen erstellt.');
-  }
+  const meta=startPage.cardInfo(),key=projectKey,name=baseName()+'.cmnest';
+  try{
+    const api=window.desktopAPI;
+    const saved=api?.saveProject?await api.saveProject(name,new TextEncoder().encode(json)):
+      await download(name,json,'application/octet-stream');
+    if(!saved)return;
+    if(projectKey===key&&json===projectJSON()){changed=false;renderTabs();}
+    toast('Projektdatei mit Zeichnungen und Einstellungen erstellt.');
+    startPage.record(meta,saved===true?{name,key}: {...saved,disk:true},json);
+  }catch(e){dialog('Speichern fehlgeschlagen',esc(e.message),[['OK']]);}
 }
 $('save').onclick=saveProject;
-$('load').onclick=()=>$('project').click();
-$('project').onchange=e=>{const [f]=e.target.files;e.target.value='';if(f)replaceProject(()=>loadProject(f));};
+$('load').onclick=()=>startPage.open(null,startPage.visible());
+$('project').onchange=e=>{const [f]=e.target.files;e.target.value='';if(f)startPage.accept([f]);};
 async function loadProject(input,restored=false){
   if(worker||batch)return;
   const job=startBatch('Projekt wird geöffnet');
@@ -211,6 +201,7 @@ async function loadProject(input,restored=false){
     if(data.format==='CM-Nesting-3'&&!data.work)throw Error('Materialbestand fehlt.');
     const model=data.work||newWork();
     checkWork(model,options);
+    if(model.continuous!==undefined&&typeof model.continuous!=='boolean')throw Error('Ungültiger Suchmodus.');
     if(model.fillOptions!==undefined){
       const o=model.fillOptions;
       if(!o||typeof o.auto!=='boolean'||!(o.reserveW===0&&o.reserveH===0||
@@ -225,11 +216,15 @@ async function loadProject(input,restored=false){
     work=model;clearSearch();resetProjectKey();
     cfg=options;files=list;indexParts();result=loaded;historyStack=[];sheet=0;file=0;
     $('title').value=String(data.title||'Projekt').slice(0,70);updateTitle();demo=false;changed=restored;setControls();setMode(loaded?'plan':'source');showPane('main');if(loaded?.review)toast('Kurvenabstand zu klein. Die Positionen sind unverändert. Bitte den Plan prüfen oder neu anordnen.',9000);else toast('Projekt geladen.');
+    if(typeof machineOnOpen==='function')queueMicrotask(()=>machineOnOpen(restored));
+    return true;
   }catch(err){if(!job.aborted)dialog('Projekt konnte nicht geöffnet werden',esc(err.message),[['Schließen']]);}
   finally{finishBatch(job);}
 }
 function exportChoice(){
   if(!result?.sheets.length)return;
+  const issues=machineIssues();
+  if(issues.length)return dialog('Arbeitsraum prüfen',esc(issues[0]),[['Schließen'],['Maschinenprofil',openMachines,'primary']]);
   let missing=result.missing.length;
   const opts=[
     ['zip','Komplettpaket · ZIP','DXF und SVG für jede Platte sowie eine gemeinsame CSV-Liste.'],
@@ -312,18 +307,18 @@ $('help').onclick=()=>{
     <p>Maße und Mindestabstände gelten in mm, jeweils zwischen den Konturen. Verwende für gleiche Faserrichtung 0° und 180°, wenn die Zeichnungen schon gleich ausgerichtet sind. Bei erlaubten Ausschnitten nutzt die Suche auch Löcher in anderen Teilen.</p>
     <h3>4. Anordnen und prüfen</h3>
     <p>Nach der Berechnung kannst du mit „Restflächen füllen“ weitere Exemplare auf den belegten Platten verteilen. Wähle die Bauteile, Mindestmengen, Obergrenzen und Prioritäten aus. Gib auf Wunsch die Größe des Rechtecks an, das frei bleiben soll. Über „Bibliothek“ kannst du 2D-Konturen für weitere Projekte sichern. Zusätzliche Teile tragen ein F und erscheinen türkis. Wähle eine Position in der Hauptliste ab, wenn du sie nur zum Füllen brauchst.</p>
-    <p>„Teile anordnen“ berechnet den Plan neu. Fixiere einzelne Positionen vor einer erneuten Suche. Änderungen an Geometrie, Mengen, Bestand oder Plattenmaßen verwerfen den bisherigen Plan samt Fixierungen. Die gründliche Suche probiert vier Sortierungen. Identische Suchläufe fallen aus. Eine optimale Lösung ist nicht garantiert. Die Auslastung teilt die Nettofläche aller platzierten Werkstücke durch die gesamte Plattenfläche.</p>
+    <p>„Teile anordnen“ berechnet den Plan neu. Fixiere einzelne Positionen vor einer erneuten Suche. Änderungen an Geometrie, Mengen, Bestand oder Plattenmaßen verwerfen den bisherigen Plan samt Fixierungen. Die gründliche Suche vergleicht mehrere Platten, verschiebt Teile und probiert Positionswechsel aus. Unter „Optimieren“ kannst du die Anzahl der Rechenthreads festlegen und eine fortlaufende Suche einschalten. „Beste übernehmen“ beendet die Suche und behält den Zwischenstand. „Abbrechen“ verwirft ihn. Eine optimale Lösung ist nicht garantiert. Die Auslastung teilt die Nettofläche aller platzierten Werkstücke durch die gesamte Plattenfläche.</p>
     <p>Strg + Klick wählt mehrere Teile aus. Rechtsklick öffnet das Menü zum Ausrichten, Positionieren und Optimieren der Auswahl. Beim Verschieben setzt Alt den Fang aus. R dreht, Strg+Z macht die letzte Bearbeitung rückgängig und Strg+Y wiederholt sie.</p>
     <p>Mit „Messen“ wählst du zwei Teile, Plattenkanten oder Sperrflächen. Für Durchmesser und Radius genügt ein Klick auf eine bekannte Kreislinie. „Festhalten“ speichert das Maß im aktuellen Plan. Das Mausrad zoomt, Ziehen auf freier Fläche verschiebt die Ansicht.</p>
     <p>„Holz“ wechselt zur farbigen Ansicht und „Farben“ zurück zur Holzvorschau. Die dargestellte Maserung ist nur eine Ansichtshilfe. Die Lupe filtert die Liste, ohne die Auswahl zu ändern. Mit der Schaltfläche ganz rechts über dem Plan blendest du die Seitenleisten aus. Esc holt sie zurück.</p>
     <h3>5. Werkstatt</h3>
     <p>Über den Namen eines Werkstücks änderst du Material, Stärke, Menge und erlaubte Drehungen. In „Lager“ erfasst du zusätzliche Platten und Sperrflächen. STEP-Tiefen werden der Standardmaterialart zugeordnet. Ergänze für abweichende Stärken das passende Plattenformat. Die Zuordnung ist vorläufig.</p>
-    <p>Während der Optimierung kannst du die Suchzeit verlängern oder das beste Zwischenergebnis übernehmen. „Varianten“ zeigt die berechneten Pläne im Vergleich. „CNC“ zeigt den eingerichteten Fräser und Vorschläge für Reihenfolge und Stege. „Ausgabe“ erstellt PDF, QR-Etiketten, Excel und DXF. Kosten und Zeit basieren auf deinen Angaben und sind Schätzungen.</p>
+    <p>Während der Optimierung kannst du die Suchzeit verlängern oder das beste Zwischenergebnis übernehmen. „Varianten“ zeigt die berechneten Pläne im Vergleich. Unter „Maschinenprofile“ speicherst du Arbeitsraum, Nullpunkte, Werkzeuge, Kosten und Aufspannung. Das Projekt erhält eine eigene Kopie. „CNC“ zeigt den eingerichteten Fräser und Vorschläge für Reihenfolge und Stege. „Ausgabe“ erstellt PDF, QR-Etiketten, Excel und DXF. Kosten und Zeit basieren auf deinen Angaben und sind Schätzungen.</p>
     <p>„+“ öffnet ein weiteres Projekt. „Ansicht“ verwaltet Fenster, Leisten und lokale Sicherungen. Mit Alt erreichst du das Windows-Menü. Vor dem Schließen des Editors die Zeichnung übernehmen.</p>
     <h3>6. Projekt und Ausgabe</h3>
-    <p>„Speichern“ sichert eine .cmnest-Datei mit den Zeichnungen, Mengen, Einstellungen und Positionen. „Öffnen“ lädt sie wieder. Bei einem Neustart wird das Beispiel geladen. Im Export stehen DXF, SVG und CSV bereit.</p>
+    <p>„Speichern“ sichert eine .cmnest-Datei mit den Zeichnungen, Mengen, Einstellungen und Positionen. „Öffnen“ lädt sie wieder. Das Haus öffnet die Startseite mit den zuletzt verwendeten Dateien und den lokalen Vorlagen. Über den Schalter unten stellst du ein, ob sie beim Start erscheint. Im Export stehen DXF, SVG und CSV bereit.</p>
     <p>„Sperrflächen“ öffnet die Plattenansicht für Äste und Spannmittel. Wähle die Form passend zur Fehlstelle und ergänze bei Bedarf einen zusätzlichen Schutzabstand. X und Y beginnen links oben. Die Höhe misst den Überstand über der Oberfläche. Sie dient der Darstellung. Fahrwege und Z-Freihöhe im CAM separat prüfen.</p>
-    <p>„Prüfen“ zeigt geometrische Auffälligkeiten. Über „DXF“ kannst du auch vor der Anordnung einzelne Werkstücke ausgeben. Das Estlcam-Profil legt die Zeichnung in Millimetern an. Prüfe beim Import eine bekannte Länge, den Nullpunkt und die Ebenen. Beschriftungen bestehen aus zusätzlichen Gravurlinien.</p>
+    <p>„Prüfen“ zeigt geometrische Auffälligkeiten. Über „DXF“ kannst du auch vor der Anordnung einzelne Werkstücke ausgeben. Das Estlcam-Profil legt die Zeichnung in Millimetern an. „Estlcam Plus“ zeigt die geplante Schnittfolge und kann Werkzeug und Tiefe in die Ebenennamen aufnehmen. Diese Angaben musst du im CAM selbst zuweisen. Wähle für eine direkte Übergabe die installierte CAM-Anwendung und einen Speicherort für die DXF. Prüfe beim Import eine bekannte Länge, den Nullpunkt und die Ebenen. Beschriftungen bestehen aus zusätzlichen Gravurlinien.</p>
     <p>Das Komplettpaket enthält vereinfachte Polylinien. Für Kreise und Bögen mit bekannter Geometrie nutze den DXF-Dialog. Dieser exportiert Nennkonturen. Lege Fräserkorrektur, Tiefen, Haltestege und Schnittfolge im CAM fest. Diese Software erzeugt keinen G-Code.</p>
     <p class="muted">Bis zu ${limits.count} Dateien und 500 ausgewählte Exemplare. Maximal 25 MB je Datei und 65 MB pro Projekt an Quelldaten. Texte bitte in Konturen umwandeln.</p>
     <h3>7. Windows-Updates</h3>
@@ -348,4 +343,4 @@ $('help').onclick=()=>{
   $('helpChangelog').onclick=()=>{modal.close();showChangelog();};
 };
 window.addEventListener('beforeunload',e=>{if(unsavedProjects()){e.preventDefault();e.returnValue='';}});
-initWorkspace();loadDemo();
+initWorkspace();loadDemo();startPage.init();

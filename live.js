@@ -37,14 +37,19 @@ function liveStart(settings,finish,job){
   const parent=$('busy').firstElementChild;
   const el=document.createElement('section');el.id='livePreview';
   el.innerHTML='<div class="liveFigures"><div>Suchzeit übrig<b id="liveTime">…</b></div><div>Versuche<b id="liveTrials">0</b></div><div>Auslastung<b id="liveUse">…</b></div></div>'+
+    '<span id="liveThreads"></span>'+
     '<canvas width="840" height="370" id="liveCanvas"></canvas>'+
     '<div class="liveFooter"><span id="liveSummary">Erste Belegung wird berechnet …</span><select id="liveSheet" hidden aria-label="Platte in der Vorschau"></select></div>'+
     '<div class="liveActions"><button id="extendTime">+ 30 s</button><button class="primary" id="acceptBest" disabled>Beste übernehmen</button></div>';
   $('progress').after(el);$('busyText').textContent='Optimierung läuft';
   const state=liveJob={el,job,settings,at:performance.now(),seconds:settings.seconds,best:null};
+  if(job.continuous){
+    $('liveTime').parentElement.firstChild.textContent='Laufzeit';
+    $('extendTime').hidden=true;
+  }
   const tick=()=>{
     if(liveJob!==state)return;
-    $('liveTime').textContent=fmt(Math.max(0,state.seconds-(performance.now()-state.at)/1000),1)+' s';
+    $('liveTime').textContent=job.continuous?'∞ '+fmt((performance.now()-state.at)/1000,1)+' s':fmt(Math.max(0,state.seconds-(performance.now()-state.at)/1000),1)+' s';
     $('extendTime').disabled=state.seconds>=3600;
     $('extendTime').textContent=state.seconds>=3600?'Limit erreicht':'+ '+fmt(Math.min(30,3600-state.seconds),2)+' s';
   };
@@ -64,8 +69,10 @@ function liveStart(settings,finish,job){
 function liveUpdate(data){
   const state=liveJob;
   if(!state||worker!==state.job)return;
+  $('liveThreads').textContent=state.job.active+' / '+state.job.size+(state.job.size===1?' Thread aktiv · Runde ':' Threads aktiv · Runde ')+(state.job.round+1);
   state.attempts=data.attempts;
   $('liveTrials').textContent=data.attempts;
+  if(data.best===state.best)return;
   const best=state.best=data.best;
   if(!best||!best.sheets.length)return;
   $('liveUse').textContent=util(best);

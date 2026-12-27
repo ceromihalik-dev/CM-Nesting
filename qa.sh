@@ -21,6 +21,11 @@ python3 tests/library095.py
 python3 tests/fill095.py
 python3 tests/layout095.py
 python3 tests/dxf_clearance095.py
+node tests/solver096.js
+python3 tests/machines096.py
+python3 tests/estlcam096.py
+python3 tests/pool096.py
+python3 tests/home096.py
 python3 tests/interaction.py
 python3 tests/demo_test.py
 python3 tests/dwg_worker_test.py

@@ -154,6 +154,7 @@ function nest(parts,cfg,progress=()=>{}){
     const signature=(turn%2)+'|'+order.map(t=>t.id).join(',');
     if(checkedOrders.has(signature))continue;
     checkedOrders.add(signature);
+    if(cfg.lanes&&(checkedOrders.size-1)%cfg.lanes!==cfg.lane)continue;
     let i=0;
     for(const t of order){
       if(Date.now()-trace>90){progress((turn+i/(num||1))/tries);trace=Date.now();}
@@ -173,10 +174,12 @@ function nest(parts,cfg,progress=()=>{}){
     }
     const nested=sheets.reduce((acc,L)=>acc+L.filter(a=>G.host(a,L)).length,0);
     const used=sheets.reduce((acc,L)=>acc+Math.max(...L.map(b=>b.x+b.s.w))*Math.max(...L.map(b=>b.y+b.s.h)),0);
-    let result={sheets,missing,nested,used};
+    let result={sheets,missing,nested,used,turn};
     if(isBetter(result,best))best=result;
   }
   progress(1);
-  return {sheets:best.sheets.map(L=>L.map(b=>({id:b.id,copy:b.copy,x:b.x,y:b.y,angle:b.s.angle}))),missing:best.missing};
+  if(!best)return {attempts:0};
+  const scoring=cfg.lanes?{turn:best.turn,rank:[best.missing.length,best.sheets.length,-best.nested,best.used]}:{};
+  return {...scoring,sheets:best.sheets.map(L=>L.map(b=>({id:b.id,copy:b.copy,x:b.x,y:b.y,angle:b.s.angle}))),missing:best.missing};
 }
 if(typeof module!=='undefined')module.exports=nest;

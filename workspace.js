@@ -58,6 +58,7 @@ function refreshWorkspace(){
   const texts=[work.useBase?'Standardbestand · '+work.baseQty:'Standardplatte deaktiviert',work.stocks.length+' weitere Formate · '+objectives[work.objective], 'Fräser · Ø '+fmt(toolDiameter())+' mm'];
   $('shopInfo').innerHTML='<h3>Planung</h3>'+texts.map(t=>'<p class="muted">'+esc(t)+'</p>').join('')+(need.length?'<button class="link" id="requireStock">Material ergänzen · '+need.length+' Positionen</button>':'')+(work.protect&&cfg.gap<toolDiameter()?'<p class="caution">Abstand kleiner als Fräser-Ø</p>':'');
   if($('requireStock'))$('requireStock').onclick=()=>editStock(work.stocks.length,false,{id:uid(),w:cfg.w,h:cfg.h,materialId:need[0].materialId||work.defaultMat,qty:1,location:'',price:null,rest:false,zones:[]});
+  if(typeof machineRefresh==='function')machineRefresh();
   if(need.length&&!result)$('jobStatus').textContent='Passendes Material fehlt · Lager prüfen';
 }
 function recoveryStore(mode,fn){
@@ -129,6 +130,7 @@ function initWorkspace(){
   $('baseMat').onchange=e=>{work.defaultMat=e.target.value;changedPlan();};
   $('layouts').onclick=layoutDialog;
   window.desktopAPI?.onAction(id=>{
+    if(startPage.visible()&&!blocked()&&['addProject','save','export','layouts'].includes(id))startPage.hide();
     if(id==='save'&&$('cadEditor'))$('ed-commit')?.click();
     else if(!blocked()){
       if(id==='changelog')showChangelog();

@@ -109,6 +109,10 @@ function syncOptimization(editing=null){
   goal.value=on?work.objective:'quick';
   goal.title=goal.selectedOptions[0].title+(required?' · Die aktuelle Planung benötigt die Optimierung.':'');
   $('optimization').classList.toggle('quickMode',!on);
+  const looping=on&&work.continuous===true;
+  $('optimization').classList.toggle('continuous',looping);
+  const label=$('timeRange').parentElement.querySelector('label');
+  if(label)label.textContent=looping?'Je Runde ∞':'Zeitlimit';
   for(const {key,range,field,values} of searchTools){
     const n=work[key];
     if(field!==editing)field.value=n;
@@ -135,11 +139,21 @@ for(const {key,range,field,values} of searchTools){
 function optimizeSettings(){
   dialog('Optimierung',choose('objective','Ziel',objectives,work.objective)+
     `<div class="grid2">${field('seconds','Zeitlimit in s',work.seconds)}${field('altCount','Varianten bis',work.alternatives)}</div>
+     ${cpuOptions()}
      <p>Die Suche bevorzugt vollständige Belegungen. Das Ziel entscheidet bei gleicher Teilezahl. Fixierte Teile bleiben liegen. Die Regler über „Teile anordnen“ ändern Zeitlimit und Varianten für die nächste Suche.</p>
      <p class="muted">Das Zeitlimit gilt für die Suche. Vor- und Nachbereitung kommen hinzu. Es können weniger unterschiedliche Varianten entstehen als eingestellt.</p>
      <p class="muted">Materialkosten beziehen sich auf ganze Platten. „Kurze Fahrwege“ schätzt Leerfahrten zwischen den Konturen. Ein großes Reststück ist eine freie rechteckige Fläche.</p>`,
     [['Abbrechen'],['Übernehmen',()=>updateSearch()],['Jetzt suchen',()=>{if(updateSearch())calculate();},'primary']]);
-  function updateSearch(){return changeWork(w=>{w.objective=$('objective').value;w.seconds=readNum('seconds');w.alternatives=readNum('altCount');w.advanced=true;},false);}
+  initCpuSettings();
+  function updateSearch(){
+    const p={mode:$('cpuMode').value,count:readNum('threadCount')};
+    if(!changeWork(w=>{
+      w.objective=$('objective').value;w.seconds=readNum('seconds');
+      w.alternatives=readNum('altCount');w.advanced=true;
+      if($('keepSearching').checked)w.continuous=true;else delete w.continuous;
+    },false))return false;
+    localWrite('cpu',p);return true;
+  }
 }
 function showVariants(){
   if(!variants.length)return optimizeSettings();
@@ -152,7 +166,7 @@ function clearSearch(){variants=[];searchInfo='';}
 function runOptions(){
   const locks=[];
   result?.sheets.forEach((list,i)=>list.forEach(a=>{if(a.locked)locks.push({sheet:i,stockId:result.stockIds[i],id:a.id,copy:a.copy,x:a.x,y:a.y,angle:a.angle});}));
-  return {...cfg,stocks:stockList(),locks,objective:work.objective,seconds:work.seconds,alternatives:work.alternatives};
+  return {...cfg,stocks:machineStocks(stockList()),continuous:work.continuous===true,locks,objective:work.objective,seconds:work.seconds,alternatives:work.alternatives};
 }
 function overlayShapes(src,L,px){
   if(src)return '';

@@ -1,4 +1,8 @@
 /* Shop preparation only. No machine commands or cutter compensation. */
+function machineStart(i){
+  const s=sheetInfo(i);
+  return work.machine?machineZero(work.machine.origin,s.w,s.h):[0,s.h];
+}
 function machining(i){
   const paths=[];
   for(const a of result.sheets[i]){
@@ -13,7 +17,7 @@ function machining(i){
           if(tabs.length===4)break;
         }
       }
-      paths.push({id:a.id,copy:a.copy,...(a.filler?{filler:true}:{}),ring,layer,closed,tabs,rank});
+      paths.push({sourceIndex:paths.length,id:a.id,copy:a.copy,...(a.filler?{filler:true}:{}),ring,layer,closed,tabs,rank});
     };
     for(let o of a.s.operations||[])add(o.points,o.operation==='engrave'?'GRAVUR':'TASCHE',o.closed,-2);
     a.s.rings.forEach((r,j)=>{const drill=a.s.drills?.includes(j);add(r,drill?'BOHRUNG':j?'INNEN':'AUSSEN',true,drill?-1:Math.abs(G.signed(r)));});
@@ -36,7 +40,7 @@ function machining(i){
   }
   for(const n of nodes)if(!n.children)ready.add(n);
   const last=ordered.at(-1);
-  let point=last?last.ring[last.closed?0:last.ring.length-1]:[0,sheetInfo(i).h];
+  let point=last?last.ring[last.closed?0:last.ring.length-1]:machineStart(i);
   while(ready.size){
     let best=null,dist=Infinity,seen=0;
     for(const n of ready){
@@ -53,7 +57,7 @@ function machining(i){
 function jobEstimate(){
   const tool=work.tools[work.tool];
   const sheets=result.sheets.map((L,i)=>{
-    const info=sheetInfo(i);let cut=0,travel=0,feedLength=0,last=[0,info.h];
+    const info=sheetInfo(i);let cut=0,travel=0,feedLength=0,last=machineStart(i);
     for(const o of machining(i)){
       const r=o.ring;
       travel+=Math.sqrt(G.sq(last,r[0]));
@@ -84,7 +88,7 @@ function inspectTool(p,d){
     return {corners,small};
 }
 function toolWarnings(){
-  const d=toolDiameter(),notices=[];
+  const d=toolDiameter(),notices=machineIssues();
   if(cfg.gap<d)notices.push('Der Teileabstand ist kleiner als der Fräserdurchmesser.');
   if(cfg.margin<d)notices.push('Rand kleiner als der Fräserdurchmesser. Freiraum und Aufspannung prüfen.');
   for(let p of parts.filter(p=>active(p)||result?.sheets.some(L=>L.some(a=>a.id===p.id&&a.filler)))){
@@ -98,7 +102,9 @@ function toolWarnings(){
 }
 function cncDialog(){
   const t=work.tools[work.tool],warnings=toolWarnings(),cost=result?.sheets?.length?jobEstimate():null;
-  dialog('CNC-Vorbereitung',`<p>Aktives Werkzeug · <b>${esc(t.name)} · Ø ${fmt(t.d)} mm</b></p>
+  const m=work.machine;
+  dialog('CNC-Vorbereitung',`<button id="cncMachines" class="lineItem">${icon('target')}<span>${m?esc(m.name):'Maschinenprofile'}<small>${m?machineSizes(m)+' · Werkstücknullpunkt '+machineOrigins[m.origin]+' · Z '+machineZOrigins[m.zOrigin]:'Arbeitsraum, Nullpunkte, Fräser und Aufspannung'}</small></span><b>${m?'Wechseln':'Einrichten'}</b></button>
+  <p>Aktives Werkzeug · <b>${esc(t.name)} · Ø ${fmt(t.d)} mm</b></p>
   ${work.tools.map((v,i)=>`<button class="lineItem" data-toolindex="${i}"><span>${esc(v.name)}<small>Ø ${fmt(v.d)} mm · ${fmt(v.feed)} mm/min · Zustellung ${fmt(v.pass)} mm</small></span><b>${work.tool===i?'Aktiv':'Wählen'}</b>${icon('edit')}</button>`).join('')}
   <div class="grid2">${field('tabWidth','Stegbreite in mm',work.tab)}${field('fastFeed','Eilgang in mm/min',work.rapid)}${field('hourly','Maschinenstunde in €',work.hourly)}</div>
   ${flag('gapGuard','Mindestens Werkzeug-Ø als Teileabstand',work.protect)}
@@ -110,6 +116,7 @@ function cncDialog(){
   [['Neues Werkzeug',()=>editTool(-1)],...(cost?[['Schnittfolge',orderDialog]]:[]),['Schließen'],['Anwenden',()=>{
     changeWork(w=>{w.tab=readNum('tabWidth');w.hourly=readNum('hourly');w.rapid=readNum('fastFeed');w.protect=$('gapGuard').checked;w.showTabs=$('showTabs').checked;},false);
   },'primary']]);
+  $('cncMachines').onclick=()=>openMachines();
   document.querySelectorAll('[data-toolindex]').forEach(b=>b.onclick=()=>editTool(+b.dataset.toolindex));
 }
 function editTool(i){

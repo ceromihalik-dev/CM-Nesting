@@ -36,7 +36,7 @@ function assignMaterial(p,w=work){
 function toolDiameter(){return work.tools[work.tool].d;}
 function stockList(c=cfg,w=work){
   let base=w.useBase?[{id:'base',materialId:w.defaultMat,w:c.w,h:c.h,qty:w.baseQty,zones:w.zones,location:'Standardplatte'}]:[];
-  return [...base,...w.stocks].map(s=>{const m=materialFor(s,w);return {...s,price:s.price??m.rate*s.w*s.h/1e6,kind:m.kind,material:m.name,thickness:m.thickness};});
+  return [...base,...w.stocks].map(s=>{const m=materialFor(s,w);return {...s,origin:w.machine?.origin||'bl',price:s.price??m.rate*s.w*s.h/1e6,kind:m.kind,material:m.name,thickness:m.thickness};});
 }
 function sheetInfo(i){return stockList().find(s=>s.id===(result?.stockIds?.[i]||'base'))||{...cfg,location:'',material:'',zones:[],price:0,thickness:0};}
 function zoneShapes(s){
@@ -49,6 +49,7 @@ function validZone(z,w,h){
   try{G.zone(z,w,h);return true;}catch{return false;}
 }
 function checkWork(w,c,checkBase=true){
+  if(w.machine!==undefined)checkMachine(w.machine);
   const valid=(n,min=.001,max=1e6)=>Number.isFinite(n)&&n>=min&&n<=max;
   const qty=n=>Number.isInteger(n)&&valid(n,0,500);
   const title=n=>typeof n==='string'&&n.trim().length&&n.length<=100;

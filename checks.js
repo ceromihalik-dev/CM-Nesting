@@ -111,6 +111,7 @@ const geometryReview=(()=>{
       const stockId=result?.stockIds?.[boardIndex];
       const scope=oneBoard?{...work,useBase:stockId==='base',stocks:work.stocks.filter(s=>s.id===stockId)}:work;
       try{checkWork(scope,cfg);}catch(e){add({error:true,kind:'config',title:'Platten und Sperrflächen',tip:e.message});}
+      if(typeof machineIssues==='function')for(const tip of machineIssues(oneBoard?boardIndex:undefined))add({error:true,kind:'config',title:'Maschinenprofil',tip});
       if(cfgError(cfg))add({error:true,kind:'config',title:'Plattenmaße und Abstände',tip:cfgError(cfg)});
     }
     const available=new Map((single?[]:stockList()).map(s=>[s.id,s]));

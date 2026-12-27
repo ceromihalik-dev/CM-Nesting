@@ -31,6 +31,8 @@ const start=async()=>{
     wc.on('console-message',(_,details)=>{if(details.level==='error')console.error(details.message);});
     wc.once('did-finish-load',async()=>{
       try{
+        assert.equal(await wc.executeJavaScript("startPage.visible()"),true);
+        await wc.executeJavaScript("$('leaveHome').click()");
         const stats=await wc.executeJavaScript('document.getElementById("stats").innerText');
         assert.match(stats,/14\s*\/\s*14/);
         const api=await wc.executeJavaScript('typeof window.desktopAPI.save');
@@ -72,7 +74,14 @@ const start=async()=>{
         const json=JSON.parse(await fs.readFile(target,'utf8'));
         assert.equal(json.plan.sheets[0].length,14);
         assert.equal(json.format,'CM-Nesting-3');
-        console.log('PASS Electron ready, bridge and native save round trip');
+        const diskTitle='Geänderte Zeichnung · Prüflauf';
+        await fs.writeFile(target,JSON.stringify({...json,title:diskTitle}));
+        await evaluate("$('homeButton').click()");
+        await waitFor("!!document.querySelector('.homeCard img')");
+        await evaluate("document.querySelector('.homeCard').click()");
+        await waitFor("!batch&&!startPage.visible()&&$('title').value==='Geänderte Zeichnung · Prüflauf'");
+        assert.equal(await evaluate('result.sheets[0].length'),14);
+        console.log('PASS Electron start page, native save and reopening the current on-disk project');
         target=path.join(dir,'Estlcam.dxf');
         await wc.executeJavaScript(`(async()=>{
           $('dxfButton').click();

@@ -1,11 +1,27 @@
-﻿CM Nesting 0.9.5  |  Windows x64
+﻿CM Nesting 0.9.6  |  Windows x64
 26. Dezember 2026
 
-UPDATE VON 0.9.1 BIS 0.9.4
+UPDATE VON 0.9.1 BIS 0.9.5
 
-Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.5 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.5 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
+Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.6 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.6 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
 
 Beim Wechsel aus einer älteren Version siehst du noch deren Updatefenster. Nach dem Neustart zeigt „Updates“ den neuen Dialog im gewählten Design. Eine Abfrage beim Schließen nennt alle betroffenen Reiter mit ungespeicherten Änderungen. Mit „Zurück“ kannst du die Projekte erst speichern.
+
+STARTSEITE UND VORLAGEN
+
+Über das Haus in der Kopfzeile erreichst du die Startseite. Hier kannst du Dateien ablegen, ein Projekt öffnen oder mit einem neuen Projekt beginnen. Aus der Startseite aufgerufene Vorlagen und weitere Projekte öffnen sich in einem eigenen Reiter, wenn du schon an einem Projekt arbeitest. Esc kehrt zur Bearbeitung zurück. Unten kannst du den Start direkt im Schnittplan wählen.
+
+Die zuletzt verwendeten Dateien erhalten eine Vorschau des letzten Öffnungs- oder Speicherstands. Beim Klick lädt CM Nesting die aktuelle Datei. Wurde sie verschoben, wähle sie erneut über „Projekt öffnen“. Für per Drag-and-drop eingelesene Projekte steht eine lokale Kopie zur Verfügung. Der Verlauf zeigt bis zu zwölf Einträge. Das Entfernen eines Eintrags löscht keine Originaldatei.
+
+Für wiederkehrende Aufträge öffne ein Projekt und klicke auf „Haus“, „Vorlagen“ und „Als Vorlage speichern“. Die Kopie enthält die Zeichnungen, das Material, das Maschinenprofil und den vorhandenen Plan. Beim Öffnen entsteht ein neues Projekt. Die lokalen Vorlagen ersetzen keine Sicherung der Projektdateien.
+
+MASCHINENPROFILE
+
+Klicke in der Planung auf „Maschinenprofil wählen“ oder öffne „CNC“ und „Maschinenprofile“. Lege über „Neu“ den Arbeitsraum in X, Y und Z sowie die Nullpunkte fest. Im Bereich „Werkzeuge“ ergänzt du Fräser, Durchmesser, Vorschübe und Zustellung und wählst das Standardwerkzeug. Prüfe Eilgang und Maschinenstundensatz.
+
+Unter „Aufspannung“ kannst du z. B. Spannpratzen und Schraubenpositionen für die Standardplatte hinterlegen. Die XY-Koordinaten beziehen sich auf die linke obere Ecke. Gib beim Schraubenkopf den Platzbedarf und den Überstand an. Speichere das Profil und wähle „Im Projekt verwenden“. Weitere Lagerformate behalten ihre eigenen Sperrflächen. Das Projekt enthält eine eigene Kopie des Profils. Spätere Änderungen an der lokalen Vorlage wirken sich erst nach erneuter Übernahme aus. Die Profilauswahl beim Öffnen ist optional.
+
+Die Planung überspringt Platten außerhalb des Arbeitsraums. Für Z zählt die Materialstärke plus der höchste Überstand ab Tisch. Prüfe Halter, Spindel, Verfahrwege und die tatsächliche Z-Freihöhe zusätzlich im CAM.
 
 BENACHRICHTIGUNGSTÖNE
 
@@ -16,6 +32,14 @@ OPTIMIERUNG
 Über „Teile anordnen“ wählst du das Optimierungsziel. Stelle per Schieberegler die Suchzeit (0,1 bis 3.600 Sekunden) und die Höchstzahl der Varianten (1 bis 12) ein. Du kannst die Werte auch direkt eingeben. Eine Änderung aktiviert die Optimierung für den nächsten Durchlauf. Je nach Aufgabe kann es weniger unterschiedliche Lösungen geben. Bei Sonderbedingungen wie Sperrflächen ist die optimierte Suche automatisch aktiv.
 
 Die Live-Vorschau zeigt Versuche, Restzeit und Auslastung der bislang besten Variante. Du kannst die Suchzeit um bis zu 30 Sekunden pro Klick verlängern. Bei „Teilplan übernehmen“ fehlen noch Werkstücke. Prüfe deshalb die Stückzahl. „Varianten“ zeigt die fertigen Vorschläge nebeneinander. Wähle eine Platte aus und klicke auf die gewünschte Belegung.
+
+MEHRKERNBETRIEB
+
+„Optimieren“ zeigt die Zahl der erkannten logischen Prozessoren. Energiesparend nutzt einen Rechenthread. Ausgewogen nimmt etwa die Hälfte, höchstens vier. Maximale Leistung und Manuell erlauben mehr. Die Einstellung gilt lokal auf diesem Rechner. Die Software startet höchstens so viele parallele Aufgaben, wie es Versuche gibt und wie der geschätzte Speicherbedarf zulässt. Einzelne Aufgaben können früher fertig werden. Die Schnellsuche ohne gründliche Suche hat nur einen Durchgang.
+
+Die gründliche Optimierung vergleicht passende Platten und untersucht auch schräge Konturen. Sie verdichtet vorhandene Belegungen, tauscht bewegliche Teile und versucht, schwach belegte Platten einzusparen. Zwischenergebnisse können in die Suche der anderen Threads einfließen. Die Ergebnisqualität hängt von den Teilen und den Suchvorgaben ab.
+
+Aktiviere für eine laufende Suche „Fortlaufend bis zur Übernahme suchen“. Das Zeitlimit gilt dann für die erste Runde. Wenn die Zeit zu knapp ist, können spätere Runden länger laufen. Der beste bisherige Plan bleibt erhalten. Wähle „Beste übernehmen“, sobald dir das Ergebnis zusagt. Bei „Teilplan übernehmen“ sind Teile unplatziert. „Abbrechen“ verwirft die Suchergebnisse. Für eine begrenzte Suche schalte die Option wieder aus.
 
 TEILE BEARBEITEN UND MESSEN
 
@@ -63,7 +87,7 @@ ERSTER START
 
 Die Installation richtet das Programm unter „Programme“ im lokalen Benutzerprofil ein. Desktop und Startmenü erhalten eine Verknüpfung. CM Nesting enthält seine Laufzeit und verarbeitet die CAD-Dateien lokal. Du brauchst weder einen eigenen Browser noch ein CAD-Programm. Dieses Setup hat keine digitale Signatur.
 
-Zum Ausprobieren öffnet sich die Lautsprecherbox. Alle 14 Teile liegen auf einer Platte, acht davon in Ausschnitten. Schalte rechts „Ausschnitte nutzen“ aus und klicke auf „Teile anordnen“. Vergleiche den neuen Bedarf mit dem Ausgangsplan. Das Beispiel lässt sich über die Hilfe erneut öffnen. Dort liegt auch das Beispiel mit DWG- und STEP-Dateien.
+Auf der Startseite erreichst du die Lautsprecherbox über „Zum Schnittplan“. Alle 14 Teile liegen auf einer Platte, acht davon in Ausschnitten. Schalte rechts „Ausschnitte nutzen“ aus und klicke auf „Teile anordnen“. Vergleiche den neuen Bedarf mit dem Ausgangsplan. Das Beispiel lässt sich über die Hilfe erneut öffnen. Dort liegt auch das Beispiel mit DWG- und STEP-Dateien.
 
 SPERRFLÄCHEN AUSPROBIEREN
 
@@ -94,6 +118,10 @@ DXF UND ESTLCAM
 Wähle eine Platte, alle Platten als einzelne Dateien im ZIP oder eine Gesamtzeichnung mit einstellbarem Abstand. Im Gesamtplan sind die Unterkanten ausgerichtet. Sein Nullpunkt bezieht sich auf das gesamte umschließende Rechteck. Einzelteile lassen sich schon vor dem Anordnen in Originalausrichtung ausgeben. Das ZIP für Werkstücktypen enthält je aktiver Position eine Datei, unabhängig von der bestellten Stückzahl.
 
 Das Profil „Estlcam“ verwendet ASCII-DXF R12 in mm, Nullpunkt links unten und echte Kreise und Bögen, soweit ihre Herkunft bekannt ist. Es blendet Plattenrand und zusätzliche Beschriftungen zunächst aus. Das Profil richtet kein externes Programm ein. Wähle beim Import in Estlcam Millimeter und prüfe eine bekannte Länge, Lage, Nullpunkt und Zuordnung der Konturen. Lege Bearbeitungsarten, Fräser, Zustellungen, Stege, Tiefen und Reihenfolge im CAM fest.
+
+Das zusätzliche Profil „Estlcam Plus“ übernimmt den Werkstücknullpunkt des Maschinenprofils. Prüfe im DXF-Dialog Nullpunkt und Koordinatenbereich. Unter „Werkzeuge und Tiefen“ ordnest du jeder Bearbeitungsart ein Werkzeug und bei Bedarf eine Tiefe zu. AUSSEN_T02_D3P175_Z18 bedeutet Außenkontur, Werkzeug 2, Durchmesser 3,175 mm und Tiefe 18 mm. Die Angaben sind Bestandteil des Ebenennamens. Im CAM sind die Bearbeitungswerte und Tiefen separat zuzuweisen.
+
+Mit „Schnittfolge“ siehst du die vorgesehene Reihenfolge in der Vorschau. Spiele sie ab oder gehe die Schritte einzeln durch. Der tatsächliche Werkzeugweg wird erst im CAM berechnet. „In Estlcam öffnen“ steht für einzelne DXF-Dateien bereit. Wähle die installierte Estlcam-CAM-Anwendung, anschließend den Speicherort der Zeichnung. CM Nesting startet sie mit der DXF als Dateiargument. Übernimmt die Version die Datei nicht automatisch, öffne die gespeicherte Zeichnung in Estlcam. Es wird kein Maschinenprogramm gestartet.
 
 Alternativ steht DXF R2000 zur Verfügung. Für jede Ebene lassen sich Name, Sichtbarkeit in der Ausgabe und Farbindex von 1 bis 255 festlegen. „Vorgabe speichern“ merkt sich deine Einstellungen auf diesem Rechner. Ausgeblendete Ebenen fehlen in der DXF. Der optionale Plattenumriss ist eine zusätzliche Kontur. Die Teilenummer und der Name bestehen aus echten Strichen auf einer eigenen Ebene. Reicht der Platz nicht aus, weist CM Nesting darauf hin und lässt die betroffene Beschriftung weg.
 

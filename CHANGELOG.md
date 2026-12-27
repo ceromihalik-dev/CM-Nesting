@@ -1,5 +1,13 @@
 # CM Nesting
 
+## 0.9.6 · 27.12.2026
+
+- Die Optimierung verteilt unterschiedliche Suchläufe auf mehrere CPU-Kerne. Wähle das Leistungsprofil, die Zahl der Rechenthreads und auf Wunsch eine fortlaufende Suche.
+- Die gründliche Suche vergleicht freie Plätze, ordnet Teile um und versucht, schwach belegte Platten einzusparen.
+- Maschinenprofile speichern Arbeitsraum, Nullpunkte, Werkzeuge, Kosten, Spannmittel und Schraubenpositionen.
+- Für Estlcam gibt es eine grafische Reihenfolge, Werkzeug- und Tiefenangaben in DXF-Ebenen sowie eine Übergabe an das installierte Programm.
+- Die Startseite zeigt Projekte mit Vorschau, Vorlagen und direkte Zugänge zu Bibliothek, Lager, Maschinen und Updates.
+
 ## 0.9.5 · 26.12.2026
 
 - Die Bauteilbibliothek speichert eigene Werkstücke, Favoriten und Füllteile. Lege Prioritäten, Mengen und die gewünschte Größe eines freien Reststücks fest.

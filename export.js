@@ -10,11 +10,11 @@
 
   // In a valid arrangement every parent ring has strictly greater absolute
   // area than each enclosed ring, including pieces placed in other cutouts.
-  function contours(sheet,parts=[]) {
+  function contours(sheet,parts=[],order) {
     const out = [];
-    for (const {x,y,s,id,angle=s.angle||0} of sheet) {
+    for (const {x,y,s,id,copy,filler,angle=s.angle||0} of sheet) {
       const part=parts[id];
-      for(const [i,op] of (s.operations||[]).entries())out.push({x,y,angle,source:part?.operations?.[i]?.points,
+      for(const [i,op] of (s.operations||[]).entries())out.push({index:out.length,id,copy,filler,x,y,angle,source:part?.operations?.[i]?.points,
         ring:op.points,area:0,layer:op.operation==='pocket'?'TASCHE':'GRAVUR',closed:op.closed});
       s.rings.forEach((ring, i) => {
         if (ring.length < 3) throw Error('Export abgebrochen. Unvollständige Kontur.');
@@ -26,8 +26,13 @@
         }
         if (!Number.isFinite(twice) || twice === 0)
           throw Error('Export abgebrochen. Ungültige Kontur.');
-        out.push({x,y,ring,angle,source:part?.rings?.[i],area:Math.abs(twice), layer:s.drills?.includes(i)?'BOHRUNG':i ? 'INNEN' : 'AUSSEN'});
+        out.push({index:out.length,id,copy,filler,x,y,ring,angle,source:part?.rings?.[i],area:Math.abs(twice), layer:s.drills?.includes(i)?'BOHRUNG':i ? 'INNEN' : 'AUSSEN'});
       });
+    }
+    if(order){
+      if(order.length!==out.length||new Set(order).size!==out.length||order.some(i=>!out[i]))
+        throw Error('Schnittfolge und Konturen stimmen nicht überein.');
+      return order.map(i=>out[i]);
     }
     return out.sort((a,b) => a.area-b.area);
   }
@@ -286,15 +291,44 @@
     const minX=origin==='center'?-W/2:origin.endsWith('r')?-W:0;
     const minY=origin==='center'?-H/2:origin.startsWith('t')?-H:0;
     const bounds={minX,minY,maxX:minX+W,maxY:minY+H};
-    const entities=[],warnings=new Set(),positions=new WeakMap();
+    const entities=[],warnings=new Set(),positions=new WeakMap(),steps=[];
+    // One layer per role and requested combination of tool and cutting depth.
+    // These are descriptive names only. DXF geometry stays strictly planar.
+    const used=new Map();
+    const routed=boards.some(b=>b.layerSuffixes);
+    let activeLayers;
+    function nextLayer(key,suffix){
+      const base=layers[key],name=base.name+suffix;
+      if(!/^[A-Za-z0-9_-]+$/.test(name)||name.length>(r12?31:255))
+        throw Error('Ebenenname „'+name+'“ ungültig. Mit Werkzeug und Tiefe sind höchstens '+(r12?31:255)+' Zeichen möglich.');
+      return {...base,name};
+    }
+    // A machining step may contain several DXF arcs and straight segments.
+    // Keep step ranges separate from the drawing data, including label strokes.
+    function step(board,key,id,copy,filler){
+      if(options.sequence)steps.push({board:board.index,id,copy,filler,key,layer:activeLayers[key].name,first:entities.length});
+    }
     let left=minX,total=0;
     function entity(key,points,closed,curve){
-      const {name:layer,color}=layers[key];
+      const entry=activeLayers[key],{name:layer,color}=entry;
+      if(routed){
+        const name=layer.toUpperCase();
+        if(used.has(name)&&used.get(name).key!==key)throw Error('Ebenenname „'+layer+'“ ist mehrfach vergeben.');
+        used.set(name,entry);
+      }
       const type=!closed&&points.length===2&&!options.keepPolylines?'LINE':r12?'POLYLINE':'LWPOLYLINE';
       entities.push({key,points,closed,layer,color,type,...curve});
     }
     for(const board of boards){
       const top=minY+board.h;
+      activeLayers=layers;
+      if(board.layerSuffixes){
+        activeLayers={...layers};
+        for(const [key,suffix] of Object.entries(board.layerSuffixes)){
+          if(!Object.hasOwn(layers,key)||typeof suffix!=='string')throw Error('Ungültige Werkzeugzuordnung.');
+          if(layers[key].enabled)activeLayers[key]=nextLayer(key,suffix);
+        }
+      }
       if((options.names||options.numbers)&&layers.TEXT.enabled)for(const {x,y,id,copy,s,filler} of board.sheet){
         const code=n=>String(n+1).padStart(2,'0');
         const index=(filler?'F':'')+code(id)+(Number.isInteger(copy)?'.'+code(copy):'');
@@ -311,6 +345,7 @@
           warnings.add('Teil '+code(id)+': Zu wenig Platz für die Gravur. Bezeichnung kürzen oder Schrifthöhe reduzieren.');
           continue;
         }
+        if(layout.strokes.length)step(board,'TEXT',id,copy,filler);
         for(const stroke of layout.strokes){
           const pts=stroke.map(([u,v])=>{
             const [dx,dy]=map([u,v-layout.top]);
@@ -321,8 +356,9 @@
           entity('TEXT',pts,closed);
         }
       }
-      for(const {x,y,ring,source,angle,layer,closed=true} of contours(board.sheet,parts)){
+      for(const {x,y,ring,source,angle,layer,closed=true,id,copy,filler} of contours(board.sheet,parts,board.order)){
         if(!layers[layer].enabled)continue;
+        step(board,layer,id,copy,filler);
         if((total+=ring.length)>1500000)
           throw Error('DXF mit zu vielen Punkten. Bitte die Platten einzeln exportieren.');
         const points=ring.map(([u,v])=>[left+x+u,top-y-v]);
@@ -335,8 +371,9 @@
       left+=board.w+spacing;
     }
     if(!entities.length)throw Error('Keine Konturen auf den ausgewählten Ebenen.');
-    const text=writeDxf(entities,bounds,Object.values(layers).filter(l=>l.enabled),r12);
-    return {text,entities,bounds,warnings:[...warnings]};
+    const table=routed?[...used.values()]:Object.values(layers).filter(l=>l.enabled);
+    const text=writeDxf(entities,bounds,table,r12);
+    return {text,entities,bounds,warnings:[...warnings],steps};
   }
   function dxf(sheet,cfg,parts){
     return makeDxf([{sheet,w:cfg.w,h:cfg.h}],parts,{curves:false,keepPolylines:true}).text;
@@ -348,7 +385,8 @@
     const {minX,minY,maxX,maxY}=bounds;
     pair(0,'SECTION',2,'HEADER',9,'$ACADVER',1,r12?'AC1009':'AC1015');
     for(const l of layers)pair(999,'CM-NESTING-LAYER-V1 '+l.key+' '+l.name);
-    if(!r12)pair(9,'$DWGCODEPAGE',3,'ANSI_1252',9,'$HANDSEED',5,hex(0x100+entities.length));
+    const firstEntity=Math.max(0x100,0x31+layers.length);
+    if(!r12)pair(9,'$DWGCODEPAGE',3,'ANSI_1252',9,'$HANDSEED',5,hex(firstEntity+entities.length));
     pair(9,'$INSBASE',10,0,20,0,30,0,
       9,'$EXTMIN',10,number(minX),20,number(minY),30,0,9,'$EXTMAX',10,number(maxX),20,number(maxY),30,0,
       9,'$LIMMIN',10,number(minX),20,number(minY),9,'$LIMMAX',10,number(maxX),20,number(maxY),
@@ -400,7 +438,7 @@
       pair(100,'AcDbBlockEnd');
     }
     pair(0,'ENDSEC',0,'SECTION',2,'ENTITIES');
-    let handle=0x100;
+    let handle=firstEntity;
     for(const e of entities){
       const {type,layer,points,closed}=e;
       pair(0,type);

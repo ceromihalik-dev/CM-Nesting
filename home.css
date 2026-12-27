@@ -1,0 +1,52 @@
+.showStart header .project,.showStart header :is(#new,#load,#save,#export),.showStart nav .sep{display:none}
+.showStart header nav{margin-left:auto}
+.showStart #homeButton{background:var(--tint);color:var(--accent)}
+#startPage{position:fixed;inset:var(--head) 0 0;z-index:10;overflow:auto;background:var(--desk)}
+.homeWrap{width:min(1180px,94%);margin:0 auto;padding:clamp(18px,4vh,42px) 0}
+.homeTop,.homeActions,.homeTabs,.homeFoot,.homeFoot label,#homeDrop{display:flex;align-items:center;gap:12px}
+.homeTop,.homeFoot{justify-content:space-between}
+.homeTop{margin-bottom:20px}
+.homeTop h1{font-size:30px;font-weight:700;margin:0;color:var(--title);letter-spacing:-.8px}
+#leaveHome{color:var(--blue);background:var(--panel)}
+#leaveHome .ic{transform:rotate(180deg)}
+.homeGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,25vw,320px);gap:clamp(20px,4vw,48px)}
+#startPage aside{display:block;position:static;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;width:auto;height:auto}
+#startPage aside h3{margin:2px 6px 6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+#startPage aside h3:not(:first-child){border-top:1px solid var(--line);padding-top:16px;margin-top:12px}
+#startPage aside button{justify-content:flex-start}
+.homeAction{display:flex;width:100%;gap:13px;text-align:left;padding:10px 7px;line-height:1.35}
+.homeAction span{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.homeAction small,#homeDrop small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:4px}
+.homeAction svg:first-child{color:var(--green);width:21px;height:21px}
+.homeAction svg:last-child{color:var(--soft);width:15px}
+.homeActions button{height:44px;min-width:175px}
+#homeDrop{width:100%;min-height:120px;padding:24px;border:1px dashed var(--line2);border-radius:12px;background:var(--panel);margin:16px 0 22px;justify-content:flex-start;text-align:left}
+#homeDrop:hover{border-color:var(--accent);background:var(--tint)}
+#homeDrop .ic{height:32px;width:32px;color:var(--accent)}
+#homeDrop strong{font-size:16px}
+#homeDrop small{margin-top:9px}
+#homeDrop b{margin-left:auto;color:var(--accent)}
+.homeTabs{gap:4px;border-bottom:1px solid var(--line);margin-bottom:15px;flex-wrap:wrap}
+.homeTabs button:not(.link){border-bottom:2px solid transparent;color:var(--muted);border-radius:5px 5px 0 0;height:40px}
+.homeTabs button[aria-pressed=true]:not(.link){color:var(--accent);border-color:var(--accent)}
+#storeTemplate{margin-left:auto}
+#homeCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(223px,100%),1fr));gap:14px}
+#homeCards article{position:relative;min-width:0}
+.homeCard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;width:100%;padding:10px;text-align:left;line-height:1.4;overflow:hidden}
+.homeCard:hover{border-color:var(--accent)}
+.cardPicture{border-radius:5px;overflow:hidden;aspect-ratio:510/238;display:grid;place-items:center;background:#171c22;margin-bottom:9px}
+.cardPicture img{width:100%;display:block}
+.homeCard strong,.homeCard span,.homeCard small{display:block;margin:2px 4px;line-height:1.4}
+.homeCard span,.homeCard small,#homeCPU{color:var(--muted);font-size:12px;font-weight:400}
+#homeCards .removeCard{position:absolute;top:11px;right:11px;color:white;background:#202630de;border:1px solid #48525d;width:26px;min-height:26px}
+.homeEmpty{grid-column:1/-1;color:var(--muted);line-height:1.6;padding:14px 5px}
+.homeFoot{border-top:1px solid var(--line);margin-top:23px;padding-top:16px;flex-wrap:wrap}
+.homeFoot label{cursor:pointer;gap:8px}
+@media(max-width:780px){.homeGrid{grid-template-columns:1fr}.homeActions button{flex:1;min-width:0}#homeDrop b{display:none}.homeTabs{gap:0}.homeTop h1{font-size:24px}.homeWrap{width:92%}}
+.homeWrap .demoHome{grid-column:1/-1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px;gap:18px;text-align:left;justify-content:flex-start;line-height:1.45;white-space:normal}
+.demoHome img{width:30%;max-width:215px;border-radius:6px;background:#171c22}
+.demoHome span{flex:1}
+.demoHome b{font-size:15px}
+.demoHome small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}
+.demoHome .ic{margin-right:8px;color:var(--accent)}
+.homeWrap .demoHome:hover{border-color:var(--accent)}

@@ -98,7 +98,7 @@
         // external CAD software need not understand application-specific data.
         if(current?.type==='SECTION'&&get(current,2)==='HEADER'){
           const entry=/^CM-NESTING-LAYER-V1 (AUSSEN|INNEN|TASCHE|BOHRUNG|GRAVUR|PLATTE|TEXT) ([A-Za-z0-9_-]{1,255})$/.exec(raw);
-          if(entry&&roles.size<7)roles.set(entry[2].toUpperCase(),entry[1]);
+          if(entry&&roles.size<4096)roles.set(entry[2].toUpperCase(),entry[1]);
         }
         continue;
       }

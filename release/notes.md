@@ -1,24 +1,29 @@
-## CM Nesting 0.9.5 für Windows x64
+## CM Nesting 0.9.6 für Windows x64
 
-### Teile anordnen und bearbeiten
+### Mehrere CPU-Kerne nutzen
 
-- **Live-Vorschau** zeigt die beste gefundene Belegung, Auslastung, Versuche und Restzeit. Bei der optimierten Suche kannst du Zeit hinzufügen oder den Zwischenstand übernehmen. Fehlende Teile werden ausgewiesen. Unter **Varianten** vergleichst du die Pläne als Vorschaubilder.
-- **Strg + Klick** wählt mehrere Teile aus. Verschiebe sie gemeinsam, gib Position und Winkel ein, richte Kanten aus oder verteile Abstände gleichmäßig. Mit **Alt** setzt du den Magnetfang beim Ziehen aus.
-- **Rechtsklick** öffnet die Teiloptimierung. Alle Werkstücke außerhalb der Auswahl behalten ihre Position. Hier kannst du auch fixieren, duplizieren, zwischen passenden Platten wechseln und einzelne Füllteile entfernen. **Strg + Z** und **Strg + Y** machen Bearbeitungen rückgängig und stellen sie wieder her.
+Öffne **Optimieren → CPU-Leistung**. Zur Auswahl stehen **Energiesparend**, **Ausgewogen**, **Maximale Leistung** und **Manuell**. Die Voreinstellung „Ausgewogen“ nutzt bis zu vier Rechenthreads. Die Anzeige nennt die erkannten logischen Prozessoren. Die Zahl der sinnvollen Suchläufe und der Speicherbedarf können die Parallelität begrenzen.
 
-### Restflächen und Bibliothek
+Die Live-Vorschau zeigt aktive Threads, Suchrunde, Auslastung und die bislang beste Belegung. Mit **Fortlaufend bis zur Übernahme suchen** beginnt nach jeder Runde eine weitere Suche. **Beste übernehmen** behält den Zwischenstand. **Abbrechen** stellt den vorherigen Zustand wieder her.
 
-- Unter **Restflächen füllen** legst du Mindestmenge, Obergrenze und Priorität fest. Gib bei Bedarf ein freies Rechteck je Platte vor, beispielsweise 300 × 200 mm. Reicht der Platz für die Vorgaben nicht, bleibt der Plan unverändert. Die Automatik und der Vergleich der Auslastung helfen bei wiederkehrenden Aufträgen.
-- Die **Bibliothek** speichert 2D-Konturen und Bearbeitungen lokal. Ordne Teile in Kategorien ein, markiere Favoriten und übernimm sie als Auftrags- oder Füllteile. Mit einer **.cmteile**-Datei überträgst du die Bibliothek. Ursprüngliche 3D-Modelle sind darin nicht enthalten.
+### Platten besser ausnutzen
 
-### Sperrflächen und Abstände
+Die gründliche Suche vergleicht freie Plätze auf mehreren Platten, berücksichtigt schräge Konturen und tauscht bewegliche Teile. Sie versucht, Teile zusammenzuschieben und schwach belegte Platten einzusparen. Die Rechenthreads tauschen gute Zwischenstände aus. Fixierungen, Materialvorgaben und Sperrflächen bleiben erhalten. Wie viel Zeit und Material du sparst, hängt vom Projekt ab.
 
-- Zeichne auch Kreise, Ellipsen, gedrehte Rechtecke und freie Polygone. Du kannst Zugaben eintragen, Bereiche spiegeln, duplizieren und als Vorlage speichern. Die 3D-Ansicht unterscheidet Spannmittel und Fehlstellen farblich und zeigt den Überstand an.
-- Mit **Messen** prüfst du den kürzesten Abstand, freie Punktmaße, waagerechte und senkrechte Strecken sowie Durchmesser und Radien bekannter Kreise. **Festhalten** speichert Maße im Plan.
-- Die Abstandsprüfung berücksichtigt bekannte Kreisbögen genauer. Ein älterer Plan mit zu kleinem Kurvenabstand öffnet sich mit einem Hinweis. Die Positionen bleiben erhalten. Korrigiere den Plan vor der Ausgabe.
+### Maschinenprofile
 
-### Aktualisieren und ausprobieren
+Unter **CNC → Maschinenprofile** speicherst du Arbeitsraum, Maschinen- und Werkstücknullpunkt, Werkzeuge, Vorschübe, Zustellung, Stundensatz und Aufspannung. Das Projekt erhält eine eigene Kopie des Profils. Du kannst festlegen, ob beim Öffnen die Profilwahl erscheint.
 
-Speichere deine Projekte und wähle **Updates → Herunterladen und installieren**. Nach dem Neustart sollte oben **0.9.5** stehen. Unter **? → Sperrflächen testen** findest du ein Beispiel zum Ausprobieren.
+Die Aufspannung des Profils gilt für die Standardplatte. Weitere Lagerformate behalten ihre eigenen Sperrflächen. CM Nesting prüft Plattenmaße und Materialstärke mit Überstand gegen den Arbeitsraum.
 
-Das x64-Setup ist nicht mit Authenticode signiert. CM Nesting prüft Sperrflächen in 2D. Kontrolliere Werkzeugwege, Halter und Z-Freihöhe vor der Fertigung im CAM.
+### Estlcam Plus
+
+Wähle unter **DXF** das Profil **Estlcam Plus**. Unter **Werkzeuge und Tiefen** legst du fest, welche Angaben in den Ebenennamen stehen. Die Vorschau zeigt den Nullpunkt und die geplante Schnittfolge. Das bisherige Estlcam-Profil bleibt verfügbar.
+
+Mit **In Estlcam öffnen** wählst du die installierte CAM-Anwendung und speicherst eine einzelne DXF. CM Nesting übergibt den Dateinamen beim Start. Falls die installierte Version ihn nicht übernimmt, öffne die gespeicherte DXF in Estlcam. Fräser und Tiefen im Ebenennamen dienen der Zuordnung. Prüfe Werkzeugwege, Tiefen, Halter, Z-Freihöhe und Reihenfolge im CAM.
+
+### Startseite und Update
+
+Das Haus in der Kopfzeile öffnet die Startseite mit Projektvorschau, Vorlagen, CAD-Import, Bibliothek, Materiallager und Maschinenprofilen. Unten kannst du die Startseite beim Programmstart abschalten.
+
+Speichere alle Projekte und wähle **Updates → Herunterladen und installieren**. Nach dem Neustart steht oben **0.9.6**. Das Windows-Setup ist nicht mit Authenticode signiert.

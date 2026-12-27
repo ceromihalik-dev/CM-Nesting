@@ -74,8 +74,9 @@ function sender(event){
   if(!w||!windows.has(w)||event.senderFrame!==event.sender.mainFrame||event.senderFrame.url!==pathToFileURL(page).href)throw Error('Ungültige Quelle.');
   return w;
 }
-ipcMain.handle('save',async(e,name,data)=>{
-  const w=sender(e),ext=path.extname(name).slice(1).toLowerCase();
+ipcMain.handle('save',async(e,name,data)=>!!await saveSelected(sender(e),name,data));
+async function saveSelected(w,name,data){
+  const ext=path.extname(name).slice(1).toLowerCase();
   if(!allowed.has(ext)||name!==path.basename(name)||!(data instanceof Uint8Array)||data.length>512*1024*1024)throw Error('Datei kann nicht gespeichert werden.');
   const result=await dialog.showSaveDialog(w,{title:'Speichern unter',defaultPath:name,filters:[{name:ext.toUpperCase(),extensions:[ext]}]});
   if(result.canceled||!result.filePath)return false;
@@ -84,7 +85,85 @@ ipcMain.handle('save',async(e,name,data)=>{
   const temp=path.join(path.dirname(target),'.cmnest-'+randomUUID()+'.tmp');
   try{await fs.writeFile(temp,data,{flag:'wx',flush:true});await fs.rename(temp,target);}
   finally{await fs.unlink(temp).catch(()=>{});}
-  return true;
+  return target;
+}
+/* Only paths chosen in a native dialog can enter the recent-project list.
+   Renderers get opaque keys. Removing a key never deletes a project. */
+let recent=[],recentWrites=Promise.resolve();
+const recentFile=()=>path.join(app.getPath('userData'),'recent-projects.json');
+function commitRecent(){
+  const data=JSON.stringify(recent);
+  recentWrites=recentWrites.then(async()=>{
+    const file=recentFile(),tmp=file+'.'+randomUUID()+'.tmp';
+    try{await fs.writeFile(tmp,data,{mode:0o600,flag:'wx'});await fs.rename(tmp,file);}
+    finally{await fs.unlink(tmp).catch(()=>{});}
+  }).catch(()=>{});
+  return recentWrites;
+}
+function rememberPath(file){
+  const found=recent.find(r=>r.file===file);
+  const record=found||{key:randomUUID(),file};
+  recent=[record,...recent.filter(r=>r!==found)].slice(0,12);
+  return record.key;
+}
+ipcMain.handle('project-save',async(e,name,bytes)=>{
+  if(typeof name!=='string'||!name.toLowerCase().endsWith('.cmnest'))throw Error('Projektdatei erwartet.');
+  const file=await saveSelected(sender(e),name,bytes);
+  if(!file)return null;
+  const key=rememberPath(file);await commitRecent();return {key,name:path.basename(file)};
+});
+ipcMain.handle('project-open',async(e,key)=>{
+  const w=sender(e);
+  let file;
+  if(key==null){
+    const r=await dialog.showOpenDialog(w,{title:'Projekt öffnen',properties:['openFile'],filters:[{name:'CM Nesting',extensions:['cmnest']}]});
+    if(r.canceled||!r.filePaths?.length)return null;
+    file=r.filePaths[0];
+  }else file=recent.find(r=>r.key===key)?.file;
+  if(!file||!path.isAbsolute(file)||path.extname(file).toLowerCase()!=='.cmnest')throw Error('Bitte die Projektdatei erneut auswählen.');
+  const h=await fs.open(file,'r');
+  let data;
+  try{
+    const stat=await h.stat();
+    if(!stat.isFile()||stat.size>145000000)throw Error('Ungültige Projektgröße.');
+    data=await h.readFile();
+  }finally{await h.close();}
+  if(data.length>145000000)throw Error('Zu große Projektdatei.');
+  const token=rememberPath(file);await commitRecent();
+  return {key:token,name:path.basename(file),data};
+});
+ipcMain.handle('project-forget',async(e,key)=>{
+  sender(e);recent=recent.filter(r=>r.key!==key);await commitRecent();
+});
+
+/* Only the native file chooser supplies the CAM executable. The renderer
+   may supply a single DXF document, never a command or arguments. */
+let lastCam;
+ipcMain.handle('open-estlcam',async(e,name,text)=>{
+  const w=sender(e);
+  if(typeof name!=='string'||path.basename(name)!==name||path.extname(name).toLowerCase()!=='.dxf'||
+     typeof text!=='string'||text.length>256*1024*1024||text.includes('\0')||
+     !/^\s*0\s+SECTION\s/i.test(text)||!/\s0\s+EOF\s*$/i.test(text))
+    return {ok:false,error:'Für Estlcam wird eine einzelne DXF-Datei benötigt.'};
+  try{
+    const cam=await dialog.showOpenDialog(w,{title:'Estlcam auswählen · CAM-Anwendung',buttonLabel:'Estlcam verwenden',
+      defaultPath:lastCam||process.env.ProgramFiles,properties:['openFile'],filters:[{name:'Estlcam',extensions:['exe']}]});
+    if(cam.canceled||!cam.filePaths?.length)return {ok:false,canceled:true};
+    const exe=cam.filePaths[0],base=path.basename(exe);
+    const match=/^estlcam[ ._0-9()-]*(?:cam|x64|x86|64bit|32bit|v[0-9]+)?[ ._0-9()-]*\.exe$/i.test(base)||
+      /^cam\.exe$/i.test(base)&&/^estlcam/i.test(path.basename(path.dirname(exe)));
+    if(!match||!path.isAbsolute(exe)||!(await fs.stat(exe)).isFile())
+      return {ok:false,error:'Wähle die Estlcam-CAM-Anwendung aus. Die Maschinensteuerung ist kein DXF-Importprogramm.'};
+    lastCam=exe;
+    const target=await saveSelected(w,name,Buffer.from(text,'utf8'));
+    if(!target)return {ok:false,canceled:true};
+    if(w.isDestroyed())return {ok:false,canceled:true};
+    await new Promise((resolve,reject)=>{
+      const child=require('node:child_process').spawn(exe,[target],{cwd:path.dirname(exe),shell:false,detached:true,stdio:'ignore'});
+      child.once('error',reject);child.once('spawn',()=>{child.unref();resolve();});
+    });
+    return {ok:true};
+  }catch{return {ok:false,error:'Übergabe fehlgeschlagen. Prüfe den Speicherort und öffne die gespeicherte DXF bei Bedarf direkt in Estlcam.'};}
 });
 ipcMain.handle('new-window',e=>{createWindow(sender(e));return true;});
 function createWindow(other=null,initial=null){
@@ -125,6 +204,10 @@ function createWindow(other=null,initial=null){
 }
 app.whenReady().then(async()=>{
   await updates.init();
+  try{
+    const rows=JSON.parse(await fs.readFile(recentFile(),'utf8'));
+    if(Array.isArray(rows))recent=rows.filter(r=>typeof r?.key==='string'&&typeof r.file==='string'&&path.isAbsolute(r.file)&&path.extname(r.file).toLowerCase()==='.cmnest').slice(0,12);
+  }catch{}
   try{await fs.access(muteFile());sounds=false;}catch{}
   const ses=session.defaultSession;
   ses.setPermissionRequestHandler((wc,p,cb)=>cb(false));
@@ -134,7 +217,7 @@ app.whenReady().then(async()=>{
     if(!notices.has(w))w?.webContents.send('action',id);
   }});
   Menu.setApplicationMenu(Menu.buildFromTemplate([
-    {label:'&Datei',submenu:[action('Neuer Projektreiter','addProject','Ctrl+N'),action('Projekt öffnen','load','Ctrl+O'),action('CAD importieren','import','Ctrl+I'),action('Speichern','save','Ctrl+S'),action('Exportieren','export','Ctrl+E'),{type:'separator'},{label:'Neues Fenster',accelerator:'Ctrl+Shift+N',click:(_,w)=>createWindow(w)},{label:'Fenster schließen',role:'close'}]},
+    {label:'&Datei',submenu:[action('Startseite','homeButton'),action('Neuer Projektreiter','addProject','Ctrl+N'),action('Projekt öffnen','load','Ctrl+O'),action('CAD importieren','import','Ctrl+I'),action('Speichern','save','Ctrl+S'),action('Exportieren','export','Ctrl+E'),{type:'separator'},{label:'Neues Fenster',accelerator:'Ctrl+Shift+N',click:(_,w)=>createWindow(w)},{label:'Fenster schließen',role:'close'}]},
     {label:'&Ansicht',submenu:[{label:'Vergrößern',role:'zoomIn'},{label:'Verkleinern',role:'zoomOut'},{label:'Originalgröße',role:'resetZoom'},{label:'Vollbild',role:'togglefullscreen',accelerator:'F11'},action('Layout','layouts'),
       {type:'separator'},{id:'sounds',label:'Benachrichtigungstöne',type:'checkbox',checked:sounds,click:async(item,w)=>{
         try{await setSounds(item.checked);}

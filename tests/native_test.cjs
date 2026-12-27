@@ -80,7 +80,7 @@ async function test(temp){
   }finally{Module._load=original;}
   await ready;
   assert.equal(identity,'CM.Nesting.Desktop');assert.equal(windows.length,1);
-  assert.deepEqual(Object.keys(api).sort(),['checkUpdates','newWindow','onAction','onNotice','onSounds','onUpdate','openInfoLink','save','setSounds']);
+  assert.deepEqual(Object.keys(api).sort(),['checkUpdates','forgetProject','newWindow','onAction','onNotice','onSounds','onUpdate','openEstlcam','openInfoLink','openProject','save','saveProject','setSounds']);
   const w=windows[0];renderer=w.webContents;
   assert.equal(w.file,page);
   assert.equal(w.shown,false);w.emit('ready-to-show');assert(w.shown&&w.isMaximized());
@@ -165,6 +165,35 @@ async function test(temp){
   target=path.join(temp,'folder.pdf');await fs.mkdir(target);
   await assert.rejects(api.save('report.pdf',bytes));
   assert.equal((await fs.readdir(temp)).some(n=>n.endsWith('.tmp')),false);
+  target=path.join(temp,'Projekt A.cmnest');
+  const record=await api.saveProject('test.cmnest',bytes);
+  assert.equal(record.name,'Projekt A.cmnest');
+  assert.deepEqual((await api.openProject(record.key)).data,Buffer.from(bytes));
+  await assert.rejects(api.openProject(target));
+  await api.forgetProject(record.key);await assert.rejects(api.openProject(record.key));
+  await assert.rejects(api.saveProject('file.dxf',bytes));
+  const dxf='0\r\nSECTION\r\n2\r\nENTITIES\r\n0\r\nENDSEC\r\n0\r\nEOF\r\n';
+  assert.equal((await api.openEstlcam('foo.exe',dxf)).ok,false);
+  assert.equal((await api.openEstlcam('foo.dxf','bad')).ok,false);
+  dialog.showOpenDialog=async()=>({canceled:true});
+  assert.equal((await api.openEstlcam('foo.dxf',dxf)).canceled,true);
+  const exe=path.join(temp,'Estlcam12_CAM.exe');
+  await fs.writeFile(exe,'mock');
+  dialog.showOpenDialog=async()=>({filePaths:[path.join(temp,'Estlcam12_CNC.exe')]});
+  assert.equal((await api.openEstlcam('foo.dxf',dxf)).ok,false);
+  dialog.showOpenDialog=async()=>({filePaths:[exe]});
+  target=path.join(temp,'Zeichnung 1 & 2.dxf');
+  const cp=require('node:child_process'),originalSpawn=cp.spawn;
+  let launched=false;
+  try{
+    cp.spawn=(cmd,args,opts)=>{
+      assert.equal(cmd,exe);assert.deepEqual(args,[target]);assert.equal(opts.shell,false);
+      const child=new EventEmitter();child.unref=()=>{launched=true;};process.nextTick(()=>child.emit('spawn'));return child;
+    };
+    assert.equal((await api.openEstlcam('foo.dxf',dxf)).ok,true);
+    assert(launched);assert.equal(await fs.readFile(target,'utf8'),dxf);
+  }finally{cp.spawn=originalSpawn;}
+  console.log('PASS native recent-project handles and Estlcam DXF handoff with simulated process start.');
   const frame=renderer.mainFrame;
   await assert.rejects(handlers.get('save')({sender:renderer,senderFrame:{...frame}},'doc.pdf',bytes),/Quelle/);
   renderer.mainFrame={url:'file:///untrusted.html'};

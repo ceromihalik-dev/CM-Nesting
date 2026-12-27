@@ -1,0 +1,7 @@
+#cpuConfig{padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--sub);margin:14px 0}
+#cpuConfig small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin:7px 0}
+#cpuConfig .toggle{border-top:1px solid var(--line);padding-top:12px;margin:12px 0 0}
+#cpuConfig input:disabled{opacity:.65}
+#threadCount[aria-invalid=true]{border-color:#ed795c}
+#liveThreads{color:var(--blue);font:12px Mono;margin:10px 0;display:block}
+#optimization.continuous #timeRange{accent-color:var(--green)}

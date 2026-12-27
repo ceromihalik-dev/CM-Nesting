@@ -1,0 +1,42 @@
+#modal:has(#machineManager,#machineEditor){width:min(820px,96vw);max-height:95dvh}
+#machineSelect{padding:0 6px;width:100%;justify-content:start;background:var(--sub);color:var(--blue);font-size:12px}
+#machineSelect .ic:last-child{margin-left:auto}
+#modalBody #cncMachines{border:1px solid var(--line);border-radius:8px;background:var(--sub);margin-bottom:14px}
+#cncMachines>.ic{color:var(--blue)}
+.machineProject,.machineBar,.machineTabs,.machineLegend,.machineEmpty{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.machineProject{justify-content:space-between;margin-bottom:12px}
+.machineBar,.machineTabs{padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#machineList{flex:1;min-width:140px;margin:0}
+.machineBar button:not(.icon){padding-inline:10px;border:1px solid var(--line2)}
+#machineDelete{color:#e57964}
+.machineEmpty{flex-direction:column;text-align:center;padding:24px 12%;background:var(--sub);border-radius:9px}
+.machineEmpty .ic{width:44px;height:44px;margin-bottom:8px;color:var(--blue)}
+.machineEmpty p{font-size:13px;color:var(--muted)}
+.machineColumns{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:center}
+.machineBed{display:block;width:100%;height:174px;background:var(--desk);border:1px solid var(--line);border-radius:8px;padding:8px}
+.machineBed .zoneShape{cursor:default!important}
+.machineLegend{font-size:12px;gap:14px;margin:5px 0}
+.machineLegend span:first-child{color:var(--blue)}
+.machineLegend span:last-child{color:var(--green)}
+#modalBody .machineColumns p+p{margin-top:8px}
+.machineColumns p{font-size:13px}
+#machineSetup{margin-block:12px}
+#machineCheck:not(:empty),#machineProblem:not(:empty){border-left:3px solid var(--accent);font-size:13px;background:var(--tint);padding:8px 12px;margin:10px 0}
+.machineGrid,.machineTool{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px}
+#modalBody .machineGrid label,#modalBody .machineTool label{margin:0;min-width:0}
+.machineTool{grid-template-columns:22px 2fr .9fr 1.1fr 1.2fr 34px;margin-bottom:10px}
+#machineTools{margin:12px 0}
+.machineTool .machineRadio input{height:20px;width:18px;margin:0 0 9px;padding:0;accent-color:var(--accent);cursor:pointer}
+#machineTools input:not([type=radio]){padding-inline:8px;margin-top:3px}
+#modalBody #machineEditor h3{margin-top:12px}
+@media(max-width:670px){
+ .machineColumns{grid-template-columns:minmax(0,1fr)}
+ .machineGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #machineList{flex-basis:100%}
+ .machineBar,.machineTabs{gap:4px}
+ .machineTabs button{font-size:12px;padding:0 7px}
+ .machineTabs .ic{display:none}
+ .machineTool{grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px;border:1px solid var(--line);border-radius:7px}
+ .machineTool label:nth-child(2){grid-column:2/4}
+ .machineTool button{grid-row:1;grid-column:1;justify-self:end}
+}

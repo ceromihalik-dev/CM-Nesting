@@ -11,6 +11,11 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
   const start=now();let budget=finite(cfg.seconds)?clamp(cfg.seconds,.02,3600)*1000:5000;
   let deadline=start+budget;const timeout=Symbol('timeout');
   const want=integer(cfg.alternatives)?clamp(cfg.alternatives,1,12):3;
+  // One pass belongs to a single worker. Pass selection is deterministic for
+  // a given round, irrespective of inter-worker timing or previous candidates.
+  const lanes=integer(cfg.lanes)&&cfg.lanes>0?cfg.lanes:1;
+  const lane=integer(cfg.lane)&&cfg.lane>=0&&cfg.lane<lanes?cfg.lane:0;
+  const round=integer(cfg.round)&&cfg.round>0?cfg.round:0;
   const goal=cfg.objective||'waste', holes=cfg.holes!==false, multi=cfg.multi!==false;
   const key=(id,copy)=>id+'_'+copy;
   const cmp=(a,b)=>{
@@ -28,20 +33,25 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
        !(finite(w)&&w>0&&finite(h)&&h>0))
       throw Error('Plattenformat, Menge, Kennung oder Preis im Lager prüfen.');
     const zones=(entry.zones||[]).map(z=>G.zone(z,w,h));
-    const data={id,materialId,w,h,qty,price,zones,area:w*h,usable:Math.max(0,w-2*margin)*Math.max(0,h-2*margin),
+    const origin=['tl','tr','bl','br','center'].includes(entry.origin)?entry.origin:'bl';
+    const startX=origin==='center'?w/2:origin.endsWith('r')?w:0;
+    const startY=origin==='center'?h/2:origin.startsWith('b')?h:0;
+    const data={id,materialId,w,h,qty,price,zones,startX,startY,area:w*h,usable:Math.max(0,w-2*margin)*Math.max(0,h-2*margin),
                 opts:{w,h,gap,margin}};
     stocks.set(id,data);
     if(!materials.has(materialId))materials.set(materialId,[]);
     materials.get(materialId).push(data);
   }
   let trace=-Infinity, checks=0, timedOut=false,attempts=0,pass=0,portion=0;
-  let nTries=cfg.thorough===false?Math.max(7,2*want):Math.max(12,4*want);
+  const nTries=cfg.thorough===false?Math.max(7,2*want):Math.max(12,4*want);
+  let progressMax=0;
   function tick(force=false){
     if(!force&&++checks%64)return;
     const t=now();
     if(t>=deadline)throw timeout;
     if(t>trace+70){
-      progress(Math.min(.99,Math.max((pass+portion)/nTries,(t-start)/budget)));
+      progressMax=Math.min(.99,Math.max(progressMax,(pass+portion)/nTries,(t-start)/budget));
+      progress(progressMax);
       trace=t;
     }
   }
@@ -165,10 +175,10 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
   const remaining=tasks.filter(x=>!lockCopies.has(key(x.id,x.copy)));
 
   function sheet(stock){
-    return {stock,all:stock.zones.slice(),items:[],pockets:[],failed:new Set(),r:margin,b:margin};
+    return {stock,all:stock.zones.slice(),items:[],pockets:[],failed:new Set(),r:margin,b:margin,net:0};
   }
   function insert(page,a){
-    page.all.push(a);page.items.push(a);
+    page.all.push(a);page.items.push(a);page.net+=types.get(a.id).net;page.free=null;
     page.r=Math.max(page.r,a.x+a.s.w);page.b=Math.max(page.b,a.y+a.s.h);
     for(const h of a.s.holes){
       if(h.w>2*gap&&h.h>2*gap)page.pockets.push({
@@ -199,7 +209,7 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
       links.get(a)[0].parent=parent;parent.children++;
     }
     for(const node of nodes)if(!node.children)ready.add(node);
-    let x=0,y=page.stock.h,distance=0;
+    let x=page.stock.startX,y=page.stock.startY,distance=0;
     while(ready.size){
       let nearest,least=Infinity,i=0;
       for(const v of ready){
@@ -226,8 +236,10 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
       const trip=travel(page);distance+=trip.distance;nested+=trip.nested;
       const left=G.remnant(page,margin,gap);remnants.push(left);largest=Math.max(largest,left.area);
     }
-    return {sheets,stockIds,missing,method,remnants,
+    const plan={sheets,stockIds,missing,method,remnants,
       metrics:{area,net,waste:Math.max(0,area-net),remnant:largest,cost,travel:distance,nested}};
+    plan.rank=ranking(plan);
+    return plan;
   }
   const rule=t=>cfg.fillOnly&&cfg.fillRules?.[t.id];
   const required=t=>{const r=rule(t);return r&&t.copy<r.base+r.min?1:0;};
@@ -283,6 +295,41 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
     }
     return [...queue];
   }
+  // Pair vertices with normals of adjacent edges. Unlike box anchors, these
+  // contacts also reach notches and sloping edges. Oversampled contours use
+  // a bounded subset of vertices; every trial still checks the full geometry.
+  const profileCache=new WeakMap();
+  function profile(s){
+    if(profileCache.has(s))return profileCache.get(s);
+    const r=s.rings[0],n=r.length,sign=Math.sign(G.signed(r)),points=[];
+    const normal=([x,y],[u,v])=>{
+      const len=Math.hypot(u-x,v-y)||1;
+      return [(v-y)*sign/len,(x-u)*sign/len];
+    };
+    for(let i=0;i<n;i+=Math.ceil(n/12)){
+      const p=r[i],a=normal(r[(i+n-1)%n],p),b=normal(p,r[(i+1)%n]);
+      const d=1+a[0]*b[0]+a[1]*b[1];
+      const offsets=[a,b];
+      if(d>.05)offsets.push([(a[0]+b[0])/d,(a[1]+b[1])/d]);
+      points.push({p,offsets});
+    }
+    profileCache.set(s,points);return points;
+  }
+  function contacts(subject,items,check){
+    const moving=profile(subject);
+    let count=0;
+    for(let k=items.length-1;k>=0;k--){
+      const b=items[k];
+      if(subject.rect&&b.s.rect)continue;
+      if(++count>5)break;
+      const pad=gap+(b.s.clearance||0);
+      for(const q of profile(b.s))for(const p of moving){
+        const x=b.x+q.p[0]-p.p[0],y=b.y+q.p[1]-p.p[1];
+        for(const [u,v] of q.offsets)check(x+u*pad,y+v*pad);
+        for(const [u,v] of p.offsets)check(x-u*pad,y-v*pad);
+      }
+    }
+  }
   function fit(page,t,mode,thorough){
     if(page.failed.has(t.id))return null;
     const stock=page.stock,items=page.all;
@@ -301,7 +348,7 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
       const hole=!!region.owner,side=mode===1;
       const l=region.l,top=region.t;
       const last=page.items.at(-1),prev=last?.s.rings[0][0];
-      const px=last?last.x+prev[0]:0,py=last?last.y+prev[1]:stock.h;
+      const px=last?last.x+prev[0]:stock.startX,py=last?last.y+prev[1]:stock.startY;
       let hit=null;
       let options=variantSet(t,region,mode,thorough);
       if(quick&&options.length>4)options=options.filter((d,i)=>i===0||d.angle%90===0);
@@ -383,6 +430,8 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
           }
         }
         scan(X,Y,j<12?16000:350);
+        if(thorough&&irregular&&j<8&&!hole&&(!hit||items.length<=12))
+          contacts(s,items,check);
         if((irregular||hole)&&(!hit||items.length<=35)&&j<18){
           if(Math.abs(w-h)<eps)for(const b of items){
             const u=b.x+b.s.w/2-w/2,v=b.y+b.s.h/2-h/2,R=(b.s.w+w)/2+gap+(b.s.clearance||0);
@@ -416,7 +465,41 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
     if(!hit)page.failed.add(t.id);
     return hit;
   }
-  const plans=[],seen=new Set(),tried=new Set();
+  // Compare the loss of reusable stock across compatible open pages. On
+  // crowded sheets use bounding-box growth to bound the cost of the probe.
+  function choose(pages,t,mode,deep){
+    let best=null,found=0;
+    const compare=deep&&pages.length>1&&!cfg.fillOnly;
+    for(const page of pages){
+      if(cfg.fillOnly&&cfg.fillPage>=0&&page!==pages[cfg.fillPage])continue;
+      if(!t.offered.includes(page.stock))continue;
+      if(page.net+t.net>page.stock.usable+.001)continue;
+      const hit=fit(page,t,mode,deep);
+      if(!hit)continue;
+      if(!compare)return {page,hit};
+      const {x,y,s}=hit;
+      const area=(r,b)=>(r-margin)*(b-margin);
+      const growth=area(Math.max(page.r,x+s.tr.r),Math.max(page.b,y+s.tr.b))-area(page.r,page.b);
+      let loss=growth;
+      if(page.all.length<72){
+        const left=page.free??=G.remnant(page,margin,gap);
+        const after=G.remnant({stock:page.stock,all:[...page.all,hit]},margin,gap);
+        loss=left.area-after.area;
+      }
+      const rank=[loss,growth,-page.net/page.stock.usable];
+      if(!best||cmp(rank,best.rank)<0)best={page,hit,rank};
+      if(++found>=6)break;
+    }
+    return best;
+  }
+  const plans=[],seen=new Set(),tried=new Map();
+  // Draw reproducible variations in later rounds. A worker-independent hash
+  // keeps duplicate filtering and the assignment of passes identical.
+  function noise(id,salt){
+    let v=(id^Math.imul(round,0x9e3779b9)^Math.imul(salt,0x85ebca6b))>>>0;
+    v=Math.imul(v^(v>>>16),0x7feb352d);v=Math.imul(v^(v>>>15),0x846ca68b);
+    return ((v^(v>>>16))>>>0)/4294967296;
+  }
   const first=preferences[goal]||'small';
   const stockOrders=[...new Set([first,'small','large','price','rate','fit'])];
   function one(orderIdx,mode,stockMode,deep){
@@ -428,7 +511,9 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
       return page;
     });
     const used=new Map(reserved),missing=[],empty=new Map(),catalog=new Map();
-    const order=remaining.slice().sort((a,b)=>required(b)-required(a)||priority(b)-priority(a)||orders[orderIdx](a.t)-orders[orderIdx](b.t)||
+    const weight=t=>!round?orders[orderIdx](t):pass%4===3?noise(t.id,pass):
+      orders[orderIdx](t)*(.65+.7*noise(t.id,pass));
+    const order=remaining.slice().sort((a,b)=>required(b)-required(a)||priority(b)-priority(a)||weight(a.t)-weight(b.t)||
       b.t.outer-a.t.outer||a.id-b.id||a.copy-b.copy);
     const needs=new Map();
     for(const task of order){
@@ -449,8 +534,10 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
       catalog.set(t.id,list);keys.push(list.map(s=>s.id));
     }
     const code=JSON.stringify([order.map(v=>v.id),mode,keys,deep,remaining.length>=80&&pass<2]);
-    if(tried.has(code))return null;
-    tried.add(code);attempts++;
+    if(!tried.has(code))tried.set(code,{owner:tried.size%lanes,done:false});
+    const trial=tried.get(code);
+    if(trial.owner!==lane||trial.done)return null;
+    trial.done=true;attempts++;
     let i=0;
     try{
       for(;i<order.length;i++){
@@ -458,13 +545,9 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
         tick(true);
         const {t,id,copy}=order[i],offers=catalog.get(id);
         let reason=t.reason||'stock',placed=false;
-        for(const page of pages){
-          if(cfg.fillOnly&&cfg.fillPage>=0&&page!==pages[cfg.fillPage])continue;
-          if(!offers.includes(page.stock))continue;
-          reason='space';
-          const a=fit(page,t,mode,deep);
-          if(a){insert(page,{...a,id,copy});placed=true;break;}
-        }
+        if(pages.some(page=>offers.includes(page.stock)))reason='space';
+        const chosen=choose(pages,t,mode,deep);
+        if(chosen){insert(chosen.page,{...chosen.hit,id,copy});placed=true;}
         if(!placed&&!cfg.fillOnly&&(multi||!pages.length))for(const stock of offers){
           const n=used.get(stock.id)||0;
           if(n>=stock.qty)continue;
@@ -479,50 +562,253 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
       }
     }catch(error){
       if(error!==timeout)throw error;
-      timedOut=true;
+      timedOut=true;trial.done=false;
       if(plans.length)return null;
       for(;i<order.length;i++){
         const {id,copy,t}=order[i];
         missing.push({id,copy,oversize:t.reason==='oversize',reason:t.reason||'timeout'});
       }
     }
-    const method=[names[mode],orderNames[orderIdx],...(stocks.size>1?[stockNames[stockMode]]:[])].join(' · ');
+    const method=[names[mode],round?'Variation '+round:orderNames[orderIdx],...(stocks.size>1?[stockNames[stockMode]]:[])].join(' · ');
     return summarize(pages,missing,method);
   }
-  // The headless solver remains synchronous. In a live worker, yield at
-  // completed layouts to process time extensions without losing the best one.
-  function* search(){
-  for(pass=0;pass<nTries;pass++){
-    portion=0;
-    const idx=pass%12,mode=[0,1,0,5,4,2,3,1,5,4,2,3][idx];
-    const stockMode=stockOrders[[0,0,1,2,0,3,4,1,0,2,4,3][idx]%stockOrders.length];
-    const plan=one((idx+Math.floor(pass/12)*5)%12,mode,stockMode,pass>=5&&cfg.thorough!==false);
-    if(plan){
-      const sig=JSON.stringify(plan.sheets.map((list,i)=>[plan.stockIds[i],
-        list.map(a=>[a.id,a.x.toFixed(5),a.y.toFixed(5),a.angle]).sort()]));
-      if(!seen.has(sig)){
-        seen.add(sig);plans.push(plan);
-        plans.sort((a,b)=>cmp(ranking(a),ranking(b)));
-        if(plans.length>want)plans.pop();
+  function remember(plan){
+    const sig=JSON.stringify(plan.sheets.map((list,i)=>[plan.stockIds[i],
+      list.map(a=>[a.id,a.x.toFixed(5),a.y.toFixed(5),a.angle]).sort()]));
+    if(seen.has(sig))return;
+    seen.add(sig);plans.push(plan);
+    plans.sort((a,b)=>cmp(a.rank,b.rank));
+    if(plans.length>want)plans.pop();
+  }
+
+  // Rebuild an incumbent from its coordinates. Never trust a previous round's
+  // metric or copy count and never move a fixed part to a different sheet.
+  function unpack(raw){
+    if(!Array.isArray(raw?.sheets)||!Array.isArray(raw.stockIds)||raw.sheets.length!==raw.stockIds.length||
+       raw.sheets.length>tasks.length||(!multi&&raw.sheets.length>1))return null;
+    const unused=new Map(tasks.map(t=>[key(t.id,t.copy),t]));
+    const pinned=new Map();
+    seeds.forEach((g,i)=>g.placements.forEach(a=>pinned.set(key(a.id,a.copy),{a,i})));
+    const taken=new Map(),pages=[];
+    for(const [i,list] of raw.sheets.entries()){
+      const stock=stocks.get(raw.stockIds[i]);
+      if(!stock||!Array.isArray(list)||!list.length||list.length>unused.size)return null;
+      const n=(taken.get(stock.id)||0)+1;
+      if(n>stock.qty)return null;
+      taken.set(stock.id,n);
+      const page=sheet(stock);
+      for(const row of list){
+        tick();
+        if(!row||!integer(row.id)||!integer(row.copy))return null;
+        const {id,copy,angle,x,y}=row,k=key(id,copy),task=unused.get(k);
+        if(!task||task.t.p.materialId!==stock.materialId||!finite(angle)||angle<0||angle>=360||
+           ((task.t.p.step||cfg.step>=180)&&angle%task.t.step)||!finite(x)||!finite(y))return null;
+        const lock=pinned.get(k);
+        if(lock&&(i!==lock.i||stock!==seeds[i].stock||x!==lock.a.x||y!==lock.a.y||angle!==lock.a.s.angle))return null;
+        const s=shape(task.t,angle);
+        if(!G.valid(s,x,y,page.all,stock.opts))return null;
+        insert(page,{id,copy,x,y,s,locked:!!lock});
+        unused.delete(k);pinned.delete(k);
       }
+      pages.push(page);
     }
-    if(control){
-      if(plan||pass===0||timedOut)control.snapshot({best:plans[0],attempts,elapsedMs:Math.round(now()-start),variants:plans.length});
-      if(plan||timedOut)yield;
-      if(control.extra>0){
-        const more=Math.min(3600*1000-budget,control.extra*1000);
-        budget+=more;deadline=start+budget;control.extra=0;
-        if(timedOut&&now()<deadline){
-          // Give the interrupted order another chance with the new deadline.
-          timedOut=false;tried.clear();pass--;continue;
+    if(pinned.size)return null;
+    const missing=[...unused.values()].map(({id,copy,t})=>({id,copy,oversize:t.reason==='oversize',reason:t.reason||'space'}));
+    return {pages,missing};
+  }
+  function rebuild(stock,items){
+    const page=sheet(stock);
+    for(const a of items)insert(page,a);
+    return page;
+  }
+  // Tighten even older layouts. Only accept checked moves, including circles,
+  // holes and clamp clearance. Rebuild pockets before the next insertion.
+  function tighten(page,style){
+    const rows=page.items.map(a=>({...a})),all=page.stock.zones.concat(rows);
+    const order=rows.slice().sort((a,b)=>style%2?a.x-b.x||a.y-b.y:a.y-b.y||a.x-b.x);
+    for(const a of order){
+      if(a.locked)continue;
+      for(const axis of style%2?['x','y']:['y','x']){
+        const across=axis==='x',leading=across?a.s.tr.l:a.s.tr.t;
+        const bound=margin-leading;
+        const shift=coordinate=>{
+          if(coordinate>=a[axis]-eps)return false;
+          tick();
+          const x=across?coordinate:a.x,y=across?a.y:coordinate;
+          if(!G.valid(a.s,x,y,all,page.stock.opts,a))return false;
+          a[axis]=coordinate;return true;
+        };
+        if(a[axis]<=bound+eps||shift(bound))continue;
+        // Approach flat edges exactly before probing irregular contacts.
+        let stop=bound;
+        for(const b of all){
+          if(a===b)continue;
+          const pad=gap+(b.s.clearance||0),p=a.s.tr,q=b.s.tr;
+          if(across?a.y+p.b+pad<=b.y+q.t||a.y+p.t>=b.y+q.b+pad:
+                    a.x+p.r+pad<=b.x+q.l||a.x+p.l>=b.x+q.r+pad)continue;
+          const edge=b[axis]+(across?q.r:q.b)+pad-leading;
+          if(edge<=a[axis]+eps)stop=Math.max(stop,edge);
+        }
+        if(stop>bound)shift(stop);
+        let span=(a[axis]-bound)/2;
+        for(let j=0;j<24&&span>.0001;j++){
+          if(shift(a[axis]-span))span=Math.min(span,a[axis]-bound);
+          else span/=2;
         }
       }
     }
-    if(timedOut||remaining.length===0||(cfg.fillOnly&&!cfg.seedSheets&&plan&&!plan.missing.length))break;
-    if(now()>=deadline){timedOut=true;break;}
+    return rebuild(page.stock,rows);
   }
-  progress(1);
-  return {plans,timedOut,attempts,elapsedMs:Math.round(now()-start)};
+  // Make room for a difficult part by replacing an unlocked piece and
+  // relocating the displaced one. Only publish the entire exchange.
+  function relocate(pages,item,mode,limit){
+    const {id,copy}=item,t=types.get(id);
+    const place=choose(pages,t,mode,true);
+    if(place){insert(place.page,{...place.hit,id,copy});return true;}
+    for(const [i,page] of pages.entries()){
+      if(!t.offered.includes(page.stock))continue;
+      for(const other of page.items){
+        if(other.locked||other.id===id)continue;
+        if(!limit.left)return false;
+        limit.left--;tick();
+        const reduced=rebuild(page.stock,page.items.filter(a=>a!==other));
+        const first=fit(reduced,t,mode,true);
+        if(!first)continue;
+        insert(reduced,{...first,id,copy});
+        const trial=pages.slice();trial[i]=reduced;
+        const second=choose(trial,types.get(other.id),mode,true);
+        if(!second)continue;
+        insert(second.page,{...second.hit,id:other.id,copy:other.copy});
+        pages[i]=reduced;
+        return true;
+      }
+    }
+    return false;
+  }
+  // Remove a lightly used sheet transactionally. If even one item cannot be
+  // reinserted, the original assignment and all coordinates remain intact.
+  function consolidate(pages,mode,limit){
+    const tryPages=pages.filter(p=>!p.items.some(a=>a.locked))
+      .sort((a,b)=>a.net/a.stock.usable-b.net/b.stock.usable);
+    for(const src of tryPages){
+      tick();
+      const others=pages.filter(p=>p!==src&&p.stock.materialId===src.stock.materialId);
+      if(!others.length||others.reduce((sum,p)=>sum+p.stock.usable-p.net,0)+.001<src.net)continue;
+      const targets=others.map(p=>rebuild(p.stock,p.items));
+      const order=src.items.slice().sort((a,b)=>types.get(b.id).outer-types.get(a.id).outer);
+      if(order.every(a=>relocate(targets,a,mode,limit))){
+        const replacement=new Map(others.map((page,i)=>[page,targets[i]]));
+        return pages.filter(p=>p!==src).map(p=>replacement.get(p)||p);
+      }
+    }
+    return null;
+  }
+  // One bounded neighbourhood per lane. Subsequent rounds rotate both the
+  // search order and the selection of pairs considered for a direct swap.
+  function improve(raw,fromPool){
+    const incumbent=unpack(raw);
+    if(!incumbent)return;
+    const {pages,missing}=incumbent;
+    const style=lane+round*7,mode=[0,1,2,3,5,4][style%6];
+    let best=fromPool?summarize(pages,missing,'Übernommener Plan'):raw;
+    if(fromPool&&lane===0)remember(best);
+    if(!pages.length)return;
+    const limit={left:10};
+    function consider(next,rest,method){
+      const candidate=summarize(next,rest,method);
+      if(cmp(candidate.rank,best.rank)<0){remember(candidate);best=candidate;}
+    }
+    const compact=pages.map(page=>tighten(page,style));
+    const rest=[];
+    for(const item of missing){
+      tick();
+      if(!relocate(compact,item,mode,limit))rest.push(item);
+    }
+    consider(compact,rest,rest.length<missing.length?'Teile nachgesetzt':'Zusammengeschoben');
+    if(compact.length>1){
+      const fewer=consolidate(compact,mode,limit);
+      if(fewer)consider(fewer,rest,'Platte eingespart');
+    }
+    const free=compact.flatMap((page,i)=>page.items.filter(a=>!a.locked).map(a=>({a,i})));
+    // A direct exchange can leave two useful spaces instead of one unusable
+    // sliver. Keep each copy's angle, material and identity.
+    if(free.length<2)return;
+    let swaps=0;
+    for(let k=0;k<Math.min(32,free.length*2)&&swaps<6;k++){
+      tick();
+      const u=(k+style)%free.length,v=(u+1+Math.floor(noise(k,style)*(free.length-1)))%free.length;
+      const {a,i}=free[u],{a:b,i:j}=free[v];
+      if(a.id===b.id||compact[i].stock.materialId!==compact[j].stock.materialId)continue;
+      const trial=compact.slice();
+      for(const idx of new Set([i,j])){
+        const p=trial[idx];
+        trial[idx]=rebuild(p.stock,p.items.filter(t=>t!==a&&t!==b));
+      }
+      const left=trial[i],right=trial[j];
+      if(!G.valid(b.s,a.x,a.y,left.all,left.stock.opts))continue;
+      insert(left,{...b,x:a.x,y:a.y});
+      if(!G.valid(a.s,b.x,b.y,right.all,right.stock.opts))continue;
+      insert(right,{...a,x:b.x,y:b.y});
+      swaps++;
+      consider(trial,rest,'Positionen getauscht');
+      if(free.length<50&&trial.length>1&&swaps<=2){
+        const fewer=consolidate(trial,mode,limit);
+        if(fewer)consider(fewer,rest,'Getauscht und Platte eingespart');
+      }
+    }
+  }
+  function extend(){
+    if(!control||!finite(control.extra)||control.extra<=0)return;
+    const more=Math.min(3600*1000-budget,control.extra*1000);
+    budget+=more;deadline=start+budget;control.extra=0;
+  }
+  function* publish(){
+    if(!control)return;
+    if(plans.length)control.snapshot({best:plans[0],attempts,elapsedMs:Math.round(now()-start),variants:plans.length});
+    yield;extend();
+  }
+  // The headless solver remains synchronous. Live workers yield at completed
+  // layouts to receive both time extensions and stronger plans from peers.
+  function* search(){
+    const refine=cfg.thorough!==false&&!cfg.fillOnly&&!cfg.seedSheets&&remaining.length>0;
+    let improved=false,shared=false;
+    extend();
+    if(refine&&cfg.seed){
+      try{improve(cfg.seed,true);improved=true;}catch(error){if(error!==timeout)throw error;}
+      yield* publish();
+    }
+    for(pass=0;pass<nTries;pass++){
+      portion=0;
+      const idx=(pass+round*5)%12,mode=[0,1,0,5,4,2,3,1,5,4,2,3][idx];
+      const stockMode=stockOrders[[0,0,1,2,0,3,4,1,0,2,4,3][idx]%stockOrders.length];
+      const deep=(round>0||pass>=5)&&cfg.thorough!==false;
+      const plan=one((idx+Math.floor(pass/12)*5)%12,mode,stockMode,deep);
+      if(plan)remember(plan);
+      if(plan||timedOut)yield* publish();
+      if(timedOut&&now()<deadline){
+        // Retry only the interrupted pass. Worker assignments stay unchanged.
+        timedOut=false;pass--;continue;
+      }
+      if(refine&&plan&&!timedOut){
+        const local=plans[0],remote=control?.incumbent;
+        const usePeer=!shared&&Array.isArray(remote?.rank)&&remote.rank.length===local.rank.length&&
+          remote.rank.every(finite)&&cmp(remote.rank,local.rank)<0;
+        if(usePeer||deep&&!improved){
+          if(usePeer)shared=true;
+          improved=true;
+          try{improve(usePeer?remote:local,usePeer);}catch(error){
+            if(error!==timeout)throw error;
+            timedOut=true;
+          }
+          if(plans[0]!==local||timedOut)yield* publish();
+          if(timedOut&&now()<deadline)timedOut=false;
+        }
+      }
+      if(timedOut||remaining.length===0||(cfg.fillOnly&&!cfg.seedSheets&&plan&&!plan.missing.length))break;
+      if(now()>=deadline){timedOut=true;break;}
+    }
+    progress(1);
+    return {plans,timedOut,attempts,elapsedMs:Math.round(now()-start)};
   }
   const runner=search();
   if(!control)return runner.next().value;

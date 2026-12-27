@@ -19,7 +19,7 @@ const openDxfPanel=(()=>{
   }
   function preview(canvas){
     const c=canvas.getContext('2d');
-    let display=null,zoom=1,dx=0,dy=0,down=null;
+    let display=null,selected=null,zoom=1,dx=0,dy=0,down=null;
     function draw(){
       if(!canvas.isConnected||!modal.open)return;
       const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio||1,2);
@@ -31,13 +31,25 @@ const openDxfPanel=(()=>{
       const k=zoom*Math.min((w-52)/Math.max(.001,maxX-minX),(h-52)/Math.max(.001,maxY-minY));
       const x=u=>w/2+dx+(u-(maxX+minX)/2)*k,y=v=>h/2+dy-(v-(maxY+minY)/2)*k;
       c.lineJoin='round';c.lineWidth=1.35;
-      for(const e of entities){
+      for(const [i,e] of entities.entries()){
+        if(selected){
+          const current=i>=selected.start&&i<selected.end&&e.key!=='PLATTE';
+          c.globalAlpha=current?1:(i<selected.start ? .65 : .28);
+          c.lineWidth=current?3:1.35;
+          c.strokeStyle=current?'#ffbf6a':i<selected.start?aci(e.color):'#c1cbd9';
+        }else c.strokeStyle=aci(e.color);
         if(!e.points?.length&&e.type!=='CIRCLE'&&e.type!=='ARC')continue;
-        c.strokeStyle=aci(e.color);c.beginPath();
+        c.beginPath();
         if(e.type==="CIRCLE")c.arc(x(e.cx),y(e.cy),k*e.r,0,Math.PI*2);
         else if(e.type==="ARC")c.arc(x(e.cx),y(e.cy),k*e.r,-e.start*Math.PI/180,-e.end*Math.PI/180,true);
         else for(const [u,v] of e.points)c.lineTo(x(u),y(v));
         if(e.closed)c.closePath();c.stroke();
+      }
+      c.globalAlpha=1;
+      if(selected){
+        const p=entities[selected.start].points[0];
+        c.beginPath();c.arc(x(p[0]),y(p[1]),5,0,Math.PI*2);c.fillStyle='#ffbf6a';c.fill();
+        c.lineWidth=1.5;c.strokeStyle='#13171c';c.stroke();
       }
       c.lineWidth=1.5;c.strokeStyle='#ffae52';c.beginPath();
       c.moveTo(x(0)-9,y(0));c.lineTo(x(0)+9,y(0));c.moveTo(x(0),y(0)-9);c.lineTo(x(0),y(0)+9);
@@ -55,7 +67,7 @@ const openDxfPanel=(()=>{
     canvas.ondblclick=fit;
     $('dxPlus').onclick=()=>scale(1.35);$('dxMinus').onclick=()=>scale(1/1.35);$('dxFit').onclick=fit;
     const observer=new ResizeObserver(draw);observer.observe(canvas);
-    return {set(data,reset){display=data;reset?fit():draw();},dispose(){observer.disconnect();display=null;}};
+    return {select(step){if(step!==selected){selected=step;draw();}},set(data,reset){selected=null;display=data;reset?fit():draw();},dispose(){observer.disconnect();display=null;}};
   }
   function jobs(scope,item,boards,active,shapes){
     const each=scope==='each',combo=scope==='combined';
@@ -68,7 +80,7 @@ const openDxfPanel=(()=>{
       const name=p.name.normalize('NFC').replace(/[^\p{L}\p{N}._-]+/gu,'-').slice(0,55);
       if(!shapes.has(p))shapes.set(p,G.shape(p,0,true));
       const s=shapes.get(p);
-      return {name:'Teil-'+code(p.id)+'-'+name,boards:[{w:s.w,h:s.h,index:0,sheet:[{id:p.id,x:0,y:0,angle:0,s}]}]};
+      return {name:'Teil-'+code(p.id)+'-'+name,boards:[{w:s.w,h:s.h,index:0,thickness:materialFor(p).thickness,sheet:[{id:p.id,x:0,y:0,angle:0,s}]}]};
     });
   }
   function start(){
@@ -77,13 +89,13 @@ const openDxfPanel=(()=>{
     const active=parts.filter(p=>(p.on&&p.qty)||extras.has(p.id));
     if(!active.length)return toast('Bitte mindestens ein Werkstück auswählen.');
     const boards=(result?.sheets||[]).map((list,i)=>{
-      const {w,h,zones}=sheetInfo(i);return {sheet:list,w,h,zones,index:i};
+      const {w,h,zones,thickness}=sheetInfo(i);return {sheet:list,w,h,zones,thickness,index:i};
     });
     const reports=new Map(),shapes=new WeakMap();
     const settings=localRead(storageKey,null);
     const scopes={...(boards.length?{single:'Eine Platte',each:'Je Platte eine DXF · ZIP',combined:'Alle Platten nebeneinander'}:{}),
       part:'Ein Werkstück',parts:'Je Werkstücktyp eine DXF · ZIP'};
-    const profiles={standard:'Standard',estlcam:'Estlcam',custom:'Eigene Einstellungen'};
+    const profiles={standard:'Standard',estlcam:'Estlcam',estlcamPlus:'Estlcam Plus',custom:'Eigene Einstellungen'};
     const fields=Object.entries(labels).map(([k,name])=>`<div class="dxRow">
       <label><input type="checkbox" id="dxOn${k}" aria-label="${name} ausgeben">${name}</label>
       <input id="dxName${k}" aria-label="Ebenenname ${name}" maxlength="255">
@@ -103,6 +115,7 @@ const openDxfPanel=(()=>{
           ${flag('dxNames','Bezeichnung gravieren',false)}
           <div id="dxLabelField">${field('dxHeight','Schrifthöhe (mm)',5)}</div>
         </div>
+        ${Estlcam.fields(labels)}
         <details id="dxLayers"><summary>Ebenen und Farben</summary>
           <div class="dxRow dxHead"><span>Ausgeben</span><span>Ebenenname</span><span></span><span>ACI</span></div>
           ${fields}
@@ -113,21 +126,27 @@ const openDxfPanel=(()=>{
       </div>
       <div id="dxStage">
         <div class="dxHeader"><strong>Vorschau</strong><span id="dxSize"></span><span class="spacer"></span>
+          <button id="dxSequence" title="Schnittfolge als Vorschlag anzeigen" aria-pressed="false">Schnittfolge</button>
           ${button('dxMinus','Verkleinern','minus')}${button('dxPlus','Vergrößern','add')}${button('dxFit','Einpassen','fit')}</div>
         <canvas id="dxCanvas" aria-label="Exportierte Konturen in den gewählten Ebenenfarben"></canvas>
+        ${Estlcam.controls()}
         <div id="dxLegend"></div>
-        <div class="dxFoot"><span id="dxStats"></span><span>Orange markiert den Nullpunkt</span></div>
+        <div class="dxFoot"><span id="dxStats"></span><span>Fadenkreuz am Nullpunkt</span></div>
+        <div class="dxZeroRow"><span id="dxZero"></span><button id="dxZeroFix" hidden></button></div>
         <div id="dxMessage" class="scroll" role="status"></div>
-        <div class="dxPrivacy">Nennmaße in mm. Werkzeugkorrektur, Tiefen und Verfahrwege im CAM festlegen. Sperrflächen werden nie als Fräslinien ausgegeben.</div>
+        <div class="dxPrivacy">2D-Nennmaße in mm. Werkzeuge, Tiefen, Reihenfolge und Fahrwege im CAM prüfen. Sperrflächen sind keine Fräslinien.</div>
       </div>
     </div>`,[['Abbrechen'],['DXF speichern',null,'primary']]);
     const panel=$('dxPanel'),plot=preview($('dxCanvas')),save=$('modalButtons').lastElementChild;
+    const sequence=Estlcam.sequence(plot);
+    const launch=document.createElement('button');launch.id='dxLaunch';
+    launch.textContent='In Estlcam öffnen';launch.hidden=true;save.before(launch);
     const scope=()=>$('dxScope').value;
     const byPart=()=>['part','parts'].includes(scope());
     const batchMode=()=>['each','parts'].includes(scope());
     const live=()=>modal.open&&panel.isConnected;
     let timer,model=null,custom=null,writing=false;
-    const watch=new MutationObserver(()=>{if(!live()){watch.disconnect();plot.dispose();clearTimeout(timer);model=null;}});
+    const watch=new MutationObserver(()=>{if(!live()){watch.disconnect();sequence.dispose();plot.dispose();clearTimeout(timer);model=null;}});
     watch.observe(modal,{attributes:true,attributeFilter:['open'],subtree:false});
     watch.observe($('modalBody'),{childList:true});
     function selectItems(){
@@ -139,14 +158,15 @@ const openDxfPanel=(()=>{
       $('dxSpaceField').hidden=scope()!=='combined';
       $('dxOutline').disabled=byPart();
     }
-    function apply(o){
-      $('dxVersion').value=o.version;$('dxOrigin').value=o.origin;
+    function apply(o,plus=false){
+      $('dxVersion').value=o.version;$('dxOrigin').value=plus&&work.machine?work.machine.origin:o.origin;
       $('dxSpace').value=o.spacing;$('dxHeight').value=o.labelHeight;
       for(const key of ['Curves','Outline','Names','Numbers'])$('dx'+key).checked=o[key.toLowerCase()];
       for(const k of Object.keys(labels)){
         const layer=o.layers[k];
         $('dxOn'+k).checked=!!layer.enabled;$('dxName'+k).value=layer.name;$('dxColor'+k).value=layer.color;
       }
+      Estlcam.apply(o.routing,plus);
     }
     function options(){
       const o={version:$('dxVersion').value,origin:$('dxOrigin').value,spacing:readNum('dxSpace'),
@@ -168,16 +188,18 @@ const openDxfPanel=(()=>{
         if(!Number.isInteger(color)||color<1||color>255)throw Error(labels[k]+' benötigt einen Farbindex von 1 bis 255.');
         o.layers[k]={name,color,enabled};
       }
+      o.routing=Estlcam.read(labels);
       return o;
     }
     function update(reset=false){
       clearTimeout(timer);
       if(!live()||writing)return;
       const isPart=byPart(),combined=scope()==='combined',batch=batchMode();
+      launch.hidden=batch||typeof window.desktopAPI?.openEstlcam!=='function';
       save.textContent=batch?'ZIP speichern':'DXF speichern';
       $('dxLabelField').hidden=!$('dxNumbers').checked&&!$('dxNames').checked;
       const estl=$('dxProfile').value==='estlcam';
-      $('dxHint').textContent=estl?'Estlcam · R12, mm, links unten, ohne Umriss und Beschriftung. Beim Import mm wählen und ein Referenzmaß prüfen.':
+      $('dxHint').textContent=$('dxProfile').value==='estlcamPlus'?'Estlcam Plus · R12 mit Werkzeug und Tiefe im Ebenennamen. Nullpunkt und Einheit beim Import prüfen.':estl?'Estlcam · R12, mm, links unten, ohne Umriss und Beschriftung. Beim Import mm wählen und ein Referenzmaß prüfen.':
         $('dxVersion').value==='R12'?'R12 · Koordinaten in mm, Ebenen in Großbuchstaben. Beim Import mm wählen.':'R2000 · Die Datei enthält die Einheit Millimeter.';
       const msg=$('dxMessage');
       msg.classList.remove('dxInvalid');
@@ -193,18 +215,19 @@ const openDxfPanel=(()=>{
         const idx=!batch?0:isPart?active.findIndex(p=>p.id===item):item;
         const task=queue[idx];
         if(!task)throw Error('Keine passende Auswahl.');
-        const data=Exports.makeDxf(task.boards,parts,o);
+        const data=Estlcam.render(task.boards,o);
         const {minX,minY,maxX,maxY}=data.bounds;
         const counts=new Map();
         let rounds=0;
         for(const e of data.entities){
           if(e.type==='CIRCLE'||e.type==='ARC')rounds++;
-          counts.set(e.key,(counts.get(e.key)||0)+1);
+          if(!counts.has(e.layer))counts.set(e.layer,{n:0,color:e.color});
+          counts.get(e.layer).n++;
         }
         $('dxSize').textContent=fmt(maxX-minX,3)+' × '+fmt(maxY-minY,3)+' mm';
-        $('dxLegend').innerHTML=Array.from(counts,([k,n])=>`<span><i style="background:${aci(o.layers[k].color)}"></i>${esc(o.version==='R12'?o.layers[k].name.toUpperCase():o.layers[k].name)} · ${n}</span>`).join('');
+        $('dxLegend').innerHTML=Array.from(counts,([name,{n,color}])=>`<span title="${esc(name)}"><i style="background:${aci(color)}"></i>${esc(name)} · ${n}</span>`).join('');
         $('dxStats').textContent=(batch?queue.length+' Dateien · ':'')+data.entities.length+' Elemente · '+rounds+' Kreise/Bögen';
-        const hints=[];
+        const hints=[...Estlcam.checkOrigin(data,o,origins),...data.camWarnings];
         if(isPart)hints.push('Originalausrichtung ohne Platte. Der Nullpunkt bezieht sich auf das Hüllrechteck.'+(batch?' Eine Datei je aktivem Werkstücktyp, unabhängig von der Stückzahl.':''));
         if(!isPart&&result.missing.length)hints.push(result.missing.length===1?'Ein nicht platziertes Teil fehlt in der Ausgabe.':result.missing.length+' nicht platzierte Teile fehlen in der Ausgabe.');
         if(!isPart){
@@ -223,15 +246,16 @@ const openDxfPanel=(()=>{
         msg.innerHTML=hints.map(x=>'<div>'+esc(x)+'</div>').join('')+
           (warn.length>1?'<details><summary>'+warn.length+' Prüfhinweise anzeigen</summary><ul>'+warn.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details>':
             warn.length?'<div>'+esc(warn[0])+'</div>':'');
-        model={queue,idx,data,o};save.disabled=false;plot.set(data,reset);
+        model={queue,idx,data,o};save.disabled=launch.disabled=false;plot.set(data,reset);sequence.set(data);
       }catch(e){
-        model=null;save.disabled=true;plot.set(null,true);
+        model=null;save.disabled=launch.disabled=true;plot.set(null,true);sequence.set(null);
+        $('dxZero').textContent='';$('dxZeroFix').hidden=true;
         msg.classList.add('dxInvalid');msg.textContent=e.message;
         for(const id of ['dxLegend','dxStats','dxSize'])$(id).replaceChildren();
       }
     }
     function refresh(){
-      clearTimeout(timer);model=null;save.disabled=true;
+      clearTimeout(timer);model=null;save.disabled=launch.disabled=true;
       timer=setTimeout(()=>update(),120);
     }
     $('dxSetup').oninput=e=>{
@@ -245,12 +269,15 @@ const openDxfPanel=(()=>{
     };
     $('dxProfile').onchange=()=>{
       const v=$('dxProfile').value;
-      apply(v==='custom'&&custom?custom:preset(v==='estlcam'));
+      const plus=v==='estlcamPlus';
+      apply(v==='custom'&&custom?custom:preset(v==='estlcam'||plus),plus);
       $('dxStored').textContent=v==='custom'&&!custom?'Noch keine eigene Vorgabe gespeichert.':'';
       update(true);
     };
     $('dxStore').onclick=()=>{
       try{
+        if(!model)update();
+        if(!model)return;
         const o=options();
         localStorage.setItem('cm9-'+storageKey,JSON.stringify(o));
         custom=o;$('dxProfile').value='custom';$('dxStored').textContent='Eigene Vorgabe auf diesem Rechner gespeichert.';
@@ -262,7 +289,13 @@ const openDxfPanel=(()=>{
     };
     $('dxScope').onchange=()=>{selectItems();update(true);};
     $('dxItem').onchange=()=>update(true);
-    save.onclick=async()=>{
+    $('dxZeroFix').onclick=()=>{
+      $('dxOrigin').value=work.machine.origin;
+      $('dxOrigin').dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    save.onclick=()=>write(false);
+    launch.onclick=()=>write(true);
+    async function write(toCam){
       if(writing||!live())return;
       if(!model)update();
       if(!model)return;
@@ -271,8 +304,16 @@ const openDxfPanel=(()=>{
       const prefix=baseName(),name=t=>prefix+'-'+t.name+'.dxf';
       try{
         if(!byPart())decodePlan(encodePlan(),parts,cfg);
-        writing=true;save.disabled=true;$('dxSetup').inert=true;
+        writing=true;save.disabled=launch.disabled=check.disabled=true;$('dxSetup').inert=true;
+        sequence.dispose();
         let bytes=data.text,filename=name(queue[idx]),type='application/dxf';
+        if(toCam){
+          if(zip||typeof window.desktopAPI?.openEstlcam!=='function')throw Error('Eine einzelne DXF für Estlcam auswählen.');
+          const response=await window.desktopAPI.openEstlcam(filename,bytes);
+          if(!live()||response?.canceled)return;
+          if(!response?.ok)throw Error(response?.error||'Estlcam konnte nicht gestartet werden.');
+          modal.close();toast('DXF an Estlcam übergeben. Maße und Reihenfolge im CAM prüfen.');return;
+        }
         if(zip){
           const entries=[],warnings=new Set();
           let size=0;
@@ -284,9 +325,10 @@ const openDxfPanel=(()=>{
               if(!live())return;
             }
             const task=queue[i];
-            const doc=i===idx?data:Exports.makeDxf(task.boards,parts,o);
+            const doc=i===idx?data:Estlcam.render(task.boards,o);
             if((size+=doc.text.length)>240*1024*1024)throw Error('Das ZIP-Paket ist zu groß. Bitte weniger Teile gleichzeitig exportieren.');
-            if(doc.warnings.length)warnings.add(task.name+' · '+doc.warnings.join(' '));
+            const issues=[...doc.warnings,...doc.camWarnings];
+            if(issues.length)warnings.add(task.name+' · '+issues.join(' '));
             entries.push({name:name(task),text:doc.text});
           }
           if(warnings.size&&!$('dxConfirm')?.checked){
@@ -302,15 +344,23 @@ const openDxfPanel=(()=>{
         if(live()){$('dxMessage').textContent=e.message;$('dxMessage').classList.add('dxInvalid');}
       }finally{
         writing=false;
-        if(live()){$('dxSetup').inert=false;save.disabled=false;save.textContent=zip?'ZIP speichern':'DXF speichern';}
+        if(live()){$('dxSetup').inert=false;save.disabled=launch.disabled=check.disabled=false;save.textContent=zip?'ZIP speichern':'DXF speichern';}
       }
-    };
+    }
     const check=document.createElement('button');check.textContent='Geometrie prüfen';check.className='dxCheck';
     check.onclick=()=>{modal.close();showGeometryCheck();};
     $('modalButtons').prepend(check);
     selectItems();apply(preset());
     if(settings){
-      try{apply(settings);custom=options();$('dxProfile').value='custom';}
+      try{
+        apply(settings);
+        if($('dxMachining').querySelector('select:enabled option[value="missing"]:checked')){
+          // A preset from another machine is still editable. Avoid replacing
+          // its requested cutter silently with the current machine's tool.
+          $('dxMachining').open=true;custom=settings;
+        }else custom=options();
+        $('dxProfile').value='custom';
+      }
       catch{apply(preset());$('dxStored').textContent='Gespeicherte Vorgabe ungültig. Standardwerte geladen.';}
     }
     update(true);

@@ -1,5 +1,9 @@
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('desktopAPI',{
+  openEstlcam:(name,data)=>ipcRenderer.invoke('open-estlcam',name,data),
+  saveProject:(name,data)=>ipcRenderer.invoke('project-save',name,data),
+  openProject:key=>ipcRenderer.invoke('project-open',key),
+  forgetProject:key=>ipcRenderer.invoke('project-forget',key),
   save:(name,data)=>ipcRenderer.invoke('save',name,data),
   newWindow:()=>ipcRenderer.invoke('new-window'),
   openInfoLink:key=>ipcRenderer.invoke('open-info-link',key),
