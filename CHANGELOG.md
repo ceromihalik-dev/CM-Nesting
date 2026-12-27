@@ -1,5 +1,11 @@
 # CM Nesting
 
+## 0.9.8 · 27.12.2026
+- In den Einstellungen lässt sich die projektübergreifende Reststückverwaltung einschalten. Sie ist zunächst aus. Reserviere Reste und buche sie erst nach dem Zuschnitt.
+- Estlcam Professional ergänzt Werkzeuge und Tiefen pro Kontur, CAD-Ebenen, Werkzeugwechsel und eine farbige Vorschau.
+- Geänderte CAD-Dateien lassen sich im Projekt vergleichen und gezielt übernehmen.
+- Das lokale Projektarchiv speichert Versionsstände mit Vorschaubildern und Änderungsprotokoll. Frühere Stände öffnen sich in einem eigenen Reiter.
+
 ## 0.9.7 · 27.12.2026
 - Das durchsuchbare Benutzerhandbuch öffnet sich mit F1 passend zum Arbeitsschritt. Alle Kapitel sind offline verfügbar und lassen sich als PDF speichern.
 - Bei der Installation und unter Einstellungen stehen 20 Sprachen einschließlich Ungarisch zur Auswahl. Deutsch ist voreingestellt.

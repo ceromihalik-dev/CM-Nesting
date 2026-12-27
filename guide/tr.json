@@ -680,5 +680,101 @@
     ]
    }
   ]
+ },
+ {
+  "id": "offcuts",
+  "title": "Proje genelinde kesintiler yönetin",
+  "keywords": "Offcut stoğu QR etiketi rezervasyon depolama rezervasyon rezervasyon rezervasyon rezervasyon rezervasyon",
+  "intro": "Paylaşılan kesinti envanteri varsayılan olarak kapalıdır. Bu bilgisayarda bu Windows kullanıcısının proje ve pencerelerini kapsar. Her proje hala kendi stokları var.",
+  "topics": [
+   {
+    "title": "Add and rezervi an offcut",
+    "steps": [
+     "Açık ayarlar, envanteri devre dışı bırakmak ve değişikliği uygulamak. Projede, açık Borsalar ve Offcut envanterini seçin.",
+     "Yeni seçin. Malzeme ve kalınlığı seçin. Kullanılabilir genişlik, yükseklik, depolama yeri ve kalan değer girin. Girişi kurtar ve gerekirse QR etiketini yazdırın.",
+     "Sayıları bulun, projeyi rezerve edin ve kurtarın. Önce uygun parçaları kullanmak için önce rezervasyon yaptırma önceliği verin. Parçayı stoka geri dönmek için kullanılmamış bir rezervasyon yapın."
+    ]
+   },
+   {
+    "title": "Gerçek kesik kayıt",
+    "steps": [
+     "Kesmeden sonra, Record kesmeyi seçin. Aslında kesilmiş olan sadece çarşafları seçin. Tek başına hesaplama, stok tüketmiyor.",
+     "Önerilen düzeltmeyi ölçül. Keep offcut ve kontrol boyutları ve yeri seçin. Kesmeyi onaylayın ve kayıt edin. Elde edilen envanteri gözden geçirin."
+    ],
+    "note": "Her sayfa sadece bir kez proje başına kayıtlanabilir. Daha önceki bir sürüm açmak, stokları geri yüklemez. Başka bir üretim çalışması için yeni bir proje yaratır. Başka bir rezervasyon yapmadan önce sahibine kontrol edin."
+   }
+  ]
+ },
+ {
+  "id": "professional",
+  "title": "Estlcam Mesleki Tarafından Kons",
+  "keywords": "DXF aracı, derinlemesine cep CAD katmanı profili kondu",
+  "intro": "Open DXF ve Estlcam Profesyonel profili seçin. Örneğin, aynı panelde 4 mm ve 9 mm'nin ayrı derinliklerini tayin edin.",
+  "topics": [
+   {
+    "title": "Assign operations",
+    "steps": [
+     "Bir parça ve kontur seçin. Planda göster, en uygun adımı önbellekte vurgulamaktadır. İlk önce 2D editöründe açık bir şekilde hatları açın.",
+     "Uygulama değişiklikleri altında, bu kontraksiyonu seçin. Operasyon, kesici ve derinlik seçin. ayarlar bölümün tüm kopyalarına uygulanır. İkinci cebi için tekrarlayın.",
+     "Bir CAD katmanı kuralı, diğer çizimlerde aynı adı ile katmanlar için de geçerlidir. Katman algılaması etkinleştirildiği zaman tespit edilen değerleri gözden geçirin. Boş alanlar, Araçlar ve derinliklerden varsayılanları miras alabilir."
+    ]
+   },
+   {
+    "title": "İnceleme ve kurtarmak",
+    "steps": [
+     "Önbellek renkler ve sırayı kontrol edin. Bir grubu denetlemek için Tool değişiklikleri altında göster. Birden fazla dosya için, önizleme seçilmiş dosya için geçerlidir.",
+     "Projede tasarruf edin, sonra projeyi Ctrl+S ile kurtarın. Görevi bir override açıklayın. Bir çizim değiştirmeden sonra tekrar atamaları kontrol edin."
+    ],
+    "note": "Profil, DXF tabakaları üretir. Kontrol konsüsü, araç atamaları, gerçek derinlik, sekmeleri tutuyor ve CAM'de siparişi kes. önizleme makine komutları üretmiyor."
+   }
+  ]
+ },
+ {
+  "id": "revisions",
+  "title": "CAD çizimini güncelleme",
+  "keywords": "Yeniden modelleme bağlantı kaynağı güncelleme sürümünün yerini alır DXF DWG STEP SVG",
+  "intro": "Bir çizim değişiklikleri olduğunda, proje kopyası ile karşılaştırın. Projenizi değiştirmeden önce kaydedin ve editörde özellikle dikkatle düzenlenmiş konsülleri kontrol edin.",
+  "topics": [
+   {
+    "title": "Kaynağı seçin",
+    "steps": [
+     "CAD dosyalarını yüklemek için bir sonraki Open Update CAD. Mevcut çizimi seçin ve yeni dosyayı seçin.",
+     "Windows, değişiklikler için yerel bir dosyayı kontrol etmek için Link kaynağını seçin. Bilgilandığında, değişikliği gözden geçirin. Kontrol etmeyi bırakma kaynağına bağlantı kurmak."
+    ]
+   },
+   {
+    "title": "Kontrol hatları ve miktarlar",
+    "steps": [
+     "Overlay ile karşılaştırın. Red, önceki çizimi ve turquoise'in yenisini gösterir. Hangi bölümün Assignment altında değiştirildiği kontrol edin. Benzer parçalardaki deliklere ve iç konsüllere özel dikkat edin.",
+     "Sadece doğru maçları kabul edin. Ayrıca yeni bir parça seçin. İsimleri kontrol edin, miktarlar, malzemeler ve rotasyon ayarları. Ardından Update'i seçin.",
+     "Check yerleştirme. Hemen yeterli yer yoksa iptal edin. Eğer teklif edilirse, plandaki düzeni olmayan seçenek. Sonra tüm parçaları tekrar ayarlama ve ihracattan önce geometri kontrol edin."
+    ],
+    "note": "Önceki devlet sürümler altında mevcuttur. Orijinal çizim değişmeden kalır. Bağlantılı bir dosyadaki değişiklikler onayınızı gerektirir."
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "title": "Project archive and version Karşılaştırma",
+  "keywords": "Arşiv versiyonları klasör yedekleme tarihi günlük arama",
+  "intro": "Mevcut projenin tarihini görmek için proje sekmelerinin yanında versiyonları kullanın. Ev sayfasındaki proje arşivi tüm yerel arşivlenen projeleri listeliyor.",
+  "topics": [
+   {
+    "title": "Bir sürüm Kaydet",
+    "steps": [
+     "Değişiklikler yapmadan önce, deliklere gitmeden önce bir not girin. Save version. Bu sürüm daha fazla değişiklikten sonra bile muhafaza edilir.",
+     "Bir arşiv klasörü girin ve mevcut projenin grup versiyonlarına Assign klasörü seçin. Windows'da, proje dosya diyalogu için ayrı bir kurtarma klasörü seçin.",
+     "Değiştirilen versiyonlar da tasarruf ettiğinde ve otomatik yedekleme sırasında kaydedilir. Proje başına 12 otomatik versiyon 250 MB içinde tutulur. Yaşlı otomatik versiyonlar ilk olarak kaldırıldı."
+    ]
+   },
+   {
+    "title": "Karşılaştırma ve yeniden sürümler",
+    "steps": [
+     "Proje adı, not veya değişiklik ile arayın. İki versiyon seçin ve Karşılaştırmaya tıklayın. Bireysel çarşaflar seçin. Karşılaştırma miktarlar, eksik parçalar, malzeme kullanımı ve maliyet.",
+     "İstenen sürüm için Open seçin. Ayrı bir sekmede açılır. Bunu gözden geçirin ve orijinal dosyayı korumak için farklı bir isim altında tasarruf edin."
+    ],
+    "note": "Previews basitleştirilmiştir. Arşivler ve kurtarma kopyaları bu bilgisayarda depolanır. Farklı dosyalar olarak önemli projeler geri dönün. Bir arşiv sürümünü bitirmek bir proje dosyasını silmek değildir."
+   }
+  ]
  }
 ]

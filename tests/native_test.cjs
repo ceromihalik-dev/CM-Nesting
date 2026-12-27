@@ -84,7 +84,7 @@ async function test(temp){
   }finally{Module._load=original;}
   await ready;
   assert.equal(identity,'CM.Nesting.Desktop');assert.equal(windows.length,1);
-  assert.deepEqual(Object.keys(api).sort(),['checkUpdates','forgetProject','getLanguage','getSystemStats','newWindow','onAction','onDocument','onLanguage','onNotice','onSounds','onUpdate','openEstlcam','openInfoLink','openProject','save','saveManual','saveProject','setLanguage','setSounds']);
+  assert.deepEqual(Object.keys(api).sort(),['cadRevision','checkUpdates','forgetProject','getLanguage','getSystemStats','newWindow','onAction','onDocument','onLanguage','onNotice','onSounds','onUpdate','openEstlcam','openInfoLink','openProject','projectFolder','save','saveManual','saveProject','setLanguage','setSounds']);
   const w=windows[0];renderer=w.webContents;
   assert.equal(w.file,page);
   assert.equal(w.shown,false);w.emit('ready-to-show');assert(w.shown&&w.isMaximized());
@@ -103,6 +103,8 @@ async function test(temp){
   api.onSounds(value=>tones.push(value));
   const tick=()=>new Promise(resolve=>setImmediate(resolve));
   const mute=path.join(temp,'notification-sounds-disabled');
+  await assert.rejects(api.projectFolder('../bad'));
+  await assert.rejects(handlers.get('project-folder')({sender:renderer,senderFrame:{}},'00000000-0000-0000-0000-000000000000'));
   const catalog=require(path.join(desktop,'native.json'));
   const pref=path.join(temp,'language.txt'),changes=[];
   api.onLanguage(value=>changes.push(value));
@@ -214,6 +216,11 @@ async function test(temp){
   await assert.rejects(api.save('report.pdf',bytes));
   assert.equal((await fs.readdir(temp)).some(n=>n.endsWith('.tmp')),false);
   target=path.join(temp,'Projekt A.cmnest');
+  const fid='12345678-4321-4321-4321-123456789012';
+  dialog.showOpenDialog=async()=>({canceled:false,filePaths:[temp]});
+  assert.equal(await api.projectFolder(fid),temp);
+  assert(await api.saveProject('test.cmnest',bytes,fid));
+  assert.equal(calls.at(-1)[1].defaultPath,path.join(temp,'test.cmnest'));
   const record=await api.saveProject('test.cmnest',bytes);
   assert.equal(record.name,'Projekt A.cmnest');
   assert.deepEqual((await api.openProject(record.key)).data,Buffer.from(bytes));

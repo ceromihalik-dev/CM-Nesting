@@ -274,7 +274,7 @@
     "id": "stock",
     "title": "Manage inventory and offcuts",
     "keywords": "stock inventory offcut remnant add size template deduct location price per sheet missing material",
-    "intro": "Stock belongs to the current project. Recalculating does not use up inventory. A local stock template carries your reviewed inventory over to new blank projects.",
+    "intro": "Stock belongs to the current project. Recalculating does not use up inventory. A local stock template carries your reviewed inventory over to new blank projects. See chapter 28 for optional shared offcut inventory.",
     "topics": [
       {
         "title": "Record available sheets",
@@ -678,6 +678,102 @@
           "Sheet reports require a populated sheet. If output is disabled, check curve gaps and the active machine profile. If DXF lines are missing, check scope, enabled layers and open contours.",
           "Save every open tab before updating, including those in other windows. End the running search and close dialogs. If offline, you can continue working locally and retry the update check later."
         ]
+      }
+    ]
+  },
+  {
+    "id": "offcuts",
+    "title": "Manage offcuts across projects",
+    "keywords": "Offcut stock inventory QR label reservation storage booking",
+    "intro": "The shared offcut inventory is off by default. It covers projects and windows of this Windows user on this computer. Each project still has its own stock.",
+    "topics": [
+      {
+        "title": "Add and reserve an offcut",
+        "steps": [
+          "Open Settings, enable offcut inventory and apply the change. In the project, open Stock and select Offcut inventory.",
+          "Select New. Choose material and thickness. Enter the usable width, height, storage location and remaining value. Save the entry and print its QR label if needed.",
+          "Find the number, reserve the offcut and save the project. Give reserved offcuts priority to use suitable pieces first. Release an unused reservation to return the piece to stock."
+        ]
+      },
+      {
+        "title": "Record the actual cut",
+        "steps": [
+          "After cutting, select Record cut. Select only sheets that were actually cut. Calculation alone does not consume stock.",
+          "Measure the suggested rectangle. Select Keep offcut and check dimensions and location. Confirm the cut and record it. Review the resulting inventory."
+        ],
+        "note": "Each sheet can be recorded only once per project. Opening an earlier version does not restore stock. For another production run create a new project. Check with the owner before releasing another reservation."
+      }
+    ]
+  },
+  {
+    "id": "professional",
+    "title": "Estlcam Professional by contour",
+    "keywords": "DXF tool change milling depth pocket CAD layer profile contour",
+    "intro": "Open DXF and select the Estlcam Professional profile. For example, assign separate depths of 4 mm and 9 mm to two pockets on the same panel.",
+    "topics": [
+      {
+        "title": "Assign operations",
+        "steps": [
+          "Choose a part and contour. Show in plan highlights the corresponding step in the preview. Assign open engraving lines in the 2D editor first.",
+          "Under Apply changes to, choose This contour. Select operation, cutter and depth. The settings apply to all copies of the part. Repeat for the second pocket.",
+          "A CAD layer rule also applies to layers with the same name in other drawings. Review detected values when layer detection is enabled. Empty fields can inherit defaults from Tools and depths."
+        ]
+      },
+      {
+        "title": "Review and save",
+        "steps": [
+          "Check colors and sequence in the preview. Select Show under Tool changes to inspect a group. For multiple files the preview applies to the selected file.",
+          "Select Save in project, then save the project with Ctrl+S. Remove assignment clears an override. Check assignments again after changing a drawing."
+        ],
+        "note": "The profile produces DXF layers. Check contours, tool assignments, actual depth, holding tabs and cutting order in CAM. The preview does not produce machine commands."
+      }
+    ]
+  },
+  {
+    "id": "revisions",
+    "title": "Update a CAD drawing",
+    "keywords": "Revision link source replace update compare DXF DWG STEP SVG",
+    "intro": "When a drawing changes, compare it with the project copy. Save your project before replacing it and check contours edited in the editor especially carefully.",
+    "topics": [
+      {
+        "title": "Choose the source",
+        "steps": [
+          "Open Update CAD next to Load CAD files. Select the existing drawing and choose the new file.",
+          "In Windows choose Link source to check a local file for changes. When notified, review the change. Unlink the source to stop checking."
+        ]
+      },
+      {
+        "title": "Check outlines and quantities",
+        "steps": [
+          "Compare the overlay. Red shows the previous drawing and turquoise shows the new one. Check which part is being replaced under Assignment. Pay special attention to holes and internal contours on similar parts.",
+          "Accept only correct matches. Choose New part for an addition. Check names, quantities, materials and rotation settings. Then select Update.",
+          "Check placement. Cancel if there is not enough space. If offered, the option Without layout discards the plan. Then arrange all parts again and check geometry before export."
+        ],
+        "note": "The previous state is available under Versions. The original drawing stays unchanged. Changes to a linked file require your confirmation."
+      }
+    ]
+  },
+  {
+    "id": "history",
+    "title": "Project archive and version comparison",
+    "keywords": "Archive versions restore folder backup history log search",
+    "intro": "Use Versions beside the project tabs to see the history of the current project. Project archive on the home page lists all locally archived projects.",
+    "topics": [
+      {
+        "title": "Save a version",
+        "steps": [
+          "Before making changes, enter a note such as Before moving holes. Select Save version. This version is retained even after further changes.",
+          "Enter an archive folder and choose Assign folder to group versions of the current project. In Windows, choose a separate save folder for the project file dialog.",
+          "Changed versions are also recorded when saving and during automatic backup. Up to 12 automatic versions per project are kept within 250 MB. Older automatic versions are removed first."
+        ]
+      },
+      {
+        "title": "Compare and reopen versions",
+        "steps": [
+          "Search by project name, note or change. Select two versions and click Compare. Choose individual sheets. Compare quantities, missing parts, material use and cost.",
+          "Select Open for the desired version. It opens in a separate tab. Review it and save under a different name to preserve the original file."
+        ],
+        "note": "Previews are simplified. Archives and recovery copies are stored on this computer. Back up important projects as separate files. Deleting an archive version does not delete a project file."
       }
     ]
   }

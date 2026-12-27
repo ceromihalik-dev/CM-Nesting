@@ -295,7 +295,7 @@
     // One layer per role and requested combination of tool and cutting depth.
     // These are descriptive names only. DXF geometry stays strictly planar.
     const used=new Map();
-    const routed=boards.some(b=>b.layerSuffixes);
+    const routed=!!options.routeContour||boards.some(b=>b.layerSuffixes);
     let activeLayers;
     function nextLayer(key,suffix){
       const base=layers[key],name=base.name+suffix;
@@ -305,8 +305,8 @@
     }
     // A machining step may contain several DXF arcs and straight segments.
     // Keep step ranges separate from the drawing data, including label strokes.
-    function step(board,key,id,copy,filler){
-      if(options.sequence)steps.push({board:board.index,id,copy,filler,key,layer:activeLayers[key].name,first:entities.length});
+    function step(board,key,id,copy,filler,job){
+      if(options.sequence)steps.push({board:board.index,id,copy,filler,key,layer:activeLayers[key].name,first:entities.length,...(job?{job}:{})});
     }
     let left=minX,total=0;
     function entity(key,points,closed,curve){
@@ -356,9 +356,14 @@
           entity('TEXT',pts,closed);
         }
       }
-      for(const {x,y,ring,source,angle,layer,closed=true,id,copy,filler} of contours(board.sheet,parts,board.order)){
+      for(const contour of contours(board.sheet,parts,board.order)){
+        const {x,y,ring,source,angle,closed=true,id,copy,filler}=contour;
+        const job=options.routeContour?.(contour,board);
+        const layer=job?.key??contour.layer;
+        if(!Object.hasOwn(layers,layer))throw Error('Ungültige Konturzuordnung.');
         if(!layers[layer].enabled)continue;
-        step(board,layer,id,copy,filler);
+        if(job)activeLayers[layer]=nextLayer(layer,job.suffix);
+        step(board,layer,id,copy,filler,job);
         if((total+=ring.length)>1500000)
           throw Error('DXF mit zu vielen Punkten. Bitte die Platten einzeln exportieren.');
         const points=ring.map(([u,v])=>[left+x+u,top-y-v]);
@@ -372,6 +377,7 @@
     }
     if(!entities.length)throw Error('Keine Konturen auf den ausgewählten Ebenen.');
     const table=routed?[...used.values()]:Object.values(layers).filter(l=>l.enabled);
+    if(table.length>32766)throw Error('Zu viele DXF-Ebenen. Bitte die Ausgabe aufteilen.');
     const text=writeDxf(entities,bounds,table,r12);
     return {text,entities,bounds,warnings:[...warnings],steps};
   }

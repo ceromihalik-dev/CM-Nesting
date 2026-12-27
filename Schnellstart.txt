@@ -1,11 +1,21 @@
-﻿CM Nesting 0.9.7  |  Windows x64
+﻿CM Nesting 0.9.8  |  Windows x64
 27. Dezember 2026
 
-UPDATE VON 0.9.1 BIS 0.9.6
+UPDATE VON 0.9.1 BIS 0.9.7
 
-Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.7 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.7 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
+Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.8 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.8 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
 
 Beim Wechsel aus einer älteren Version siehst du noch deren Updatefenster. Nach dem Neustart zeigt „Updates“ den neuen Dialog im gewählten Design. Eine Abfrage beim Schließen nennt alle betroffenen Reiter mit ungespeicherten Änderungen. Mit „Zurück“ kannst du die Projekte erst speichern.
+
+NEU IN 0.9.8
+
+Die Reststückverwaltung ist standardmäßig ausgeschaltet. Aktiviere sie bei Bedarf über „Einstellungen“ und „Übernehmen“. Unter „Lager“ findest du dann das gemeinsame Reststücklager für dieses Windows-Benutzerkonto. Reserviere ein Reststück und speichere das Projekt. Wähle „Zuschnitt buchen“ erst, wenn die betreffende Platte tatsächlich gefertigt ist. Miss vorgeschlagene Reste nach. Schalte die Funktion aus, bleiben der Bestand und bestehende Reservierungen erhalten.
+
+Öffne „Versionen“ neben den Projektreitern. Vergib eine Notiz und sichere den Stand vor einem Umbau. Zum Vergleich markiere zwei Stände. Das Öffnen einer früheren Version erzeugt einen neuen Reiter. Reservierungen und Buchungen im gemeinsamen Lager werden dabei nicht zurückgesetzt.
+
+Klicke zum Vergleichen einer geänderten Zeichnung auf den kreisförmigen Pfeil neben „CAD-Dateien laden“. Wähle eine Datei aus oder verknüpfe eine lokale Quelle. Prüfe alte und neue Geometrie, Zuordnung und Stückzahlen vor dem Übernehmen. Das vorgeschaltete Archiv speichert den letzten Stand. Bei einer separaten Kopie derselben Projektdatei bleibt die Projektkennung gleich. Verwende für einen eigenständigen Auftrag ein neues Projekt oder eine Vorlage.
+
+Unter „DXF“ öffnet „Estlcam Professional“ die Zuordnung für einzelne Konturen und CAD-Ebenen. Markiere eine Kontur in der Vorschau, prüfe Werkzeug und Tiefe und wähle „Im Projekt speichern“. Speichere danach das Projekt selbst. Prüfe alle Angaben, Werkzeugwege, Stege und Tiefen vor dem Fräsen im CAM.
 
 HILFE, EINSTELLUNGEN UND PROJEKTDATEIEN
 

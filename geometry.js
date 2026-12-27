@@ -209,15 +209,16 @@ function makeGeometry(){
     const used=new Set();
     function walk(start){
       if(used.has(start>>1))return;
-      let j=start,line=[],layer=raw[start>>1].layer;
+      let j=start,line=[],layer=raw[start>>1].layer,mixed=false;
       while(j>=0&&!used.has(j>>1)){
         let a=raw[j>>1].points;
+        if(raw[j>>1].layer!==layer)mixed=true;
         used.add(j>>1);
         for(let z=line.length?1:0;z<a.length;z++)line.push(a[j%2?a.length-1-z:z]);
         const peer=peers[j^1];
         j=peer>=0&&peers[peer]===(j^1)?peer:-1;
       }
-      if(j===start)rings.push({r:line,layer});
+      if(j===start)rings.push({r:line,layer,mixed});
       else open.push(line);
     }
     for(let i=0;i<ends.length;i++)if(peers[i]<0)walk(i);
@@ -240,7 +241,8 @@ function makeGeometry(){
   function detect(paths,tol=.02,ignoreFrame=false,report=null){
     let {rings,open}=stitch(paths,tol),bad=[],c=[],warnings=[];
     if(report)for(const r of open)report('open',r);
-    for(const {r,layer,join=tol} of rings){
+    const sourceLayers=new WeakMap();
+    for(const {r,layer,join=tol,mixed} of rings){
       const p=clean(r,join), area=p.length<3?0:Math.abs(signed(p));
       if(area<1e-6){
         if(report){
@@ -251,6 +253,7 @@ function makeGeometry(){
       }
       const tr=tree([p]);
       if(proximity(tr,tr,0,0,eps,true)){report?.('self',p);bad.push(p);continue;}
+      sourceLayers.set(p,mixed?null:layer);
       c.push({r:p,area,bb:box(p),layer,tr,parent:null,depth:0,holes:[]});
     }
     if(c.length>6000)throw Error('Mehr als 6.000 Konturen. Bitte die Zeichnung aufteilen.');
@@ -300,6 +303,7 @@ function makeGeometry(){
         if(reject){bad.push(...contours);continue;}
       }
       parts.push({x:b.l,y:b.t,w:b.w,h:b.h,layer:a.layer,
+        ringLayers:contours.map(r=>sourceLayers.get(r)),
         rings:contours.map(r=>r.map(([x,y])=>[x-b.l,y-b.t])),
         area:a.area-a.holes.reduce((s,r)=>s+Math.abs(signed(r)),0)});
     }

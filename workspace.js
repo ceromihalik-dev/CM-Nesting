@@ -1,18 +1,19 @@
 /* Multiple in-memory projects, independent local recovery snapshots and workspace layout. */
+let archiveId=uid();
 let tabsOpen=[{}],tabNow=0,projectKey='',lastBackup='',backupEnabled=true;
 const localRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('cm9-'+key))??fallback;}catch{return fallback;}};
 function localWrite(key,value){try{localStorage.setItem('cm9-'+key,JSON.stringify(value));}catch{}}
-function resetProjectKey(){projectKey=uid();lastBackup='';}
+function resetProjectKey(id){archiveId=typeof id==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)?id:uid();projectKey=uid();lastBackup='';}
 const blocked=()=>document.body.inert||worker||batch||gesture||document.querySelector('dialog[open]');
 function unsavedProjects(){return changed||tabsOpen.some((s,j)=>j!==tabNow&&s.changed)||!!$('cadEditor');}
 function captureTab(){
-  tabsOpen[tabNow]={title:$('title').value,files,parts,cfg,result,work,sheet,file,mode,tool,selected,focus,historyStack,demo,changed,dirtyPlan,variants,searchInfo,projectKey,zoom,panX,panY,lastBackup};
+  tabsOpen[tabNow]={title:$('title').value,files,parts,cfg,result,work,sheet,file,mode,tool,selected,focus,historyStack,demo,changed,dirtyPlan,variants,searchInfo,projectKey,archiveId,zoom,panX,panY,lastBackup};
 }
 function activateTab(i){
   if(blocked())return;
   captureTab();tabNow=i;
   if(!tabsOpen[i]){tabsOpen[i]={};return newProject();}
-  const s=tabsOpen[i];({files,parts,cfg,result,work,sheet,file,mode,tool,selected,focus,historyStack,demo,changed,dirtyPlan,variants,searchInfo,projectKey,zoom,panX,panY,lastBackup}=s);
+  const s=tabsOpen[i];({files,parts,cfg,result,work,sheet,file,mode,tool,selected,focus,historyStack,demo,changed,dirtyPlan,variants,searchInfo,projectKey,archiveId,zoom,panX,panY,lastBackup}=s);
   $('title').value=s.title;$('filter').value='';updateTitle();setControls();showPane('main');render();
 }
 function closeTab(i){
@@ -80,7 +81,10 @@ async function autoSave(){
     try{
       const data=projectJSON(s);
       if(data===s.lastBackup||new Blob([data]).size>limits.project)continue;
+      // Capture the preview before yielding. The tab may be edited during disk IO.
+      const meta=projectHistory098.snapshot(s);
       await recoveryStore('readwrite',o=>o.put({key:s.projectKey,title:s.title,time:Date.now(),data}));
+      if(!await projectHistory098.auto(meta,data))continue;
       s.lastBackup=data;if(s.projectKey===projectKey)lastBackup=data;
     }catch{toast('Automatische Sicherung fehlgeschlagen. Projekt bitte speichern.');}
   }

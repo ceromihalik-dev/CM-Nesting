@@ -19,7 +19,7 @@ const openDxfPanel=(()=>{
   }
   function preview(canvas){
     const c=canvas.getContext('2d');
-    let display=null,selected=null,zoom=1,dx=0,dy=0,down=null;
+    let display=null,selected=null,zoom=1,dx=0,dy=0,down=null,onPick=null,press=null;
     function draw(){
       if(!canvas.isConnected||!modal.open)return;
       const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio||1,2);
@@ -61,13 +61,45 @@ const openDxfPanel=(()=>{
       dx=u+(dx-u)*next/zoom;dy=v+(dy-v)*next/zoom;zoom=next;draw();
     }
     canvas.onwheel=e=>{e.preventDefault();scale(e.deltaY<0?1.25:.8,e.offsetX-canvas.clientWidth/2,e.offsetY-canvas.clientHeight/2);};
-    canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);down=[e.clientX-dx,e.clientY-dy];};
+    canvas.onpointerdown=e=>{press=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);down=[e.clientX-dx,e.clientY-dy];};
     canvas.onpointermove=e=>{if(down){dx=e.clientX-down[0];dy=e.clientY-down[1];draw();}};
-    canvas.onlostpointercapture=()=>{down=null;};
+    canvas.onlostpointercapture=()=>{down=null;press=null;};
+    // Hit-test only a short click, not a pan. Work in the same DXF frame
+    // as the preview, including its origin, zoom and sheet offsets.
+    canvas.onpointerup=e=>{
+      if(!press||!display||!onPick||$('dxPro').hidden||e.button!==0||
+        Math.hypot(e.clientX-press[0],e.clientY-press[1])>4)return;
+      const {steps,entities,bounds:{minX,minY,maxX,maxY}}=display;
+      const w=canvas.clientWidth,h=canvas.clientHeight;
+      const scale=zoom*Math.min((w-52)/Math.max(.001,maxX-minX),(h-52)/Math.max(.001,maxY-minY));
+      const x=(e.offsetX-w/2-dx)/scale+(maxX+minX)/2;
+      const y=(h/2+dy-e.offsetY)/scale+(maxY+minY)/2;
+      let pick=-1,nearest=(8/scale)**2;
+      for(let i=0;i<steps.length;i++){
+        if(!steps[i].job)continue;
+        const end=steps[i+1]?.first??entities.length;
+        for(let j=steps[i].first;j<end;j++){
+          const entity=entities[j],points=entity.points;
+          if(entity.key==='PLATTE')continue;
+          if(entity.type==='CIRCLE'||entity.type==='ARC'){
+            const a=(Math.atan2(y-entity.cy,x-entity.cx)*180/Math.PI+360)%360;
+            if(entity.type==='ARC'&&(a-entity.start+360)%360>(entity.end-entity.start+360)%360)continue;
+            const d=(Math.hypot(x-entity.cx,y-entity.cy)-entity.r)**2;
+            if(d<nearest){nearest=d;pick=i;}
+          }else{
+            for(let k=entity.closed?0:1;k<points.length;k++){
+              const d=G.pointSeg(x,y,...points.at(k-1),...points[k]);
+              if(d<nearest){nearest=d;pick=i;}
+            }
+          }
+        }
+      }
+      if(pick>=0)onPick(pick);
+    };
     canvas.ondblclick=fit;
     $('dxPlus').onclick=()=>scale(1.35);$('dxMinus').onclick=()=>scale(1/1.35);$('dxFit').onclick=fit;
     const observer=new ResizeObserver(draw);observer.observe(canvas);
-    return {select(step){if(step!==selected){selected=step;draw();}},set(data,reset){selected=null;display=data;reset?fit():draw();},dispose(){observer.disconnect();display=null;}};
+    return {pick(fn){onPick=fn;},select(step){if(step!==selected){selected=step;draw();}},set(data,reset){selected=null;display=data;reset?fit():draw();},dispose(){observer.disconnect();display=null;}};
   }
   function jobs(scope,item,boards,active,shapes){
     const each=scope==='each',combo=scope==='combined';
@@ -95,7 +127,7 @@ const openDxfPanel=(()=>{
     const settings=localRead(storageKey,null);
     const scopes={...(boards.length?{single:'Eine Platte',each:'Je Platte eine DXF · ZIP',combined:'Alle Platten nebeneinander'}:{}),
       part:'Ein Werkstück',parts:'Je Werkstücktyp eine DXF · ZIP'};
-    const profiles={standard:'Standard',estlcam:'Estlcam',estlcamPlus:'Estlcam Plus',custom:'Eigene Einstellungen'};
+    const profiles={standard:'Standard',estlcam:'Estlcam',estlcamPlus:'Estlcam Plus',estlcamPro:'Estlcam Professional',custom:'Eigene Einstellungen'};
     const fields=Object.entries(labels).map(([k,name])=>`<div class="dxRow">
       <label><input type="checkbox" id="dxOn${k}" aria-label="${name} ausgeben">${name}</label>
       <input id="dxName${k}" aria-label="Ebenenname ${name}" maxlength="255">
@@ -107,6 +139,7 @@ const openDxfPanel=(()=>{
         <p id="dxHint" class="muted"></p>
         ${choose('dxScope','Auswahl',scopes,boards.length?'single':'part')}
         <div id="dxPick"><label><span id="dxPickLabel"></span><select id="dxItem"></select></label></div>
+        ${Estlcam.professionalFields()}
         <div class="dxPair">${choose('dxOrigin','Nullpunkt',origins,'bl')}<div id="dxSpaceField">${field('dxSpace','Abstand (mm)',50)}</div></div>
         <div class="dxGroup">
           ${flag('dxCurves','Echte Kreise und Bögen',true)}
@@ -130,6 +163,7 @@ const openDxfPanel=(()=>{
           ${button('dxMinus','Verkleinern','minus')}${button('dxPlus','Vergrößern','add')}${button('dxFit','Einpassen','fit')}</div>
         <canvas id="dxCanvas" aria-label="Exportierte Konturen in den gewählten Ebenenfarben"></canvas>
         ${Estlcam.controls()}
+        <div id="dxProChanges" hidden><span id="dxProSummary"></span><select id="dxProRuns" aria-label="Schritte je Werkzeug"></select><button id="dxProJump">Anzeigen</button></div>
         <div id="dxLegend"></div>
         <div class="dxFoot"><span id="dxStats"></span><span>Fadenkreuz am Nullpunkt</span></div>
         <div class="dxZeroRow"><span id="dxZero"></span><button id="dxZeroFix" hidden></button></div>
@@ -139,6 +173,8 @@ const openDxfPanel=(()=>{
     </div>`,[['Abbrechen'],['DXF speichern',null,'primary']]);
     const panel=$('dxPanel'),plot=preview($('dxCanvas')),save=$('modalButtons').lastElementChild;
     const sequence=Estlcam.sequence(plot);
+    const pro=Estlcam.editor(active,labels,sequence,update,refresh,options);
+    plot.pick(pro.pick);
     const launch=document.createElement('button');launch.id='dxLaunch';
     launch.textContent='In Estlcam öffnen';launch.hidden=true;save.before(launch);
     const scope=()=>$('dxScope').value;
@@ -167,6 +203,7 @@ const openDxfPanel=(()=>{
         $('dxOn'+k).checked=!!layer.enabled;$('dxName'+k).value=layer.name;$('dxColor'+k).value=layer.color;
       }
       Estlcam.apply(o.routing,plus);
+      pro.enable($('dxProfile').value==='estlcamPro');
     }
     function options(){
       const o={version:$('dxVersion').value,origin:$('dxOrigin').value,spacing:readNum('dxSpace'),
@@ -189,6 +226,7 @@ const openDxfPanel=(()=>{
         o.layers[k]={name,color,enabled};
       }
       o.routing=Estlcam.read(labels);
+      if(pro.active())o.routeContour=(c,b)=>pro.route(c,b,o.routing);
       return o;
     }
     function update(reset=false){
@@ -199,7 +237,7 @@ const openDxfPanel=(()=>{
       save.textContent=batch?'ZIP speichern':'DXF speichern';
       $('dxLabelField').hidden=!$('dxNumbers').checked&&!$('dxNames').checked;
       const estl=$('dxProfile').value==='estlcam';
-      $('dxHint').textContent=$('dxProfile').value==='estlcamPlus'?'Estlcam Plus · R12 mit Werkzeug und Tiefe im Ebenennamen. Nullpunkt und Einheit beim Import prüfen.':estl?'Estlcam · R12, mm, links unten, ohne Umriss und Beschriftung. Beim Import mm wählen und ein Referenzmaß prüfen.':
+      $('dxHint').textContent=pro.active()?'Kontur in der Vorschau anklicken. Angaben in Estlcam prüfen.':$('dxProfile').value==='estlcamPlus'?'Estlcam Plus · R12 mit Werkzeug und Tiefe im Ebenennamen. Nullpunkt und Einheit beim Import prüfen.':estl?'Estlcam · R12, mm, links unten, ohne Umriss und Beschriftung. Beim Import mm wählen und ein Referenzmaß prüfen.':
         $('dxVersion').value==='R12'?'R12 · Koordinaten in mm, Ebenen in Großbuchstaben. Beim Import mm wählen.':'R2000 · Die Datei enthält die Einheit Millimeter.';
       const msg=$('dxMessage');
       msg.classList.remove('dxInvalid');
@@ -215,6 +253,7 @@ const openDxfPanel=(()=>{
         const idx=!batch?0:isPart?active.findIndex(p=>p.id===item):item;
         const task=queue[idx];
         if(!task)throw Error('Keine passende Auswahl.');
+        pro.scope(task.boards);
         const data=Estlcam.render(task.boards,o);
         const {minX,minY,maxX,maxY}=data.bounds;
         const counts=new Map();
@@ -246,22 +285,22 @@ const openDxfPanel=(()=>{
         msg.innerHTML=hints.map(x=>'<div>'+esc(x)+'</div>').join('')+
           (warn.length>1?'<details><summary>'+warn.length+' Prüfhinweise anzeigen</summary><ul>'+warn.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details>':
             warn.length?'<div>'+esc(warn[0])+'</div>':'');
-        model={queue,idx,data,o};save.disabled=launch.disabled=false;plot.set(data,reset);sequence.set(data);
+        model={queue,idx,data,o};save.disabled=launch.disabled=false;plot.set(data,reset);sequence.set(data);pro.summary(data);
       }catch(e){
-        model=null;save.disabled=launch.disabled=true;plot.set(null,true);sequence.set(null);
+        model=null;save.disabled=launch.disabled=true;plot.set(null,true);sequence.set(null);pro.summary(null);
         $('dxZero').textContent='';$('dxZeroFix').hidden=true;
         msg.classList.add('dxInvalid');msg.textContent=e.message;
         for(const id of ['dxLegend','dxStats','dxSize'])$(id).replaceChildren();
       }
     }
     function refresh(){
-      clearTimeout(timer);model=null;save.disabled=launch.disabled=true;
+      clearTimeout(timer);model=null;save.disabled=launch.disabled=$('dxProSave').disabled=true;
       timer=setTimeout(()=>update(),120);
     }
     $('dxSetup').oninput=e=>{
       const id=e.target.id;
       if(id==='dxProfile'||id==='dxScope'||id==='dxItem')return;
-      $('dxProfile').value='custom';
+      if(!pro.active())$('dxProfile').value='custom';
       $('dxStored').textContent='';
       if((id==='dxNames'||id==='dxNumbers')&&e.target.checked)$('dxOnTEXT').checked=true;
       if(id==='dxOutline'&&e.target.checked)$('dxOnPLATTE').checked=true;
@@ -269,8 +308,14 @@ const openDxfPanel=(()=>{
     };
     $('dxProfile').onchange=()=>{
       const v=$('dxProfile').value;
-      const plus=v==='estlcamPlus';
-      apply(v==='custom'&&custom?custom:preset(v==='estlcam'||plus),plus);
+      const plus=v==='estlcamPlus'||v==='estlcamPro';
+      if(v==='estlcamPro'&&work.estlPro?.options){
+        try{
+          apply(work.estlPro.options);
+          if($('dxMachining').querySelector('select:enabled option[value="missing"]:checked'))$('dxMachining').open=true;
+        }
+        catch{apply(preset(true),true);$('dxStored').textContent='Projektvorgabe nicht vollständig. Bitte prüfen.';update(true);return;}
+      }else apply(v==='custom'&&custom?custom:preset(v==='estlcam'||plus),plus);
       $('dxStored').textContent=v==='custom'&&!custom?'Noch keine eigene Vorgabe gespeichert.':'';
       update(true);
     };
@@ -363,7 +408,9 @@ const openDxfPanel=(()=>{
       }
       catch{apply(preset());$('dxStored').textContent='Gespeicherte Vorgabe ungültig. Standardwerte geladen.';}
     }
-    update(true);
+    if(work.estlPro){
+      $('dxProfile').value='estlcamPro';$('dxProfile').onchange();
+    }else update(true);
   }
   return start;
 })();

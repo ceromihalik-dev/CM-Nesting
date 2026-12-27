@@ -1,7 +1,7 @@
-﻿CM Nesting 0.9.7 | Komponenten und Quelltext
+﻿CM Nesting 0.9.8 | Komponenten und Quelltext
 27. Dezember 2026
 
-Quelltext, Hinweise zu den CAD-Modulen, Build-Anleitung und Tests findest du unter https://github.com/ceromihalik-dev/CM-Nesting/tree/v0.9.7 . Die Laufzeit Electron 45.8.2 ist im Windows-Setup enthalten. Ihre Lizenztexte stehen in LICENSE und LICENSES.chromium.html im Installationsordner. Die Anwendung verwendet eine lokal gebündelte Weboberfläche mit isolierten Prozessen. CAD-Dateien werden lokal verarbeitet. Die optionale Updateprüfung kontaktiert GitHub. Das Changelog ist lokal verfügbar. Mit einem Klick auf einen GitHub- oder PayPal-Link in „Über CM Nesting“ öffnest du die jeweilige Seite im Standardbrowser.
+Quelltext, Build-Anleitung und Tests findest du im zugehörigen Quellpaket. Die Projektseite mit veröffentlichten Versionen ist https://github.com/ceromihalik-dev/CM-Nesting. Die Laufzeit Electron 45.8.2 ist im Windows-Setup enthalten. Ihre Lizenztexte stehen in LICENSE und LICENSES.chromium.html im Installationsordner. Die Anwendung verwendet eine lokal gebündelte Weboberfläche mit isolierten Prozessen. CAD-Dateien werden lokal verarbeitet. Die optionale Updateprüfung kontaktiert GitHub. Das Changelog ist lokal verfügbar. Mit einem Klick auf einen GitHub- oder PayPal-Link in „Über CM Nesting“ öffnest du die jeweilige Seite im Standardbrowser.
 
 Die Preise, Mengen und Werkzeugdaten im Beispiel sind frei gewählte Rechenwerte. Die Planung ist eine geometrische Näherung. Ein physischer Fertigungstest ist nicht erfolgt. Hinweise zur Bedienung stehen in Schnellstart.txt.
 
@@ -9,7 +9,7 @@ QR Code is a registered trademark of DENSO WAVE INCORPORATED.
 PDF-Erzeugung mit pdf-lib 1.17.1.
 QR-Erzeugung mit qrcode-generator 1.4.4.
 3D-Triangulierung mit Mapbox Earcut 2.2.4.
-Die Beschreibung zum DWG-Importer nennt dessen ursprünglichen Einführungsstand 0.2.0. Der Importer wird in CM Nesting 0.9.7 weiterverwendet.
+Die Beschreibung zum DWG-Importer nennt dessen ursprünglichen Einführungsstand 0.2.0. Der Importer wird in CM Nesting 0.9.8 weiterverwendet.
 
 
 vendor/reports/qrcode-LICENSE.txt

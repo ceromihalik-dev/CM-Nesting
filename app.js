@@ -75,6 +75,7 @@ function calculate(replaceFill=false){
   if(work.protect&&cfg.gap<toolDiameter())return dialog('Werkzeugabstand','Der Teileabstand ist kleiner als der Werkzeugdurchmesser.',[['Zurück'],['Abstand anpassen',()=>{units.put('gap',toolDiameter());readSettings();calculate();},'primary']]);
   if(replaceFill!==true&&!work.fillOptions?.auto&&fillerCount())return confirmAction('Teile neu anordnen?',
     'Die neue Berechnung entfernt die Füllteile. Danach kannst du die Restflächen wieder füllen.','Neu anordnen',()=>calculate(true));
+  if(typeof inventory098!=='undefined'&&inventory098.guard(()=>calculate(replaceFill)))return;
   const settings=runOptions();
   const advanced=work.advanced||needsOptimization();
   startPacking(settings,advanced,packingInput(),'Schnittplan wird berechnet',raw=>{
@@ -96,7 +97,7 @@ function packingInput(limits=[]){
 }
 function startPacking(settings,advanced,input,caption,finish){
   $('busyText').textContent=caption;
-  const watch=advanced&&!settings.fillOnly;
+  const watch=advanced&&!settings.fillOnly&&!settings.revision;
   try{
     worker=packingPool(settings,advanced,input,watch,finish);
     worker.caption=caption;
@@ -155,29 +156,32 @@ function baseName(){
   return 'CM-'+(s||'Nesting');
 }
 const globalResult=()=>result;
-function projectJSON(state={title:$('title').value,files,work,cfg,result}){
+function projectJSON(state={title:$('title').value,files,work,cfg,result,archiveId}){
   const contents=state.files.map(f=>({name:f.name,...(f.bytes?{binary:toBase64(f.bytes),axis:f.axis,faces:f.faces,visible:f.visible}:{text:f.text}),edited:f.edited,details:f.edited?f.details:undefined,tol:f.tol,unit:f.unit,ignoreFrame:f.ignoreFrame,excluded:f.excluded,items:f.items.map(({on,qty,name,materialId,step,fillRule})=>({on,qty,name,materialId,step,...(fillRule?{fillRule}:{})}))}));
-  return JSON.stringify({format:'CM-Nesting-3',version:appInfo.version,title:state.title,files:contents,cfg:state.cfg,work:state.work,plan:encodePlan(state.result)});
+  return JSON.stringify({format:'CM-Nesting-3',version:appInfo.version,archiveId:state.archiveId,title:state.title,files:contents,cfg:state.cfg,work:state.work,plan:encodePlan(state.result)});
 }
 async function saveProject(){
   if(!validateSettings())return;
   const json=projectJSON();
   if(new Blob([json]).size>limits.project)return dialog('Projekt zu groß','Bitte Zeichnungen auf kleinere Projekte aufteilen.');
+  let snapshot;
+  try{snapshot=projectHistory098.snapshot();}catch{}
   const meta=startPage.cardInfo(),key=projectKey,name=baseName()+'.cmnest';
   try{
     const api=window.desktopAPI;
-    const saved=api?.saveProject?await api.saveProject(name,new TextEncoder().encode(json)):
+    const saved=api?.saveProject?await api.saveProject(name,new TextEncoder().encode(json),archiveId):
       await download(name,json,'application/octet-stream');
     if(!saved)return;
     if(projectKey===key&&json===projectJSON()){changed=false;renderTabs();}
     toast('Projektdatei mit Zeichnungen und Einstellungen erstellt.');
+    projectHistory098.saved(json,snapshot);
     startPage.record(meta,saved===true?{name,key}: {...saved,disk:true},json);
   }catch(e){dialog('Speichern fehlgeschlagen',esc(e.message),[['OK']]);}
 }
 $('save').onclick=saveProject;
 $('load').onclick=()=>startPage.open(null,startPage.visible());
 $('project').onchange=e=>{const [f]=e.target.files;e.target.value='';if(f)startPage.accept([f]);};
-async function loadProject(input,restored=false){
+async function loadProject(input,restored=false,template=false){
   if(worker||batch)return;
   const job=startBatch('Projekt wird geöffnet');
   try{
@@ -213,8 +217,13 @@ async function loadProject(input,restored=false){
       if(!data.work){p.materialId='';p.step=0;if(p.depth)p.materialId=model.defaultMat;}
       if(!materialFor(p,model)||(p.step&&!rotations.includes(p.step)))throw Error('Ungültige Werkstückeigenschaften.');
     }
+    if(template&&typeof inventory098!=='undefined'){
+      const detached=new Set(model.stocks.filter(s=>s.offcut).map(s=>s.id));
+      inventory098.detach(model);
+      if(data.plan?.stockIds?.some(k=>detached.has(k)))data.plan=null;
+    }
     const loaded=decodePlan(data.plan,all,options,model,true);
-    work=model;clearSearch();resetProjectKey();
+    work=model;clearSearch();resetProjectKey(template?null:data.archiveId);
     cfg=options;files=list;indexParts();result=loaded;historyStack=[];sheet=0;file=0;
     $('title').value=String(data.title||'Projekt').slice(0,70);updateTitle();demo=false;changed=restored;setControls();setMode(loaded?'plan':'source');showPane('main');if(loaded?.review)toast('Kurvenabstand zu klein. Die Positionen sind unverändert. Bitte den Plan prüfen oder neu anordnen.',9000);else toast('Projekt geladen.');
     if(typeof machineOnOpen==='function')queueMicrotask(()=>machineOnOpen(restored));

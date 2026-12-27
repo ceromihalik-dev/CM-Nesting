@@ -274,7 +274,7 @@
     "id": "stock",
     "title": "Gérer le stock et les chutes",
     "keywords": "stock inventaire chutes restes ajouter format modèle déduire emplacement prix unitaire matériau manquant",
-    "intro": "Le stock appartient au projet. Un nouveau calcul ne déduit aucune quantité. Un modèle de stock local transmet l’inventaire vérifié aux prochains projets vides.",
+    "intro": "Le stock appartient au projet. Un nouveau calcul ne déduit aucune quantité. Un modèle de stock local transmet l’inventaire vérifié aux prochains projets vides. Le chapitre 28 présente le stock partagé de chutes.",
     "topics": [
       {
         "title": "Enregistrer les panneaux disponibles",
@@ -678,6 +678,102 @@
           "Les documents des panneaux exigent au moins un panneau occupé. Si la sortie est bloquée, vérifiez les écarts entre courbes et le profil machine actif. Pour les lignes manquantes en DXF, contrôlez la portée, les calques et les contours ouverts.",
           "Avant la mise à jour, enregistrez tous les onglets, y compris dans les autres fenêtres. Terminez la recherche et fermez les dialogues. Hors ligne, continuez à travailler localement puis relancez la vérification plus tard."
         ]
+      }
+    ]
+  },
+  {
+    "id": "offcuts",
+    "title": "Gérer les chutes entre plusieurs projets",
+    "keywords": "gestion chutes stock QR étiquette réservation emplacement découpe enregistrement",
+    "intro": "La gestion partagée des chutes est désactivée par défaut. Elle concerne les projets et les fenêtres de votre compte Windows sur cet ordinateur. Chaque projet conserve son propre stock.",
+    "topics": [
+      {
+        "title": "Ajouter et réserver une chute",
+        "steps": [
+          "Ouvrez « Paramètres », activez « Gestion des chutes » et cliquez sur « Appliquer ». Dans le projet, ouvrez « Stock », puis « Gestion des chutes ».",
+          "Cliquez sur « Nouveau ». Choisissez le matériau et son épaisseur. Indiquez la largeur et la hauteur utilisables, l’emplacement et la valeur résiduelle. Enregistrez la chute et imprimez son étiquette QR si nécessaire.",
+          "Recherchez le numéro, cliquez sur « Réserver » et enregistrez le projet. Activez « Priorité aux chutes réservées » pour utiliser d’abord les chutes adaptées. « Libérer » remet une chute inutilisée à disposition."
+        ]
+      },
+      {
+        "title": "Enregistrer les découpes réalisées",
+        "steps": [
+          "Après la découpe, cliquez sur « Enregistrer la découpe ». Cochez uniquement les panneaux réellement découpés. Le simple calcul ne consomme aucun matériau.",
+          "Mesurez le rectangle proposé sur le panneau. Cochez « Conserver la chute » et vérifiez les dimensions et l’emplacement. Confirmez la découpe et cliquez sur « Valider ». Contrôlez ensuite le stock."
+        ],
+        "note": "La découpe de chaque panneau ne peut être enregistrée qu’une fois par projet. Rouvrir une ancienne version ne rétablit pas le stock. Pour une nouvelle fabrication, créez un autre projet. Avant de libérer une réservation d’un autre projet, consultez son responsable."
+      }
+    ]
+  },
+  {
+    "id": "professional",
+    "title": "Estlcam Professional par contour",
+    "keywords": "DXF changement outil fraise profondeur poche CAO calque profil contour",
+    "intro": "Ouvrez « DXF » et choisissez le profil « Estlcam Professional ». Vous pouvez ainsi distinguer deux poches sur la même façade, l’une de 4 mm de profondeur, l’autre de 9 mm.",
+    "topics": [
+      {
+        "title": "Affecter les usinages",
+        "steps": [
+          "Sélectionnez la pièce et le contour. « Voir sur le plan » met en évidence l’étape correspondante dans l’aperçu. Pour les lignes de gravure ouvertes, affectez d’abord la gravure dans l’éditeur 2D.",
+          "Dans « Appliquer à », sélectionnez « Ce contour ». Réglez l’usinage, la fraise et la profondeur. Ces valeurs concernent tous les exemplaires de la pièce. Répétez l’opération pour la seconde poche.",
+          "« Calque CAO » concerne aussi les calques de même nom des autres dessins du projet. Vérifiez les valeurs détectées si cette option est active. Les champs vides peuvent reprendre les valeurs de « Outils et profondeurs »."
+        ]
+      },
+      {
+        "title": "Contrôler et enregistrer",
+        "steps": [
+          "Vérifiez les couleurs et l’ordre dans l’aperçu. Sous « Changements d’outil », cliquez sur « Afficher » pour accéder au groupe choisi. Si plusieurs fichiers sont prévus, l’aperçu concerne uniquement le fichier sélectionné.",
+          "Cliquez sur « Enregistrer dans le projet », puis enregistrez le projet avec Ctrl+S. « Supprimer l’affectation » annule un réglage particulier. Vérifiez à nouveau les affectations après toute modification du dessin CAO."
+        ],
+        "note": "Ce profil crée des calques DXF. Dans la FAO, contrôlez les contours, les outils affectés, la profondeur réelle, les attaches et l’ordre d’usinage. L’aperçu ne produit aucune commande machine."
+      }
+    ]
+  },
+  {
+    "id": "revisions",
+    "title": "Actualiser un dessin CAO modifié",
+    "keywords": "révision lier source fichier remplacer actualiser comparer DXF DWG STEP SVG",
+    "intro": "Lorsqu’un dessin change, comparez-le à la version intégrée au projet. Enregistrez votre travail avant le remplacement et vérifiez particulièrement les contours modifiés dans l’éditeur.",
+    "topics": [
+      {
+        "title": "Choisir la source",
+        "steps": [
+          "Cliquez sur la flèche circulaire « Actualiser la CAO » à côté de « Charger des fichiers CAO ». Sélectionnez le dessin du projet, puis cliquez sur « Choisir un fichier » pour charger la nouvelle version.",
+          "Sous Windows, cochez « Lier la source » avant de choisir le fichier pour surveiller ses modifications sur ce PC. Après une alerte, cliquez sur « Examiner la modification ». « Dissocier la source » arrête la surveillance."
+        ]
+      },
+      {
+        "title": "Comparer les contours et les quantités",
+        "steps": [
+          "Comparez les dessins superposés. Le rouge indique l’ancienne version, le turquoise la nouvelle. Choisissez une pièce et vérifiez dans « Affectation » celle qu’elle remplace. Pour les pièces semblables, comparez les perçages et contours intérieurs.",
+          "Vérifiez chaque correspondance. Pour un ajout, choisissez « Nouvelle pièce ». Contrôlez les noms, les quantités, les matériaux et les pas de rotation, puis cliquez sur « Actualiser ».",
+          "Vérifiez le placement. En cas de manque de place, vous pouvez annuler. Si l’option « Appliquer sans plan de coupe » est proposée, elle supprime le plan. Replacez alors toutes les pièces et vérifiez la géométrie avant l’export."
+        ],
+        "note": "La version précédente est disponible sous « Versions ». Le fichier CAO d’origine est conservé. Un dessin lié est mis à jour dans le projet uniquement après votre confirmation."
+      }
+    ]
+  },
+  {
+    "id": "history",
+    "title": "Archiver et comparer les versions",
+    "keywords": "archives versions restaurer dossier état sauvegarde historique recherche",
+    "intro": "« Versions », à côté des onglets, affiche les versions du projet actuel. Sur la page d’accueil, « Archives des projets » réunit tous les projets archivés sur cet ordinateur.",
+    "topics": [
+      {
+        "title": "Enregistrer une version",
+        "steps": [
+          "Avant une modification, indiquez une note, par exemple « Avant de déplacer les perçages ». Cliquez sur « Enregistrer une version ». Elle sera conservée même après d’autres modifications.",
+          "Indiquez un dossier d’archives et cliquez sur « Affecter le dossier » pour regrouper les versions du projet. Sous Windows, « Choisir le dossier d’enregistrement » définit séparément le dossier proposé lors de l’enregistrement du fichier projet.",
+          "L’enregistrement du projet et la sauvegarde automatique conservent aussi les modifications. Chaque projet garde jusqu’à 12 versions automatiques dans une limite de 250 Mo. Les versions automatiques les plus anciennes sont supprimées en premier."
+        ]
+      },
+      {
+        "title": "Comparer et rouvrir des versions",
+        "steps": [
+          "Recherchez un nom de projet, une note ou une modification. Cochez deux versions et cliquez sur « Comparer ». Sélectionnez les panneaux un à un. Comparez les quantités, les pièces manquantes, le taux de remplissage et le coût des matériaux.",
+          "Cliquez sur « Ouvrir » pour la version souhaitée. Elle apparaît dans un nouvel onglet. Vérifiez-la et enregistrez-la sous un autre nom si vous souhaitez conserver le fichier actuel."
+        ],
+        "note": "Les aperçus sont simplifiés. Les archives et les sauvegardes se trouvent sur ce PC. Conservez aussi les projets importants dans des fichiers séparés. Supprimer une version archivée ne supprime pas le fichier projet."
       }
     ]
   }

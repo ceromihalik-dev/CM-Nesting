@@ -680,5 +680,101 @@
     ]
    }
   ]
+ },
+ {
+  "id": "offcuts",
+  "title": "Håndtering af overtrædelser på tværs af projekter",
+  "keywords": "Offcut lagerbeholdning QR label reservation opbevaring booking",
+  "intro": "Den delte offcut beholdning er slukket som standard. Det dækker projekter og vinduer af denne Windows-bruger på denne computer. Hvert projekt har stadig sin egen aktie.",
+  "topics": [
+   {
+    "title": "Tilføj og reservere en offcut",
+    "steps": [
+     "Åbn indstillinger, aktivér offcut inventar og anvend ændringen. I projektet, åbne lager og vælge Offcut opgørelse.",
+     "Vælg nyt. Vælg materiale og tykkelse. Indtast den brugbare bredde, højde, opbevaringssted og resterende værdi. Gem indgangen og udskrive QR-etiketten, hvis det er nødvendigt.",
+     "Find nummeret, reservere offcut og gemme projektet. Giv reserverede offcuts prioritet til at bruge passende stykker først. Frigiv en ubrugt reservation for at returnere stykket til lager."
+    ]
+   },
+   {
+    "title": "Registrer den faktiske nedskæring",
+    "steps": [
+     "Efter skæring, skal du vælge Record cut. Vælg kun ark, der faktisk blev skåret. Beregningen alene forbruger ikke lager.",
+     "Mål det foreslåede rektangel. Vælg Hold offcut og kontrollere dimensioner og placering. Bekræft snittet og indskriv det. Gennemgå den resulterende opgørelse."
+    ],
+    "note": "Hvert ark kan kun registreres én gang pr. projekt. Åbning af en tidligere version ikke genoprette aktien. Til en anden produktion køre skabe et nyt projekt. Tjek med ejeren før du frigiver en anden reservation."
+   }
+  ]
+ },
+ {
+  "id": "professional",
+  "title": "Estlcam Professionel af kontur",
+  "keywords": "DXF værktøj ændre fræsning dybde lomme CAD-lag profil kontur",
+  "intro": "Åbn DXF og vælg Estlcam Professional profil. For eksempel tildele separate dybder på 4 mm og 9 mm til to lommer på samme panel.",
+  "topics": [
+   {
+    "title": "Tildel operationer",
+    "steps": [
+     "Vælg en del og kontur. Vis i planen fremhæver det tilsvarende trin i forhåndsvisningen. Tildel åbne graveringslinjer i 2D editoren først.",
+     "Under Anvend ændringer til, vælg Denne kontur. Vælg operation, skæreramme og dybde. Indstillingerne gælder for alle kopier af delen. Gentag for anden lomme.",
+     "En CAD-lagregel gælder også for lag med samme navn i andre tegninger. Gennemgå detekterede værdier, når lagdetektion er aktiveret. Tomme felter kan arve standardværdier fra Værktøj og dybder."
+    ]
+   },
+   {
+    "title": "Gennemgå og gem",
+    "steps": [
+     "Tjek farver og sekvens i forhåndsvisningen. Vælg Vis under Værktøjsomstillinger for at inspicere en gruppe. For flere filer gælder forhåndsvisningen for den valgte fil.",
+     "Select Save in project, then save the project with Ctrl+S. Fjern opgaven rydder en override. Tjek opgaver igen efter at have skiftet en tegning."
+    ],
+    "note": "Profilen producerer DXF lag. Kontroller konturer, værktøjsopgaver, faktisk dybde, holder faner og skæring rækkefølge i CAM. Forhåndsvisningen producerer ikke machine commands."
+   }
+  ]
+ },
+ {
+  "id": "revisions",
+  "title": "Opdatér en CAD-tegning",
+  "keywords": "Revision link kilde erstatte opdatering sammenligne DXF DWG STEP SVG",
+  "intro": "Når en tegning ændres, sammenlign den med projektkopien. Gem dit projekt, før du erstatter det, og tjek konturer redigeret i editoren især omhyggeligt.",
+  "topics": [
+   {
+    "title": "Vælg kilden",
+    "steps": [
+     "Åbn Opdatér CAD ved siden af Indlæs CAD filer. Vælg den eksisterende tegning og vælg den nye fil.",
+     "I Windows vælger Link kilde til at kontrollere en lokal fil for ændringer. Når du får besked, skal du gennemgå ændringen. Fjern forbindelsen til kilden for at stoppe kontrollen."
+    ]
+   },
+   {
+    "title": "Kontrollér skitser og mængder",
+    "steps": [
+     "Sammenlign overlejringen. Rød viser den forrige tegning og turkis viser den nye. Kontroller, hvilken del der erstattes under overdragelse. Vær særlig opmærksom på huller og indvendige konturer på lignende dele.",
+     "Accepter kun korrekte matcher. Vælg ny del for en tilføjelse. Kontroller navne, mængder, materialer og rotationsindstillinger. Vælg derefter Opdatering.",
+     "Tjek placeringen. Annullér hvis der ikke er plads nok. Hvis tilbydes, mulighed Uden layout kasserer planen. Derefter arrangere alle dele igen og kontrollere geometri før eksport."
+    ],
+    "note": "Den tidligere tilstand er tilgængelig under Versioner. Den oprindelige tegning forbliver uændret. Ændringer i en linket fil kræver din bekræftelse."
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "title": "Projektarkiv og versionssammenligning",
+  "keywords": "Arkivversioner gendanne mappe backup historie logsøgning",
+  "intro": "Brug Versioner ved siden af projektfanebladene for at se historikken for det aktuelle projekt. Projektarkiv på hjemmesiden viser alle lokalt arkiverede projekter.",
+  "topics": [
+   {
+    "title": "Gem en version",
+    "steps": [
+     "Før du foretager ændringer, indtast en note som f. eks. før du flytter huller. Vælg Gem version. Denne version er bevaret selv efter yderligere ændringer.",
+     "Indtast en arkivmappe og vælg Tildel mappe til gruppeterapi af det aktuelle projekt. I Windows, skal du vælge en separat gemme mappe til projektfilen dialog.",
+     "Ændrede versioner registreres også, når du gemmer og under automatisk backup. Op til 12 automatiske versioner pr. projekt er holdt inden for 250 MB. Ældre automatiske versioner fjernes først."
+    ]
+   },
+   {
+    "title": "Sammenlign og genåben versioner",
+    "steps": [
+     "Søg efter projektnavn, note eller ændring. Vælg to versioner og klik på Sammenlign. Vælg enkelte ark. Sammenlign mængder, manglende dele, materialeforbrug og omkostninger.",
+     "Vælg Åbn for den ønskede version. Den åbner i en separat fane. Gennemgå det og gemme under et andet navn for at bevare den oprindelige fil."
+    ],
+    "note": "Forhåndsvisninger er forenklet. Arkiver og recovery kopier er gemt på denne computer. Sikkerhedskopiér vigtige projekter som separate filer. Sletning af arkivversion sletter ikke en projektfil."
+   }
+  ]
  }
 ]

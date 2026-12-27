@@ -274,7 +274,7 @@
     "id": "stock",
     "title": "Készlet és maradékok kezelése",
     "keywords": "raktár készlet maradék méret hozzáadás sablon levonás tárolóhely darabár hiányzó anyag",
-    "intro": "A készlet a projekthez tartozik. Az újraszámítás nem csökkenti. Helyi készletsablonnal átviheted az ellenőrzött adatokat a következő üres projektekbe.",
+    "intro": "A készlet a projekthez tartozik. Az újraszámítás nem csökkenti. Helyi készletsablonnal átviheted az ellenőrzött adatokat a következő üres projektekbe. A közös maradékkezelésről a 28. fejezetben olvashatsz.",
     "topics": [
       {
         "title": "Elérhető lapok felvétele",
@@ -678,6 +678,102 @@
           "A lapdokumentumokhoz használt lap kell. Ha a kimenet tiltott, ellenőrizd a görbék távolságát és az aktív gépprofilt. Hiányzó DXF-vonalaknál ellenőrizd az export körét, a rétegeket és a nyitott kontúrokat.",
           "Frissítés előtt ments minden fület a többi ablakban is. Állítsd le a keresést, zárd be a párbeszédablakokat. Internet nélkül helyben dolgozhatsz és később újra próbálhatod az ellenőrzést."
         ]
+      }
+    ]
+  },
+  {
+    "id": "offcuts",
+    "title": "Maradékok kezelése több projektben",
+    "keywords": "Maradékkezelés QR címke foglalás maradék tárolási hely rögzítés készlet",
+    "intro": "A közös maradékkezelés alaphelyzetben ki van kapcsolva. Ha bekapcsolod, ezen a számítógépen az adott Windows-fiók összes projektje és ablaka ugyanazt a maradékkészletet használja. A projektek saját készlete továbbra is elérhető.",
+    "topics": [
+      {
+        "title": "Maradék felvétele és lefoglalása",
+        "steps": [
+          "Nyisd meg a „Beállítások” ablakot, kapcsold be a „Maradékkezelés” lehetőséget, majd kattints az „Alkalmaz” gombra. A projektben válaszd a „Készlet”, majd a „Maradékkezelés” gombot.",
+          "Kattints az „Új” gombra. Válaszd ki az anyagot és a vastagságot. Add meg a hasznos szélességet és magasságot, a tárolási helyet és a maradék értékét. Mentsd a bejegyzést, és szükség esetén nyomtasd ki a QR-címkét.",
+          "Keresd meg a maradék azonosítóját, kattints a „Lefoglalás” gombra, majd mentsd a projektet. A „Lefoglalt maradékok előnyben” beállítással a keresés először a megfelelő maradékokat próbálja felhasználni. A „Felszabadítás” gombbal feloldhatod a felesleges foglalást."
+        ]
+      },
+      {
+        "title": "Az elvégzett szabás rögzítése",
+        "steps": [
+          "A munka befejeztével kattints a „Szabás rögzítése” gombra. Csak azokat a lapokat jelöld be, amelyeket ténylegesen felvágtál. A számítás önmagában nem csökkenti a készletet.",
+          "Mérd meg a javasolt téglalapot. Jelöld be a „Maradék átvétele” lehetőséget, ellenőrizd a méreteket és a tárolási helyet. Jelöld be a „Szabás megerősítve” négyzetet, majd kattints a „Rögzítés” gombra. Ellenőrizd a készletet."
+        ],
+        "note": "Egy lap felhasználását projektenként csak egyszer rögzítheted. Egy korábbi projektverzió megnyitása nem állítja vissza a készletet. Ismételt gyártáshoz hozz létre új projektet. Más projekt foglalását csak egyeztetés után oldd fel."
+      }
+    ]
+  },
+  {
+    "id": "professional",
+    "title": "Kontúronkénti beállítások az Estlcam Professional profilban",
+    "keywords": "DXF szerszámcsere marási mélység zseb CAD réteg profil kontúr",
+    "intro": "Nyisd meg a „DXF” ablakot, és válaszd az „Estlcam Professional” profilt. Így például ugyanazon az előlapon külön jelölheted a 4 mm és a 9 mm mély zsebet.",
+    "topics": [
+      {
+        "title": "Műveletek hozzárendelése",
+        "steps": [
+          "Válaszd ki az alkatrészt és a kontúrt. A „Megjelenítés a terven” kiemeli a megfelelő lépést az előnézetben. A nyitott gravírozási vonalakhoz előbb a 2D-s szerkesztőben rendelj műveletet.",
+          "A „Módosítások hatóköre” alatt válaszd az „Ez a kontúr” lehetőséget. Állítsd be a műveletet, a marót és a mélységet. Ezek az értékek az alkatrész összes példányára vonatkoznak. Ismételd meg a második zsebnél is.",
+          "A „CAD-réteg” beállítás más rajzok azonos nevű rétegeire is érvényes. Ha bekapcsoltad a rétegfelismerést, ellenőrizd a felismert értékeket. Az üres mezők átvehetik a „Szerszámok és mélységek” alapértékeit."
+        ]
+      },
+      {
+        "title": "Ellenőrzés és mentés",
+        "steps": [
+          "Nézd meg a színeket és a sorrendet az előnézetben. A „Szerszámcserék” alatt a „Megjelenítés” gombbal a kívánt csoportra ugorhatsz. Több fájl esetén az előnézet a kijelölt fájlt mutatja.",
+          "Kattints a „Mentés a projektbe” gombra, majd mentsd a projektet a Ctrl+S billentyűkkel. A „Hozzárendelés törlése” eltávolítja az egyedi beállítást. CAD-módosítás után ellenőrizd újra az összes hozzárendelést."
+        ],
+        "note": "Ez a profil DXF-rétegeket hoz létre. A CAM-programban ellenőrizd a kontúrokat, a szerszámok hozzárendelését, a tényleges marási mélységet, a tartóhidakat és a sorrendet. Az előnézet nem készít gépi utasításokat."
+      }
+    ]
+  },
+  {
+    "id": "revisions",
+    "title": "Módosított CAD-fájlok átvétele",
+    "keywords": "verzió forrás csatolása fájlcsere frissítés összehasonlítás DXF DWG STEP SVG",
+    "intro": "Ha változott a rajz, összehasonlíthatod a projektben tárolt változattal. Csere előtt mentsd a projektet. Különösen figyelj a szerkesztőben utólag módosított kontúrokra.",
+    "topics": [
+      {
+        "title": "Forrás kiválasztása",
+        "steps": [
+          "Kattints a „CAD-fájlok betöltése” melletti „CAD frissítése” gombra. Jelöld ki a meglévő rajzot, majd a „Fájl kiválasztása” gombbal keresd meg az új változatot.",
+          "Windows alatt a „Forrás csatolása” lehetőséggel figyelheted a helyi eredeti fájl változásait. Ha értesítést kapsz, kattints a „Módosítás ellenőrzése” gombra. A „Csatolás megszüntetése” leállítja a figyelést."
+        ]
+      },
+      {
+        "title": "Kontúrok és darabszámok egyeztetése",
+        "steps": [
+          "Vesd össze az egymásra helyezett rajzokat. A piros a korábbi, a türkiz az új rajzot jelöli. A „Hozzárendelés” alatt ellenőrizd, melyik alkatrészt cseréled. Hasonló daraboknál különösen a furatokat és a belső kontúrokat vizsgáld meg.",
+          "Csak a helyes párosításokat fogadd el. Új elemhez válaszd az „Új alkatrész” lehetőséget. Ellenőrizd a neveket, a darabszámokat, az anyagokat és az elforgatási beállításokat, majd kattints a „Frissítés” gombra.",
+          "Ellenőrizd az elhelyezést. Ha kevés a hely, megszakíthatod a műveletet. Az „Átvétel szabásterv nélkül” lehetőség kiválasztásakor a jelenlegi terv elvész. Rendezd el újra az összes alkatrészt, és kiadás előtt ellenőrizd a geometriát."
+        ],
+        "note": "A korábbi állapotot a „Verziók” alatt találod. Az eredeti CAD-fájl változatlan marad. A program csak jóváhagyás után veszi át a csatolt fájl módosításait."
+      }
+    ]
+  },
+  {
+    "id": "history",
+    "title": "Projektarchívum és verziók összehasonlítása",
+    "keywords": "archívum verziók visszaállítás mappa állapot mentés napló keresés",
+    "intro": "A projektfülek melletti „Verziók” gombbal a jelenlegi projekt mentett állapotait nyithatod meg. A kezdőoldalon a „Projektarchívum” az összes helyben archivált projektet mutatja.",
+    "topics": [
+      {
+        "title": "Verzió mentése",
+        "steps": [
+          "Módosítás előtt írj be egy megjegyzést, például „A furatok áthelyezése előtt”. Kattints a „Verzió mentése” gombra. Ez az állapot a további módosítások után is megmarad.",
+          "Írj be egy archívummappát, majd kattints a „Mappa hozzárendelése” gombra. Ez a jelenlegi projekt verzióit csoportosítja. Windows alatt a „Mentési mappa kiválasztása” gombbal külön megadhatod a projektfájl mentésekor felajánlott mappát.",
+          "Változás esetén mentéskor és az automatikus biztonsági mentés során is készül új verzió. Projektenként legfeljebb 12 automatikus verzió marad meg 250 MB-os kereten belül. A legrégebbi automatikus verziók törlődnek először."
+        ]
+      },
+      {
+        "title": "Verziók összehasonlítása és újbóli megnyitása",
+        "steps": [
+          "Keress projektnév, megjegyzés vagy módosítás alapján. Jelölj ki két verziót, majd kattints az „Összehasonlítás” gombra. Válaszd ki egyenként a lapokat. Vesd össze a darabszámokat, a hiányzó alkatrészeket, a kihasználtságot és az anyagköltséget.",
+          "A kívánt verziónál kattints a „Megnyitás” gombra. A verzió saját fülön nyílik meg. Ellenőrizd, és ha meg szeretnéd őrizni a régi fájlt, mentsd más néven."
+        ],
+        "note": "Az előnézeti képek egyszerűsítettek. Az archívum és a biztonsági mentések ezen a gépen találhatók. Fontos projektjeidet külön fájlba is mentsd el. Egy archivált verzió törlése nem törli a projektfájlt."
       }
     ]
   }

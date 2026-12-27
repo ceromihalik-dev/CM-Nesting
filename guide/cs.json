@@ -680,5 +680,101 @@
     ]
    }
   ]
+ },
+ {
+  "id": "offcuts",
+  "title": "Správa odstupů u projektů",
+  "keywords": "Offcut inventář QR štítek rezervace skladování rezervace",
+  "intro": "Sdílený inventář je ve výchozím nastavení vypnutý. Pokrývá projekty a okna tohoto uživatele Windows na tomto počítači. Každý projekt má stále svůj vlastní majetek.",
+  "topics": [
+   {
+    "title": "Přidat a rezervovat ofscut",
+    "steps": [
+     "Otevřít Nastavení, povolit odřezané inventury a použít změnu. V projektu otevřete zásobu a vyberte inventuru Offcut.",
+     "Vyberte nový. Vyberte materiál a tloušťku. Zadejte použitelnou šířku, výšku, umístění úložiště a zbývající hodnotu. Uložit položku a v případě potřeby vytisknout její QR štítek.",
+     "Najít číslo, rezervovat ofscript a uložit projekt. Upřesněte vyhrazené odřezky, aby se nejdříve použily vhodné kusy. Uvolněte nevyužitou rezervaci pro vrácení zboží na skladě."
+    ]
+   },
+   {
+    "title": "Zaznamenejte skutečný řez",
+    "steps": [
+     "Po řezání zvolte Record cut. Vyberte pouze listy, které byly skutečně vystřiženy. Výpočet sám o sobě nespotřebovává zásoby.",
+     "Změřte navrhovaný obdélník. Vyberte Udržet odstřižené a zkontrolovat rozměry a umístění. Potvrďte řez a nahrajte ho. Překontrolujte výslednou inventuru."
+    ],
+    "note": "Každý list lze zaznamenat pouze jednou na jeden projekt. Otevření dřívější verze neobnovuje stav. Pro další výrobní běh vytvořte nový projekt. Před uvolněním další rezervace se poraďte s majitelem."
+   }
+  ]
+ },
+ {
+  "id": "professional",
+  "title": "Estlcam Profesionální podle obrysu",
+  "keywords": "DXF nástroj pro změnu hloubky frézování kapsy CAD profilu",
+  "intro": "Otevřít DXF a vyberte profil Estlcam Professional. Například přiložte na stejný panel oddělené hloubky 4 mm a 9 mm dvěma kapsami.",
+  "topics": [
+   {
+    "title": "Přiřazování operací",
+    "steps": [
+     "Vyberte si část a obrys. Zobrazit v plánu zvýrazňuje odpovídající krok v náhledu. Nejprve přiřaďte otevřené rytiny do 2D editoru.",
+     "V části Aplikovat změny, vyberte Tento obrys. Vyberte provoz, řezačku a hloubku. Nastavení platí pro všechny kopie části. Opakujte pro druhou kapsu.",
+     "Pravidlo CAD vrstvy platí také pro vrstvy se stejným názvem v jiných výkresech. Přezkoumá se zjištěné hodnoty, když je zapnuta detekce vrstvy. Prázdná pole mohou zdědit chyby z Nástroje a hloubky."
+    ]
+   },
+   {
+    "title": "Přezkum a šetření",
+    "steps": [
+     "Zkontrolujte barvy a sekvenci v náhledu. Vyberte Zobrazit pod Změny nástroje pro kontrolu skupiny. Pro více souborů se náhled vztahuje na vybraný soubor.",
+     "Select Save in project, then save the project with Ctrl+S. Odstranit úkol vymaže přepis. Znovu zkontrolujte zadání po změně výkresu."
+    ],
+    "note": "Profil vytváří vrstvy DXF. Zkontrolujte obrysy, zadání nástrojů, skutečnou hloubku, držení karet a pořadí řezání v CAM. Náhled nevyrábí příkazy stroje."
+   }
+  ]
+ },
+ {
+  "id": "revisions",
+  "title": "Aktualizovat CAD výkres",
+  "keywords": "Revision Link source nahradit aktualizace porovnat DXF DWG STEP SVG",
+  "intro": "Když se změní výkres, porovnejte jej s kopií projektu. Uložte si projekt před jeho výměnou a zkontrolujte kontury editované v editoru zvlášť pečlivě.",
+  "topics": [
+   {
+    "title": "Vyberte zdroj",
+    "steps": [
+     "Otevřít Aktualizovat CAD vedle načtení CAD souborů. Vyberte stávající výkres a zvolte nový soubor.",
+     "Ve Windows zvolte Zdroje Odkaz pro kontrolu lokálního souboru pro změny. Po oznámení, přezkoumat změnu. Odpojit zdroj, aby se přestala kontrolovat."
+    ]
+   },
+   {
+    "title": "Zkontrolovat obrysy a množství",
+    "steps": [
+     "Porovnej překrytí. Červená ukazuje předchozí kresbu a tyrkysová ukazuje novou. Zkontrolujte, která část je nahrazena v rámci přiřazení. Zvláštní pozornost věnujte otvorům a vnitřním obrysům na podobných částech.",
+     "Přijměte pouze správné shody. Vyberte si novou část pro přidání. Zkontrolujte názvy, množství, materiály a nastavení rotace. Pak zvolte Aktualizovat.",
+     "Zkontrolujte umístění. Zrušte to, pokud není dostatek místa. Pokud je nabízena, volba Bez rozložení plán vyřadí. Pak se všechny části znovu a zkontrolovat geometrii před exportem."
+    ],
+    "note": "Předchozí stav je k dispozici v rámci Versions. Původní kresba zůstává nezměněna. Změny v propojeném souboru vyžadují potvrzení."
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "title": "Archiv projektu a porovnání verzí",
+  "keywords": "Archivní verze obnovují zálohování složky historie vyhledávání záznamu",
+  "intro": "Pomocí Verzí vedle záložky projektu zobrazíte historii současného projektu. Archiv projektu na domovské stránce uvádí všechny místně archivované projekty.",
+  "topics": [
+   {
+    "title": "Uložit verzi",
+    "steps": [
+     "Před provedením změn zadejte poznámku, jako je před pohybující se otvory. Vyberte Uložit verzi. Tato verze je zachována i po dalších změnách.",
+     "Zadejte archivní složku a vyberte složku Přiřadit do skupinových verzí aktuálního projektu. Ve Windows zvolte samostatnou složku pro ukládání v dialogovém okně projektu.",
+     "Změněné verze se také zaznamenávají při ukládání a při automatické záloze. Up to 12 automatic versions per project are kept within 250 MB. Starší automatické verze jsou odstraněny první."
+    ]
+   },
+   {
+    "title": "Porovnat a znovu otevřít verze",
+    "steps": [
+     "Hledat podle názvu projektu, poznámky nebo změny. Vyberte dvě verze a klikněte na Porovnat. Vyberte jednotlivé listy. Porovnejte množství, chybějící díly, využití materiálu a náklady.",
+     "Vyberte Otevřít pro požadovanou verzi. Otevírá se to na samostatném účtu. Prohlédněte si ho a uložte pod jiným názvem, aby byl zachován původní soubor."
+    ],
+    "note": "Náhledy jsou zjednodušeny. Archivy a kopie na zotavení jsou uloženy na tomto počítači. Podporovat důležité projekty jako samostatné soubory. Smazání archivní verze nemaže soubor projektu."
+   }
+  ]
  }
 ]

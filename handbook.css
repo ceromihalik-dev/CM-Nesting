@@ -125,7 +125,7 @@ meter::-webkit-meter-optimum-value{background:var(--green)}
  #printBook .tocLink{display:block;margin-top:5mm;color:#385c75;font-size:9pt}
 }
 @media print{
- #bookToc a{padding:1mm 0}
+ #bookToc a{padding:.68mm 0;font-size:10pt;line-height:1.35}
  #printBook article:nth-child(3){font-size:10.4pt;line-height:1.35}
  #printBook article:nth-child(3) h3{margin:4mm 0 2mm}
  #printBook article:nth-child(3) h1{font-size:20pt;margin:4mm 0}

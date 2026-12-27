@@ -68,7 +68,7 @@ function attachOperations(items,paths,warnings){
       }
       if(crosses)continue;
       if(q.operation==='pocket'&&(!q.closed||local.length<3))continue;
-      p.operations.push({points:local,closed:!!q.closed,operation:q.operation});found=true;break;
+      p.operations.push({points:local,closed:!!q.closed,operation:q.operation,layer:q.layer});found=true;break;
     }
     if(!found)warnings.push((q.operation==='engrave'?'Gravur':'Tasche')+' ist offen oder keinem Werkstück eindeutig zuzuordnen. Sie fehlt im Export.');
   }

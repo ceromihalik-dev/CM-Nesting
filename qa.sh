@@ -2,6 +2,7 @@
 set -euo pipefail
 export CHROME_BIN="${CHROME_BIN:-$(command -v chromium || true)}"
 python3 build.py
+node docs/handbuch.cjs --check
 node tests/dxf.test.js
 node tests/regressions.js
 node tests/native_test.cjs
@@ -47,3 +48,8 @@ python3 tests/workspace_test.py
 python3 tests/import_limit.py
 node tests/update_test.cjs
 python3 tests/installer_test.py
+python3 tests/history098.py
+python3 tests/inventory098.py
+node tests/revision_native098.cjs
+python3 tests/revision098.py
+python3 tests/estlcam098.py

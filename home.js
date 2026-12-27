@@ -50,7 +50,7 @@ const startPage=(()=>{
     if(demo&&!changed)newProject();else if(files.length||changed)activateTab(tabsOpen.length);
   }
   async function load(blob,ref,template=false){
-    const ok=await loadProject(blob,template);
+    const ok=await loadProject(blob,template,template);
     if(!ok)return;
     if(template){
       $('title').value=(ref.title+' · Kopie').slice(0,70);updateTitle();renderTabs();
@@ -168,6 +168,7 @@ const startPage=(()=>{
       action('homeParts','library','Bauteilbibliothek','Auftrags- und Füllteile')+action('homeStock','layers','Materiallager','Platten und Reststücke')+
       action('homeMaterials','wood','Materialstamm','Sorten, Stärken und Preise')+
       '<h3>Weitere Funktionen</h3>'+action('homeBackup','rotate','Lokale Sicherungen','Projektstand wiederherstellen')+
+      action('homeArchive098','folder','Projektarchiv','Versionen suchen und vergleichen')+
       action('homeHistory','file','Version '+esc(appInfo.version),'Änderungen ansehen')+
       '<button id="homeUpdates" class="link">'+icon('download')+'Nach Updates suchen</button></aside></div>'+
       '<div class="homeFoot"><label><input id="showOnLaunch" type="checkbox">Startseite beim Programmstart anzeigen</label><span id="homeCPU"></span></div></div>';
@@ -179,6 +180,7 @@ const startPage=(()=>{
     $('homeOpen').onclick=()=>open(null,true);
     $('homeDrop').onclick=()=>openCAD();
     $('homeBackup').onclick=()=>{hide();recoverDialog();};
+    $('homeArchive098').onclick=()=>{hide();projectHistory098.open(true);};
     $('homeHistory').onclick=showChangelog;
     $('homeUpdates').hidden=!native?.checkUpdates;
     $('homeUpdates').onclick=()=>$('checkUpdates').click();

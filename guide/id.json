@@ -680,5 +680,101 @@
     ]
    }
   ]
+ },
+ {
+  "id": "offcuts",
+  "title": "Kelola pemotongan di seluruh proyek",
+  "keywords": "Ocut persediaan saham QR label pemesanan penyimpanan",
+  "intro": "Inventaris offcut yang sama tidak berlaku. Ini mencakup proyek dan jendela pengguna Windows ini pada komputer ini. Setiap proyek masih memiliki saham sendiri.",
+  "topics": [
+   {
+    "title": "Tambah dan cadangkan sebuah potongan",
+    "steps": [
+     "Buka Pengaturan, aktifkan inventaris offcut dan menerapkan perubahan. Dalam proyek, buka Saham dan pilih inventaris Offcut.",
+     "Pilih New. Pilih bahan dan ketebalan. Masukkan lebar, tinggi, lokasi penyimpanan, dan nilai yang tersisa. Simpan entri dan cetak QR label jika diperlukan.",
+     "Cari nomor, cadangan potongan dan menyimpan proyek. Berikan prioritas offcutting yang dipesan untuk menggunakan potongan yang cocok terlebih dahulu. Lepaskan reservasi yang tidak digunakan untuk mengembalikan potongan ke stok."
+    ]
+   },
+   {
+    "title": "Rekam potongan yang sebenarnya",
+    "steps": [
+     "Setelah memotong, pilih potong rekaman. Pilih hanya lembaran yang benar-benar dipotong. Perhitungan saja tidak mengkonsumsi stok.",
+     "Mengukur persegi panjang yang disarankan. Pilih Tetap Potong dan periksa dimensi dan lokasi. Konfirmasi cut dan rekam. Lihat hasil inventarisasi."
+    ],
+    "note": "Setiap lembar hanya bisa direkam sekali per proyek. Membuka versi sebelumnya tidak mengembalikan stok. Untuk produksi lain, membuat proyek baru. Periksa dengan pemilik sebelum merilis reservasi lain."
+   }
+  ]
+ },
+ {
+  "id": "professional",
+  "title": "Estlcam Profesional oleh kontur",
+  "keywords": "DXF tool change milling depth pocket CAD layer profile contour",
+  "intro": "Buka DXF dan pilih profil Profesional Estlcam. Misalnya, menugaskan kedalaman yang terpisah dari 4 mm dan 9 mm ke dua kantong pada panel yang sama.",
+  "topics": [
+   {
+    "title": "Operasi assign",
+    "steps": [
+     "Pilih bagian dan kontur. Tampilkan dalam rencana menyoroti langkah yang sesuai di pratinjau. Berikan tanda baris ukiran terbuka di penyunting 2D pertama.",
+     "Di bawah Terapkan perubahan untuk, memilih kontur ini. Pilih operasi, pemotong dan kedalaman. Pengaturan diterapkan ke semua salinan bagian. Ulangi untuk saku kedua.",
+     "Aturan lapisan CAD juga berlaku pada lapisan dengan nama yang sama dalam gambar lain. Nilai yang terdeteksi ketika deteksi lapisan diaktifkan. Ruas kosong dapat mewarisi baku dari Alat dan kedalaman."
+    ]
+   },
+   {
+    "title": "Ulasan dan simpan",
+    "steps": [
+     "Periksa warna dan urutan di pratinjau. Pilih Tampilkan di bawah Perkakas perubahan untuk memeriksa sebuah grup. Untuk beberapa berkas pratinjau yang diterapkan pada berkas yang dipilih.",
+     "Select Save in project, then save the project with Ctrl+S. Hapus tugas membersihkan override. Periksa tugas lagi setelah mengubah gambar."
+    ],
+    "note": "Profil ini menghasilkan lapisan DXF. Periksa kontur, tugas alat, kedalaman aktual, memegang tab dan memotong ketertiban dalam CAM. Pratilik tidak menghasilkan perintah mesin."
+   }
+  ]
+ },
+ {
+  "id": "revisions",
+  "title": "Mutakhirkan gambar CAD",
+  "keywords": "Sumber sambungan revisi ganti perbandingan update dibandingkan DXF DWG STEP SVG",
+  "intro": "Ketika sebuah gambar berubah, membandingkannya dengan salinan projek. Simpan proyek Anda sebelum menggantinya dan periksa kontur yang diedit di penyunting secara hati-hati.",
+  "topics": [
+   {
+    "title": "Pilih sumber",
+    "steps": [
+     "Buka Pemutakhiran CAD di sebelah berkas CAD. Pilih gambar yang ada dan pilih berkas baru.",
+     "Dalam Windows memilih sumber Link untuk memeriksa berkas lokal untuk perubahan. Ketika diberitahu, tinjau perubahan. Lepaskan sambungan sumber untuk berhenti memeriksa."
+    ]
+   },
+   {
+    "title": "Periksa outline dan jumlah",
+    "steps": [
+     "Bandingkan layar. Merah menunjukkan gambar sebelumnya dan pirus menunjukkan yang baru. Periksa bagian mana yang sedang diganti di bawah Penugasan. Perhatikan secara khusus pada lubang dan kontur internal pada bagian yang sama.",
+     "Hanya menerima kecocokan yang benar. Pilih bagian baru untuk tambahan. Periksa nama, jumlah, bahan dan pengaturan rotasi. Kemudian pilih Update.",
+     "Periksa penempatan. Batal jika tidak ada cukup ruang. Jika ditawarkan, pilihan Tanpa tata letak membuang rencana. Kemudian atur semua bagian lagi dan periksa geometri sebelum ekspor."
+    ],
+    "note": "Keadaan sebelumnya tersedia di bawah Versions. Gambar aslinya tetap tidak berubah. Perubahan pada berkas terkait memerlukan konfirmasi Anda."
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "title": "Perbandingan arsip dan versi projek",
+  "keywords": "Versi archive mengembalikan pencarian log riwayat cadangan folder",
+  "intro": "Gunakan Versions di samping tab projek untuk melihat riwayat projek saat ini. Arsip proyek pada halaman rumah memuat semua proyek yang diarsip lokal.",
+  "topics": [
+   {
+    "title": "Simpan suatu versi",
+    "steps": [
+     "Sebelum membuat perubahan, masukkan catatan seperti Sebelum memindahkan lubang. Pilih Simpan versi. Versi ini ditahan bahkan setelah perubahan lebih lanjut.",
+     "Masukkan folder arsip dan pilih Folder Asign ke grup versi dari projek saat ini. Di Windows, pilih folder simpan terpisah untuk dialog berkas projek.",
+     "Versi yang diubah juga direkam ketika menyimpan dan selama backup otomatis. Sampai 12 versi otomatis per proyek disimpan dalam 250 MB. Versi otomatis lama dihapus terlebih dahulu."
+    ]
+   },
+   {
+    "title": "Bandingkan dan buka kembali versi",
+    "steps": [
+     "Cari dengan nama projek, catatan atau perubahan. Pilih dua versi dan klik Compae. Pilih lembar individu. Komponen jumlah, bagian yang hilang, penggunaan bahan dan biaya.",
+     "Pilih Buka untuk versi yang diinginkan. Ini dibuka dalam tab terpisah. Ulas dan simpan dengan nama yang berbeda untuk melestarikan berkas asli."
+    ],
+    "note": "Preview disederhanakan. Salinan arsip dan pemulihan disimpan di komputer ini. Back up proyek penting sebagai file terpisah. Menghapus suatu versi archive tidak menghapus berkas projek."
+   }
+  ]
  }
 ]

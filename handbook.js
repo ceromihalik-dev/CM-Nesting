@@ -5,8 +5,10 @@ function helpContext(){
   if($('cadEditor'))return 'editor';
   if($('cm3d'))return 'viewer';
   if(modal.open){
+    if($('dxPro')&&!$('dxPro').hidden)return 'professional';
     if($('dxProfile')?.value.startsWith('estlcam'))return 'estlcam';
     const match=[
+      ['#offcutManager,#offcutForm,#offcutBooking','offcuts'],['#archive098','history'],['#revPanel','revisions'],
       ['#appLanguage','setup'],['#machineManager,#machineEditor,#machineClamp','machines'],
       ['#dxPanel','dxf'],['#geoCheck','checks'],['#fillPanel','fillers'],['#partsCatalog,#libEditor','library'],
       ['#zones','zones'],['#variantGrid','variants'],['#cpuMode','optimize'],['#cncMachines','cnc'],

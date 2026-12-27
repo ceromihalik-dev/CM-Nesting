@@ -680,5 +680,101 @@
     ]
    }
   ]
+ },
+ {
+  "id": "offcuts",
+  "title": "Hantera offcuts över projekt",
+  "keywords": "Offcut lager lager lager QR etikett bokning lagring bokning",
+  "intro": "Den delade offcut inventeringen är av som standard. Den täcker projekt och fönster för denna Windows-användare på den här datorn. Varje projekt har fortfarande ett eget lager.",
+  "topics": [
+   {
+    "title": "Lägg till och reservera en offcut",
+    "steps": [
+     "Öppna inställningar, aktivera offcut inventory och tillämpa förändringen. I projektet öppnar du lager och väljer Offcut-inventering.",
+     "Välj nytt. Välj material och tjocklek. Ange den användbara bredden, höjden, lagringsplatsen och återstående värde. Spara inmatningen och trycka på sin QR-etikett om det behövs.",
+     "Hitta numret, reservera offcut och spara projektet. Ge reserverade offcuts prioritet att använda lämpliga bitar först. Släpp en oanvänd bokning för att returnera biten till lager."
+    ]
+   },
+   {
+    "title": "Spela in den faktiska skärningen",
+    "steps": [
+     "Efter skärning, välj rekordskärning. Välj endast lakan som faktiskt klipptes. Beräkning ensam konsumerar inte lager.",
+     "Mät den föreslagna rektangeln. Välj Håll nedåt och kontrollera dimensioner och plats. Bekräfta skärningen och spela in den. Granska den resulterande inventeringen."
+    ],
+    "note": "Varje ark kan endast registreras en gång per projekt. Öppna en tidigare version återställer inte lager. För en annan produktionsdrift skapar ett nytt projekt. Kontrollera med ägaren innan du släpper en annan bokning."
+   }
+  ]
+ },
+ {
+  "id": "professional",
+  "title": "Estlcam Professional genom kontur",
+  "keywords": "DXF verktyg förändring fräsning djup ficka CAD lager profil kontur",
+  "intro": "Öppna DXF och välj Estlcam Professional-profilen. Till exempel tilldela separata djup av 4 mm och 9 mm till två fickor på samma panel.",
+  "topics": [
+   {
+    "title": "Tilldela verksamhet",
+    "steps": [
+     "Välj en del och kontur. Visa i planen belyser motsvarande steg i förhandsgranskningen. Tilldela öppna graveringslinjer i 2D-redigeraren först.",
+     "Under Applicera ändringar till, välj denna kontur. Välj drift, skärare och djup. Inställningarna gäller för alla kopior av delen. Upprepa för den andra fickan.",
+     "En CAD lagerregel gäller också för lager med samma namn i andra ritningar. Granska upptäckta värden när lagerdetektering aktiveras. Tomma fält kan ärva standarder från verktyg och djup."
+    ]
+   },
+   {
+    "title": "Granska och spara",
+    "steps": [
+     "Kontrollera färger och sekvens i förhandsgranskningen. Välj Visa under Verktygsändringar för att inspektera en grupp. För flera filer gäller förhandsvisningen för den valda filen.",
+     "Välj Spara i projektet och spara sedan projektet med Ctrl+S. Ta bort uppdraget rensar en överraskning. Kontrollera uppdrag igen efter att ha ändrat en ritning."
+    ],
+    "note": "Profilen producerar DXF-lager. Kontrollera konturer, verktygsuppdrag, verkligt djup, hålla flikar och skära order i CAM. Förhandsgranskningen producerar inte maskinkommandon."
+   }
+  ]
+ },
+ {
+  "id": "revisions",
+  "title": "Uppdatera en CAD-ritning",
+  "keywords": "Revision länk källa ersätta uppdatering jämför DXF DWG STEP SVG",
+  "intro": "När en ritning ändras jämför du den med projektkopian. Spara ditt projekt innan du byter ut det och kontrollera konturer som redigeras i redaktören särskilt noggrant.",
+  "topics": [
+   {
+    "title": "Välj källa",
+    "steps": [
+     "Öppna uppdatering CAD bredvid Load CAD-filer. Välj den befintliga ritningen och välj den nya filen.",
+     "I Windows väljer du länkkälla för att kontrollera en lokal fil för ändringar. När meddelas, granska förändringen. Avlänka källan för att sluta kontrollera."
+    ]
+   },
+   {
+    "title": "Kolla konturer och mängder",
+    "steps": [
+     "Jämför överlaget. Röd visar den tidigare ritningen och turkosen visar den nya. Kontrollera vilken del som ersätts under Uppdrag. Var särskilt uppmärksam på hål och interna konturer på liknande delar.",
+     "Acceptera endast korrekta matcher. Välj Ny del för ett tillägg. Kontrollera namn, mängder, material och rotationsinställningar. Välj sedan uppdatering.",
+     "Kontrollera placering. Avbryt om det inte finns tillräckligt med utrymme. Om det erbjuds, alternativet utan layout kastar planen. Ange sedan alla delar igen och kontrollera geometri innan exporten."
+    ],
+    "note": "Det tidigare tillståndet är tillgängligt under Versions. Den ursprungliga ritningen förblir oförändrad. Ändringar av en länkad fil kräver din bekräftelse."
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "title": "Projektarkiv och versionsjämförelse",
+  "keywords": "Arkivversioner återställer mapp backup historia log search",
+  "intro": "Använda versioner bredvid projektflikarna för att se det aktuella projektets historia. Projektarkiv på hemsidan listar alla lokalt arkiverade projekt.",
+  "topics": [
+   {
+    "title": "Spara en version",
+    "steps": [
+     "Innan du gör ändringar, ange en anteckning som innan du flyttar hål. Välj Spara version. Denna version behålls även efter ytterligare ändringar.",
+     "Ange en arkivmapp och välj ASTRUK-mapp till gruppversioner av det aktuella projektet. I Windows väljer du en separat spara mapp för projektfildialogen.",
+     "Ändrade versioner spelas också in när du sparar och under automatisk säkerhetskopiering. Upp till 12 automatiska versioner per projekt hålls inom 250 MB. Äldre automatiska versioner tas bort först."
+    ]
+   },
+   {
+    "title": "Jämför och öppna versioner",
+    "steps": [
+     "Sök efter projektnamn, notera eller ändra. Välj två versioner och klicka på Jämför. Välj individuella lakan. Jämför kvantiteter, saknade delar, materialanvändning och kostnad.",
+     "Välj Öppna för önskad version. Den öppnas i en separat flik. Granska den och spara under ett annat namn för att bevara den ursprungliga filen."
+    ],
+    "note": "Förhandsvisningar förenklas. Arkiv och återställning kopior lagras på denna dator. Backup viktiga projekt som separata filer. Att ta bort en arkivversion tar inte bort en projektfil."
+   }
+  ]
  }
 ]

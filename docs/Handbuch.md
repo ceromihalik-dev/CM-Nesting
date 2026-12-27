@@ -1,8 +1,8 @@
-# CM Nesting 0.9.7 · Benutzerhandbuch
+# CM Nesting 0.9.8 · Benutzerhandbuch
 
 Zum Nachschlagen am Bildschirm oder in der Werkstatt. Mit **F1** öffnest du die durchsuchbare Fassung in CM Nesting. Über **Als PDF speichern** erhältst du alle Kapitel zum Ausdrucken.
 
-[Zur Projektseite](../README.md) · [Windows-Setup](https://github.com/ceromihalik-dev/CM-Nesting/releases/tag/v0.9.7)
+[Zur Projektseite](../README.md) · [Installation und Update](../README.md#installation-und-update)
 
 <a id="inhalt"></a>
 
@@ -35,6 +35,10 @@ Zum Nachschlagen am Bildschirm oder in der Werkstatt. Mit **F1** öffnest du die
 25. [Werkstattunterlagen, Etiketten und Kalkulation](#reports)
 26. [Hilfe und Tastenkürzel](#shortcuts)
 27. [Wenn etwas nicht funktioniert](#troubleshooting)
+28. [Reststücke gemeinsam verwalten](#offcuts)
+29. [Estlcam Professional pro Kontur](#professional)
+30. [Geänderte CAD-Dateien übernehmen](#revisions)
+31. [Projektarchiv und Versionsvergleich](#history)
 
 <a id="start"></a>
 
@@ -279,7 +283,7 @@ Die Stärke beschreibt die Materialdicke. Breite und Höhe rechts beschreiben da
 
 ## 11 · Bestand und Reststücke verwalten
 
-Das Lager gehört zum jeweiligen Projekt. Eine neue Berechnung verbraucht keinen Bestand. Mit einer lokalen Lagervorlage überträgst du den geprüften Stand in neue leere Projekte.
+Das normale Lager gehört zum jeweiligen Projekt. Eine neue Berechnung verbraucht keinen Bestand. Mit einer lokalen Lagervorlage überträgst du den geprüften Stand in neue leere Projekte. Das optionale Reststücklager für mehrere Projekte findest du in Kapitel 28.
 
 ### Verfügbare Platten erfassen
 
@@ -637,5 +641,93 @@ Prüfe zuerst den Schritt, ab dem das Ergebnis von deiner Erwartung abweicht. Sp
 
 1. Für Plattenberichte brauchst du eine belegte Platte. Prüfe bei gesperrter Ausgabe Kurvenabstände und das aktive Maschinenprofil. Fehlen Linien im DXF, prüfe Ausgabeumfang, Ebenenhäkchen und offene Konturen.
 2. Speichere vor einem Update alle offenen Reiter, auch in weiteren Fenstern. Beende die laufende Suche und schließe Dialoge. Bei fehlender Verbindung kannst du lokal weiterarbeiten und die Prüfung später erneut starten.
+
+[Zum Inhaltsverzeichnis](#inhalt)
+
+<a id="offcuts"></a>
+
+## 28 · Reststücke gemeinsam verwalten
+
+Die gemeinsame Reststückverwaltung ist zunächst aus. Sie gilt für die Projekte und Fenster dieses Windows-Benutzerkontos auf diesem Rechner. Das bisherige Lager im Projekt bleibt verfügbar.
+
+### Ein Reststück aufnehmen und reservieren
+
+1. Öffne „Einstellungen“, aktiviere „Reststückverwaltung“ und klicke auf „Übernehmen“. Wähle im Projekt „Lager“ und dann „Reststückverwaltung“.
+2. Klicke auf „Neu“. Wähle Material und Stärke. Trage nutzbare Breite, Höhe, Lagerort und Restwert ein. Speichere den Eintrag und drucke bei Bedarf das QR-Etikett.
+3. Suche die Nummer, wähle „Reservieren“ und speichere das Projekt. Mit „Reservierte Reste bevorzugen“ nutzt die Suche passende Reste bevorzugt. „Freigeben“ gibt eine ungenutzte Reservierung zurück.
+
+### Den tatsächlichen Zuschnitt buchen
+
+1. Klicke nach der Fertigung auf „Zuschnitt buchen“. Markiere nur die zugeschnittenen Platten. Eine Berechnung allein verbraucht kein Material.
+2. Miss das vorgeschlagene Rechteck nach. Wähle „Reststück übernehmen“, prüfe Maße und Lagerort. Bestätige den Zuschnitt und klicke auf „Buchen“. Kontrolliere anschließend den Bestand.
+
+> **Hinweis**
+> Jede Platte kann in einem Projekt nur einmal gebucht werden. Eine alte Projektversion setzt den Bestand nicht zurück. Bei einer erneuten Fertigung lege ein neues Projekt an. Löse fremde Reservierungen nur nach Rücksprache.
+
+[Zum Inhaltsverzeichnis](#inhalt)
+
+<a id="professional"></a>
+
+## 29 · Estlcam Professional pro Kontur
+
+Öffne „DXF“ und wähle das Profil „Estlcam Professional“. Damit kannst du beispielsweise zwei Taschen derselben Front mit 4 mm und 9 mm Tiefe getrennt kennzeichnen.
+
+### Bearbeitungen zuordnen
+
+1. Wähle Werkstück und Kontur oder klicke direkt auf die Kontur in der Vorschau. „Im Plan zeigen“ markiert den zugehörigen Schritt in der Vorschau. Offene Gravurlinien ordnest du zuvor im 2D-Editor zu.
+2. Wähle unter „Änderungen für“ die Option „Diese Kontur“. Stelle Bearbeitung, Fräser und Tiefe ein. Die Angaben gelten für alle Exemplare des Werkstücks. Wiederhole den Vorgang für die zweite Tasche.
+3. „CAD-Ebene“ betrifft gleichnamige Ebenen auch in anderen Zeichnungen. Prüfe bei aktiver Ebenenerkennung die erkannten Werte. Leere Felder können Vorgaben aus „Werkzeuge und Tiefen“ übernehmen.
+
+### Kontrollieren und speichern
+
+1. Kontrolliere Farben und Reihenfolge in der Vorschau. Unter „Werkzeugwechsel“ springst du mit „Anzeigen“ zur gewählten Gruppe. Bei mehreren Dateien gilt die Anzeige für die Vorschau der gewählten Datei.
+2. Klicke auf „Im Projekt speichern“ und sichere das Projekt mit Strg+S. „Zuordnung lösen“ entfernt eine abweichende Einstellung. Prüfe nach CAD-Änderungen alle Zuordnungen erneut.
+
+> **Hinweis**
+> Dieses Profil erzeugt DXF-Ebenen. Kontrolliere Konturen, Werkzeugzuordnung, tatsächliche Frästiefe, Stege und Reihenfolge im CAM. Die Vorschau erzeugt keine Maschinenbefehle.
+
+[Zum Inhaltsverzeichnis](#inhalt)
+
+<a id="revisions"></a>
+
+## 30 · Geänderte CAD-Dateien übernehmen
+
+Wenn die Zeichnung geändert wurde, kannst du sie mit der Projektfassung vergleichen. Sichere das Projekt vor dem Austausch und prüfe besonders nachträglich im Editor geänderte Konturen.
+
+### Quelle auswählen
+
+1. Öffne „CAD aktualisieren“ neben „CAD-Dateien laden“. Wähle die vorhandene Zeichnung und über „Datei auswählen“ den neuen Stand.
+2. Wähle in Windows „Quelle verknüpfen“, um die Originaldatei lokal auf Änderungen zu prüfen. Das aktive Projekt prüft die Quelle beim Fensterwechsel und alle 30 Sekunden. Nach einem Hinweis klicke auf „Änderung prüfen“. Über „Verknüpfung lösen“ beendest du die Prüfung.
+
+### Konturen und Mengen abgleichen
+
+1. Vergleiche die Überlagerung. Rot zeigt die bisherige Zeichnung, Türkis die neue. Prüfe unter „Zuordnung“, welches Bauteil ersetzt wird. Kontrolliere bei ähnlichen Teilen besonders Bohrungen und Innenkonturen.
+2. Übernimm nur passende Zuordnungen. Wähle für eine Ergänzung „Neues Teil“. Prüfe die Namen, Stückzahlen, Materialien und Drehvorgaben. Klicke dann auf „Aktualisieren“.
+3. Prüfe die Platzierung. Bei Platzmangel kannst du abbrechen. Wenn „Ohne Schnittplan übernehmen“ angeboten wird, verwirft diese Wahl den Plan. Ordne dann alle Teile neu an und prüfe die Geometrie vor der Ausgabe.
+
+> **Hinweis**
+> Der vorherige Stand steht unter „Versionen“ zur Verfügung. Die CAD-Originaldatei bleibt unverändert. Eine verknüpfte Datei wird erst nach deiner Bestätigung übernommen.
+
+[Zum Inhaltsverzeichnis](#inhalt)
+
+<a id="history"></a>
+
+## 31 · Projektarchiv und Versionsvergleich
+
+Über „Versionen“ neben den Projektreitern öffnest du die Stände deines Projekts. Auf der Startseite führt „Projektarchiv“ zur Übersicht aller lokal archivierten Projekte.
+
+### Einen Stand sichern
+
+1. Gib vor einer Änderung eine Notiz ein, etwa „Vor dem Versetzen der Bohrungen“. Klicke auf „Stand sichern“. Der Stand bleibt auch nach weiteren Änderungen erhalten.
+2. Trage einen Archivordner ein und wähle „Ordner zuweisen“. Das gruppiert die Versionen des aktuellen Projekts. Über „Speicherordner wählen“ legst du in Windows separat den vorgeschlagenen Ordner beim Speichern der Projektdatei fest.
+3. Geänderte Stände entstehen auch beim Speichern und bei der automatischen Sicherung. Pro Projekt bleiben bis zu 12 automatische Stände im Rahmen von 250 MB erhalten. Ältere automatische Stände entfallen zuerst.
+
+### Stände vergleichen und wieder öffnen
+
+1. Suche nach Projektname, Notiz oder Änderung. Markiere zwei Stände und klicke auf „Vergleichen“. Wähle die Platten einzeln aus. Vergleiche Stückzahlen, fehlende Teile, Auslastung und Materialkosten.
+2. Klicke bei der gewünschten Version auf „Öffnen“. Sie erscheint in einem eigenen Reiter. Prüfe sie und speichere sie unter einem neuen Dateinamen, wenn die bisherige Datei erhalten bleiben soll.
+
+> **Hinweis**
+> Die Vorschaubilder sind vereinfacht. Archiv und Sicherungen liegen auf diesem Rechner. Sichere wichtige Projekte zusätzlich als eigene Dateien. Das Löschen eines Archivstands entfernt keine Projektdatei.
 
 [Zum Inhaltsverzeichnis](#inhalt)

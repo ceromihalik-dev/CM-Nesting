@@ -1,0 +1,32 @@
+#modal:has(#offcutManager,#offcutBooking){width:min(820px,94vw)}
+#modalBody #manageOffcuts{display:flex;color:var(--green);justify-content:flex-start;background:var(--sub);margin-bottom:10px;padding-block:10px;width:100%;white-space:normal}
+#modalBody #manageOffcuts:hover{background:var(--hover)}
+#offcutManager .ocSummary{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);background:var(--sub);border:1px solid var(--line);border-radius:8px;padding:12px 15px}
+.ocSummary b{color:var(--title);margin-left:4px}
+.ocTools,.ocActions,.ocCheck{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ocTools{margin-block:14px}
+#ocSearch{margin:0;flex:1 1 200px}
+.ocRow{display:grid;grid-template-columns:1.55fr 1fr minmax(0,auto);align-items:center;gap:10px 14px;padding-block:12px;border-top:1px solid var(--line)}
+.ocRow>div{min-width:0}
+.ocRow strong,.ocRow small,.ocInfo span{display:block}
+.ocInfo span{font-size:13px;color:var(--dim)}
+.ocRow small,#offcutBooking small{color:var(--muted);font-size:12px}
+.ocState b{font-size:12px;color:var(--green)}
+.ocState .ocOther{color:var(--accent)}
+.ocActions{justify-content:flex-end;gap:3px;max-width:260px}
+.ocActions button{padding-inline:9px}
+.ocRow button,.ocTools button{white-space:normal;line-height:1.28}
+#ocList{margin-bottom:10px}
+#ocError{color:var(--accent)}
+#offcutBooking article{padding-block:12px;border-bottom:1px solid var(--line)}
+#offcutBooking .ocCheck{color:var(--title);cursor:pointer;padding:3px 0}
+#offcutBooking .ocCheck+.ocCheck{margin-top:5px}
+#offcutBooking [id^="ocExtra"]{padding:5px 0 0 24px}
+#offcutBooking [id^="ocKeep"]+span{color:var(--green)}
+#offcutBooking .ocInputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:10px}
+#offcutBooking .ocInputs label{margin:0}
+@media(max-width:720px){
+  .ocRow{grid-template-columns:1.3fr 1fr}
+  .ocActions{grid-column:1/-1;justify-content:flex-start;max-width:none}
+  #offcutBooking .ocInputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

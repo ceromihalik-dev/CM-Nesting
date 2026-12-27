@@ -680,5 +680,101 @@
     ]
    }
   ]
+ },
+ {
+  "id": "offcuts",
+  "title": "Gerenciar offcortes entre projetos",
+  "keywords": "Inventário de estoque Offcut QR reserva reserva de etiqueta reserva reserva",
+  "intro": "O inventário de offcut compartilhado está desligado por padrão. Ele cobre projetos e janelas deste usuário do Windows neste computador. Cada projecto ainda tem o seu próprio stock.",
+  "topics": [
+   {
+    "title": "Adicionar e reservar um offcut",
+    "steps": [
+     "Abra Configurações, habilite o inventário de offcut e aplique a alteração. No projeto, abra o estoque e selecione inventário Offcut.",
+     "Selecione Novo. Escolha material e espessura. Insira a largura, altura, local de armazenamento e valor restante utilizáveis. Salve o item e imprima seu rótulo QR, se necessário.",
+     "Encontre o número, reserve o offcut e salve o projeto. Dar prioridade de offcuts reservados para usar peças adequadas primeiro. Liberte uma reserva não utilizada para devolver a peça ao estoque."
+    ]
+   },
+   {
+    "title": "Gravar o corte real",
+    "steps": [
+     "Após o corte, selecione Record recort. Selecione apenas as folhas que foram realmente cortadas. O cálculo por si só não consome o stock.",
+     "Medir o retângulo sugerido. Selecione Manter offcut e verificar as dimensões e localização. Confirma o corte e grava-o. Reveja o inventário resultante."
+    ],
+    "note": "Cada folha pode ser gravada apenas uma vez por projeto. Abrir uma versão anterior não restaura o stock. Para outra execução de produção crie um novo projeto. Consulte o proprietário antes de liberar outra reserva."
+   }
+  ]
+ },
+ {
+  "id": "professional",
+  "title": "Estlcam Professional por contorno",
+  "keywords": "DXF ferramenta de mudança de profundidade de moagem bolso CAD perfil de camada contorno",
+  "intro": "Abra o DXF e selecione o perfil Estlcam Professional. Por exemplo, atribuir profundidades separadas de 4 mm e 9 mm a dois bolsos no mesmo painel.",
+  "topics": [
+   {
+    "title": "Atribuir operações",
+    "steps": [
+     "Escolha uma parte e contorno. Mostrar no plano destaca o passo correspondente na antevisão. Atribuir primeiro linhas de gravação abertas no editor 2D.",
+     "Em Aplicar alterações, escolha este contorno. Selecione operação, corte e profundidade. As configurações aplicam-se a todas as cópias da peça. Repita para o segundo bolso.",
+     "Uma regra de camada CAD também se aplica a camadas com o mesmo nome em outros desenhos. Reveja os valores detectados quando a detecção de camadas está ativada. Campos vazios podem herdar padrões de Ferramentas e profundidades."
+    ]
+   },
+   {
+    "title": "Rever e salvar",
+    "steps": [
+     "Verifique as cores e sequência na pré-visualização. Selecione Mostrar em Alterações da Ferramenta para inspecionar um grupo. Para vários arquivos, a visualização se aplica ao arquivo selecionado.",
+     "Selecione Salvar no projeto e salve o projeto com Ctrl+S. Remover a atribuição limpa uma sobreposição. Verifique as tarefas novamente após mudar um desenho."
+    ],
+    "note": "O perfil produz camadas DXF. Verifique contornos, atribuições de ferramentas, profundidade real, abas de retenção e ordem de corte em CAM. A antevisão não produz comandos de máquina."
+   }
+  ]
+ },
+ {
+  "id": "revisions",
+  "title": "Atualizar um desenho CAD",
+  "keywords": "Fonte de ligação de revisão substituir actualização comparar DXF DWG STEP SVG",
+  "intro": "Quando um desenho muda, compare-o com a cópia do projeto. Salve seu projeto antes de substituí-lo e verifique os contornos editados no editor especialmente com cuidado.",
+  "topics": [
+   {
+    "title": "Escolha a fonte",
+    "steps": [
+     "Abra o CAD de Atualização ao lado do Carregar arquivos CAD. Selecione o desenho existente e escolha o novo arquivo.",
+     "No Windows, escolha a fonte Link para verificar um arquivo local para alterações. Quando notificado, reveja a alteração. Desvincular a fonte para parar de verificar."
+    ]
+   },
+   {
+    "title": "Controlo das linhas gerais e das quantidades",
+    "steps": [
+     "Compare a sobreposição. O vermelho mostra o desenho anterior e o turquesa mostra o novo. Verificar qual parte está sendo substituída na atribuição. Preste atenção especial aos furos e contornos internos em partes semelhantes.",
+     "Aceitar apenas as correspondências corretas. Escolha uma nova parte para uma adição. Verifique nomes, quantidades, materiais e configurações de rotação. Em seguida, selecione Atualizar.",
+     "Verifiquem a localização. Cancele se não houver espaço suficiente. Se oferecido, a opção Sem layout descarta o plano. Em seguida, organize todas as peças novamente e verifique a geometria antes de exportar."
+    ],
+    "note": "O estado anterior está disponível sob Versões. O desenho original permanece inalterado. Alterações em um arquivo vinculado requerem sua confirmação."
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "title": "Arquivo de projeto e comparação de versão",
+  "keywords": "As versões do arquivo restauram a pesquisa de histórico de backup da pasta",
+  "intro": "Use versões ao lado das páginas do projeto para ver o histórico do projeto atual. O arquivo do projeto na página inicial lista todos os projetos arquivados localmente.",
+  "topics": [
+   {
+    "title": "Gravar uma versão",
+    "steps": [
+     "Antes de fazer alterações, insira uma nota como Antes de mover buracos. Selecione Salvar versão. Esta versão é mantida mesmo após novas alterações.",
+     "Digite uma pasta de arquivo e escolha Atribuir pasta para agrupar versões do projeto atual. No Windows, escolha uma pasta de gravação separada para a janela de ficheiros do projecto.",
+     "As versões alteradas também são gravadas ao salvar e durante o backup automático. Até 12 versões automáticas por projeto são mantidas dentro de 250 MB. Versões automáticas mais antigas são removidas primeiro."
+    ]
+   },
+   {
+    "title": "Compare e reabra versões",
+    "steps": [
+     "Pesquisar pelo nome do projeto, nota ou alteração. Selecione duas versões e clique em Comparar. Escolha folhas individuais. Compare quantidades, peças em falta, uso de material e custo.",
+     "Selecione Abrir para a versão desejada. Abre numa página separada. Revise-o e salve-o sob um nome diferente para preservar o arquivo original."
+    ],
+    "note": "As antevisão são simplificadas. Arquivos e cópias de recuperação são armazenados neste computador. Faça backup de projetos importantes como arquivos separados. A exclusão de uma versão de arquivo não exclui um arquivo de projeto."
+   }
+  ]
  }
 ]

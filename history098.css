@@ -1,0 +1,23 @@
+#versions098{flex:none;color:var(--blue)}
+#modal:has(#archive098){width:min(920px,95vw)}
+#archive098 .ahActions{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+#archive098 .ahActions>*{margin:0;min-width:0}
+#archive098 .ahActions>button,#archive098 .ahRow button{flex:none;font-size:13px;min-height:32px;padding:5px 11px}
+#archive098 .ahActions>input{flex:1}
+#archive098 .ahActions>select{width:24%}
+#archive098 #ahHint{margin:0 0 16px}
+#archive098 #ahTotal{margin-right:auto;color:var(--muted)}
+#archive098 #ahRows{max-height:min(39vh,460px);overflow:auto}
+.ahRow{display:grid;grid-template-columns:20px 125px minmax(0,1fr) auto auto;gap:13px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.ahRow:has(:checked){background:var(--sub)}
+.ahRow small,.ahRow span{display:block;color:var(--muted);font-size:12px}
+.ahRow span{color:var(--blue)}
+#archive098 canvas{width:100%;height:auto;background:#18202a;display:block;border-radius:6px}
+.ahPair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ahPair p{font-size:12px;color:var(--muted)}
+.ahPair canvas{margin:8px 0}
+#archive098 table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+#archive098 :is(th,td){text-align:right;padding:4px 8px;border-bottom:1px solid var(--line);width:33%}
+#archive098 td:first-child{text-align:left}
+.ahDifferent{color:var(--accent);background:var(--sub)}
+@media(max-width:670px){.ahRow{gap:5px;grid-template-columns:20px 1fr auto auto}.ahRow canvas{display:none}#archive098 .ahActions{flex-wrap:wrap}#archive098 .ahActions>input{flex-basis:145px}#archive098 .ahActions>select{width:46%}}

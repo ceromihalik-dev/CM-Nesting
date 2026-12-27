@@ -680,5 +680,101 @@
     ]
    }
   ]
+ },
+ {
+  "id": "offcuts",
+  "title": "Gestione dei tagli tra i progetti",
+  "keywords": "inventario stock di sconto Prenotazione di stoccaggio di etichette QR",
+  "intro": "L'inventario di offcut condiviso è disattivato per impostazione predefinita. Esso copre progetti e finestre di questo utente Windows su questo computer. Ogni progetto ha ancora il proprio stock.",
+  "topics": [
+   {
+    "title": "Aggiungi e prenota un offcut",
+    "steps": [
+     "Aprire Impostazioni, attivare l'inventario offcut e applicare la modifica. Nel progetto, aprire Stock e selezionare l'inventario Offcut.",
+     "Seleziona Nuovo. Scegli materiale e spessore. Inserisci la larghezza, l'altezza, la posizione di archiviazione e il valore residuo. Salvare l'ingresso e stampare la sua etichetta QR se necessario.",
+     "Trova il numero, prenota il taglio e salva il progetto. Dare priorità offcuts riservata per utilizzare i pezzi adatti prima. Rilasciare una prenotazione non utilizzata per restituire il pezzo a magazzino."
+    ]
+   },
+   {
+    "title": "Registrare il taglio effettivo",
+    "steps": [
+     "Dopo il taglio, selezionare Record cut. Seleziona solo fogli che sono stati effettivamente tagliati. La sola calcolo non consuma le scorte.",
+     "Misurare il rettangolo suggerito. Selezionare Tenere spento e controllare le dimensioni e la posizione. Conferma il taglio e registralo. Rivedere l'inventario risultante."
+    ],
+    "note": "Ogni foglio può essere registrato solo una volta per progetto. L'apertura di una versione precedente non ripristina lo stock. Per un'altra produzione, creare un nuovo progetto. Controllare con il proprietario prima di rilasciare un'altra prenotazione."
+   }
+  ]
+ },
+ {
+  "id": "professional",
+  "title": "Estlcam Professional per conto",
+  "keywords": "DXF strumento di cambiamento profondità di fresatura tasca profilo CAD strato profilo contour",
+  "intro": "Aprire DXF e selezionare il profilo professionale Estlcam. Ad esempio, assegnare profondità separate di 4 mm e 9 mm a due tasche sullo stesso pannello.",
+  "topics": [
+   {
+    "title": "Operazioni di assegnazione",
+    "steps": [
+     "Scegli una parte e un contorno. Mostra in piano evidenzia il passo corrispondente nell'anteprima. Assegnare le linee di incisione aperte nell'editor 2D prima.",
+     "Sotto Applicare modifiche a, scegliere Questo profilo. Selezionare l'operazione, la fresatura e la profondità. Le impostazioni si applicano a tutte le copie della parte. Ripeti per la seconda tasca.",
+     "Una regola di strato CAD si applica anche a strati con lo stesso nome in altri disegni. Verificare i valori rilevati quando è attivata la rilevazione dei livelli. I campi vuoti possono ereditare i default da Strumenti e profondità."
+    ]
+   },
+   {
+    "title": "Recensione e salvare",
+    "steps": [
+     "Controllare i colori e la sequenza in anteprima. Selezionare Mostra sotto modifiche strumento per ispezionare un gruppo. Per più file l'anteprima si applica al file selezionato.",
+     "Selezionare Salva nel progetto, quindi salvare il progetto con Ctrl+S. Rimuovere l'assegnazione cancella un override. Controllare le assegnazioni di nuovo dopo aver cambiato un disegno."
+    ],
+    "note": "Il profilo produce strati DXF. Controllare i contorni, le assegnazioni degli utensili, la profondità effettiva, tenendo le schede e l'ordine di taglio in CAM. L'anteprima non produce comandi macchina."
+   }
+  ]
+ },
+ {
+  "id": "revisions",
+  "title": "Aggiornare un disegno CAD",
+  "keywords": "Aggiornamento di sostituzione della fonte del collegamento di revisione compara DXF DWG STEP SVG",
+  "intro": "Quando un disegno cambia, confrontalo con la copia del progetto. Salvare il progetto prima di sostituirlo e controllare i contorni modificati nell'editor con particolare attenzione.",
+  "topics": [
+   {
+    "title": "Scegli la fonte",
+    "steps": [
+     "Aprire CAD di aggiornamento accanto a Carica file CAD. Selezionare il disegno esistente e scegliere il nuovo file.",
+     "In Windows scegliere la sorgente Link per controllare un file locale per le modifiche. Quando viene notificato, riesaminare il cambiamento. Scollegare la fonte per smettere di controllare."
+    ]
+   },
+   {
+    "title": "Controllare i contorni e le quantità",
+    "steps": [
+     "Confronta il sovrapposizione. Il rosso mostra il disegno precedente e il turchese mostra quello nuovo. Controllare quale parte viene sostituita con Assegnazione. Prestare particolare attenzione ai fori e contorni interni su parti simili.",
+     "Accetta solo le partite corrette. Scegli Nuova parte per un'aggiunta. Controllare i nomi, le quantità, i materiali e le impostazioni di rotazione. Quindi selezionare Aggiorna.",
+     "Controllare il posizionamento. Cancellare se non c'è abbastanza spazio. Se offerto, l'opzione Senza layout scarta il piano. Quindi organizzare di nuovo tutte le parti e controllare la geometria prima dell'esportazione."
+    ],
+    "note": "Lo stato precedente è disponibile sotto Versioni. Il disegno originale rimane invariato. Le modifiche a un file collegato richiedono la conferma."
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "title": "Archivio e confronto delle versioni",
+  "keywords": "Archivio versioni ripristinare cartella di backup cronologia log ricerca",
+  "intro": "Utilizzare Versioni accanto alle schede di progetto per vedere la storia del progetto attuale. L'archivio dei progetti sulla home page elenca tutti i progetti archiviati localmente.",
+  "topics": [
+   {
+    "title": "Salvare una versione",
+    "steps": [
+     "Prima di effettuare modifiche, inserire una nota come prima di spostare i fori. Selezionare Salva versione. Questa versione viene mantenuta anche dopo ulteriori modifiche.",
+     "Inserisci una cartella di archivio e scegli la cartella Assign per le versioni di gruppo del progetto corrente. In Windows, scegliere una cartella di salvataggio separata per la finestra di dialogo file di progetto.",
+     "Le versioni modificate vengono registrate anche durante il salvataggio e durante il backup automatico. Fino a 12 versioni automatiche per progetto sono conservate entro 250 MB. Le versioni automatiche più vecchie vengono rimosse prima."
+    ]
+   },
+   {
+    "title": "Confronta e riapri le versioni",
+    "steps": [
+     "Cerca per nome, nota o cambiamento di progetto. Seleziona due versioni e fai clic su Confronta. Scegli singoli fogli. Confrontare quantità, parti mancanti, uso del materiale e costi.",
+     "Selezionare Apri per la versione desiderata. Si apre in una scheda separata. Esaminalo e salva sotto un nome diverso per preservare il file originale."
+    ],
+    "note": "Le anteprime sono semplificate. Archivi e copie di recupero sono memorizzati su questo computer. Rispondete a progetti importanti come file separati. Cancellare una versione di archivio non cancella un file di progetto."
+   }
+  ]
  }
 ]

@@ -680,5 +680,101 @@
     ]
    }
   ]
+ },
+ {
+  "id": "offcuts",
+  "title": "Afsnippingen tussen projecten beheren",
+  "keywords": "Offcut voorraad inventaris QR label reservering opslag boeking",
+  "intro": "De gedeelde offcut inventaris is standaard uitgeschakeld. Het bestrijkt projecten en vensters van deze Windows-gebruiker op deze computer. Elk project heeft nog steeds zijn eigen voorraad.",
+  "topics": [
+   {
+    "title": "Voeg een offcut toe en reserveer deze",
+    "steps": [
+     "Open Instellingen, schakel offcut inventaris in en pas de wijziging toe. In het project, open Stock en selecteer Offcut inventaris.",
+     "Selecteer Nieuw. Kies materiaal en dikte. Voer de bruikbare breedte, hoogte, opslaglocatie en resterende waarde in. Sla het item op en druk indien nodig het QR-label af.",
+     "Vind het nummer, reserveer de offcut en sla het project op. Geef gereserveerde offcuts prioriteit om geschikte stukken eerst te gebruiken. Laat een ongebruikte reservering vrij om het stuk terug te brengen naar de voorraad."
+    ]
+   },
+   {
+    "title": "Registreer de werkelijke snede",
+    "steps": [
+     "Na het snijden, selecteer record knippen. Selecteer alleen de bladen die eigenlijk zijn gesneden. Berekening alleen verbruikt geen voorraad.",
+     "Meet de voorgestelde rechthoek. Selecteer Houd offcut en controleer afmetingen en locatie. Bevestig de snee en neem het op. De inventaris van de resultaten herzien."
+    ],
+    "note": "Elk blad kan slechts eenmaal per project worden geregistreerd. Een eerdere versie openen herstelt de voorraad niet. Voor een andere productie run maak een nieuw project. Neem contact op met de eigenaar voordat u een andere reservering vrijgeeft."
+   }
+  ]
+ },
+ {
+  "id": "professional",
+  "title": "Estlcam Professional op contour",
+  "keywords": "DXF gereedschap wijzigen freesdiepte zak CAD laag profiel contour",
+  "intro": "Open DXF en selecteer het Estlcam Professional profiel. Stel bijvoorbeeld aparte diepten van 4 mm en 9 mm vast aan twee zakken op hetzelfde paneel.",
+  "topics": [
+   {
+    "title": "Opdrachten toewijzen",
+    "steps": [
+     "Kies een onderdeel en contour. In het plan tonen markeert de bijbehorende stap in het voorbeeld. Open gravurelijnen in de 2D-editor eerst toewijzen.",
+     "Onder Wijzigingen toepassen op, kies Deze contour. Selecteer bediening, snijder en diepte. De instellingen zijn van toepassing op alle kopieën van het onderdeel. Herhaal voor de tweede zak.",
+     "Een CAD-laagregel geldt ook voor lagen met dezelfde naam in andere tekeningen. Beoordeel gedetecteerde waarden wanneer laagdetectie is ingeschakeld. Lege velden kunnen standaardwaarden erven van gereedschappen en dieptes."
+    ]
+   },
+   {
+    "title": "Evaluatie en opslaan",
+    "steps": [
+     "Controleer kleuren en volgorde in het voorbeeld. Selecteer Toon onder gereedschap wijzigingen om een groep te inspecteren. Voor meerdere bestanden is de voorbeeld van toepassing op het geselecteerde bestand.",
+     "Selecteer Opslaan in project en sla het project op met Ctrl+S. Verwijder de opdracht verwijdert een override. Controleer de opdrachten opnieuw na het veranderen van een tekening."
+    ],
+    "note": "Het profiel produceert DXF lagen. Controleer contouren, gereedschapstoewijzingen, werkelijke diepte, tabbladen en snijvolgorde in CAM. Het voorbeeld produceert geen machine commando's."
+   }
+  ]
+ },
+ {
+  "id": "revisions",
+  "title": "Een CAD-tekening bijwerken",
+  "keywords": "Revisie link bron vervangen update vergelijking DXF DWG STEP SVG",
+  "intro": "Vergelijk het bij een verandering van tekening met de projectkopie. Bewaar uw project voordat u het vervangt en controleer contouren die in de editor speciaal zorgvuldig zijn bewerkt.",
+  "topics": [
+   {
+    "title": "Kies de bron",
+    "steps": [
+     "Open Update CAD naast CAD-bestanden laden. Selecteer de bestaande tekening en kies het nieuwe bestand.",
+     "In Windows kiest u Link bron om een lokaal bestand te controleren op wijzigingen. Na kennisgeving, de wijziging te herzien. Verbind de bron niet meer met het controleren."
+    ]
+   },
+   {
+    "title": "Omtrek en hoeveelheden controleren",
+    "steps": [
+     "Vergelijk de overlay. Rood toont de vorige tekening en turquoise toont de nieuwe. Controleer welk deel wordt vervangen onder Opdracht. Let op gaten en binnencontouren op soortgelijke onderdelen.",
+     "Alleen correcte overeenkomsten accepteren. Kies Nieuw onderdeel voor een toevoeging. Controleer namen, hoeveelheden, materialen en rotatie instellingen. Selecteer vervolgens Update.",
+     "Controleer plaatsing. Annuleer als er niet genoeg ruimte is. Indien aangeboden, wordt het plan weggegooid door de optie Zonder layout. Regel vervolgens alle onderdelen opnieuw en controleer geometrie voor export."
+    ],
+    "note": "De vorige status is beschikbaar onder Versies. De originele tekening blijft ongewijzigd. Wijzigingen in een gekoppeld bestand vereisen uw bevestiging."
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "title": "Projectarchief en versievergelijking",
+  "keywords": "Archiefversies herstellen map back-upgeschiedenis log zoeken",
+  "intro": "Gebruik Versies naast de tabbladen van het project om de geschiedenis van het huidige project te zien. Projectarchief op de startpagina toont alle lokaal gearchiveerde projecten.",
+  "topics": [
+   {
+    "title": "Een versie opslaan",
+    "steps": [
+     "Voer voordat u wijzigingen aanbrengt een noot in zoals Voordat u gaatjes verplaatst. Selecteer Opslaan versie. Deze versie wordt ook na verdere wijzigingen behouden.",
+     "Voer een archiefmap in en kies de map Toewijzen aan groep versies van het huidige project. In Windows, kies een aparte map voor het projectbestand dialoog.",
+     "Veranderde versies worden ook opgenomen bij het opslaan en tijdens automatische back-up. Maximaal 12 automatische versies per project worden binnen 250 MB bewaard. Oudere automatische versies worden eerst verwijderd."
+    ]
+   },
+   {
+    "title": "Vergelijk en heropen versies",
+    "steps": [
+     "Zoeken op projectnaam, notitie of verandering. Selecteer twee versies en klik op Vergelijken. Kies individuele lakens. Vergelijk hoeveelheden, ontbrekende onderdelen, materiaalgebruik en kosten.",
+     "Selecteer Openen voor de gewenste versie. Het opent in een aparte tab. Bekijk het en sla op onder een andere naam om het oorspronkelijke bestand te behouden."
+    ],
+    "note": "Voorvertoningen zijn vereenvoudigd. Archieven en recovery kopieën worden opgeslagen op deze computer. Een back-up van belangrijke projecten als aparte bestanden. Een archiefversie verwijderen verwijdert geen projectbestand."
+   }
+  ]
  }
 ]

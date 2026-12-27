@@ -1,0 +1,27 @@
+.revImport{display:flex;align-items:center;gap:6px}
+.revImport #import{min-width:0;flex:1;white-space:normal;line-height:1.2}
+.revImport #cadRevision{align-self:stretch;width:38px;position:relative}
+#cadRevision.revChanged{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+#cadRevision.revChanged:after{content:'';position:absolute;top:-3px;right:-3px;border-radius:20px;width:10px;height:10px;background:var(--accent);border:2px solid var(--panel)}
+#modal:has(#revPanel.compare){width:min(920px,96vw)}
+#revPanel{display:grid;gap:11px;min-width:0}
+#revPanel p,#revPanel label,#revPanel label+label{margin-top:0;font-size:13px}
+#revPanel .revLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#revPanel .revLine button{padding:0 10px}
+#revPanel .revSplit{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;min-width:0}
+#revPanel .revSplit>div{min-width:0}
+#revPanel .revControls{display:flex;flex-direction:column;gap:10px}
+#revPanel .revPreview{background:var(--desk);border:1px solid var(--line);border-radius:8px;padding:8px}
+#revPanel .revPreview>svg{width:100%;height:clamp(170px,33vh,314px);display:block}
+#revPanel .revPreview path{stroke-width:2;vector-effect:non-scaling-stroke;fill:none;stroke-linejoin:round}
+#revPanel .revOld{color:#ff9187}
+#revPanel .revNew{color:var(--green)}
+:root.light #revPanel .revOld{color:#b43d34}
+#revPanel .revPreview path.revOld{stroke-dasharray:6 4}
+#revPanel .revSummary{color:var(--title);font-size:13px;font-weight:bold}
+#revPanel .revFacts{background:var(--sub);padding:10px 12px;border-radius:7px;line-height:1.7;font-size:13px}
+#revPanel .revFacts span{display:block}
+#revPanel #revRemoved{max-height:70px;overflow:auto}
+#revPanel #revRemoved:empty{display:none}
+#revPanel #revStatus{color:var(--accent)}
+@media(max-width:700px){#revPanel .revSplit{grid-template-columns:1fr}#revPanel .revPreview>svg{height:170px}}

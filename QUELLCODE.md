@@ -1,4 +1,4 @@
-# CM Nesting 0.9.7
+# CM Nesting 0.9.8
 
 Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter Oberfläche und lokaler CAD-Verarbeitung. Für den Gebrauch sind keine Entwicklerwerkzeuge erforderlich.
 
@@ -9,6 +9,14 @@ Die Offline-Anwendung bündelt Kapitel aus guide/ und Oberflächentexte aus lang
 Die deutschen Texte sind die Referenz. Für Teile der Übersetzungen kamen lokal ausgeführte Argos-Translate-Modelle und eine anschließende Begriffsprüfung zum Einsatz. Bei Änderungen immer Platzhalter, Kapitelkennungen, Maßangaben und die Zuordnung zwischen Bedienoberfläche und Handbuch kontrollieren. Die Texte der Werkstattberichte, das Changelog und bestehende Bezeichnungen in Projekten behalten ihre Originalsprache.
 
 Für einen zusätzlichen Desktoptest kann ein lokales Electron 45.8.2 den Test tests/shell097.cjs mit dem absoluten Pfad zum entpackten resources/app ausführen. Er verwendet ein temporäres Profil und prüft das Öffnen per Dateipfad, den PDF-Export sowie die Leistungsdaten.
+
+## Änderungen ab 0.9.8
+
+Das Archiv in `history098.js` verwaltet lokale Versionen mit eigener Projektkennung. Die Kennung bleibt bei einer Dateikopie erhalten. Vorlagen erhalten eine neue Kennung und übernehmen keine Reservierungen. Die Freigabe und Buchung gemeinsamer Reststücke läuft über gesonderte IndexedDB-Transaktionen in `inventory098.js`. Die lokale Archivwiederherstellung verändert diesen Bestand nicht.
+
+`revision098.js` bereitet eine geänderte CAD-Datei vor. `desktop/revision.cjs` verwaltet die im Windows-Dateidialog ausgewählten Quelldateien. Das System prüft Metadaten beim Fensterwechsel und in regelmäßigen Abständen. Die Zuordnung ist lokal und wird nicht in die Projektdatei geschrieben. Unter `work.estlPro` speichert das Projekt in `estlcam.js` bestätigte Profilwerte. Änderungen an Konturen können Regeln ungültig machen. Die Zuordnung ist vor dem Export erneut zu prüfen.
+
+Für das Online-Handbuch aus den Kapiteldateien nutze `node docs/handbuch.cjs --write`. Der Prüflauf `node docs/handbuch.cjs --check` vergleicht Texte und Abbildungen und prüft die Kapitelstruktur aller Sprachen. Die automatisierten Bedienprüfungen stehen unter `tests/guide097.py`, `tests/history098.py`, `tests/inventory098.py`, `tests/revision098.py`, `tests/revision_native098.cjs` und `tests/estlcam098.py`.
 
 ## Aufbau
 
@@ -43,7 +51,7 @@ Für einen zusätzlichen Desktoptest kann ein lokales Electron 45.8.2 den Test t
 
 Das Projektformat CM-Nesting-3 hält die ursprünglichen CAD-Dateien, die bearbeitete Fassung, Projektionen, Material- und Werkzeugdaten, Stückzahlen und den ausgewählten Plan zusammen. Alte Formate 1 und 2 können eingelesen werden. Beim Öffnen werden Geometrie und zulässige Positionen erneut geprüft. Bei alten Projekten ohne Werkstoffangabe gilt das Standardmaterial als Ausgangspunkt.
 
-Beim Füllen laufen die Grundpositionen als temporär fixierte Teile durch die Suche. Nur die gefundenen Zusatzpositionen werden übernommen. Im gespeicherten Plan tragen sie das Kennzeichen `filler: true` und fortlaufende Exemplarnummern hinter den Auftragsteilen. Projekte mit solchen Positionen benötigen mindestens Version 0.9.7.
+Beim Füllen laufen die Grundpositionen als temporär fixierte Teile durch die Suche. Nur die gefundenen Zusatzpositionen werden übernommen. Im gespeicherten Plan tragen sie das Kennzeichen `filler: true` und fortlaufende Exemplarnummern hinter den Auftragsteilen. Für ältere Versionen empfiehlt sich eine separate Kopie ohne Füllteile.
 
 ## Oberfläche erstellen
 

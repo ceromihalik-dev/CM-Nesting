@@ -1,37 +1,31 @@
-## CM Nesting 0.9.7 · Hilfe direkt am Schnittplan
+## CM Nesting 0.9.8 · Vom Reststück bis zur geänderten Zeichnung
 
-![Schnittplan für eine Lautsprecherbox mit 14 Teilen auf einer Platte](https://raw.githubusercontent.com/ceromihalik-dev/CM-Nesting/v0.9.7/docs/cm-nesting.svg)
+![Zuschnitt einer Lautsprecherbox in CM Nesting](https://raw.githubusercontent.com/ceromihalik-dev/CM-Nesting/v0.9.8/docs/cm-nesting.svg)
 
-**[Windows-Setup herunterladen (x64)](https://github.com/ceromihalik-dev/CM-Nesting/releases/download/v0.9.7/CM-Nesting-0.9.7-Setup-x64.exe)** · [Handbuch online lesen](https://github.com/ceromihalik-dev/CM-Nesting/blob/v0.9.7/docs/Handbuch.md) · [SHA-256 prüfen](https://github.com/ceromihalik-dev/CM-Nesting/releases/download/v0.9.7/SHA256SUMS.txt)
+**[Windows-Setup für 64 Bit](https://github.com/ceromihalik-dev/CM-Nesting/releases/download/v0.9.8/CM-Nesting-0.9.8-Setup-x64.exe)** · [Handbuch mit 31 Kapiteln](https://github.com/ceromihalik-dev/CM-Nesting/blob/v0.9.8/docs/Handbuch.md) · [SHA-256](https://github.com/ceromihalik-dev/CM-Nesting/releases/download/v0.9.8/SHA256SUMS.txt)
 
-Du hast die Platte eingerichtet und möchtest wissen, wie du einen Ast beim Fräsen aussparst? Drücke **F1** und suche nach **Sperrflächen**. Das Handbuch zeigt dir, wie du die Stelle markierst und in der 3D-Ansicht kontrollierst. Mit **Esc** löschst du den Suchtext und kehrst mit einem zweiten Druck auf **Esc** zu deinen Eingaben zurück.
+Du hast die Lautsprecherfront schon angeordnet und die Bohrungen ändern sich? Vergleiche die neue Zeichnung mit der bisherigen. CM Nesting behält passende Positionen bei und sichert vor dem Austausch einen Stand im Archiv. Du kannst beide Fassungen danach nebeneinander prüfen.
 
-### Was ist neu?
+### Vier neue Funktionen
 
-| Funktion | So nutzt du sie |
+| Aufgabe | So geht es |
 | --- | --- |
-| **Handbuch und Suche** | F1 öffnet die Hilfe passend zum Arbeitsschritt, auch im Editor und im DXF-Dialog. Die Suche erfasst alle 27 Kapitel und funktioniert offline. **Als PDF speichern** sichert das vollständige Handbuch mit verlinktem Inhaltsverzeichnis. |
-| **20 Sprachen** | Wähle deine Sprache beim Einrichten oder unter **Einstellungen → Sprache**. Deutsch ist voreingestellt. Auch Ungarisch ist dabei. |
-| **Millimeter, Zentimeter und Zoll** | Wähle unter **Einstellungen → Maßeinheit** die Einheit der Standardplatte und der Abstände. Gib zum Beispiel 24 Zoll ein. CM Nesting rechnet intern mit 609,6 mm. |
-| **Rechenleistung im Blick** | Die Fußzeile zeigt Laufzeit, aktive Rechenthreads, CPU-Last und RAM. Klicke darauf, um die Auslastung je logischem Prozessor zu sehen. Unter **Einstellungen → Leistungsdaten anzeigen** kannst du sie ausblenden. |
-| **Projektdateien im Explorer** | Das neue türkisfarbene Dokumentsymbol kennzeichnet `.cmnest`-Dateien. Ein Doppelklick öffnet das Projekt in einem eigenen Fenster. Falls du schon ein anderes Standardprogramm festgelegt hast, nutze **Öffnen mit → CM Nesting**. |
+| [Reststücke für andere Aufträge nutzen](https://github.com/ceromihalik-dev/CM-Nesting/blob/v0.9.8/docs/Handbuch.md#offcuts) | Unter **Einstellungen** die **Reststückverwaltung** einschalten. Die Funktion ist anfangs aus. Vergib einen Lagerort, drucke QR-Etiketten und reserviere passende Reste. Buche den Verbrauch erst nach dem tatsächlichen Zuschnitt. |
+| [Zwei Taschen mit unterschiedlichen Tiefen planen](https://github.com/ceromihalik-dev/CM-Nesting/blob/v0.9.8/docs/Handbuch.md#professional) | Unter **DXF → Estlcam Professional** die Konturen in der Vorschau anklicken. Beispielsweise 4 mm und 9 mm zuordnen. Über **Im Projekt speichern** übernehmen und das Projekt sichern. |
+| [Eine geänderte CAD-Datei übernehmen](https://github.com/ceromihalik-dev/CM-Nesting/blob/v0.9.8/docs/Handbuch.md#revisions) | Der Pfeil neben **CAD-Dateien laden** öffnet den Vergleich. Rot zeigt die bisherige Kontur, Türkis die neue. Prüfe Stückzahlen und Zuordnung. Verknüpfte Quellen werden auf Änderungen geprüft. Du bestätigst jeden Austausch. |
+| [Frühere Schnittpläne vergleichen](https://github.com/ceromihalik-dev/CM-Nesting/blob/v0.9.8/docs/Handbuch.md#history) | Unter **Versionen** einen Stand mit Notiz sichern. Wähle zwei Stände und klicke auf **Vergleichen**. Ein älterer Stand öffnet sich in einem eigenen Reiter. |
 
-### Von 0.9.6 aktualisieren
+### Aktualisieren oder neu installieren
 
-1. Speichere alle Projekte, warte das Ende der Berechnung ab und schließe weitere Programmfenster.
-2. Wähle **Updates → Herunterladen und installieren**. CM Nesting lädt das Setup und prüft die Datei.
-3. Kontrolliere nach dem Neustart die Versionsnummer **0.9.7** in der Kopfzeile. Öffne über **F1** das neue Handbuch.
+- **Update ab 0.9.1** · Speichere alle Projekte, schließe weitere Fenster und wähle **Updates → Herunterladen und installieren**. Prüfe nach dem Neustart die Versionsnummer 0.9.8.
+- **Erstinstallation** · Starte die Setup-EXE für Windows x64 und wähle deine Sprache. Deutsch ist voreingestellt. Mit **F1** öffnest du die durchsuchbare Offline-Hilfe.
 
-Die integrierte Aktualisierung steht ab 0.9.1 zur Verfügung. Deine Projekte und Einstellungen bleiben erhalten.
+### Vor dem ersten Einsatz
 
-### Zum ersten Mal installieren
+Reststückbestand, CAD-Verknüpfungen und Archiv bleiben lokal im Windows-Benutzerkonto. Ein älterer Projektstand setzt Buchungen im gemeinsamen Lager nicht zurück. Sichere wichtige Projekte zusätzlich als eigene Dateien.
 
-Starte die oben verlinkte **Setup-EXE**. Wähle die Sprache und folge dem Installationsassistenten. Unter **Zum Schnittplan** kannst du mit der Lautsprecherbox aus dem Titelbild beginnen. [So funktioniert das Beispiel](https://github.com/ceromihalik-dev/CM-Nesting/blob/v0.9.7/docs/Handbuch.md#start).
+Das Profil Estlcam Professional schreibt Werkzeug- und Tiefenangaben in DXF-Ebenen. Kontrolliere die tatsächlichen Werkzeugwege, Tiefen und die Aufspannung in deiner CAM-Software. Es wurde kein physischer Frästest durchgeführt.
 
-### Hinweise für die Werkstatt
+Das Windows-Setup hat keine digitale Herausgebersignatur. Übersetzungen sind teilweise maschinell erstellt.
 
-- Projektdateien und DXF bleiben in **Millimetern**. Wähle die Einheit beim CAD-Import passend zur Zeichnung und beachte in den Fachdialogen die Angabe am Feld.
-- Die Übersetzungen sind teilweise maschinell erstellt. Einzelne Texte erscheinen auf Deutsch oder Englisch. Das Änderungsprotokoll und die bisherigen Fertigungsberichte bleiben deutsch.
-- Das Setup hat keine digitale Herausgebersignatur. Die Prüfsumme steht oben zum Download bereit.
-
-[Alle Änderungen seit 0.9.6](https://github.com/ceromihalik-dev/CM-Nesting/compare/v0.9.6...v0.9.7) · [Projekt und Unterstützung](https://github.com/ceromihalik-dev/CM-Nesting#ersteller-und-unterstützung)
+[Projektseite](https://github.com/ceromihalik-dev/CM-Nesting) · [Änderungsprotokoll](https://github.com/ceromihalik-dev/CM-Nesting/blob/v0.9.8/CHANGELOG.md)

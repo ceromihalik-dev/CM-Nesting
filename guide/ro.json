@@ -680,5 +680,101 @@
     ]
    }
   ]
+ },
+ {
+  "id": "offcuts",
+  "title": "Gestionează offcuts în cadrul proiectelor",
+  "keywords": "Stoc offcut stoc stoc QR eticheta rezervare rezervare",
+  "intro": "Inventarul detaşat partajat este oprit implicit. Acesta acoperă proiectele și ferestrele acestui utilizator Windows de pe acest computer. Fiecare proiect are încă propriul stoc.",
+  "topics": [
+   {
+    "title": "Adaugă și rezervă un offcut",
+    "steps": [
+     "Deschideți setările, activați inventarul offcut și aplicați schimbarea. În proiect, deschide stoc și selectați inventarul Offcut.",
+     "Selectaţi Nou. Alege materialul şi grosimea. Introduceți lățimea, înălțimea, locația de stocare și valoarea rămasă. Salvează intrarea și imprimă eticheta QR, dacă este necesar.",
+     "Găsiți numărul, rezervați offcut și salvați proiectul. Dați prioritate offcut-uri rezervate pentru a utiliza piesele potrivite mai întâi. Eliberează o rezervare neutilizată pentru a returna piesa în stoc."
+    ]
+   },
+   {
+    "title": "Înregistrează tăietura reală",
+    "steps": [
+     "După tăiere, selectați Record tăiat. Selectaţi numai foile care au fost tăiate de fapt. Calculul singur nu consumă stoc.",
+     "Măsoară dreptunghiul sugerat. Selectaţi Keep offcut şi verificaţi dimensiunile şi locaţia. Confirmă tăietura şi înregistrează-o. Revizuiţi inventarul rezultat."
+    ],
+    "note": "Fiecare foaie poate fi înregistrată o singură dată pe proiect. Deschiderea unei versiuni anterioare nu restabileşte stocul. Pentru o altă producție, creați un nou proiect. Verificați cu proprietarul înainte de a elibera o altă rezervare."
+   }
+  ]
+ },
+ {
+  "id": "professional",
+  "title": "Estlcam Professional după contur",
+  "keywords": "DXF instrument schimbare adâncime de frezare buzunar CAD strat profil contur",
+  "intro": "Deschide DXF și selectați profilul Estlcam Professional. De exemplu, se atribuie adâncimi separate de 4 mm și 9 mm la două buzunare pe același panou.",
+  "topics": [
+   {
+    "title": "Atribuirea operațiunilor",
+    "steps": [
+     "Alege o parte și contur. Afișează în plan subliniază pasul corespunzător în previzualizare. Asignează liniile de gravură deschise în editorul 2D mai întâi.",
+     "Sub Aplică modificările la, alege acest contur. Selectaţi funcţionarea, tăietorul şi adâncimea. Setările se aplică tuturor copiilor piesei. Repetă pentru al doilea buzunar.",
+     "O regulă a stratului CAD se aplică și straturilor cu același nume în alte desene. Se verifică valorile detectate atunci când detectarea stratului este activată. Câmpurile goale pot moșteni implicit de la Instrumente și adâncimi."
+    ]
+   },
+   {
+    "title": "Revizuire și salvare",
+    "steps": [
+     "Verificați culorile și secvența în previzualizare. Selectează Arată sub Tool modificările pentru a inspecta un grup. Pentru mai multe fișiere, previzualizarea se aplică fișierului selectat.",
+     "Selectaţi Salvare în proiect, apoi salvaţi proiectul cu Ctrl+S. Îndepărtează misiunea şi anulează. Verificați din nou sarcinile după schimbarea unui desen."
+    ],
+    "note": "Profilul produce straturi DXF. Verificaţi contururile, sarcinile de unelte, adâncimea reală, filele de aşteptare şi ordinea de tăiere în CAM. Previzualizarea nu produce comenzi de mașini."
+   }
+  ]
+ },
+ {
+  "id": "revisions",
+  "title": "Actualizează un desen CAD",
+  "keywords": "Review link source replace update compare DXF DWG STEP SVG",
+  "intro": "Când un desen se schimbă, comparaţi-l cu copia proiectului. Salvați proiectul înainte de a-l înlocui și verificați contururile editate în editor cu atenție.",
+  "topics": [
+   {
+    "title": "Alege sursa",
+    "steps": [
+     "Deschide CAD-ul de actualizare lângă fișierele CAD de încărcare. Selectaţi desenul existent şi alegeţi noul fişier.",
+     "În Windows alege sursa Link pentru a verifica un fișier local pentru modificări. Atunci când este notificat, revizuiți modificarea. Deconectează sursa pentru a opri verificarea."
+    ]
+   },
+   {
+    "title": "Contururi și cantități de verificare",
+    "steps": [
+     "Compară suprapunerea. Red arată desenul anterior și turcoaz arată cel nou. Verificați care parte este înlocuită în cadrul alocării. Acordați o atenție deosebită găurilor și contururilor interne pe părți similare.",
+     "Acceptă doar potrivirile corecte. Alege o parte nouă pentru o adăugare. Verificați numele, cantitățile, materialele și setările de rotație. Apoi selectați Actualizare.",
+     "Verificaţi plasarea. Anulează dacă nu e suficient spaţiu. Dacă este oferit, opțiunea Fără aspect aruncă planul. Apoi aranjaţi toate piesele din nou şi verificaţi geometria înainte de export."
+    ],
+    "note": "Statul anterior este disponibil sub Version. Desenul original rămâne neschimbat. Modificările la un fișier legat necesită confirmarea dumneavoastră."
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "title": "Arhiva de proiect și compararea versiunilor",
+  "keywords": "Versiuni arhiva restaura backup dosar istoric jurnal căutare",
+  "intro": "Utilizați versiuni lângă filele proiectului pentru a vedea istoria proiectului curent. Arhiva proiectului de pe pagina principală enumeră toate proiectele arhivate local.",
+  "topics": [
+   {
+    "title": "Salvează o versiune",
+    "steps": [
+     "Înainte de a face modificări, introduceți o notă, cum ar fi Înainte de a muta găuri. Selectează versiunea Salvează. Această versiune este păstrată chiar și după alte modificări.",
+     "Introduceți un dosar de arhivă și selectați dosarul Asign pentru a grupa versiunile proiectului curent. În Windows, alege un dosar de salvare separat pentru dialogul de fișier proiect.",
+     "Versiuni modificate sunt, de asemenea, înregistrate atunci când se economisesc și în timpul backup-ului automat. Până la 12 versiuni automate per proiect sunt păstrate în 250 MB. Versiunile automate mai vechi sunt eliminate primele."
+    ]
+   },
+   {
+    "title": "Compară și redeschide versiunile",
+    "steps": [
+     "Caută după numele proiectului, notă sau schimbare. Selectaţi două versiuni şi faceţi clic pe Compare. Alegeţi cearşafuri individuale. Comparați cantitățile, părțile lipsă, utilizarea materialelor și costul.",
+     "Selectaţi Deschide pentru versiunea dorită. Se deschide într-o filă separată. Revizuiți-l și salvați sub un nume diferit pentru a păstra fișierul original."
+    ],
+    "note": "Previziunile sunt simplificate. Arhivele şi copiile de recuperare sunt stocate pe acest computer. Înapoi proiecte importante ca fișiere separate. Ștergerea unei versiuni de arhivă nu șterge un fișier de proiect."
+   }
+  ]
  }
 ]

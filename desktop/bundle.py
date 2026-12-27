@@ -15,7 +15,7 @@ VERSION = json.loads((src / 'package.json').read_text(encoding='utf-8'))['versio
 ELECTRON = '45.8.2'
 ELECTRON_SHA = '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3'
 APP_FILES = ('main.cjs', 'preload.cjs', 'updates.cjs', 'updates-ui.cjs',
-             'channel.json', 'system.cjs', 'language.cjs', 'native.json', 'nest.ico', 'package.json')
+             'channel.json', 'system.cjs', 'revision.cjs', 'language.cjs', 'native.json', 'nest.ico', 'package.json')
 
 
 CATALOG = json.loads((src / 'native.json').read_text(encoding='utf-8'))

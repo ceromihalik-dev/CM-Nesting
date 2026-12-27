@@ -680,5 +680,101 @@
     ]
    }
   ]
+ },
+ {
+  "id": "offcuts",
+  "title": "Hallitse eri hankkeiden katkoja",
+  "keywords": "Offcut varaston varasto QR tarra varaus varastointi varaus",
+  "intro": "Jaettu offcut-inventaario on oletusarvoisesti pois päältä. Se kattaa tämän Windows-käyttäjän projektit ja ikkunat tällä tietokoneella. Jokaisella hankkeella on edelleen oma varastonsa.",
+  "topics": [
+   {
+    "title": "Lisää ja varaa offcutt",
+    "steps": [
+     "Avaa asetukset, ota offcut-varasto käyttöön ja käytä muutosta. Avaa projektissa Varasto ja valitse Offcut-inventaario.",
+     "Valitse uusi. Valitse materiaali ja paksuus. Syötä käytettävissä oleva leveys, korkeus, varastointipaikka ja jäljellä oleva arvo. Tallenna merkintä ja tulosta QR-etiketti tarvittaessa.",
+     "Etsi numero, varaa offcut ja tallenna projekti. Anna varattu offcuts ensisijainen käyttää sopivia kappaleita ensin. Vapauta käyttämätön varaus palan palauttamiseksi varastoon."
+    ]
+   },
+   {
+    "title": "Kirjaa todellinen leikkaus",
+    "steps": [
+     "Leikkaamisen jälkeen valitse ennätysleikkaus. Valitse vain ne levyt, jotka oikeasti leikattiin. Laskelma ei yksin kuluta varastoa.",
+     "Mittaa ehdotettu suorakulmio. Valitse Keep offcut ja tarkista mitat ja sijainti. Vahvista viilto ja nauhoita se. Tarkista tuloksena oleva varasto."
+    ],
+    "note": "Kukin arkki voidaan tallentaa vain kerran projektia kohti. Aiemman version avaaminen ei palauta varastoa. Toiseen tuotantosarjaan luodaan uusi projekti. Tarkista omistajalta ennen uuden varauksen julkaisemista."
+   }
+  ]
+ },
+ {
+  "id": "professional",
+  "title": "Estlcam Professional ääriviivojen mukaan",
+  "keywords": "DXF työkalun muutos jyrsintä syvyys tasku CAD kerros profiilin ääriviiva",
+  "intro": "Avaa DXF ja valitse Estlcam Professional profiili. Esimerkiksi samasta paneelista on annettava erilliset syvyys 4 mm ja 9 mm kahdelle taskulle.",
+  "topics": [
+   {
+    "title": "Määrittele toiminnot",
+    "steps": [
+     "Valitse osa ja ääriviiva. Näytä suunnitelmassa kohokohtia vastaava vaihe esikatselu. Määrittele ensin 2D-editorin avoimet kaiverrusrivit.",
+     "Käytä muutoksia alla, valitse tämä ääriviiva. Valitse toiminta, leikkuri ja syvyys. Asetukset koskevat kaikkia osan kopioita. Toistan, toinen tasku.",
+     "CAD-kerrossääntö koskee myös kerroksia, joiden nimi on sama muissa piirustuksissa. Tarkista havaitut arvot, kun kerrostunnistus on käytössä. Tyhjät kentät voivat periä oletusarvoja Työkaluista ja syvyyksistä."
+    ]
+   },
+   {
+    "title": "Tarkista ja tallenna",
+    "steps": [
+     "Tarkista värit ja sekvenssi esikatselussa. Valitse Näytä työkalujen muutosten alla ryhmän tarkistamiseksi. Useiden tiedostojen esikatselu koskee valittua tiedostoa.",
+     "Valitse Tallenna projektissa ja tallenna projekti Ctrl+S:llä. Poista tehtävä tyhjentää ohituksen. Tarkista tehtävät uudelleen, kun olet vaihtanut piirustuksen."
+    ],
+    "note": "Profiili tuottaa DXF-kerroksia. Tarkista ääriviivat, työkalutehtävät, todellinen syvyys, välilehtien pitäminen ja leikkausjärjestys CAM:ssa. Esikatselu ei tuota koneen komentoja."
+   }
+  ]
+ },
+ {
+  "id": "revisions",
+  "title": "Päivitä CAD-piirustus",
+  "keywords": "Revision link source replace update Vertaa DXF DWG STEP SVG",
+  "intro": "Kun piirustus muuttuu, vertaa sitä projektikopioon. Tallenna projektisi ennen sen korvaamista ja tarkista muokkaimessa muokatut ääriviivat erityisen huolellisesti.",
+  "topics": [
+   {
+    "title": "Valitse lähde",
+    "steps": [
+     "Avaa päivitys CAD vieressä ladata CAD tiedostoja. Valitse nykyinen piirustus ja valitse uusi tiedosto.",
+     "Windows valita Link lähde tarkistaa paikallisen tiedoston muutoksia. Kun asiasta on ilmoitettu, tarkista muutos. Irrota lähde, jotta se ei tarkistu."
+    ]
+   },
+   {
+    "title": "Tarkastakaa pääkohdat ja määrät",
+    "steps": [
+     "Vertaa päällyslevyä. Punainen näyttää edellisen piirroksen ja turkoosi näyttää uuden. Tarkista, mikä osa korvataan tehtävällä. Kiinnitä erityistä huomiota reikiin ja sisäkartioihin vastaavissa osissa.",
+     "Hyväksykää vain oikeat tulitikut. Valitse Uusi osa lisäykselle. Tarkista nimet, määrät, materiaalit ja pyörimisasetukset. Valitse sitten Päivitys.",
+     "Tarkistakaa paikka. Peruuta, jos tilaa ei ole riittävästi. Jos tarjousta tarjotaan, vaihtoehto ilman layout hylkää suunnitelman. Sitten järjestää kaikki osat uudelleen ja tarkistaa geometria ennen vientiä."
+    ],
+    "note": "Edellinen tila on saatavilla nimellä Versiot. Alkuperäinen piirustus pysyy ennallaan. Linkitettyyn tiedostoon tehtävät muutokset vaativat vahvistuksen."
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "title": "Projektiarkisto ja version vertailu",
+  "keywords": "Arkistoversiot palauttavat kansion taustakartoituksen",
+  "intro": "Käytä versioita projektivälilehtien vieressä nähdäksesi nykyisen projektin historian. Projektiarkisto kotisivulla listaa kaikki paikallisesti arkistoidut projektit.",
+  "topics": [
+   {
+    "title": "Tallenna versio",
+    "steps": [
+     "Ennen muutosten tekemistä kirjoita muistiinpano, kuten ennen reikien siirtämistä. Valitse Tallenna versio. Tämä versio säilytetään myös uusien muutosten jälkeen.",
+     "Anna arkistokansio ja valitse Asenna kansio nykyisen projektin ryhmäversioihin. Valitse Windowsissa erillinen tallennuskansio projektitiedostoikkunaa varten.",
+     "Muutetut versiot tallennetaan myös tallennettaessa ja automaattisen varmuuskopion aikana. Enintään 12 automaattista versiota projektia kohti säilytetään 250 Mt:n sisällä. Vanhemmat automaattiset versiot poistetaan ensin."
+    ]
+   },
+   {
+    "title": "Vertaa ja avaa uudelleen versiot",
+    "steps": [
+     "Etsi projektin nimen, muistion tai muutoksen perusteella. Valitse kaksi versiota ja valitse Vertaa. Valitse yksittäiset lakanat. Vertaa määriä, puuttuvia osia, materiaalin käyttöä ja kustannuksia.",
+     "Valitse haluamasi version avoin. Se aukeaa erillisellä välilehdellä. Tarkista se ja tallenna toisella nimellä säilyttää alkuperäinen tiedosto."
+    ],
+    "note": "Ennakkokatselmuksia yksinkertaistetaan. Arkistot ja palautus kopiot tallennetaan tähän tietokoneeseen. Varmista tärkeät projektit erillisinä tiedostoina. Arkistoversion poistaminen ei poista projektitiedostoa."
+   }
+  ]
  }
 ]

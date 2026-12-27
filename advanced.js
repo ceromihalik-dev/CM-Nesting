@@ -36,7 +36,7 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
     const origin=['tl','tr','bl','br','center'].includes(entry.origin)?entry.origin:'bl';
     const startX=origin==='center'?w/2:origin.endsWith('r')?w:0;
     const startY=origin==='center'?h/2:origin.startsWith('b')?h:0;
-    const data={id,materialId,w,h,qty,price,zones,startX,startY,area:w*h,usable:Math.max(0,w-2*margin)*Math.max(0,h-2*margin),
+    const data={id,materialId,w,h,qty,price,preferRest:entry.preferRest===true,zones,startX,startY,area:w*h,usable:Math.max(0,w-2*margin)*Math.max(0,h-2*margin),
                 opts:{w,h,gap,margin}};
     stocks.set(id,data);
     if(!materials.has(materialId))materials.set(materialId,[]);
@@ -244,6 +244,7 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
   const rule=t=>cfg.fillOnly&&cfg.fillRules?.[t.id];
   const required=t=>{const r=rule(t);return r&&t.copy<r.base+r.min?1:0;};
   const priority=t=>rule(t)?.priority||0;
+  const useRests=Array.from(stocks.values()).some(s=>s.preferRest&&s.qty>0);
   function ranking(p){
     if(cfg.fillOnly&&cfg.fillRules){
       const lost=[0,0,0,0];
@@ -264,7 +265,10 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
       travel:[travel,n,waste,cost,-remnant],
       sheets:[n,waste,cost,-remnant,travel]
     };
-    return [p.missing.length,...(score[goal]||score.waste).slice(0,3),-nested,...(score[goal]||score.waste).slice(3)];
+    // Keep complete orders ahead of all preferences. Among equally complete
+    // plans prefer fewer regular sheets, then compare the requested goal.
+    const regular=useRests?[p.stockIds.filter(id=>!stocks.get(id).preferRest).length]:[];
+    return [p.missing.length,...regular,...(score[goal]||score.waste).slice(0,3),-nested,...(score[goal]||score.waste).slice(3)];
   }
   const names=['Zeilen','Spalten','Kompakte Fläche','Reststreifen','Kurze Wege','Plattenbelegung'];
   const orders=[
@@ -530,7 +534,10 @@ function advancedNest(parts,cfg,progress=()=>{},control=null){
         if(stockMode==='fit')return [s.usable>=area?0:1,Math.abs(s.usable-area),s.price];
         return [s.area,s.price];
       };
-      const list=t.offered.slice().sort((a,b)=>cmp(rank(a),rank(b)));
+      // Explore ordinary orderings too: an undersized offcut can leave a
+      // large part unplaced when the project only allows a single sheet.
+      const list=t.offered.slice().sort((a,b)=>
+        (useRests&&pass%3!==2&&Number(b.preferRest)-Number(a.preferRest))||cmp(rank(a),rank(b)));
       catalog.set(t.id,list);keys.push(list.map(s=>s.id));
     }
     const code=JSON.stringify([order.map(v=>v.id),mode,keys,deep,remaining.length>=80&&pass<2]);

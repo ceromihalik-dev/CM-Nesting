@@ -36,7 +36,7 @@ function assignMaterial(p,w=work){
 function toolDiameter(){return work.tools[work.tool].d;}
 function stockList(c=cfg,w=work){
   let base=w.useBase?[{id:'base',materialId:w.defaultMat,w:c.w,h:c.h,qty:w.baseQty,zones:w.zones,location:'Standardplatte'}]:[];
-  return [...base,...w.stocks].map(s=>{const m=materialFor(s,w);return {...s,origin:w.machine?.origin||'bl',price:s.price??m.rate*s.w*s.h/1e6,kind:m.kind,material:m.name,thickness:m.thickness};});
+  return [...base,...w.stocks].map(s=>{const m=materialFor(s,w);return {...s,...(s.offcut?{preferRest:inventory098.enabled()&&inventory098.preferred()}:{}),origin:w.machine?.origin||'bl',price:s.price??m.rate*s.w*s.h/1e6,kind:m.kind,material:m.name,thickness:m.thickness};});
 }
 function sheetInfo(i){return stockList().find(s=>s.id===(result?.stockIds?.[i]||'base'))||{...cfg,location:'',material:'',zones:[],price:0,thickness:0};}
 function zoneShapes(s){
@@ -60,6 +60,7 @@ function checkWork(w,c,checkBase=true){
   if(w.zones.length>250||w.zones.some(z=>!validZone(z,100000,100000)))throw Error('Ungültige Sperrfläche auf der Standardplatte.');
   for(let s of [...w.stocks,...(checkBase&&w.useBase?[{...c,id:'base',materialId:w.defaultMat,qty:w.baseQty,zones:w.zones}]:[])]){
     if(!idOk(s.id)||!materialFor(s,w)||!s.materialId||!qty(s.qty)||!valid(s.w,1,1e5)||!valid(s.h,1,1e5)||(s.price!=null&&!valid(s.price,0,1e9)))throw Error('Ungültiges Plattenformat, Material, Preis oder Stückzahl.');
+    if(s.offcut!==undefined&&(typeof s.offcut!=='string'||!/^R-[0-9]{6,12}$/.test(s.offcut)||typeof s.reservation!=='string'||!idOk(s.reservation)||s.qty!==1||!s.rest))throw Error('Reststückzuordnung prüfen.');
     if(!Array.isArray(s.zones)||s.zones.length>250||s.zones.some(z=>!validZone(z,s.w,s.h)))throw Error('Sperrflächen müssen innerhalb der Platte liegen und eine gültige Höhe haben.');
   }
   if(!Object.hasOwn(objectives,w.objective)||!valid(w.seconds,.1,3600)||!Number.isInteger(w.alternatives)||!valid(w.alternatives,1,12))throw Error('Suchzeit 0,1 bis 3600 s und 1 bis 12 Varianten angeben.');
@@ -107,20 +108,25 @@ function editMaterial(i){
     `<div class="grid2">${field('thick','Stärke in mm',m.thickness)}${field('rate','Preis in €/m²',m.rate)}</div>`+flag('isBase','Als Standard verwenden',m.id===work.defaultMat),
     [['Zurück',materialsDialog],...(!used&&i>=0?[['Löschen',()=>{work.materials.splice(i,1);changed=true;render();materialsDialog();}]]:[]),['Speichern',()=>{
      if(changeWork(w=>{w.materials[i<0?w.materials.length:i]={id:m.id,name:$('mName').value.trim(),kind:$('kind').value,thickness:readNum('thick'),rate:readNum('rate')};
+     const revised=w.materials[i];
+     if(w.stocks.some(s=>s.offcut&&s.materialId===m.id)&&['name','kind','thickness'].some(k=>m[k]!==revised[k]))throw Error('Zuerst das reservierte Reststück freigeben.');
      if($('isBase').checked)w.defaultMat=m.id;}))materialsDialog();
     },'primary']]);
 }
 function stockDialog(){
   const row=(s,i)=>`<button class="lineItem" data-stock="${i}"><span>${s.qty} × ${fmt(s.w)} × ${fmt(s.h)} mm · ${esc(s.location)}<small>${esc(matLabel(materialFor(s)))} · ${s.zones.length} Sperrflächen</small></span>${icon('edit')}</button>`;
   dialog('Platten und Reststücke',`<p>Der Bestand gilt für dieses Projekt. Die Planung reserviert die benötigten Platten. Mengen werden beim Neuberechnen nicht abgezogen.</p>
+    ${inventory098.enabled()?'<button id="manageOffcuts">'+icon('library')+'Reststückverwaltung</button>':''}
     ${row({qty:work.useBase?work.baseQty:0,w:cfg.w,h:cfg.h,location:'Standard',zones:work.zones},-1)}
     ${work.stocks.map(row).join('')}
     <p class="muted">Unter „Standard“ kannst du die Hauptplatte sperren, ihre Menge begrenzen oder Sperrflächen eintragen. 500 Stück entsprechen dem Projektlimit.</p>`,
     [['Vorlage',inventoryDialog],['Format hinzufügen',()=>editStock(work.stocks.length)],['Reststück',()=>editStock(work.stocks.length,true)],['Fertig',null,'primary']]);
+  if($('manageOffcuts'))$('manageOffcuts').onclick=inventory098.open;
   document.querySelectorAll('[data-stock]').forEach(b=>b.onclick=()=>editStock(+b.dataset.stock));
 }
 function editStock(i,rest=false,seed=null){
   const base=i===-1,s=base?{w:cfg.w,h:cfg.h,materialId:work.defaultMat,qty:work.baseQty,zones:work.zones}:work.stocks[i]||seed||{id:uid(),materialId:work.defaultMat,w:cfg.w,h:cfg.h,qty:1,location:'',zones:[],rest,price:rest?0:null};
+  if(s.offcut)return inventory098.enabled()?inventory098.open():inventory098.removeLocal(s);
   const zones=structuredClone(s.zones);
   dialog(base?'Standardplatte':s.rest?'Reststück':'Plattenformat',
    choose('sMaterial','Material',matOptions(),s.materialId)+(base?flag('baseOn','Standardformat verwenden',work.useBase):`<div class="grid2">${field('sW','Breite in mm',s.w)}${field('sH','Höhe in mm',s.h)}</div>${field('sLocation','Lagerort',s.location,'text')}`)+
@@ -139,6 +145,7 @@ function editStock(i,rest=false,seed=null){
 
 /* Optional templates for the next job, kept apart from the current project's bill. */
 function inventoryDialog(){
+  if(work.stocks.some(s=>s.offcut))return dialog('Lager für Folgeprojekte','Reservierte Reste gehören nur zu diesem Projekt. Bitte zuerst die Verweise im Lager entfernen oder die Reservierungen freigeben.',[['Zurück',stockDialog]]);
   const profile=localRead('catalog',null);
   const leftovers=(result?.remnants||[]).flatMap((r,i)=>r.w>=1&&r.h>=1?[{...r,i}]:[]);
   dialog('Lager für Folgeprojekte',`<p>Speichere Material, Werkzeuge, Standardformat und Lager als lokale Vorlage. Ein neues, leeres Projekt lädt diese Vorlage automatisch. Geöffnete Projekte behalten ihre eigenen Daten.</p>

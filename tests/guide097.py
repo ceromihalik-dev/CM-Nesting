@@ -7,7 +7,7 @@ src=Path(sys.argv[1] if len(sys.argv)>1 else root/'win/cm-nesting.html').resolve
 languages=json.loads((root/'languages/names.json').read_text())
 assert len(languages)==20 and list(languages)[0]=='de' and 'hu' in languages
 book=json.loads((root/'guide/de.json').read_text())
-assert len(book)==27 and sum(len(c['topics']) for c in book)>=59
+assert len(book)==31 and sum(len(c['topics']) for c in book)>=59
 for lang in languages:
     other=json.loads((root/('guide/'+lang+'.json')).read_text())
     assert [(c['id'],[len(t['steps']) for t in c['topics']]) for c in other]==[(c['id'],[len(t['steps']) for t in c['topics']]) for c in book],lang
@@ -40,6 +40,12 @@ def run():
     assert js("document.activeElement.id==='bookPage'")
     p.keyboard.press('Escape');assert p.is_visible('#zones')
     p.click('#close')
+    for selector,chapter in [('#versions098','history'),('#cadRevision','revisions'),('#dxfButton','professional')]:
+      p.click(selector)
+      if chapter=='professional':p.select_option('#dxProfile','estlcamPro')
+      p.keyboard.press('F1')
+      assert p.inner_text('#bookPage h1')==next(s['title'] for s in book if s['id']==chapter)
+      p.click('#closeBook');p.click('#close')
     print('PASS F1 above a form, accent and keyword search, empty search, keyboard navigation, original form retained.')
     p.fill('#title','Material');before=js('projectJSON()')
     for lang in [*list(languages)[1:],'de']:
@@ -52,7 +58,7 @@ def run():
       label=p.inner_text('#run')
       assert (label=='Teile anordnen')==(lang=='de'),(lang,label)
       p.click('#help')
-      assert p.locator('#bookIndex button').count()==27
+      assert p.locator('#bookIndex button').count()==len(book)
       assert p.inner_text('#bookPage h1')==js('guideBooks[i18n.lang][0].title')
       p.fill('#helpQuery','DXF');assert p.locator('#bookIndex button').count()
       assert js("$('guidePanel').scrollWidth<=$('guidePanel').clientWidth")
@@ -73,7 +79,7 @@ def run():
     p.click('#help');p.fill('#helpQuery','DXF')
     js("window.print=()=>window.printed=document.querySelectorAll('#printBook article').length")
     p.click('#saveBook')
-    assert js("window.printed===27&&!$('printBook')")
+    assert js("window.printed===31&&!$('printBook')")
     print('PASS preferences persist, cancel preserves language, print includes all chapters despite search.')
     b.close()
 if __name__=='__main__':run()

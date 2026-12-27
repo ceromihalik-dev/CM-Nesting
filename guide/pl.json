@@ -680,5 +680,101 @@
     ]
    }
   ]
+ },
+ {
+  "id": "offcuts",
+  "title": "Zarządzanie cięciami w ramach projektów",
+  "keywords": "Offcut inwentaryzacja zapasów QR etykieta rezerwacja przechowywania",
+  "intro": "Współdzielony spis offcut jest domyślnie wyłączony. Obejmuje on projekty i okna tego użytkownika systemu Windows na tym komputerze. Każdy projekt ma swoje własne akcje.",
+  "topics": [
+   {
+    "title": "Dodaj i zarezerwuj offcut",
+    "steps": [
+     "Otwórz ustawienia, włącz offcut i zastosuj zmianę. W projekcie, otworzyć Stock i wybierz Offcut inwentaryzacji.",
+     "Wybierz Nowy. Wybierz materiał i grubość. Wprowadź użyteczną szerokość, wysokość, miejsce przechowywania i pozostałą wartość. Zapisuje wpis i drukuje etykietę QR w razie potrzeby.",
+     "Znajdź numer, zarezerwuj offcut i zapisać projekt. Należy najpierw podać zastrzeżony offcuit, aby najpierw użyć odpowiednich kawałków. Wydanie niewykorzystanej rezerwacji, aby zwrócić kawałek do magazynu."
+    ]
+   },
+   {
+    "title": "Zapis rzeczywistego cięcia",
+    "steps": [
+     "Po cięciu wybierz opcję Cięcie rekordu. Wybierz tylko arkusze, które zostały faktycznie pocięte. Same obliczenia nie zużywają zapasów.",
+     "Zmierz proponowany prostokąt. Wybierz Zachować odcięcie i sprawdź wymiary i lokalizację. Potwierdź nacięcie i nagraj. Przegląd wynikający z tego inwentaryzacji."
+    ],
+    "note": "Każdy arkusz może być zarejestrowany tylko raz na projekt. Otwarcie wcześniejszej wersji nie przywraca stanu zapasów. Dla innej produkcji stworzyć nowy projekt. Przed wypisaniem kolejnej rezerwacji należy skontaktować się z właścicielem."
+   }
+  ]
+ },
+ {
+  "id": "professional",
+  "title": "Estlcam Profesjonalne kontury",
+  "keywords": "DXF zmiana narzędzia frezowanie głębokość kieszeni CAD warstwa kontur profil",
+  "intro": "Otwórz DXF i wybierz profil Estlcam Professional. Na przykład, przyporządkować oddzielne głębokości 4 mm i 9 mm do dwóch kieszeni na tym samym panelu.",
+  "topics": [
+   {
+    "title": "Przydzielanie operacji",
+    "steps": [
+     "Wybierz część i kontur. Pokaż w planie podkreśla odpowiedni krok w podglądzie. Najpierw przypisz otwarte linie grawerujące w edytorze 2D.",
+     "Pod Zastosuj zmiany, wybierz ten kontur. Wybierz działanie, cięcie i głębokość. Ustawienia dotyczą wszystkich kopii części. Powtórz drugą kieszeń.",
+     "Zasada warstwa CAD ma również zastosowanie do warstw o tej samej nazwie na innych rysunkach. Przeglądać wykryte wartości, gdy wykrywanie warstwy jest włączone. Puste pola mogą odziedziczyć domyślne wartości z Narzędzia i głębokości."
+    ]
+   },
+   {
+    "title": "Przegląd i zapis",
+    "steps": [
+     "Sprawdź kolory i sekwencję w podglądzie. Wybierz Pokaż pod zmianą narzędzia, aby sprawdzić grupę. Dla wielu plików podgląd dotyczy wybranego pliku.",
+     "Select Save in project, then save the project with Ctrl+S. Usuń zadanie, usuń sterowanie. Sprawdź zadania ponownie po zmianie rysunku."
+    ],
+    "note": "Profil produkuje warstwy DXF. Sprawdź kontury, przydziały narzędzi, rzeczywistą głębokość, zakładki i kolejność cięcia w CAM. Podgląd nie produkuje poleceń maszynowych."
+   }
+  ]
+ },
+ {
+  "id": "revisions",
+  "title": "Aktualizacja rysunku CAD",
+  "keywords": "Rewizja źródła link zamiana uaktualnienia porównania DXF DWG STEP SVG",
+  "intro": "Kiedy rysunek się zmienia, porównuj go z kopią projektu. Zapisz swój projekt przed jego zastąpieniem i sprawdź kontury edytowane w edytorze szczególnie starannie.",
+  "topics": [
+   {
+    "title": "Wybierz źródło",
+    "steps": [
+     "Otwórz aktualizację CAD obok wczytywania plików CAD. Wybierz istniejący rysunek i wybierz nowy plik.",
+     "W systemie Windows wybierz źródło Link, aby sprawdzić lokalne pliki dla zmian. Po powiadomieniu, należy dokonać przeglądu zmiany. Odłącz źródło, aby przestać sprawdzać."
+    ]
+   },
+   {
+    "title": "Kontrola schematów i ilości",
+    "steps": [
+     "Porównaj nakładkę. Czerwony pokazuje poprzedni rysunek i turkusowy pokazuje nowy. Sprawdzić, która część jest wymieniana w ramach przydziału. Szczególną uwagę zwrócić na otwory i wewnętrzne kontury na podobnych częściach.",
+     "Przyjmij tylko poprawne dopasowanie. Wybierz nową część dla dodawania. Sprawdź nazwy, ilości, materiały i ustawienia rotacji. Następnie wybierz Uaktualnienie.",
+     "Sprawdź miejsce. Anuluj, jeśli nie ma wystarczająco dużo miejsca. Jeśli oferta jest oferowana, opcja Bez układu odrzuca plan. Następnie ponownie zorganizować wszystkie części i sprawdzić geometrię przed wywozem."
+    ],
+    "note": "Poprzedni stan jest dostępny w wersjach. Oryginalny rysunek pozostaje niezmieniony. Zmiany w powiązanym pliku wymagają potwierdzenia."
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "title": "Archiwum projektu i porównanie wersji",
+  "keywords": "Wersja archiwalna przywracanie folderu do wyszukiwania historii kopii zapasowych",
+  "intro": "Użyj Wersji obok zakładek projektu, aby zobaczyć historię bieżącego projektu. Archiwum projektu na stronie głównej zawiera listę wszystkich lokalnie archiwizowanych projektów.",
+  "topics": [
+   {
+    "title": "Zapisz wersję",
+    "steps": [
+     "Przed dokonaniem zmian należy wpisać notę, taką jak Przed przesunięciem otworów. Wybierz wersję Zapisz. Ta wersja jest zachowana nawet po dalszych zmianach.",
+     "Wprowadź folder archiwum i wybierz Przypisz folder do grupowych wersji bieżącego projektu. W systemie Windows wybierz oddzielny folder zapisu dla okna dialogowego pliku projektu.",
+     "Zmienione wersje są również rejestrowane podczas zapisywania i automatycznego tworzenia kopii zapasowych. Up to 12 automatic versions per project are kept within 250 MB. Starsze wersje automatyczne są najpierw usuwane."
+    ]
+   },
+   {
+    "title": "Porównaj i ponownie otwórz wersje",
+    "steps": [
+     "Szukaj według nazwy projektu, notatki lub zmiany. Wybierz dwie wersje i kliknij Porównaj. Wybierz indywidualne arkusze. Porównaj ilości, brakujące części, wykorzystanie materiałów i koszty.",
+     "Wybierz Otwórz dla żądanej wersji. Otwiera się w osobnej zakładce. Przejrzyj go i zapisz pod inną nazwą, aby zachować oryginalny plik."
+    ],
+    "note": "Podglądy są uproszczone. Archiwa i kopie odzyskiwania są przechowywane na tym komputerze. Kopia zapasowa ważnych projektów jako oddzielne pliki. Usuwanie wersji archiwalnej nie usuwa pliku projektu."
+   }
+  ]
  }
 ]

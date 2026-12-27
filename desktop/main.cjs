@@ -87,6 +87,7 @@ function sender(event){
   if(!w||!windows.has(w)||event.senderFrame!==event.sender.mainFrame||event.senderFrame.url!==pathToFileURL(page).href)throw Error(t('badSource'));
   return w;
 }
+require('./revision.cjs')({app,dialog,ipcMain,sender});
 // Synchronous only to read a two-letter in-memory preference before first paint.
 ipcMain.on('get-language',e=>{
   try{sender(e);e.returnValue=language.get();}catch{e.returnValue='de';}
@@ -108,10 +109,10 @@ ipcMain.handle('save-manual',async(e,name)=>{
   return !!await saveSelected(w,name,pdf);
 });
 ipcMain.handle('save',async(e,name,data)=>!!await saveSelected(sender(e),name,data));
-async function saveSelected(w,name,data){
+async function saveSelected(w,name,data,folder){
   const ext=path.extname(name).slice(1).toLowerCase();
   if(!allowed.has(ext)||name!==path.basename(name)||!(data instanceof Uint8Array)||data.length>512*1024*1024)throw Error(t('badSave'));
-  const result=await dialog.showSaveDialog(w,{title:t('saveAs'),defaultPath:name,filters:[{name:ext.toUpperCase(),extensions:[ext]}]});
+  const result=await dialog.showSaveDialog(w,{title:t('saveAs'),defaultPath:folder?path.join(folder,name):name,filters:[{name:ext.toUpperCase(),extensions:[ext]}]});
   if(result.canceled||!result.filePath)return false;
   const target=result.filePath;
   if(path.extname(target).toLowerCase()!=='.'+ext)throw Error(t('extension',ext));
@@ -139,9 +140,33 @@ function rememberPath(file){
   recent=[record,...recent.filter(r=>r!==found)].slice(0,12);
   return record.key;
 }
-ipcMain.handle('project-save',async(e,name,bytes)=>{
+// Only a native folder picker may set the suggested save directory.
+// A project never contains local paths and every save still uses the save dialog.
+function folderPreference(id){
+  if(typeof id!=='string'||!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id))throw Error(t('badProject'));
+  return path.join(app.getPath('userData'),'cm-folders',id+'.txt');
+}
+ipcMain.handle('project-folder',async(e,id)=>{
+  const w=sender(e),file=folderPreference(id);
+  const picked=await dialog.showOpenDialog(w,{properties:['openDirectory','createDirectory']});
+  if(picked.canceled||!picked.filePaths?.length)return null;
+  const dir=picked.filePaths[0];
+  if(!path.isAbsolute(dir)||!(await fs.stat(dir)).isDirectory())throw Error(t('badProject'));
+  await fs.mkdir(path.dirname(file),{recursive:true});
+  const tmp=file+'.'+randomUUID();
+  try{await fs.writeFile(tmp,dir,{mode:0o600,flag:'wx'});await fs.rename(tmp,file);}
+  finally{await fs.unlink(tmp).catch(()=>{});}
+  return dir;
+});
+ipcMain.handle('project-save',async(e,name,bytes,id)=>{
   if(typeof name!=='string'||!name.toLowerCase().endsWith('.cmnest'))throw Error(t('badProject'));
-  const file=await saveSelected(sender(e),name,bytes);
+  const w=sender(e);
+  let dir;
+  if(id!=null){
+    const pref=folderPreference(id);
+    try{const candidate=await fs.readFile(pref,'utf8');if(path.isAbsolute(candidate)&&(await fs.stat(candidate)).isDirectory())dir=candidate;}catch{}
+  }
+  const file=await saveSelected(w,name,bytes,dir);
   if(!file)return null;
   const key=rememberPath(file);await commitRecent();return {key,name:path.basename(file)};
 });
