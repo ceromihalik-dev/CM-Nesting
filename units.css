@@ -1,0 +1,5 @@
+/* Room for a fractional inch without taking space from the main plan. */
+html[data-display-unit="in"] .inline .unit {width:105px}
+html[data-display-unit="in"] .inline .unit input {font-size:12px;padding-inline:8px 22px}
+html[data-display-unit="in"] .pair input {font-size:12px;padding-inline:7px}
+html[data-display-unit="in"] .pname small {font-size:10px}

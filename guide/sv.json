@@ -1,0 +1,684 @@
+[
+ {
+  "id": "start",
+  "title": "Skärplan",
+  "keywords": "Starta handledning demo exempel högtalare nybörjar arbetsflöde nestning fräsning",
+  "intro": "CM Nesting placerar plana delar på skivor. Prova först exemplet med högtalarlådan. Du behöver varken egna ritningar eller en ansluten maskin.",
+  "topics": [
+   {
+    "title": "Utforska provplåten",
+    "steps": [
+     "Öppna skärplanen vid första starten. Delarna visas till vänster, skivan i mitten och måtten och sökinställningarna till höger. För att öppna exemplet igen, spara arbetet, tryck på F1 i planen och välj högtalarlådan.",
+     "Zooma in på en stor öppning med mushjulet. Se hur små delar ryms i öppningen. I ursprungsplanen ryms 14 delar på en skiva.",
+     "Stäng av användningen av urtag och placera ut delarna. Jämför antal skivor, saknade delar och utnyttjandegrad. Slå på alternativet igen inför nästa försök."
+    ]
+   },
+   {
+    "title": "Starta eget jobb",
+    "steps": [
+     "Använd plustecknet bredvid projektflikarna för att starta ett tomt projekt. Ge det ett namn på toppen. Ställ in materialet, arkstorleken och mängden för att matcha ditt lager.",
+     "Ladda CAD-filer eller rita en del. Kontrollera dimensionerna mot en känd längd. Ställ in mängder, rotationer och clearances. Kör geometrin kontroller.",
+     "Ordna delarna. Jämför placerade mängder med ordern. Tryck på Ctrl+S för att spara projektet. Öppna utgångspanelen för verkstadsdokument eller DXF för konturer."
+    ],
+    "note": "Skärplanen visar delarnas placering. CAM beräknar de verkliga verktygsbanorna. CM Nesting genererar inte G-kod och styr inga maskiner."
+   }
+  ]
+ },
+ {
+  "id": "setup",
+  "title": "Installation, språk och uppdateringar",
+  "keywords": "Windows-installation installera tyska engelska språkomkopplare inställningar låter versionsversion hjälpa F1-enheter tum centimeter mm cm i Språk Inställningar Måttenhet",
+  "intro": "Den 64-bitars Windows-utgåvan innehåller sin runtime. Dina ritningar och hjälp finns lokalt. Endast onlinefunktioner som uppdateringskontroller behöver en internetanslutning.",
+  "topics": [
+   {
+    "title": "Ställ in ansökan",
+    "steps": [
+     "Kör installationsprogrammet och välj ett språk. Tyska är standarden. Följ uppmaningarna och öppna CM Nesting från dess genväg.",
+     "För att byta senare öppna inställningar och välj ditt föredragna språk. Ditt anpassade projekt och delnamn bevaras.",
+     "Använd högtalaren i rubriken för att stumma eller aktivera meddelandeljud. Tryck på F1 för hjälp. Försök att söka efter \"Gå\"."
+    ]
+   },
+   {
+    "title": "Välj enheter för ark dimensioner och avstånd",
+    "steps": [
+     "Välj millimeter (mm), centimeter (cm) eller tum (in) i inställningarna. Enheten gäller standardskivans mått, kantmarginalen och avståndet mellan delarna.",
+     "En tum motsvarar 25,4 mm. För ett ark 24 tum bred, ange 24 med inches valda. Detta motsvarar 609,6 mm internt. Kontrollera den enhet som visas för andra fält."
+    ],
+    "note": "Projektet använder millimeter internt. DXF och CAM-arbetsflöden använder fortfarande millimeter. Välj CAD importenheten separat enligt källfilen."
+   },
+   {
+    "title": "Installera en ny release",
+    "steps": [
+     "Applicera pågående redigerare ändringar och spara varje projektflik i varje fönster. Vänta på beräkningar för att avsluta och stänga öppna dialoger.",
+     "Öppna uppdateringar. Välj att ladda ner och installera nu eller skjuta upp. Medan du laddar ner klickar du på procentindikatorn för att avbryta.",
+     "Efter omstart, kontrollera versionen i rubriken. Klicka på den för applikationsinformation och släpp anteckningar. Tryck på Alt och använd Hjälp-menyn för att växla automatiska uppdateringskontroller."
+    ],
+    "note": "Installationsprogrammet har ingen digital publiceringssignatur. Använd den officiella projektutgåvan. Den inbyggda uppdateringsapparaten kontrollerar SHA-256-smältan bland andra kontroller."
+   }
+  ]
+ },
+ {
+  "id": "home",
+  "title": "Hem, mallar och arbetsyta",
+  "keywords": "hem senaste historie mall ta bort fönsterskärm paneler layout zoom sidabar docka Startsida",
+  "intro": "Använd husets ikon i rubriken för att återvända hem mellan jobb. Tryck på Esc för att återvända till det aktuella projektet.",
+  "topics": [
+   {
+    "title": "Öppna rätt version",
+    "steps": [
+     "Välj en av de tolv senaste posterna. Förhandsvisningen visar en ögonblicksbild. När du väljer en fil som öppnas via fildialogen läser programmet det igen från disken.",
+     "Projekt som tappats in i fönstret kan listas som lokala kopior. Om du har flyttat eller redigerat filen på annat håll, öppna originalet genom projektfildialogen.",
+     "Ta bort föråldrade historiaposter. Den ursprungliga filen stannar på disk. Längst ner kan du välja om du vill visa hemsidan vid start."
+    ]
+   },
+   {
+    "title": "Förbered upprepa jobb",
+    "steps": [
+     "Öppna ett konfigurerat projekt. Klicka på huset, gå till mallar och spara det aktuella projektet som en mall. Ge det ett namn som \"Birch shelf 18 mm\".",
+     "Öppna mallen för nästa order. Den innehåller ritningar, maskinprofilen och alla befintliga layouter. Granska lager, uthålliga zoner och mängder. Spara det nya jobbet under eget namn."
+    ]
+   },
+   {
+    "title": "Gör mer utrymme för ritningen",
+    "steps": [
+     "Använd vyn kontroller för att förstora planen. Tryck på Esc för att återställa sidofälten. I ett smalt fönster, växla mellan delar, plan och ark längst ner.",
+     "I ett brett fönster, dubbelklicka på en panel rubrik. Dra med titeln och ändra storlek från den nedre höger. Dubbelklicka igen för att docka den.",
+     "Spara och återkalla din föredragna layout i vyn kontroller. Återställ standarden för att återställa den. Ett nytt fönster öppnar sitt eget projekt på nästa visning om det finns tillgängligt."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Spara och återställ projekt",
+  "keywords": "cmnest spara öppen backup återställa återställning data förlust fil flik krasch autosave fil association Explorer dubbelklick ikon",
+  "intro": "En .cmnest-fil innehåller ritningar, inställningar, kvantiteter och den valda layouten. En DXF-export innehåller endast den exporterade geometrin. Håll projektfilen separat.",
+  "topics": [
+   {
+    "title": "Hantera flera jobb",
+    "steps": [
+     "Använd + för att öppna en extra flik. Nytt ersätter innehållet på aktuell flik. En punkt före namnet visar att det finns osparade ändringar.",
+     "Applicera dina ändringar i 2D-redigeraren först. Gå sedan till varje modifierad flik och tryck på Ctrl+S. Välj en projektmapp utanför installationskatalogen.",
+     "Innan du testar olika mängder, spara en andra kopia. Öppna en befintlig .cmnest med öppna kommandot eller släpp den i fönstret på egen hand.",
+     "I Windows File Explorer, leta efter den gröna och turkosa ikonen på .cmnest-filer. Dubbelklicka på ett projekt öppnar ett separat fönster om CM Nesting redan körs. Om Windows använder ett tidigare val av program, högerklicka på filen och välj Öppna med, sedan CM Nesting."
+    ]
+   },
+   {
+    "title": "Återuppta efter ett avbrott",
+    "steps": [
+     "Öppna lokala säkerhetskopior från utsiktspanelen. Jämför projektnamn och tidsstämplar. Välja en backup öppnar den i en ny flik.",
+     "Granska ritningar, kvantiteter och layouten. För det första sparar du det återställda projektet under ett nytt namn. Använd bara binikonen för att ta bort föråldrade säkerhetskopior."
+    ],
+    "note": "När det är möjligt kontrollerar säkerhetskopieringen ungefär en gång i minuten för förändrade projekt med ritningar. Öppna dialoger, aktiva beräkningar och väntande redaktörredigeringar kan fördröja en säkerhetskopia. Håll en separat kopia av viktiga filer från datorn."
+   }
+  ]
+ },
+ {
+  "id": "import",
+  "title": "Importera CAD-filer i rätt skala",
+  "keywords": "DWG DXF ASCII SVG importskala tum enheter skikt ram lasso text begränsar tolerans",
+  "intro": "Börja med en ritning vars yttre dimension du vet. Om enheten är fel, kommer luckor och verktygsstorlekar att vara oproportionerliga för delen.",
+  "topics": [
+   {
+    "title": "Förbered filer",
+    "steps": [
+     "Konvertera text till skisser. Spara platta ritningar som ASCII DXF, SVG eller DWG med 2D geometri i modellutrymme. Särskilda DWG-objekt och 3D-soldater kan utelämnas. För fasta ämnen använder okomprimerad STEP eller STP.",
+     "Ladda CAD-filer med hjälp av importknappen eller släpp flera ritningar i fönstret. Den första importen ersätter den orörda demo. Läs importmeddelandena och jämför antalet upptäckta delar."
+    ],
+    "note": "Varje projekt möjliggör upp till 100 ritningar, 25 MB per källfil och 65 MB CAD-källdata totalt. Dela stora order om det behövs."
+   },
+   {
+    "title": "Korrekta enheter och lager",
+    "steps": [
+     "Klicka på kontrollikonen bredvid filnamnet. Om en 254 mm del mäter endast 10 mm, kontrollera om källan drogs in i tum. Välj inches som ritningsenheten om det är lämpligt.",
+     "Deselect dimensioner, titlar och byggskikt. Ignorera den yttersta ramen endast om det verkligen är ritgränsen. Annars kommer du att förlora den yttre konturen.",
+     "Välj en liten gå tolerans. Öka tröskeln för slutpunkten endast för faktiska luckor. Läsa filen återställer igen val, namn och mängder för den här filen. Recheck den kända dimensionen."
+    ]
+   },
+   {
+    "title": "Välj delar",
+    "steps": [
+     "Klicka på ett filnamn och öppna CAD-valet. Klicka på en del för att växla den. Lasso väljer helt slutna delar. Håll Shift för att lägga till mer.",
+     "Kontrollera nesterade konturer. En inre stängd kontur bildar en utskärning. En annan kontur inuti den öppningen bildar en separat del. Öppna nedskärningar visas som streckade röda linjer och utelämnas från export."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "step",
+  "title": "Projicera STEP-modeller på en skiva",
+  "keywords": "STEP STP 3D-modellprojektion stöd ansikte kroppar visa XY XZ YZ tjocklek hål",
+  "intro": "Stödet ansiktet bestämmer vilken sida vilar på arket. För en 400 × 60 × 18 mm remsa, kan välja fel ansikte förvandla en 18 mm tjocklek till 60 mm.",
+  "topics": [
+   {
+    "title": "Välj en lämplig projektion",
+    "steps": [
+     "Välj STEP- eller STP-filen. Öppna 3D-modellen, dra för att rotera den och välj önskad kropp i listan.",
+     "Använd ansiktet väljare för att välja en platt ytter ansikte. Inspektera den resulterande konturen i konturvyn. För axeljusterade delar kan du också välja XY, XZ eller YZ i importinställningar.",
+     "Visa alla nödvändiga kroppar. Att tillämpa projektionen använder endast synliga kroppar. En ny projektion ersätter tidigare 2D-redigeringar till den här filen."
+    ]
+   },
+   {
+    "title": "Kontrollera hål och djup",
+    "steps": [
+     "Kontrollera den tredje dimensionen i dellistan. Det indikerar projektionsdjup. Jämför det med den faktiska lagertjockleken och välj rätt material.",
+     "Jämför genom öppningar med originalritningen. Plan blinda hål, countersinks, fickor och vinklade hål separat i CAM. För öppna skal och friformiga ytor, kolla även den yttre profilen."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "editor",
+  "title": "Rita och redigera i 2D-redigeraren",
+  "keywords": "Dra rektangel cirkel polygon hål nod polyline gravering fickan guide lager kontur kompenserad dogbone T-bone",
+  "intro": "Draw startar en ny ritning. 2D-redigeraren öppnar den valda filen. Följande dimensioner är för praktik. Alla värden är i millimeter och Y ökar nedåt.",
+  "topics": [
+   {
+    "title": "Övning med en rektangel och ett genom hål",
+    "steps": [
+     "Starta en ny ritning och välj rektangeln. I geometrin startar båda koordinaterna till 0, bredd till 120 och höjd till 60. Klicka på knappen dra till höger. Tryck på hem för att passa utsikten.",
+     "Välj hålverktyget. Ställ in mitten X till 20, mitt Y till 30 och diameter till 6. Rita hålet. Det bör vara till vänster inuti rektangeln, halvvägs upp.",
+     "Kolla över konturen och tillämpa ritningen. I CAD-valet bekräftar du att det finns exakt en 120 × 60 mm del med ett genom hål."
+    ]
+   },
+   {
+    "title": "Freeform skisser och redigeringar",
+    "steps": [
+     "Använd polyline verktyget för att lägga till punkter i ordning. Klicka på första punkten för att stänga konturen. Enter avslutar en öppen väg. Använd nodverktyget för att dra punkter eller klicka på en kant för att lägga till en punkt.",
+     "Välj en väg. Shift lägger till vägar till urvalet och ett dubbelklick innehåller inre konturer. Justera position, storlek eller rotation till höger. Tryck på Ctrl+G till grupprelaterade vägar.",
+     "Använd lager för att skilja konturer, hål, fickor, gravyr och guider. Uttrycker uttryckligen gravering för att öppna graveringsvägar. Guider lämnas utanför exporten."
+    ]
+   },
+   {
+    "title": "Ändra hörn och kompensationer medvetet",
+    "steps": [
+     "Välj en lämplig kontur och öppna reparationsverktyg. Ange den avsedda skärdiametern. Dogbone och T-Bone lägger till lättnad till fyrkantiga inre hörn. T-Bone 1 följer den föregående kanten och T-Bone 2 nästa.",
+     "Efter att ha applicerat lättnad, kontrollera varje modifierat hörn. Använd Ctrl+Z för att ångra om det behövs."
+    ],
+    "note": "Offset ändrar själva ritningen. Ett positivt värde förstorar också utvalda utskärningar. Konto för denna förändring när du tillämpar cutter ersättning i CAM."
+   }
+  ]
+ },
+ {
+  "id": "checks",
+  "title": "Kontrollera geometrin och rätta fel",
+  "keywords": "kontrollera öppna dashed duplicate gap nära korsning reparation verktyg clearance fel varning Kontrollera",
+  "intro": "Kontrollera ritningen innan du ordnar delar och kontrollera den färdiga layouten igen efteråt. Även en sluten kontur kan vara för liten för den valda skäraren.",
+  "topics": [
+   {
+    "title": "Hitta och korrigera problemområden",
+    "steps": [
+     "Öppna kontroll, välj ett problem och inspektera detaljerna. Först fastställa om linjen ska vara en skärning, en gravering eller en guide.",
+     "För berättigade problem tar dubblettborttagningsverktyget bort matchande vägar med samma operation, lager och grupp. Gap reparation kan lägga till en rak kant över ett lämpligt gap på upp till 0,5 mm.",
+     "Om anslutningen är tvetydig, redigera slutpunkterna i 2D-redigeraren. Med inget valt påverkar det rena och gå med kommandot alla synliga vägar. Kontrollera valet och toleransen först.",
+     "Inspektera redigeringen i redaktören. Ctrl+Z vänder det. Applicera ändringarna ersätter den redigerade ritningen och kastar bort den gamla layouten. Ordna delarna igen."
+    ]
+   },
+   {
+    "title": "Kontrollera layouten innan exporten",
+    "steps": [
+     "Kontrollera clearance mellan delar och plåtkanter och uthålliga zoner. Granska täta inuti hörn och små öppningar mot det faktiska verktyget.",
+     "Om en äldre plan utlöser en kurv varning, dess positioner behålls ursprungligen. Rätta smala luckor eller omorganisera delar och kontrollera konturerna igen."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parts",
+  "title": "Antal, fiberriktning och avstånd",
+  "keywords": "delar lista egenskaper kvantitet rotation vinkel korn riktning gap avstånd marginal cutouts Delar",
+  "intro": "Listan till vänster representerar ordern. Checkboxen avgör om ett objekt ingår. Sökikonen filtrerar bara vad du ser.",
+  "topics": [
+   {
+    "title": "Ställ in kvantiteter och rotationer",
+    "steps": [
+     "Klicka på ett delnamn eller öppna Egenskaper. Ställ in dess namn, kvantitet och material överskridande. En del med standardbladsmaterial följer valet till höger.",
+     "Ställ in projektrotationsregeln till höger. För träfronter som redan är i linje med spannmålet, tillåter 180° en halv svängning i planet men utesluter kvartalsvängningar. För ett riktningsmönster, inaktivera rotation.",
+     "Använd rotationsinkrementet i Egendomar för att åsidosätta regeln för en enskild del. Återgå till projektinställningen för att ärva det globala valet. Träförhandsvisningen kan inte upptäcka kornriktning."
+    ]
+   },
+   {
+    "title": "Plan marginaler och luckor",
+    "steps": [
+     "Marginalen håller kanterna tydliga. Delklyftan är det minsta avståndet mellan nominella konturer. Ett 1200 mm ark med 10 mm marginaler på båda sidor lämnar 1180 mm användbar bredd.",
+     "Möjliggöra användningen av utskärningar om små delar kan passa inuti större öppningar. Kontrollera arbetstagaren och ordern på inre verksamhet senare i CAM."
+    ],
+    "note": "Ändra kvantiteter, geometri, lager eller ark dimensioner kan kasta layouten och dess lås. Spara alla layouter du vill hålla först."
+   }
+  ]
+ },
+ {
+  "id": "materials",
+  "title": "Material · Standardskiva",
+  "keywords": "material katalogbibliotek pris tjocklek plywood standard lakan storlek bredd höjd Material",
+  "intro": "Tjocklek beskriver det materiella djupet. Bredd och höjd på höger beskriver ytan som ses ovanifrån. Ett 1200 × 800 × 18 mm ark behöver alla tre värden.",
+  "topics": [
+   {
+    "title": "Skapa ett material",
+    "steps": [
+     "Öppet material och välj Nytt. Ge det ett tydligt namn som \"Birch B/BB\", välj gruppen och ange tjocklek och pris per kvadratmeter.",
+     "Gör det standard om det behövs och spara. Klicka på ett befintligt objekt för att redigera det. Endast oanvända material kan raderas.",
+     "Under standardbladet väljer du ett material och storlek eller anger bredd och höjd själv. Swappknappen byter ut dessa två mätningar. Recheck orientering efteråt."
+    ]
+   },
+   {
+    "title": "Arbeta med flera tjocklekar",
+    "steps": [
+     "Tilldela undantag i Egendomar. Du kan använda ett material till varje del i en ritning. Kontrollera först om alla delar i den filen verkligen delar samma material.",
+     "Om användbart, aktivera tjocklek från STEP under Material. Granska den föreslagna materialtypen och lägg till matchande ark i lager för varje kombination av material och tjocklek."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stock",
+  "title": "Hantera lager och restbitar",
+  "keywords": "lager inventering offcut rest add size mall avdrag plats pris per ark saknas material Lager",
+  "intro": "Aktier tillhör det aktuella projektet. Realculating använder inte upp lager. En lokal lager mall bär din granskade lager över till nya tomma projekt.",
+  "topics": [
+   {
+    "title": "Record tillgängliga ark",
+    "steps": [
+     "Öppna lager och klicka på standardbladet. Ställ in mängden till det antal som faktiskt finns tillgängligt. Inaktivera standardformatet för att endast använda de återstående storlekarna.",
+     "Lägg till ett lakan storlek eller offcut. Ange material, bredd, höjd, plats och kvantitet. Ett blankt enhetspris använder kvadratmetersatsen. Ett pris på 0 € räknas som gratis i uppskattningen.",
+     "Tillåt ytterligare ark till höger om beställningen kan behöva flera. Kontrollera lager för varje tjocklek när programvaran rapporterar sakna material."
+    ]
+   },
+   {
+    "title": "Uppdatera lager efter skärning",
+    "steps": [
+     "Mät den användbara offcut. Öppna lager och sedan mallen styr. Välj om du ska dra av planerade ark eller välja lämpliga rektangulära offcuts.",
+     "När du håller offcuts, programmet automatiskt dra av de lakan som används i mallen och rundor offcut dimensioner ner. Spara mallen. Kontrollera resultatet i ditt nästa blankprojekt."
+    ],
+    "note": "Att spara en lagermall ersätter den tidigare på denna dator. Öppna projekt håller sitt eget lager. Försona samtidiga beställningar själv."
+   }
+  ]
+ },
+ {
+  "id": "zones",
+  "title": "Spärrzoner",
+  "keywords": "fixtur klämskruven knut defekt keep-out zone obstacle polygon höjd Z clearance ersättning split sheet Spärrzoner",
+  "intro": "Inga delar placeras i en spärrzon, även om höjden är noll. Höjden anger hur långt hindret sticker upp över skivan.",
+  "topics": [
+   {
+    "title": "Exempel med en fixtur",
+    "steps": [
+     "Öppna spärrzoner och välj skivformat överst. Använd en skiva på 1600 × 1000 mm. Rita en rektangel eller tryck på + för att lägga till en zon.",
+     "Välj en fixtur och ange X 640, Y 385, bredd 180, längd 130 och höjd Z 145 mm. X går direkt från vänsterkanten, Y ner från toppen. Koordinaterna hänvisar till den översta vänstern av gränsrektangeln.",
+     "Ange ett extra bidrag om det behövs. Med en 8 mm del gap och en 5 mm ersättning, håller sökningen minst 13 mm klar från denna zon. Granska position och höjd i 3D-förhandsgranskningen och tillämpa ändringarna."
+    ]
+   },
+   {
+    "title": "Undvik en defekt på bara ett ark",
+    "steps": [
+     "Välj en cirkel eller ellips för en knut. För en oregelbunden defekt, välj en polygon, klicka på vertikalerna för att stänga den. Kanter får inte korsa.",
+     "Ställ in typen för att knyta eller defekt. För en spol yta, ställ Z till 0. Flytta eller rotera området. Välj små eller överlappande områden från listan.",
+     "Om formatet har flera ark i lager, dela upp ett ark innan du tillämpar ändringarna. Endast det här arket kommer att få utkastet. Utan att dela, gäller förändringen för hela formatet."
+    ]
+   },
+   {
+    "title": "Återanvänd återkommande positioner",
+    "steps": [
+     "Öppna mallar, ange ett namn och spara arrangemanget. Att infoga en mall lägger till sina zoner på sina lagrade positioner. Kontrollera dubbletter.",
+     "Ett format tillåter upp till 250 zoner. Om en ändrad zon skär en del, ordna igen. Att bara ändra höjden i zonedialogen bevarar layouten."
+    ],
+    "note": "DXF-filen innehåller inga spärrzoner. Kontrollera i CAM att verktyg, hållare och spindel går fria och granska alla rörelser över spänndonen."
+   }
+  ]
+ },
+ {
+  "id": "machines",
+  "title": "Maskinprofiler",
+  "keywords": "CNC maskinskärare profil ursprung arbete kuvert verktyg bibliotek arbetshållande skruv huvudmatning Maskinprofiler",
+  "intro": "En maskinprofil kombinerar arbetskuvertet, ursprunget, verktygen, priserna och återkommande fixturer. Ett sparat projekt håller en egen kopia av den aktiva profilen.",
+  "topics": [
+   {
+    "title": "Definiera maskinen och verktygen",
+    "steps": [
+     "Öppna CNC, klicka på maskinprofiler eller det aktuella profilnamnet högst upp och välj Nytt. Ange namnet, användbar bredd X, längd Y och tillgänglig höjd Z ovanför bordet.",
+     "Välj separat XY-ursprung för maskinen och arbetsstycket. Välj toppen eller botten av arket som Z-referens. Ange snabb hastighet i mm/min och den timliga maskinhastigheten.",
+     "Lägg till skärare under verktyg, inklusive diameter, foderhastighet och djup per pass. Välj standardskäraren. Byt ut alla exempelvärden med verifierade data för din maskin."
+    ]
+   },
+   {
+    "title": "Applicera fixturer med profilen",
+    "steps": [
+     "Lägg till tvingar eller skruvar på fliken för fastspänning. Ange skruvhuvudets kontur och höjd över skivan. Mät X och Y från standardskivans övre vänstra hörn.",
+     "Applicera fixturer till profilen, spara den och använd den i projektet. Ytterligare bladstorlekar behåller sina egna uthålliga zoner. Skiva knutar på motsvarande ark.",
+     "Om du ofta byter maskiner, aktivera profilval när du öppnar ett projekt. Efter att ha ändrat en lokal mall, tillämpa den på projektet igen."
+    ],
+    "note": "För en skiva på 18 mm med en högsta utstickande del på 45 mm jämförs 63 mm med tillgänglig höjd i Z. Olämpliga skivor hoppas över. Måttkontrollen upptäcker inte kollisioner under rörelse."
+   }
+  ]
+ },
+ {
+  "id": "optimize",
+  "title": "Kontrollera optimeringen",
+  "keywords": "optimera ordningen beräkna söktidsgränsen slider avfall objektiva kostnadsrester kontinuerlig avbokning Optimera",
+  "intro": "Sökningen gynnar layouter med fler delar placerade. När räknas matchar, bestämmer ditt mål. En längre sökning kan förbättra en layout men kan inte garantera den bästa lösningen.",
+  "topics": [
+   {
+    "title": "Välj ett mål",
+    "steps": [
+     "Öppna optimering. Välj lågt avfall för att minska oanvända områden, färre ark när varje förändring tar tid eller en stor offcut för att gynna en enda rektangulär reserv.",
+     "Det låga materiella kostnadsalternativet jämför helhetspriser. Korta reseberäkningar tomma drag mellan konturer. Kontrollera priser och arbetsstycket ursprung först.",
+     "För en första jämförelse, prova 10 sekunder och 3 layouter. Starta sökningen omedelbart eller justera reglagen ovanför Arrange-delar och börja där."
+    ]
+   },
+   {
+    "title": "Justera en kör sök",
+    "steps": [
+     "Ställ in tidsgränsen mellan 0,1 och 3600 sekunder och antalet layouter från 1 till 12. Förberedelser och slutliga kontroller tar ytterligare tid. En grundlig söktestning testar fler positioner och swaps.",
+     "Titta på försöken och placerade räkna i förhandsgranskningen. Använd \"+ 30 s\" för att förlänga en tidsbegränsad sökning. Acceptera den bästa layouten för att avsluta tidigt. Att acceptera en partiell layout lämnar delar som saknas.",
+     "Gör kontinuerlig sökning för att köra tills du accepterar en layout. Tidsgränsen gäller för första omgången och senare omgångar kan ta längre tid. Acceptera resultatet eller avbrytningen för att återvända till den tidigare layouten."
+    ],
+    "note": "Slå kontinuerlig sök igen för din nästa timed run."
+   }
+  ]
+ },
+ {
+  "id": "performance",
+  "title": "Systemprestanda · CPU, RAM",
+  "keywords": "processorkärnor multicore trådar CPU lastutnyttjande RAM minne prestanda fot förflutit långsamt Total CPU",
+  "intro": "Skär plananvändning mäter materialanvändning. CPU-siffran i sidfoten mäter hur upptagen din dator är. Dessa procentandelar beskriver olika saker.",
+  "topics": [
+   {
+    "title": "Ställ in datorresurser",
+    "steps": [
+     "Öppna Optimise och hitta CPU-prestandaväljaren. Energibesparing använder en beräkningstråd. Balanserad använder ungefär hälften av de upptäckta logiska processorerna, upp till fyra.",
+     "Välj en manuell gräns eller låt alla upptäckta logiska processorer med maximal prestanda. Applicera förändringen. Föredrogheten är lokal för denna dator.",
+     "Antalet användbara försök och uppskattade minnesbehov begränsar faktiskt trådarna. Vissa uppgifter avslutas tidigare. Små projekt kan få lite från att använda fler trådar."
+    ]
+   },
+   {
+    "title": "Läs sidfoten",
+    "steps": [
+     "Aktivera Visa prestanda data i Inställningar om det behövs. I Windows-versionen klickar du på sidfoten. Titta på förflutna tid och aktiva beräkningstrådar under en sökning.",
+     "Jämför den totala CPU-belastningen med CM Nestings andel. Individuella avläsningar representerar logiska processorer. En fysisk kärna kan ge flera logiska processorer. Det fysiska kärnan visas när det är tillgängligt från Windows.",
+     "RAM-avläsningar visar minne i användning och total kapacitet. CM Nesting-uppskattningen lägger till sina processers arbetsuppsättningar. Delat minne kan räknas mer än en gång."
+    ],
+    "note": "Om minnet är tätt, minska trådgränsen och stänga oanvända projekt efter att ha sparat dem. Jämför körningar med samma jobb och mål."
+   }
+  ]
+ },
+ {
+  "id": "variants",
+  "title": "Varianter",
+  "keywords": "layouter resultat utnyttjande nettoområdet offcut avfall saknade delar jämför kostnaden Varianter",
+  "intro": "Layouter med identisk användning kan lämna mycket olika offcuts. En kontinuerlig remsa kan vara mer användbar för nästa ordning än många små luckor.",
+  "topics": [
+   {
+    "title": "Bedöm alternativen",
+    "steps": [
+     "Begär mer än en layout i Optimise innan du börjar. Öppna Layouts efter sökningen. Endast distinkta lösningar visas. Den begärda räkningen är högst.",
+     "Jämför saknade delar och ark räknas först. Sedan granska materialkostnad, avfall, största rektangulära offcut och uppskattad resa. För flera ark, inspektera varje arknummer i sin tur.",
+     "Klicka på din föredragna förhandsgranskning. Detta väljer den kompletta layouten över alla ark. Spara det innan du gör ytterligare ändringar."
+    ],
+    "note": "Till exempel ger 0,72 m² nettodelområde på 0,96 m² ark 75% användning. Hålen är uteslutna från nettoområdet. Denna procentsats indikerar inte om ordern är klar."
+   }
+  ]
+ },
+ {
+  "id": "manual",
+  "title": "Flytta delar i planen för hand",
+  "keywords": "manuell rörelsejustering distribuera dubblettlåsposition vinkelgrupp snap partiell optimering högerklick",
+  "intro": "Ändra platsen för en del i den skära planen. För att ändra dess form, öppna 2D-redigeraren.",
+  "topics": [
+   {
+    "title": "Placera en grupp exakt",
+    "steps": [
+     "Klicka på en del och lägg till andra med Ctrl+klick. Dra urvalet tillsammans. Håll Alt för att tillfälligt inaktivera snapping medan du drar.",
+     "Högerklicka för att redigera position och vinkel. X och Y hänvisar till den bundna rektangeln. Y börjar på toppen om du inte väljer den nedre kanten. En gruppvinkel beskriver ytterligare rotation.",
+     "Använd inriktningen och distributionskontrollerna för en delad kant eller lika avstånd. Med tre eller flera delar och ingen fast klyfta, de två yttre positionerna stannar. Gaps gäller för gränsande rektanglar."
+    ]
+   },
+   {
+    "title": "Ordna utvalda delar endast",
+    "steps": [
+     "Högerklicka och optimera urvalet. Alla andra delar stannar. Innan en fullständig sökning låser du alla positioner du behöver behålla. Lås upp dem för att redigera igen.",
+     "Att flytta delar till ett annat ark kräver ett kompatibelt ark som redan används. Duplicerande letar efter ledigt utrymme och ökar den begärda mängden för orderdelar. Kontrollera delarna listan.",
+     "Tryck på Ctrl+Z för att ångra den sista redigeringen och Ctrl+Y för att göra om det. Om ett drag avvisas, kontrollera spärrzoner, clearance och tillåtna rotationer."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "measure",
+  "title": "Mät konturer och avstånd",
+  "keywords": "mätpunktspunkten för distansradio diameterkrets horisontell vertikal hållning Mät",
+  "intro": "Använd Mätning på det aktiva arket för att till exempel hitta den minsta klyftan mellan en klämman och en banbrytande kant.",
+  "topics": [
+   {
+    "title": "Välj ett måttläge",
+    "steps": [
+     "Välj kortaste avstånd. Klicka på två olika delar, arkkanter eller uthålliga zoner. Kontrollera vilka konturer som markeras.",
+     "Välj punkt-till-punkt, horisontellt eller vertikalt avstånd. Klicka på start och slut. Håll Alt att kringgå snapping till konturer.",
+     "I diameter- och radieläge klickar du på en igenkänd cirkel en gång. En polygon tillverkad av korta raka segment kan sakna cirkeldata."
+    ]
+   },
+   {
+    "title": "Håll dimensioner",
+    "steps": [
+     "Håll dimensionen med knappen bredvid läget. Del luckor följer delpositioner. Fria punktdimensioner stannar vid de ursprungliga koordinaterna.",
+     "Binet tar bort den sista sparade dimensionen på det aktuella arket. Esc lämnar mätläge. En helt omräknad layout börjar utan dimensionslinjer."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "title": "Delbibliotek",
+  "keywords": "delar bibliotekscenter cmteile spara favoritkategorin mapp import export backup Bibliotek",
+  "intro": "Det lokala biblioteket lagrar individuella 2D-konturer och deras verksamhet. Håll projektfilen för en original STEP-modell eller ett helt jobb.",
+  "topics": [
+   {
+    "title": "Butik och hitta en del",
+    "steps": [
+     "Öppna biblioteket och spara en del från projektet. Alternativt, högerklicka på en del i planen och spara den till biblioteket.",
+     "Ge det ett beskrivande namn, mapp och kategori. Stjärna används ofta delar. Sök efter namn eller material i ditt nästa projekt och inspektera förhandsgranskningen.",
+     "Kontrollera material, tjocklek och kvantitet. Lägga till ordern utökar delarna listan. För en filler del begränsar mängden antalet extras."
+    ]
+   },
+   {
+    "title": "Överför biblioteket",
+    "steps": [
+     "Exportera biblioteket. Håll .cmteile-filen som en säkerhetskopia. Öppna bibliotek på destinationsdatorn, välj import och välj den filen.",
+     "Granska de tillsatta delarna. Befintliga poster bevaras. Biblioteket har upp till 500 delar med en kombinerad gräns på 25 MB."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fillers",
+  "title": "Fyll lediga ytor",
+  "keywords": "filler delar fylla oanvänd utrymme extra kvantitet prioriterad turkosreserv automatisk minsta offcut Fyll lediga ytor",
+  "intro": "Fillers använder tomma områden på ark som redan används. Beställ delar stannar i sina positioner. Alla beställda delar måste placeras först.",
+  "topics": [
+   {
+    "title": "Planera extra kopior",
+    "steps": [
+     "Om en del endast är för fyllning, rensa sin kryssruta i dellistan innan du ordnar ordern. Ordna delarna och öppna Fyll oanvänd utrymme bredvid ark väljare.",
+     "Välj det aktuella arket eller alla ockuperade ark. Till exempel aktivera en skiva med minst 0, maximal 15 och hög prioritet. Minsta mängder anses först. Den totala gränsen är 500 delar.",
+     "Om det behövs, reservera en rektangel som 300 × 200 mm på varje ark. Använd 0 × 0 mm för ingen reserv. Börja fylla. Om kraven inte kan uppfyllas, sänka miniminivån eller reserven."
+    ]
+   },
+   {
+    "title": "Granska eller ta bort extras",
+    "steps": [
+     "Kontrollera turkosdelar markerade F i layouten. Beställningsmängder förblir oförändrade. Ark DXF-filer inkluderar de extra konturerna på de vanliga driftslagren.",
+     "Ta bort en enda fyllmedel genom att högerklicka på den eller ta bort flera från Fyll oanvänd utrymme. Ctrl+Z återställer det tidigare tillståndet.",
+     "För upprepade beställningar väljer du alla ark, aktivera fyllning efter arrangemang och spara reglerna. Utan automatisk fyllning, omarrangemang tar bort befintliga extrafunktioner."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viewer",
+  "title": "Inspektera en layout i 3D",
+  "keywords": "3D-plan trämaterial förhandsgranskning roterar zoom transparenta gula svarta röda höjder",
+  "intro": "3D-planen visar det aktuella arket med sina arrangerade delar. 3D-modellvyn är för att välja stödet för en importerad STEP-supert.",
+  "topics": [
+   {
+    "title": "Inspektera arbetsinnehav",
+    "steps": [
+     "Välj en skiva och öppna 3D-planen. Dra för att rotera. Håll ned Shift och dra för att förflytta vyn. Zooma med mushjulet och anpassa vyn med F.",
+     "Klicka på en del eller en lista post. Isolera urvalet för att se det ensam. Visa alla objekt igen för att återställa översikten. Använd främre eller rätta vyer för att jämföra höjder.",
+     "Svart och gult indikerar fixturer, rött och svart indikerar defekter. Visa höjder eller göra uthålliga zoner transparenta. Ändra materialförhandsvisning eller gömställen ändrar inte denna skärplan."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cnc",
+  "title": "Fräsar, fästbryggor och skärordning",
+  "keywords": "CNC cutter tool diameter matar djup pass flikar broar order tid kostar CAM",
+  "intro": "Använd CNC för att förbereda jobbet och få en uppskattning. Ställ in faktisk bearbetning efteråt i CAM.",
+  "topics": [
+   {
+    "title": "Kontrollera verktygsdata",
+    "steps": [
+     "Öppna CNC. Klicka på ett verktyg eller skapa en ny. Kontrollera diameter, mata i mm/min och djup i mm per pass. Spara och välj verktyget.",
+     "Använd vid behov verktygsdiametern som minsta avstånd. Om mellanrummet är mindre än den aktiva fräsens diameter, korrigera och beräkna på nytt. Kontrollera även kantavstånd och verktygskompensering i CAM."
+    ]
+   },
+   {
+    "title": "Granska flikar och skär order",
+    "steps": [
+     "Ställ in flikbredd, aktivera fliken förslag och tillämpa. Efter beräkningen öppnar CNC och inspekterar skärningssekvensen.",
+     "Kontrollera att inre operationer föregår den omgivande yttre konturen. Föreslagna innehavsflikar gäller för raka yttre kanter. Definiera de faktiska flikarna i CAM."
+    ],
+    "note": "Uppskattningen använder konturlängder, pass, foder och tomma drag. Fickor och gravyrer räknas som en krets. Inställning, störning, acceleration och fullständig pocket clearing är uteslutna."
+   }
+  ]
+ },
+ {
+  "id": "dxf",
+  "title": "Exportera skivor och enskilda delar som DXF",
+  "keywords": "DXF R12 R2000 ZIP export lager färger ACI-ark skisserar ursprung cirklar bågar etiketter gravering DXF",
+  "intro": "DXF öppnar en förhandsgranskning av den exporterade geometrin i millimeter. Du kan exportera delar innan du ordnar dem. En arkfil kräver en snittplan.",
+  "topics": [
+   {
+    "title": "Välj omfattning och ursprung",
+    "steps": [
+     "Välj profilen och ett kompatibelt DXF-format, R12 eller R2000. Välj ett ark eller en enskild del som omfattningen. En enskild del håller sin ursprungliga orientering.",
+     "Välj ett ZIP-arkiv med en DXF-fil per skiva eller detaljtyp om du vill spara flera filer. Det andra alternativet ger en fil per aktiv typ oavsett antal.",
+     "Placera alla ark sida vid sida anpassar sina botten kanter. Ange avståndet mellan lakan. Ursprunget gäller sedan hela ritningen. Den orange korshår visas endast i förhandsgranskningen."
+    ]
+   },
+   {
+    "title": "Granska lager och kurvor",
+    "steps": [
+     "Möjliggöra sanna kretsar och bågar för att bevara känd cirkulär geometri. Punktsekvenser som STEP-prognoser förblir polylineer. Kontrollera smala luckor längs böjda kanter.",
+     "Öppna lager och färger. För yttre skärningar, inre skär, hål, fickor och gravyr, välj om du ska exportera varje lager, dess namn och ett färgindex från 1 till 255. Okontrollerade lager utelämnas.",
+     "Zooma med mushjulet, dra för att flytta ritningen och dubbelklicka för att anpassa den till fönstret. Granska varningarna. Spara inställningarna vid behov. Spara DXF-filen eller ZIP-arkivet med flera filer."
+    ],
+    "note": "Arkitektkontakter och etiketter lägger till geometri. Delnummer och namn är graveringsslag. Etiketter kan utelämnas där utrymme är otillräckligt. Kontrollera vilka linjer som faktiskt ska maskineras."
+   }
+  ]
+ },
+ {
+  "id": "estlcam",
+  "title": "Skicka en DXF till Estlcam",
+  "keywords": "Estlcam Plus CAM skickar öppet verktygsdjupskiktsnamnssekvens ursprung T02-skärare",
+  "intro": "Estlcam-profilen använder ASCII DXF R12 i millimeter med ett nedifrån-vänster ursprung. Arkivkontakt och etiketter börjar inaktiveras. Estlcam Plus kan också lägga till verktyg och djup till lagernamn.",
+  "topics": [
+   {
+    "title": "Tilldela verktyg och djup",
+    "steps": [
+     "Öppna DXF och välj Estlcam Plus. Kontrollera arbetsstycket ursprung från maskinprofilen mot korsningen. Jämför samordningsintervallet med den avsedda installationen.",
+     "Öppna verktyg och djup. Välj en skärare för varje operation och aktivera önskade lagernamnsuppgifter. Med djup aktiverade, tomma skär och hål djup använder ark tjocklek. Ange separata värden för att inkludera djup för fickor, gravyrer och text.",
+     "Läs AUSSEN_T02_D3P175_Z18 som yttre profil, verktyg 2, diameter 3,175 mm och djup 18 mm. Spela den föreslagna skärsekvensen eller inspektera det steg för steg."
+    ]
+   },
+   {
+    "title": "Öppna och kontrollera en fil",
+    "steps": [
+     "Välj en enda DXF istället för ZIP-utgång. I Windows-utgåvan, använd knappen för att öppna i Estlcam. Välj den installerade Estlcam CAM-applikationen och sedan ritningsdestinationen.",
+     "CM Nesting passerar det sparade filnamnet på lanseringen. Om din Estlcam-version inte laddar den, öppna den manuellt där. Välj millimeter och mät en känd kant."
+    ],
+    "note": "Lagernamnen hjälper dig att tilldela bearbetningar. Ange verktyg, djup, pass, hållbryggor och ordning i CAM. Kontrollera nollpunkt, verktygskompensering, banor och fri höjd i Z separat från förhandsvisningen."
+   }
+  ]
+ },
+ {
+  "id": "reports",
+  "title": "Workshop dokument, etiketter och uppskattningar",
+  "keywords": "Rapporter workshop PDF A3 A4 QR-etiketter trycker ut Excel XLSX-delar lista CSV SVG ZIP priskostnad Rapporter",
+  "intro": "Rapporter skapar workshopdokument. Export ger ritningar och placeringsdata. Kontrollera det saknade delräkningen innan någon av operationerna.",
+  "topics": [
+   {
+    "title": "Skriv ut planen och etiketterna",
+    "steps": [
+     "Öppna rapporter. Välj en A4 eller A3 PDF med skärplanen och delarna lista. Skapa filen. Varje ark får en sida. Använd denna översikt endast för referens, aldrig som en fullskalig routing mall.",
+     "För etiketter väljer du A4 QR-märkning PDF. Skriv ut 100% utan skalning för att passa. Jämför ett testtryck på vanligt papper med tvåkolumnen, sju radars etikettblad. Varje etikett är 94 × 37 mm."
+    ]
+   },
+   {
+    "title": "Exportpositioner och kostnader",
+    "steps": [
+     "Välj Excel-uppskattningen i rapporter. Jämför materiella kostnader, maskintid, positioner, driftsordning och uthållighetszoner. I ofullständiga jobb täcker uppskattningar och etiketter endast placerade delar.",
+     "Exportera en SVG för det aktuella arket eller en CSV av placerade delar. CSV och Excel-positioner hänvisar till det nedre vänstra hörnet av den gränsande rektangeln, mätt från botten vänster om arket.",
+     "Den kompletta ZIP inkluderar DXF- och SVG-filer per ark plus en delad CSV. Kurvor i detta paket är polylineer. För sanna bågar använder dedikerade DXF-dialogen."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "title": "Hjälp och kortkommandon",
+  "keywords": "F1 användarhandbok hjälper till att söka PDF-utskriftsgenerering Ctrl Alt mus Esc undo",
+  "intro": "Vissa nycklar utför olika åtgärder beroende på arbetsytan. Lämna text- eller nummerfält innan du använder en verktygsgenväg.",
+  "topics": [
+   {
+    "title": "Titta upp ett ämne",
+    "steps": [
+     "Tryck på F1 i relevant arbetsyta. Sök efter \"behålla zoner\", \"skärare\" eller \"offcut\". Välj matchningsresultatet och läs de relaterade stegen. I handboken väljer Ctrl+F sökfältet. Använd upp och ner pilarna där för att flytta mellan resultat. Esc rensar söktexten först och stänger hjälp när fältet är tomt.",
+     "Öppna användarhandboken. I Windows väljer du ”Spara som PDF” och en plats. Öppna PDF-filen för utskrift. Använd utskriftsfunktionen i webbläsaren."
+    ]
+   },
+   {
+    "title": "Windows och den skära planen",
+    "steps": [
+     "Ctrl+N öppnar en ny flik, Ctrl+O ett projekt och Ctrl+I CAD import. Ctrl+S sparar det aktiva jobbet och Ctrl+E öppnar Export. Ctrl+Shift+N öppnar ett nytt fönster.",
+     "Alt visar Windows-menyn. F11 växlar full skärm. I planen roterar R valet. Ctrl+klick väljer flera delar och Alt medan du drar inaktiverade snapping. Ctrl+Z ångrar en redigering och Ctrl+Y gör om den."
+    ]
+   },
+   {
+    "title": "I 2D-redigeraren",
+    "steps": [
+     "V väljer, L aktiverar lasso- och H-pannorna. R startar en rektangel, C en cirkel, B ett hål, P en polygon och F en polylin. K redigerar noder och M-åtgärder.",
+     "Ctrl+A väljer synliga vägar, Ctrl+D-dubbletter, Ctrl+G-grupper och Ctrl+Shift+G-ungroups. Home passar utsikten. I redaktören tillämpar Ctrl+S ritningen. Spara projektet separat efteråt."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "troubleshooting",
+  "title": "Felsökning",
+  "keywords": "felproblem saknas unplaced fit inaktiverad tom långsam fel storlek krasch uppdatering offline återställning",
+  "intro": "Börja med det första steget där resultatet skiljer sig från vad du förväntade dig. Spara en kopia av projektet innan du gör stora ändringar.",
+  "topics": [
+   {
+    "title": "En ritning är tom eller delar saknas",
+    "steps": [
+     "Kontrollera den valda filen, aktiverade lager och delkryssrutor i CAD-val. Rensa alla söktexter i den vänstra listan. Jämför skalan med en känd längd.",
+     "Kontrollera öppna slutpunkter på streckade röda linjer. För STEP granska stöd ansikte och synliga fasta ämnen. För DWG eller DXF försök exportera bara den nödvändiga 2D-geometrin från källprogrammet som ASCII DXF."
+    ]
+   },
+   {
+    "title": "Ordern passar inte",
+    "steps": [
+     "Kontrollera materialet och tjockleken på varje saknad del, sedan tillgängliga arkkvantiteter och maskinkuvertet. Lägg till dubbel marginalen till den yttre dimensionen. Tillåt rotationsregler och blockerade områden.",
+     "Kontrollera om fler skivor tillåts och granska låsta delar. Förläng först därefter söktiden. Behåll alltid det utrymme verktyget behöver."
+    ]
+   },
+   {
+    "title": "Utgång eller en uppdatering blockeras",
+    "steps": [
+     "Rapporter kräver ett befolkat ark. Om utgången är inaktiverad, kontrollera kurvgap och den aktiva maskinprofilen. Om DXF-linjer saknas, kontrollera omfattningen, aktiverade lager och öppna konturer.",
+     "Spara varje öppen flik innan du uppdaterar, inklusive de i andra fönster. Avsluta löpande sök och nära dialoger. Om offline kan du fortsätta arbeta lokalt och retry uppdateringskontrollen senare."
+    ]
+   }
+  ]
+ }
+]

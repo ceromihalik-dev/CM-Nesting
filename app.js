@@ -63,6 +63,7 @@ function encodePlan(result=globalResult()){
   return {...(result.dimensions?.length?{dimensions:result.dimensions}:{}),sheets:result.sheets.map(L=>L.map(({id,copy,x,y,angle,locked,filler})=>({id,copy,x,y,angle,...(locked?{locked:true}:{}),...(filler?{filler:true}:{})}))),missing:result.missing,...(result.stockIds.some(s=>s!=='base')?{stockIds:result.stockIds}:{})};
 }
 function endWork(){
+  performanceBar.stop();
   liveEnd();worker?.terminate();worker=null;$('busy').hidden=true;$('workspace').inert=false;$('body').inert=false;document.querySelector('header').inert=false;
 }
 function failed(msg){endWork();dialog('Berechnung gestoppt',esc(msg),[['Schließen']]);}
@@ -71,7 +72,7 @@ function calculate(replaceFill=false){
   showPane('main');
   try{checkWork(work,cfg);}catch(e){dialog('Einstellungen prüfen',esc(e.message));return;}
   if(typeof machineCanNest==='function'&&!machineCanNest())return;
-  if(work.protect&&cfg.gap<toolDiameter())return dialog('Werkzeugabstand','Der Teileabstand ist kleiner als der Werkzeugdurchmesser.',[['Zurück'],['Abstand anpassen',()=>{$('gap').value=toolDiameter();readSettings();calculate();},'primary']]);
+  if(work.protect&&cfg.gap<toolDiameter())return dialog('Werkzeugabstand','Der Teileabstand ist kleiner als der Werkzeugdurchmesser.',[['Zurück'],['Abstand anpassen',()=>{units.put('gap',toolDiameter());readSettings();calculate();},'primary']]);
   if(replaceFill!==true&&!work.fillOptions?.auto&&fillerCount())return confirmAction('Teile neu anordnen?',
     'Die neue Berechnung entfernt die Füllteile. Danach kannst du die Restflächen wieder füllen.','Neu anordnen',()=>calculate(true));
   const settings=runOptions();
@@ -102,7 +103,7 @@ function startPacking(settings,advanced,input,caption,finish){
     $('progress').value=0;$('busy').hidden=false;
     $('workspace').inert=true;$('body').inert=true;document.querySelector('header').inert=true;
     if(watch)liveStart(settings,finish,worker);
-    worker.start();
+    worker.start();performanceBar.start(worker);
   }catch(e){failed(e.message);}
 }
 $('run').onclick=calculate;
@@ -132,13 +133,13 @@ $('import').onclick=openCAD;
 $('cad').onchange=e=>{const pick=[...e.target.files];e.target.value='';startPage.accept(pick);};
 let dragDepth=0;
 document.addEventListener('dragenter',e=>{
-  if(!document.body.inert&&e.dataTransfer?.types.includes('Files')&&!modal.open&&!worker&&!batch){e.preventDefault();dragDepth++;$('drag').hidden=false;}
+  if(!document.body.inert&&e.dataTransfer?.types.includes('Files')&&!document.querySelector('dialog[open]')&&!worker&&!batch){e.preventDefault();dragDepth++;$('drag').hidden=false;}
 });
 document.addEventListener('dragleave',()=>{if(--dragDepth<=0){dragDepth=0;$('drag').hidden=true;}});
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{
   e.preventDefault();$('drag').hidden=true;dragDepth=0;
-  if(!document.body.inert&&!modal.open&&!worker&&!batch)startPage.accept([...e.dataTransfer.files]);
+  if(!document.body.inert&&!document.querySelector('dialog[open]')&&!worker&&!batch)startPage.accept([...e.dataTransfer.files]);
 });
 async function download(name,data,type){
   if(window.desktopAPI){
@@ -293,41 +294,9 @@ function showChangelog(){
   dialog('Changelog',entries,[['Über CM Nesting',showAbout],['Schließen',null,'primary']]);
 }
 $('about').onclick=showAbout;
-$('help').onclick=()=>{
-  dialog('CM Nesting · '+appInfo.version,`<div class="helpLinks">
-    <button id="helpAbout">Über CM Nesting</button><button id="helpChangelog">Changelog</button><button id="tryZones">Sperrflächen testen</button>
-    </div><h3>1. Zeichnungen laden</h3>
-    <p>Lade DWG, ASCII-DXF, SVG und STEP oder STP zusammen oder nacheinander. Beim ersten Import wird das unveränderte Beispiel ersetzt. Die Daten bleiben auf deinem Rechner. Über den Regler neben dem Dateinamen stellst du Ebenen, Einheit und die Toleranz zum Verbinden offener Enden ein.</p>
-    <p><strong>DWG</strong> · Für den Zuschnitt werden die unterstützten 2D-Elemente des Modellbereichs gelesen. Blende Hilfslinien und Rahmen über die Ebenenauswahl aus. Komplexe Spezialobjekte und 3D-Volumenkörper können fehlen.</p>
-    <p><strong>STEP und STP</strong> · Jedes Teil wird für die ebene Bearbeitung projiziert. Kontrolliere die Ansicht in der CAD-Auswahl. Das dritte Maß in der Werkstückliste zeigt die Projektionstiefe. Über XY, XZ und YZ kannst du die Richtung wechseln. Achte auf Durchbrüche, schräge Flächen und die Materialstärke. Taschen oder Senkungen brauchen eine eigene CAM-Bearbeitung.</p>
-    <h3>2. Werkstücke prüfen</h3>
-    <p>Geschlossene Konturen werden automatisch ausgewählt. Eine innenliegende Kontur gilt als Ausschnitt, die nächste darin als eigenes Teil. Einen einzelnen äußeren Zeichnungsrahmen kannst du über die Importeinstellungen ignorieren. Bemaßungen vorher entfernen. Offene Schnittlinien erscheinen rot gestrichelt und fehlen im Export. Offene Gravuren im Editor ausdrücklich als Gravur kennzeichnen.</p>
-    <p>In der CAD-Auswahl schaltet ein Klick ein Teil ein oder aus. Mit dem Lasso umschließt du alle gewünschten Teile einer Datei. Halte die Umschalttaste, um zur Auswahl hinzuzufügen. „Alle“ neben dem Lasso gilt für die aktuelle Datei. In der Teileliste kannst du die Anzahl ändern oder mit einem Klick auf den Namen das Teil umbenennen.</p>
-    <h3>3. Platte einstellen</h3>
-    <p>Maße und Mindestabstände gelten in mm, jeweils zwischen den Konturen. Verwende für gleiche Faserrichtung 0° und 180°, wenn die Zeichnungen schon gleich ausgerichtet sind. Bei erlaubten Ausschnitten nutzt die Suche auch Löcher in anderen Teilen.</p>
-    <h3>4. Anordnen und prüfen</h3>
-    <p>Nach der Berechnung kannst du mit „Restflächen füllen“ weitere Exemplare auf den belegten Platten verteilen. Wähle die Bauteile, Mindestmengen, Obergrenzen und Prioritäten aus. Gib auf Wunsch die Größe des Rechtecks an, das frei bleiben soll. Über „Bibliothek“ kannst du 2D-Konturen für weitere Projekte sichern. Zusätzliche Teile tragen ein F und erscheinen türkis. Wähle eine Position in der Hauptliste ab, wenn du sie nur zum Füllen brauchst.</p>
-    <p>„Teile anordnen“ berechnet den Plan neu. Fixiere einzelne Positionen vor einer erneuten Suche. Änderungen an Geometrie, Mengen, Bestand oder Plattenmaßen verwerfen den bisherigen Plan samt Fixierungen. Die gründliche Suche vergleicht mehrere Platten, verschiebt Teile und probiert Positionswechsel aus. Unter „Optimieren“ kannst du die Anzahl der Rechenthreads festlegen und eine fortlaufende Suche einschalten. „Beste übernehmen“ beendet die Suche und behält den Zwischenstand. „Abbrechen“ verwirft ihn. Eine optimale Lösung ist nicht garantiert. Die Auslastung teilt die Nettofläche aller platzierten Werkstücke durch die gesamte Plattenfläche.</p>
-    <p>Strg + Klick wählt mehrere Teile aus. Rechtsklick öffnet das Menü zum Ausrichten, Positionieren und Optimieren der Auswahl. Beim Verschieben setzt Alt den Fang aus. R dreht, Strg+Z macht die letzte Bearbeitung rückgängig und Strg+Y wiederholt sie.</p>
-    <p>Mit „Messen“ wählst du zwei Teile, Plattenkanten oder Sperrflächen. Für Durchmesser und Radius genügt ein Klick auf eine bekannte Kreislinie. „Festhalten“ speichert das Maß im aktuellen Plan. Das Mausrad zoomt, Ziehen auf freier Fläche verschiebt die Ansicht.</p>
-    <p>„Holz“ wechselt zur farbigen Ansicht und „Farben“ zurück zur Holzvorschau. Die dargestellte Maserung ist nur eine Ansichtshilfe. Die Lupe filtert die Liste, ohne die Auswahl zu ändern. Mit der Schaltfläche ganz rechts über dem Plan blendest du die Seitenleisten aus. Esc holt sie zurück.</p>
-    <h3>5. Werkstatt</h3>
-    <p>Über den Namen eines Werkstücks änderst du Material, Stärke, Menge und erlaubte Drehungen. In „Lager“ erfasst du zusätzliche Platten und Sperrflächen. STEP-Tiefen werden der Standardmaterialart zugeordnet. Ergänze für abweichende Stärken das passende Plattenformat. Die Zuordnung ist vorläufig.</p>
-    <p>Während der Optimierung kannst du die Suchzeit verlängern oder das beste Zwischenergebnis übernehmen. „Varianten“ zeigt die berechneten Pläne im Vergleich. Unter „Maschinenprofile“ speicherst du Arbeitsraum, Nullpunkte, Werkzeuge, Kosten und Aufspannung. Das Projekt erhält eine eigene Kopie. „CNC“ zeigt den eingerichteten Fräser und Vorschläge für Reihenfolge und Stege. „Ausgabe“ erstellt PDF, QR-Etiketten, Excel und DXF. Kosten und Zeit basieren auf deinen Angaben und sind Schätzungen.</p>
-    <p>„+“ öffnet ein weiteres Projekt. „Ansicht“ verwaltet Fenster, Leisten und lokale Sicherungen. Mit Alt erreichst du das Windows-Menü. Vor dem Schließen des Editors die Zeichnung übernehmen.</p>
-    <h3>6. Projekt und Ausgabe</h3>
-    <p>„Speichern“ sichert eine .cmnest-Datei mit den Zeichnungen, Mengen, Einstellungen und Positionen. „Öffnen“ lädt sie wieder. Das Haus öffnet die Startseite mit den zuletzt verwendeten Dateien und den lokalen Vorlagen. Über den Schalter unten stellst du ein, ob sie beim Start erscheint. Im Export stehen DXF, SVG und CSV bereit.</p>
-    <p>„Sperrflächen“ öffnet die Plattenansicht für Äste und Spannmittel. Wähle die Form passend zur Fehlstelle und ergänze bei Bedarf einen zusätzlichen Schutzabstand. X und Y beginnen links oben. Die Höhe misst den Überstand über der Oberfläche. Sie dient der Darstellung. Fahrwege und Z-Freihöhe im CAM separat prüfen.</p>
-    <p>„Prüfen“ zeigt geometrische Auffälligkeiten. Über „DXF“ kannst du auch vor der Anordnung einzelne Werkstücke ausgeben. Das Estlcam-Profil legt die Zeichnung in Millimetern an. „Estlcam Plus“ zeigt die geplante Schnittfolge und kann Werkzeug und Tiefe in die Ebenennamen aufnehmen. Diese Angaben musst du im CAM selbst zuweisen. Wähle für eine direkte Übergabe die installierte CAM-Anwendung und einen Speicherort für die DXF. Prüfe beim Import eine bekannte Länge, den Nullpunkt und die Ebenen. Beschriftungen bestehen aus zusätzlichen Gravurlinien.</p>
-    <p>Das Komplettpaket enthält vereinfachte Polylinien. Für Kreise und Bögen mit bekannter Geometrie nutze den DXF-Dialog. Dieser exportiert Nennkonturen. Lege Fräserkorrektur, Tiefen, Haltestege und Schnittfolge im CAM fest. Diese Software erzeugt keinen G-Code.</p>
-    <p class="muted">Bis zu ${limits.count} Dateien und 500 ausgewählte Exemplare. Maximal 25 MB je Datei und 65 MB pro Projekt an Quelldaten. Texte bitte in Konturen umwandeln.</p>
-    <h3>7. Windows-Updates</h3>
-    <p>Beim Start sucht die installierte Anwendung nach einer neueren stabilen Version im öffentlichen GitHub-Projekt. Über „Updates“ kannst du manuell prüfen oder einen Download abbrechen. Alt öffnet das Menü. Unter „Hilfe“ kannst du die Startprüfung ein- und ausschalten. Ohne Internet kannst du weiterarbeiten.</p>
-    <details><summary>CAD-Module und Lizenzen</summary>${esc(cadCredits)}</details>
-    <details><summary>Schriften · DM Sans und DM Mono</summary>${esc(fontLicense)}</details>`,[['Lautsprecherbox',()=>replaceProject(loadDemo)],['DWG & STEP testen',loadMoreExamples],['Schließen',null,'primary']]);
-  $('tryZones').onclick=()=>{
-    modal.close();
+function showZoneExample(){
     if(blocked())return;
+    if(startPage.visible())startPage.hide();
     activateTab(tabsOpen.length);
     loadDemo();
     $('title').value='Beispiel · Sperrflächen';updateTitle();
@@ -338,9 +307,6 @@ $('help').onclick=()=>{
       {type:'Ast',x:1150,y:610,w:112,h:94,height:0}
     ];
     result=null;dirtyPlan=true;resetView();render();calculate();
-  };
-  $('helpAbout').onclick=()=>{modal.close();showAbout();};
-  $('helpChangelog').onclick=()=>{modal.close();showChangelog();};
-};
+}
 window.addEventListener('beforeunload',e=>{if(unsavedProjects()){e.preventDefault();e.returnValue='';}});
 initWorkspace();loadDemo();startPage.init();

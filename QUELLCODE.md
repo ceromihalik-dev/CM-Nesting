@@ -1,11 +1,22 @@
-# CM Nesting 0.9.6
+# CM Nesting 0.9.7
 
 Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter Oberfläche und lokaler CAD-Verarbeitung. Für den Gebrauch sind keine Entwicklerwerkzeuge erforderlich.
+
+## Hilfe und Übersetzungen
+
+Die Offline-Anwendung bündelt Kapitel aus guide/ und Oberflächentexte aus languages/. Die Datei names.json enthält die Sprachen in der Reihenfolge des Auswahlfeldes. desktop/native.json umfasst Menü, Dialoge und Setup in denselben Sprachen. Beim Build werden nur lokale Dateien eingelesen. Ein Übersetzungsdienst ist nicht erforderlich.
+
+Die deutschen Texte sind die Referenz. Für Teile der Übersetzungen kamen lokal ausgeführte Argos-Translate-Modelle und eine anschließende Begriffsprüfung zum Einsatz. Bei Änderungen immer Platzhalter, Kapitelkennungen, Maßangaben und die Zuordnung zwischen Bedienoberfläche und Handbuch kontrollieren. Die Texte der Werkstattberichte, das Changelog und bestehende Bezeichnungen in Projekten behalten ihre Originalsprache.
+
+Für einen zusätzlichen Desktoptest kann ein lokales Electron 45.8.2 den Test tests/shell097.cjs mit dem absoluten Pfad zum entpackten resources/app ausführen. Er verwendet ein temporäres Profil und prüft das Öffnen per Dateipfad, den PDF-Export sowie die Leistungsdaten.
 
 ## Aufbau
 
 | Bereich | Dateien |
 |---|---|
+| Benutzerhandbuch, F1 und PDF | guide/, handbook.js, handbook.css, book-pdf.js |
+| Sprachen, Maße und Systeminformationen | languages/, locale.js, settings.js, units.js, performance.js, desktop/language.cjs, desktop/native.json, desktop/system.cjs |
+| Projektsymbol und Explorer-Zuordnung | desktop/icon.py, desktop/bundle.py, desktop/installer.nsi, desktop/main.cjs |
 | 0.3 · Material, Formate, Reststücke und Sperrflächen | work.js |
 | 0.4 · Geometrie, Basissuche, erweiterte Optimierung und Varianten | geometry.js, nest.js, advanced.js, connect.js |
 | 0.5 · Werkzeugdaten, Bearbeitungsfolge, Stege, Zeit- und Kostenansatz | cnc.js, editor.js, export.js |
@@ -32,7 +43,7 @@ Das Setup enthält die Electron-Laufzeit mit separatem Startprozess, isolierter 
 
 Das Projektformat CM-Nesting-3 hält die ursprünglichen CAD-Dateien, die bearbeitete Fassung, Projektionen, Material- und Werkzeugdaten, Stückzahlen und den ausgewählten Plan zusammen. Alte Formate 1 und 2 können eingelesen werden. Beim Öffnen werden Geometrie und zulässige Positionen erneut geprüft. Bei alten Projekten ohne Werkstoffangabe gilt das Standardmaterial als Ausgangspunkt.
 
-Beim Füllen laufen die Grundpositionen als temporär fixierte Teile durch die Suche. Nur die gefundenen Zusatzpositionen werden übernommen. Im gespeicherten Plan tragen sie das Kennzeichen `filler: true` und fortlaufende Exemplarnummern hinter den Auftragsteilen. Projekte mit solchen Positionen benötigen mindestens Version 0.9.6.
+Beim Füllen laufen die Grundpositionen als temporär fixierte Teile durch die Suche. Nur die gefundenen Zusatzpositionen werden übernommen. Im gespeicherten Plan tragen sie das Kennzeichen `filler: true` und fortlaufende Exemplarnummern hinter den Auftragsteilen. Projekte mit solchen Positionen benötigen mindestens Version 0.9.7.
 
 ## Oberfläche erstellen
 

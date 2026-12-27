@@ -105,7 +105,7 @@ const openDxfPanel=(()=>{
       <div id="dxSetup" class="scroll">
         <div class="dxPair">${choose('dxProfile','Profil',profiles,'standard')}${choose('dxVersion','Format',{R2000:'DXF R2000',R12:'DXF R12'},'R2000')}</div>
         <p id="dxHint" class="muted"></p>
-        ${choose('dxScope','Umfang',scopes,boards.length?'single':'part')}
+        ${choose('dxScope','Auswahl',scopes,boards.length?'single':'part')}
         <div id="dxPick"><label><span id="dxPickLabel"></span><select id="dxItem"></select></label></div>
         <div class="dxPair">${choose('dxOrigin','Nullpunkt',origins,'bl')}<div id="dxSpaceField">${field('dxSpace','Abstand (mm)',50)}</div></div>
         <div class="dxGroup">

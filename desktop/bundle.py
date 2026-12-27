@@ -1,4 +1,5 @@
 """Build the per-user Windows x64 installer. Run after build.py."""
+import runpy
 import hashlib
 import json
 import os
@@ -14,7 +15,41 @@ VERSION = json.loads((src / 'package.json').read_text(encoding='utf-8'))['versio
 ELECTRON = '45.8.2'
 ELECTRON_SHA = '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3'
 APP_FILES = ('main.cjs', 'preload.cjs', 'updates.cjs', 'updates-ui.cjs',
-             'channel.json', 'nest.ico', 'package.json')
+             'channel.json', 'system.cjs', 'language.cjs', 'native.json', 'nest.ico', 'package.json')
+
+
+CATALOG = json.loads((src / 'native.json').read_text(encoding='utf-8'))
+PACKS = {item['pak'] for item in CATALOG.values()}
+
+
+def emit_languages(cache):
+    """Use one set of codes for the setup dialog and the desktop settings."""
+    includes, labels = [], []
+    encode = ['!macro SetLocale code']
+    decode = ['!macro GetLocale dest', '  StrCpy "${dest}" "de"']
+    for code, item in CATALOG.items():
+        name = item['name']
+        if not re.fullmatch('[a-z]{2}', code) or not re.fullmatch('[A-Za-z]+', name):
+            raise ValueError(f'Unsupported language code or name: {code}')
+        includes.append(f'!insertmacro MUI_LANGUAGE "{name}"')
+        lang = '${LANG_' + name.upper() + '}'
+        encode.extend(['  ${If} "${code}" == "' + code + '"', '    StrCpy $LANGUAGE ' + lang, '  ${EndIf}'])
+        decode.extend(['  ${If} $LANGUAGE == ' + lang, '    StrCpy ${dest} "' + code + '"', '  ${EndIf}'])
+        for group in ('labels', 'setup'):
+            if item[group].keys() != CATALOG['de'][group].keys():
+                raise ValueError(f'Incomplete {group} translations for {code}')
+            for key, text in item[group].items():
+                ref = CATALOG['de'][group][key]
+                if not text.strip() or any(text.count(p) != ref.count(p) for p in ('%', '{backup}')):
+                    raise ValueError(f'Invalid translation for {code}/{key}')
+                if group == 'setup':
+                    if not re.fullmatch('[A-Za-z0-9]+', key):
+                        raise ValueError(f'Invalid setup key: {key}')
+                    escaped = text.replace('$', '$$').replace('"', r'$\\"').replace('\n', r'$\r$\n')
+                    escaped = escaped.replace('{backup}', '$Backup')
+                    labels.append(f'LangString {key} {lang} "{escaped}"')
+    macros = includes + labels + encode + ['!macroend'] + decode + ['!macroend']
+    (cache / 'setup-languages.nsh').write_text('\n'.join(macros) + '\n', encoding='utf-8-sig')
 
 
 def sha(f):
@@ -26,6 +61,7 @@ def installer_files(cache, payload, version):
     """Emit the same exact file allowlist for publishing, rollback and removal."""
     if not re.fullmatch(r'(?:0|[1-9]\d{0,4})(?:\.(?:0|[1-9]\d{0,4})){2}', version):
         raise ValueError('Expected a stable three-component version')
+    emit_languages(cache)
     major, minor, patch = map(int, version.split('.'))
     if max(major, minor, patch) > 65535:
         raise ValueError('Version component exceeds the 16-bit PE field')
@@ -103,11 +139,13 @@ def build(cache):
     payload.mkdir()
     with zipfile.ZipFile(zip_path) as z:
         for name in z.namelist():
-            if name.startswith('locales/') and name.split('/')[-1] not in ('de.pak', 'en-US.pak'):
+            if name.startswith('locales/') and name.split('/')[-1] not in PACKS:
                 continue
             if name == 'resources/default_app.asar':
                 continue
             z.extract(name, payload)
+    if set(p.name for p in (payload / 'locales').iterdir()) != PACKS:
+        raise ValueError('Missing language pack')
     shutil.copy(src / 'nest.ico', cache)
     subprocess.run(['node', src / 'brand.mjs', payload / 'electron.exe',
                     cache / 'nest.ico', payload / 'CM-Nesting.exe'], cwd=cache, check=True)
@@ -119,6 +157,8 @@ def build(cache):
     shutil.copy(src.parent / 'win/cm-nesting.html', app)
     for f in ('Schnellstart.txt', 'Hinweise.txt'):
         shutil.copy(src.parent / f, payload)
+    icons = runpy.run_path(str(src / 'icon.py'))
+    icons['generate'](payload / 'project.ico', icons['project_color'])
     paths = installer_files(cache, payload, VERSION)
     size = sum(p.stat().st_size for p in paths if p.is_file())
     shutil.copy(src / 'installer.nsi', cache)

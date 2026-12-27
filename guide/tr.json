@@ -1,0 +1,684 @@
+[
+ {
+  "id": "start",
+  "title": "İlk kesim planınız",
+  "keywords": "Ders öncesi demo örneği yüksekspeaker başlangıçta iş akışları nesting değirmeni",
+  "intro": "CM Nesting düz parçaları levhalara yerleştirir. Önce hoparlör kabini örneğini deneyin. Kendi çizimleriniz veya bağlı bir makine gerekmez.",
+  "topics": [
+   {
+    "title": "Örnek sayfası keşfedin",
+    "steps": [
+     "İlk açılışta kesim planına gidin. Solda parçalar, ortada levha, sağda ölçüler ve arama ayarları bulunur. Örneği yeniden açmak için çalışmanızı kaydedin, planda F1'e basın ve hoparlör kabinini seçin.",
+     "Fare tekerleği ile büyük bir açılışa gir. Küçük parçaların içeride nasıl sığdığını unutmayın. Orijinal düzen bir sayfaya 14 parçaya sahiptir.",
+     "Kesmeleri kullanmak ve parçaları ayarlamak için düğmeye tıklayın. Sayfa sayısı ile karşılaştırın, eksik parçalar ve utilisation. Bir sonraki denemeniz için seçeneği geri dönün."
+    ]
+   },
+   {
+    "title": "Kendi işinize başlayın",
+    "steps": [
+     "Proje sekmelerine bir boş projeye başlamak için artı işareti kullanın. En üstte bir isim verin. Malzeme, sayfa büyüklüğü ve miktarınızı stoğunla eşleştirmek için ayarlayın.",
+     "CAD dosyaları yükleme veya bir parça çizin. Bilinen bir uzunlukta olan boyutları kontrol edin. Paralar, rotasyonlar ve izinler. Geometri kontrollerini çalıştırın.",
+     "Parçaları yerleştirin. Adetleri siparişle karşılaştırın. Ctrl+S ile projeyi kaydedin. Atölye belgeleri için çıktı panelini, konturlar için DXF'yi açın."
+    ],
+    "note": "Kesim planı parçaların yerlerini gösterir. Gerçek takım yollarını CAM hesaplar. CM Nesting G kodu üretmez ve makine kontrol etmez."
+   }
+  ]
+ },
+ {
+  "id": "setup",
+  "title": "Kurulum, dil ve güncelleştirme",
+  "keywords": "Windows kurulumu Alman İngilizce dil değiştirici ayarları sürüm yardımcı F1 birimleri inç santimetrelik santimetre mm cm inç Dil Ayarlar Ölçü birimi",
+  "intro": "64-bit Windows baskı, runtime'yı içerir. Çizimleriniz ve yardımınız yerel olarak mevcuttur. Sadece güncelleme kontrolleri gibi online özellikler bir internet bağlantısına ihtiyaç duyar.",
+  "topics": [
+   {
+    "title": "Uygulamayı oluşturun",
+    "steps": [
+     "Yüklemeciyi çalıştırın ve bir dili seçin. Alman varsayılandır. Hızlıları takip edin ve CM Nesting'i kendi kısayolundan açın.",
+     "Daha sonra, açık ayarlar ve tercih ettiğiniz dili seçin. Özel projeniz ve bölüm isimleri korunmuştur.",
+     "Konuşma seslerini çıkarmak veya yönlendirmek için konuşmacıyı üst düzeye çıkarın. Yardım için Basın F1. “grain” aramaya çalışın."
+    ]
+   },
+   {
+    "title": "Sayfalar için birimleri seçin ve spacing",
+    "steps": [
+     "Açık ayarlar ve milimetreleri (mm), santimetreler (cm) veya inç (in) uzun bir birim altında seçin. Seçiminiz standart sayfa boyutları, kenar marjı ve bölüm girişleri için geçerlidir.",
+     "Bir inç 25,4 mm'ye eşittir. 24 inç genişliğinde bir sayfa için, seçilen inç ile 24 girin. Bu, 609,6 mm'ye içsel olarak karşılık gelir. Diğer alanlarda gösterilen birimi kontrol edin."
+    ],
+    "note": "Proje, milimetreleri içsel olarak kullanır. DXF ve CAM iş akışları hala milimeters kullanıyor. CAD ithalat ünitesini kaynak dosyasına göre ayrı seçin."
+   },
+   {
+    "title": "Yeni bir salıverme yükleme",
+    "steps": [
+     "Düzenleyicideki değişiklikleri uygulayın ve tüm pencerelerdeki proje sekmelerini kaydedin. Hesaplamaların bitmesini bekleyin ve açık iletişim kutularını kapatın.",
+     "Açık Güncellemeler. Şimdi indirmek ve yüklemek veya ertelemek için seçin. indirme yaparken, iptal etmek için yüzde göstergesine tıklayın.",
+     "Yeniden başladıktan sonra, sürüme üst üste kontrol edin. Uygulama bilgileri için tıklayın ve notlar serbest bırakmak. Basın Alt ve otomatik güncelleme kontrollerini almak için Yardım menüsünü kullanın."
+    ],
+    "note": "Taksitlinin dijital yayıncı imzası yoktur. Resmi proje serbest bırakılmasını kullanın. İnşa edilen güncellemeci diğer çekler arasında SHA-256 sindirmelerini kontrol eder."
+   }
+  ]
+ },
+ {
+  "id": "home",
+  "title": "Ana sayfa, şablonlar ve çalışma alanı",
+  "keywords": "Ev son tarih şablonları pencere monitörü panel düzeni zoom sidebar dock Ana sayfa",
+  "intro": "İşler arasında eve dönmek için kafadaki ev ikonunu kullanın. Press Esc mevcut projeye geri dönmek için.",
+  "topics": [
+   {
+    "title": "Doğru sürüm açın",
+    "steps": [
+     "En son iki girişten birini seçin. The önizleme bir anlık gösterir. Dosya diyalogundan açılan bir dosyayı seçtiğinizde, program tekrar diskten okur.",
+     "Projeler pencereye düştü yerel kopyalar olarak listelenebilir. Başka bir yerde dosyayı taşıdıysanız, orijinali proje dosya diyaloguyla açın.",
+     "Eski tarih girişlerini iptal edin. Orijinal dosya disk üzerinde kalır. Altta, başlangıçta ev sayfasını gösterip göstereceğinizi seçebilirsiniz."
+    ]
+   },
+   {
+    "title": "Tekrar işlerinizi hazırlayın",
+    "steps": [
+     "Bir yapılandırılmış proje açın. Eve tıklayın, şablonlara gidin ve mevcut projeyi bir şablon olarak kaydedin. “Birch raf 18 mm” gibi bir isim verin.",
+     "Bir sonraki sipariş için şablon açın. Çizimler, makine profili ve mevcut herhangi bir düzen içerir. İnceleme stoğu, bölgeler ve miktarlar. Yeni işi kendi adı altında kaydedin."
+    ]
+   },
+   {
+    "title": "Çizim için daha fazla oda yapın",
+    "steps": [
+     "Planı genişletmek için görüş kontrollerini kullanın. Basın Esc, kenar çubuğunu geri yüklemek için. Dar bir pencerede, parçalar arasında geçiş, plan ve sayfa altta.",
+     "Geniş bir pencerede, çift tıkla bir panel başlığı. Başa ve alt sağdan yeniden boyut. Çift tıkla onu yeniden kurmak için.",
+     "Görme ve tercih ettiğiniz düzeni görüş kontrollerinde hatırlayın. Varsayılanyi sıfıra geri yükleme. Yeni bir pencere, mevcutsa bir sonraki ekranda kendi projesini açar."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Projeleri kaydetme ve kurtarma",
+  "keywords": "cmnest açık yedekleme geri yükleme veri kaybı dosya sekmesi kaza otomatik dosya birliği Explorer çift tıklama ikonağı",
+  "intro": "Bir .cmnest dosya çizimler, ayarlar, miktarlar ve seçilmiş düzen içerir. Bir DXF ihracat sadece ihraç edilen geometri içerir. Proje dosyasını ayrı olarak tut.",
+  "topics": [
+   {
+    "title": "Çeşitli işleri yönetin",
+    "steps": [
+     "Ek bir sekme için “+” kullanın. Yeni mevcut sekmenin içeriğine yeni bir şekilde yerleştirir. Bir sekme adı önceden bir uyarılanmamış değişiklikleri gösterir.",
+     "İlk önce 2D editöründeki değişiklikleri uygulayın. Sonra her değiştirilmiş sekmeyi ziyaret edin ve Ctrl+S'ye basın. Kurulum dizinin dışında bir proje klasörü seçin.",
+     "Farklı miktarlarda test etmeden önce, ikinci bir kopya kaydedin. Mevcut bir .cmnesti açık komutunu kullanarak açın veya pencereye kendi başına bırakın.",
+     "Windows Dosya Gezgini'nde .cmnest dosyalarının yeşil ve turkuaz simgesini arayın. CM Nesting zaten çalışıyorsa çift tıklama ayrı bir pencere açar. Windows başka bir program açarsa dosyaya sağ tıklayın ve Birlikte aç menüsünden CM Nesting seçin."
+    ]
+   },
+   {
+    "title": "Bir kesintiden sonra",
+    "steps": [
+     "Bakış panelinden yerel yedekler açın. Proje isimleri ve zaman notamps ile karşılaştırın. Bir yedek seçmek yeni bir sekmede açılır.",
+     "Çizimler, miktarlar ve düzen. İlk olarak, yeni bir isim altında restore edilen projeyi kaydedin. Ancak o zaman eski yedekleri kaldırmak için çöp kutusu simgesini kullanın."
+    ],
+    "note": "etkinleştirildiği zaman, yedekleme çizimlerle projeler için bir dakika boyunca kontrol eder. Açık diyaloglar, aktif hesaplar ve planlı editör düzenlemeleri bir yedeklemeyi geciktirebilir. Bilgisayardan ayrı bir dosya kopya tutun."
+   }
+  ]
+ },
+ {
+  "id": "import",
+  "title": "CAD dosyalarını doğru ölçekte içe aktarma",
+  "keywords": "DWG DXF ASCII SVG ithalat ölçek inç birimleri tabakalar çerçeve lasso metin sınırları tolerans",
+  "intro": "Bildiğiniz dış boyuta sahip bir çizimle başlayın. Eğer birim yanlışsa, boşluklar ve araç boyutları da parçaya kadar olacaktır.",
+  "topics": [
+   {
+    "title": "Dosyaları Hazırlayın",
+    "steps": [
+     "Metni konturlara dönüştürün. Düz çizimleri model alanında 2D geometriyle ASCII DXF, SVG veya DWG olarak kaydedin. Özel DWG nesneleri ve 3D katılar atlanabilir. Katılar için sıkıştırılmamış STEP veya STP kullanın.",
+     "import düğmesine kullanarak CAD dosyaları yükleyin veya pencereye birkaç çizim bırakır. İlk ithalat, usulsüz demoyu değiştirir. İthalat bildirimlerini okuyun ve tespit edilen parçaların sayısını karşılaştırın."
+    ],
+    "note": "Her proje, kaynak dosyası için 100 çizime, 25 MB ve toplam olarak CAD kaynağı verilerini 65 MB'ye kadar sağlar. Gerekirse büyük siparişler verin."
+   },
+   {
+    "title": "Doğru birimler ve tabakalar",
+    "steps": [
+     "Dosya adının yanındaki kontrol ikonunu tıklayın. 254 mm parça sadece 10 mm'yi ölçerse, kaynağın inçte çizilip kontrol edin. Uygun olursa çizim ünitesi olarak inç seçin.",
+     "Deselect boyutları, başlık blokları ve inşaat katmanları. Dış çerçeveyi sadece çizim sınırıysa görmezden gelirim. Aksi takdirde dış konduyu kaybedersiniz.",
+     "Küçük bir katılımcı tolerans seçin. Son nokta eşini sadece gerçek boşluklar için artırın. Dosyayı tekrar oku, bu dosya için isimler ve miktarlar. Bilinen boyutu yeniden kontrol edin."
+    ]
+   },
+   {
+    "title": "Bölümler seçin",
+    "steps": [
+     "Bir dosya adı tıklayın ve CAD seçimi açın. Onu yakalamak için bir parça tıklayın. lasso tamamen kapalı parçaları seçer. Daha fazla eklemek için geçiş yapın.",
+     "Nested konserler kontrol edin. İç kapalı bir kondüktürü kesir. Bu açılışın içindeki başka bir kontastro ayrı bir parça oluşturur. Açık kesintiler kırmızı çizgiler kadar görünüyor ve ihracattan vazgeçiliyor."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "step",
+  "title": "STEP modellerini levhaya yansıtma",
+  "keywords": "STEP STP 3D model projeksiyon desteği yüz vücut görünümü XY XZ YZ kalınlığı delik",
+  "intro": "Destek yüzü, hangi tarafın sayfadaki geri kalanının hangi tarafını belirlediğini belirler. 400 × 60 × 18 mm şerit için, yanlış yüzü seçmek 18 mm kalınlığını 60 mm'ye dönüştürebilir.",
+  "topics": [
+   {
+    "title": "Uygun bir projeksiyon seçin",
+    "steps": [
+     "STEP veya STP dosyasını seçin. 3D modeli açın, döndürmek için sürükleyin ve listeden istediğiniz gövdeyi seçin.",
+     "Düz dış bir yüzü seçmek için yüz seçici kullanın. Konspek görünümünde ortaya çıkan satırları ihmal edin. XY, XZ veya YZ'yi ithalat ayarlarında da seçebilirsiniz.",
+     "Tüm gerekli organları göster. projeksiyonu uygulayın sadece görünür vücutları kullanır. Yeni bir projeksiyon, bu dosyaya önceki 2D düzenlemelerini değiştirir."
+    ]
+   },
+   {
+    "title": "Delikler ve derinlik",
+    "steps": [
+     "Bölüm listesinde üçüncü boyuta göz atın. Derin projeksiyonu gösterir. Gerçek stok kalınlığı ile karşılaştırın ve doğru materyali seçin.",
+     "Orijinal çizimle açılan açılışlarla karşılaştırın. Kör delikler planlayın, karşıtlar, cepler ve açılı delikler ayrı olarak CAM. Açık kabuklar ve ücretsiz yüzeyler için, dış profili de kontrol edin."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "editor",
+  "title": "2D editöründe çizim ve düzenleme",
+  "keywords": "Düz ekranlı çember poligon deliği poliline engraving cebi tabaka konturu dog Bone T- Bone",
+  "intro": "Çizim yeni bir çizim başlatır. 2D editörü seçilen dosyayı açar. Aşağıdaki boyutlar uygulama içindir. Tüm değerler milimetre ve Y aşağılar içindedir.",
+  "topics": [
+   {
+    "title": "Bir dikdörtgen ve delik ile Egzersiz",
+    "steps": [
+     "Yeni bir çizim başlatın ve dikdörtgeni seçin. Geometri panelinde her iki koordinatları 0, 120'ye kadar genişlik ve 60'a yükseltebilirsiniz. Doğrudaki çiz düğmesine tıklayın. Basın Home, görüşe uygun olarak.",
+     "Deleksiyon aracı seçin. Merkezi X'i 20, merkezi Y'ye 30 ve çapında 6. Deliği çizin. Solun içinde solunda olmalı, yarı yukarı.",
+     "Tasarıyı kontrol edin ve çizimi uygulayın. CAD seçiminde, tam olarak bir 120 × 60 mm parça delik aracılığıyla."
+    ]
+   },
+   {
+    "title": "Freeform draftlar ve düzenler",
+    "steps": [
+     "siparişte puan eklemek için poliline aracı kullanın. Konsü kapatmak için ilk noktaya tıklayın. Açık bir yol bitirmek. Puanları sürükleyecek veya bir noktaya eklemek için düğüm aracı kullanın.",
+     "Bir yol seçin. Shift, seçime giden yolları ve çift tıkla iç konsülleri içerir. Doğru pozisyon, boyut veya rotasyon. Grupla ilgili yollara Ctrl+G'yi basın.",
+     "Konsü, delikler, cepler, engraving ve kılavuzları ayırt etmek için tabakaları kullanın. Açıklamakly, engraving yollarını açmak için engraving atmaktadır. Rehberler ihracattan ayrılır."
+    ]
+   },
+   {
+    "title": "Değişim köşeleri ve kasıtlı olarak dengeler",
+    "steps": [
+     "Bir kontur seçip onarım araçlarını açın. Freze çapını girin. Dogbone ve T-Bone, dik iç köşelerde boşluk açar. T-Bone 1 önceki, T-Bone 2 sonraki kenarı izler.",
+     "Teraziye başvurduktan sonra, her değiştirilmiş köşeyi kontrol edin. Gerekirse, Ctrl+Z'i kullanın."
+    ],
+    "note": "Ofset çizimi değiştirir. Pozitif değer seçili açıklıkları da büyütür. CAM içinde takım telafisi uygularken bu değişikliği hesaba katın."
+   }
+  ]
+ },
+ {
+  "id": "checks",
+  "title": "Geometri kontrolü ve hata düzeltme",
+  "keywords": "Açık datalı boşlukları yakın bir kavim onarım aracı tespit hatası uyarı Kontrol et",
+  "intro": "Çizimi önceden ayarlama parçalarına kontrol edin ve daha sonra tamamlanmış düzeni kontrol edin. Kapalı bir kondüktör bile seçilmiş kesici için çok küçük olabilir.",
+  "topics": [
+   {
+    "title": "Find ve doğru problem alanları bulun",
+    "steps": [
+     "Açık Check, bir konu seçin ve detayı inceler. İlk olarak çizginin kesilmesi, bir engraving veya bir rehber olup olmadığını oluşturun.",
+     "Uygun konular için, tekrarlanan kaldırma aracı aynı işlem, tabaka ve grupla eşleşen yolları kaldırır. Boş onarım, 0,5 mm'ye kadar uygun bir boşlukta düz bir kenar ekleyebilir.",
+     "Bağlantı belirsiz ise, 2D editöründeki uç noktaları düzenler. Hiçbir şey seçilmediğinde, temiz ve komuta tüm görünür yolları etkiler. İlk önce seçim ve tolerans kontrol edin.",
+     "Editördeki düzenlemeyi ihmal edin. Ctrl+Z onu tersine çevirir. Değişikliklerin uygulanması, eski düzeni değiştirmiş çizim ve kartpostalları değiştirir. Tekrar parçalar ayarla."
+    ]
+   },
+   {
+    "title": "İhracattan önce düzeni kontrol edin",
+    "steps": [
+     "parçalar ve levha kenarları arasında kontrol işlemleri ve devam bölgeleri. Köşelerin içinde sıkı bir şekilde ve gerçek araçlara karşı küçük açılışlar.",
+     "Eğer eski bir plan bir eğri tespit uyarısı tetiklerse, pozisyonları başlangıçta korunmuştur. Doğru dar boşluklar veya parçalar yeniden ayarlama ve konsörleri kontrol edin."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parts",
+  "title": "Adet, ahşap damar yönü ve aralıklar",
+  "keywords": "parçalar listesi özellikleri miktar rotasyon açısı damar yönü boşluk kesinti marj kesme boşlukları Parçalar",
+  "intro": "Soldaki liste siparişi temsil eder. Kontrol kutusu bir öğenin dahil olup olmadığını belirler. Arama ikonu sadece gördüğünüz şeyi filtreler.",
+  "topics": [
+   {
+    "title": "Çeşitlilik ve rotasyonlar",
+    "steps": [
+     "Bir parça adı veya açık Özellikler tıklayın. Adını, miktarını ve herhangi bir materyali üstleniyor. Standart sayfa materyalini kullanan bir bölüm doğru seçimi takip eder.",
+     "Sağda döndürme kuralını ayarlayın. Damar yönü doğru olan ahşap kapaklarda 180° seçeneği yalnızca yarım dönüşe izin verir. Desen tek yönlüyse döndürmeyi kapatın.",
+     "Parça özelliklerinde farklı bir dönüş adımı seçebilirsiniz. Genel kurala dönmek için proje ayarını seçin. Önizleme damar yönünü algılayamaz."
+    ]
+   },
+   {
+    "title": "Plan marjları ve boşluklar",
+    "steps": [
+     "Kenar payı levha kenarlarını boş bırakır. Parça aralığı nominal konturlar arasındaki en kısa mesafedir. 1200 mm genişlikte iki yanda 10 mm pay ile kullanılabilir genişlik 1180 mm olur.",
+     "Küçük parçalar daha büyük açılışlara sığabilirse kesmelerin kullanımı kullanılabilir. İşi kontrol edin ve iç operasyonların siparişini daha sonra CAM'de kontrol edin."
+    ],
+    "note": "Değişen miktarlar, geometri, stok veya sayfa boyutları düzeni ve kilitlerini atabilir. İlk önce tutmak istediğiniz herhangi bir düzeni kaydedin."
+   }
+  ]
+ },
+ {
+  "id": "materials",
+  "title": "Malzeme · Varsayılan levha",
+  "keywords": "Malzeme katalog kütüphanesi fiyat kalınlığı plywood standart levha büyüklüğü genişliği yüksek Malzeme",
+  "intro": "Kalınlık malzeme derinliğini açıklar. Sağdaki genişlik ve yükseklik, yukarıda görülen yüzeyi tarif eder. 1200 × 800 × 18 mm levhanın tüm üç değere ihtiyacı vardır.",
+  "topics": [
+   {
+    "title": "Bir malzeme oluşturun",
+    "steps": [
+     "Açık Malzeme ve Yeni seçin. “Birch B/BB” gibi farklı bir isim verin, grubu seçin ve kare metre başına kalınlık ve fiyat girin.",
+     "Gerekirse ve tasarruf ederseniz varsayılan yapın. Onu düzenlemek için mevcut bir öğeye tıklayın. Sadece kullanılmamış malzemeler silinebilir.",
+     "Standart sayfaya göre, bir malzeme ve boyut seçin veya kendinize doğru ve yüksekliğe gir. Değiştiren düğme bu iki ölçümyü değiştirir. Daha sonra tekrar kontrol yönelimi."
+    ]
+   },
+   {
+    "title": "Çeşitli kalınlıklarla çalışmak",
+    "steps": [
+     "Özelliklerde istisnalar olarak. Bir çizimde her parçaya bir malzeme uygulayabilirsiniz. İlk kontrol, bu dosyadaki tüm parçaların aynı malzemeyi gerçekten paylaşmasını kontrol edin.",
+     "Gerekirse malzeme ayarlarında STEP kalınlığını etkinleştirin. Önerilen malzemeyi kontrol edin ve her malzeme ve kalınlık için stoğa uygun levhaları ekleyin."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stock",
+  "title": "Stok ve artan levha parçaları",
+  "keywords": "stok envanteri yer ekin başına boyut şablonu kesintiye uğratılan yer fiyatı eksik malzeme Stok",
+  "intro": "Borsa mevcut projeye ait. Yeniden hesaplama envanteri kullanmıyor. Yerel bir stok şablonu, yeni boş projelere ilişkin incelenen envanterinizi taşır.",
+  "topics": [
+   {
+    "title": "Kayıt mevcut levhalar",
+    "steps": [
+     "Açık Borsalar ve standart sayfaya tıklayın. Sayıya miktarı aslında mevcut olan numaraya ayarlayın. Sadece kalan boyutları kullanmak için standart formattan yoksundur.",
+     "Bir sayfa boyutunu veya kes. Malzeme, genişlik, yüksekliğe, yer ve miktara girin. Boş bir birim fiyatı kare metre oranını kullanır. Bir €0 fiyatı tahminde ücretsiz olarak sayılır.",
+     "Siparişin birkaçına ihtiyacı olup olmadığını doğru ek levhalara izin verin. Yazılım eksik materyal rapor ettiğinde her bir kalınlık için kontrol edin."
+    ]
+   },
+   {
+    "title": "Güncelleme stoğu kesmeden sonra",
+    "steps": [
+     "Kullanılabilir olan kesilebilir olanı ölçün. Açık Borsalar ve sonra şablon kontrolleri. Planlanan levhaları veya uygun dikdörtgenleri seçmek için seçin.",
+     "Duraklarken, program otomatik olarak şablonda ve yuvarlak boyutlarda kullanılan levhaları altüst eder. Şablonu kaydedin. Bir sonraki boş projenizde sonucu kontrol edin."
+    ],
+    "note": "Bir stok şablonu tasarruf etmek, önceki kişiyi bu bilgisayarda değiştirir. Açık projeler kendi stoklarını tutar. Reconcile aynı anda kendiniz sipariş eder."
+   }
+  ]
+ },
+ {
+  "id": "zones",
+  "title": "Bağlama elemanları ve budaklar için yasak alanlar",
+  "keywords": "fikstür kelepçe vida budak kusur yasak bölge engel çokgen Z yüksekliği pay levha ayırma",
+  "intro": "Yasak alanlara parça yerleştirilmez. Yükseklik sıfır olsa bile alan kapalı kalır. Yükseklik, levha yüzeyinin üzerindeki çıkıntıdır.",
+  "topics": [
+   {
+    "title": "Bağlama örneği",
+    "steps": [
+     "Yasak alanları açın ve üstteki levha formatını seçin. Bu örnek için 1600 × 1000 mm levha kullanın. Bir dikdörtgeni sürükleyin veya bir bölgeye eklemek için artı düğmesine kullanın.",
+     "Bir fikstür seçin ve X 640, Y 385, genişlik 180, uzunluğu 130 ve Z 145 mm'ye girin. X sol kenardan sağ koşar, üstten Y. koordinatlar, sınırdan gelen arkadan üste işaret eder.",
+     "Gerekirse ekstra bir ücret girin. 8 mm parça boşluk ve 5 mm ödenek ile, arama bu bölgenin en az 13 mm açık tutar. 3D önizlemesinde pozisyon ve yükseklik ve değişiklikleri uygulayın."
+    ]
+   },
+   {
+    "title": "Exclude sadece bir sayfada bir hata",
+    "steps": [
+     "Bir düğüm için bir çember veya elipse seçin. düzensiz bir hata için, poligon seçin, sipariş ve kapat. Edges geçilmemelidir.",
+     "Atı düğüm veya kusura otur. Bir kızarmış yüzey için, Z'yi 0'a ayarlar. Alanı hareket ettirin veya döndürün. Listeden küçük veya çakışan alanları seçin.",
+     "Formatın stokta birkaç yaprak varsa, değişiklikleri uygulamadan önce bir sayfayı bölün. Sadece bu sayfa taslağı alacak. Bölünmeden, değişim tüm format için geçerlidir."
+    ]
+   },
+   {
+    "title": "Tekrarlanan pozisyonları yeniden kullanın",
+    "steps": [
+     "Açık şablonlar, bir isim girin ve düzenlemeyi kaydedin. Bir şablon koymak, bölgelerini depo konumlarında ekler. Tekrarları kontrol edin.",
+     "Bir format 250 bölgeye izin verir. Değiştirilmiş bir bölge bir parçaya bağlanırsa, tekrar ayarlama. Bölge diyalogunda sadece yükseklik düzeni korur."
+    ],
+    "note": "DXF dosyasında yasak bölgeler yer almaz. CAM içinde takım, tutucu ve iş mili için boşluğu ve bağlama elemanları üzerindeki tüm hareketleri kontrol edin."
+   }
+  ]
+ },
+ {
+  "id": "machines",
+  "title": "Makine profilleri ve bağlama",
+  "keywords": "CNC makine kesici profili kökeni çalışma zarfı kitap okuması Makine profil profilleri",
+  "intro": "Bir makine profili çalışma zarfını, kökenleri, araçları, oranları ve tekrarlanan fikstürleri birleştirir. Kurtarılan bir proje aktif profilin kendi kopyasını tutar.",
+  "topics": [
+   {
+    "title": "Makineyi ve aletleri tanımlamak",
+    "steps": [
+     "Açık CNC, makine profilleri veya mevcut profil adı üstte açın ve Yeni'yi seçin. Adı girin, kullanılabilir genişlik X, uzunluk Y ve masanın üzerinde Z mevcuttur.",
+     "Makine ve iş parçası için ayrı XY kökenlerini seçin. Z referansı olarak sayfanın üst veya altını seçin. mm/min ve saatli makine oranında hızlı hız girin.",
+     "Genişleme, besleme oranı ve geçiş başına derinlik dahil olmak üzere araçlar altında kesiciler ekleyin. Varsayılan kesici seçin. Makineniz için doğrulanmış verilerle tüm örnek değerleri değiştirin."
+    ]
+   },
+   {
+    "title": "Profil ile fikstürler",
+    "steps": [
+     "Bağlama sekmesinde kelepçe veya vida ekleyin. Vida başının kapladığı alanı ve çıkıntısını girin. X ve Y değerlerini standart levhanın sol üst köşesinden ölçün.",
+     "Bağlama elemanlarını profile aktarın. Profili kaydedip projede kullanın. Diğer levha boyutları kendi yasak alanlarını korur. Budakları ilgili levhada işaretleyin.",
+     "Sık makineler değiştirirseniz, bir proje açarak profil seçimi etkinleştirin. Yerel bir şablon değiştirdikten sonra, tekrar projeye uygulayın."
+    ],
+    "note": "18 mm levha ve 45 mm en yüksek çıkıntı için program 63 mm değerini kullanılabilir Z yüksekliğiyle karşılaştırır. Uygun olmayan levhaları atlar. Bu boyut kontrolü hareket sırasındaki çarpışmaları algılamaz."
+   }
+  ]
+ },
+ {
+  "id": "optimize",
+  "title": "Optimizasyon ayarları",
+  "keywords": "Arama zaman limit kaydırıcı atık hedefi sürekli iptal edilen gecikme süresi ayarlandığında optimize edilmiş ayar ayarı hesaplama arama süresini limit slider atık hedefi maliyet kalıntıları Sürekli iptal Eniyile",
+  "intro": "Arama, yer alan daha fazla parça ile iyi yapılara sahiptir. Sayılar maç olduğunda, hedefiniz karar verir. Daha uzun bir arama bir düzeni geliştirebilir, ancak en iyi çözümü garanti edemez.",
+  "topics": [
+   {
+    "title": "Bir objektif seçin",
+    "steps": [
+     "Açık Optimise. Kullanılmamış alanı azaltmak için düşük atık seçin, her değişiklik zaman aldığında daha az levha veya tek bir dikdörtgen rezervini lehine büyük bir kesinti.",
+     "Düşük malzeme maliyeti seçeneği tüm tablo fiyatlarını karşılaştırır. Kısa seyahat, kondüktörler arasında boş hareket tahmin eder. Fiyatlar ve iş parçası önce gelir.",
+     "İlk karşılaştırma için, 10 saniye ve 3 düzeni deneyin. Arama hemen başlayın veya dizin parçalarının üzerindeki kaydırıcıları ayarlar ve oraya başlayın."
+    ]
+   },
+   {
+    "title": "Bir çalışan arama",
+    "steps": [
+     "Zaman sınırı 0,1 ve 3600 saniye ile 1 ila 12 arasında ayarlama. Hazırlık ve son kontroller ek zaman alır. Kapsamlı bir arama testleri daha fazla pozisyon ve takaslar.",
+     "Deneyleri izleyin ve önizlemeye yer verin. Bir zaman arama genişletmek için “+ 30 s” kullanın. Erken bitirmek için en iyi düzeni kabul edin. Kısmi bir düzen kabul etmek parçalar eksik.",
+     "Bir düzeni kabul edene kadar sürekli koşmak için arama. Zaman sınırı ilk tura uygulanır ve daha sonra turlar daha uzun sürebilir. Sonuç kabul edin veya önceki düzenine geri dönmek için iptal edin."
+    ],
+    "note": "Bir sonraki seferiniz için sürekli aramayı bırakın."
+   }
+  ]
+ },
+ {
+  "id": "performance",
+  "title": "Sistem performansı · CPU, RAM",
+  "keywords": "işlemci çekirdeği çokcore threads CPU yük utilisation RAM memory performans ayaker elapd yavaş Toplam CPU",
+  "intro": "Cut plan kullanımı önlemleri malzeme kullanımı. CPU, bilgisayarınızın ne kadar meşgul olduğu konusunda ayak kılavuz önlemlerde bulunur. Bu oranlar farklı şeyleri tanımlar.",
+  "topics": [
+   {
+    "title": "Set bilişim kaynakları",
+    "steps": [
+     "Açık Optimise ve CPU performans seçiciliğini bulur. Enerji tasarrufu bir hesaplama thread kullanır. Tanımlanmış mantıksal işlemcilerin yaklaşık yarısını doğrulayın, dörte kadar.",
+     "Bir manuel limit seçin veya tüm tespit edilen mantıksal işlemcilere maksimum performansla izin verin. Değişimi uygulayın. Tercih bu bilgisayara yereldir.",
+     "Yararlı girişimler ve tahmin edilen hafıza sayısı aslında işe yaradı. Bazı görevler daha erken bitirilir. Küçük projeler daha fazla iplik kullanmaktan biraz kazanabilir."
+    ]
+   },
+   {
+    "title": "Ayaktan okuyun",
+    "steps": [
+     "Gerekirse, Ayarlardaki enable Show performans verileri. Windows versiyonunda, ayak basına tıklayın. Bir arama sırasında elapd zamanı izleyin ve aktif hesaplama ipliklerini izleyin.",
+     "CM Nesting'in payı ile genel CPU yüküyle karşılaştırın. Bireysel okumalar mantıksal işlemciler temsil eder. Fiziksel bir temel birkaç mantıksal işlemci sağlayabilir. Fiziksel temel sayı, Windows'tan mevcut olduğunda görünür.",
+     "RAM okumaları hafızayı kullanımda ve toplam kapasitede gösterir. CM Nesting tahmin, süreçlerinin çalışma setlerini ekliyor. Paylaşılan hafıza bir kereden daha fazla sayılabilir."
+    ],
+    "note": "Eğer hafıza sıkıysa, onları kurtardıktan sonra tema limitini ve yakın kullanılmayan projeleri azaltır. Karşılaştırma aynı işi ve amacı kullanarak çalışır."
+   }
+  ]
+ },
+ {
+  "id": "variants",
+  "title": "Seçenekler",
+  "keywords": "Açıklamalar sonuçları, net alanı kesinti kaybı eksik parçalarla karşılaştırma maliyetlerini karşılaştırır Seçenekler",
+  "intro": "Aynı uranyum ile süsleme çok farklı kesintilerden ayrılabilir. Sürekli bir şerit, birçok küçük boşluktan daha sonraki sipariş için daha yararlı olabilir.",
+  "topics": [
+   {
+    "title": "Alternatifleri değerlendirin",
+    "steps": [
+     "Başlamadan önce Optimise'de birden fazla ayar talep edin. Aramadan sonra açık Layouts. Sadece farklı çözümler ortaya çıkıyor. Talep edilen sayı en yüksek.",
+     "Eksik parçalar ve levhalar ilk olarak sayılır. Sonra malzeme maliyeti, atık, en büyük dikdörtgen ve tahmin edilen seyahat. Birkaç levha için, her sayfa numarasını sırayla kontrol edin.",
+     "Tercih ettiğiniz önizlemenize tıklayın. Bu tüm levhalar boyunca tam düzeni seçer. Daha fazla değişiklik yapmadan önce kaydedin."
+    ],
+    "note": "0,96 m² levhada net 0,72 m² parça alanı %75 kullanım demektir. Delikler net alana dahil değildir. Bu oran siparişin eksiksiz olduğunu göstermez."
+   }
+  ]
+ },
+ {
+  "id": "manual",
+  "title": "Plandaki parçaları elle taşıma",
+  "keywords": "manuel hareket aynı zamanda tekrar kilit pozisyonu açısı grubu dağıtılır kısmi optimizasyon doğru tıklama",
+  "intro": "Kesme planında bir parçasın yerini değiştirin. şeklini değiştirmek için, 2D editörü açın.",
+  "topics": [
+   {
+    "title": "Bir grup tam olarak",
+    "steps": [
+     "Bir parçaya tıklayın ve diğerlerini Ctrl+ click ile ekleyin. Seçimi birlikte bırakın. Tereyağı sürüklerken geçici olarak devre dışı bırak.",
+     "Pozisyonu ve açısını düzenlemek için doğru tık. X ve Y, dikteyi işaret ediyor. Y, alt kenarı seçtiğiniz sürece üstte başlar. Bir grup açısı ek rotasyonu açıklar.",
+     "Paylaşılan bir kenar veya eşit spacing için ayar ve dağıtım kontrollerini kullanın. Üç veya daha fazla parça ve sabit boşluk olmadan, iki dış pozisyon ortaya çıkıyor. Gaps, kontraserasyonellere uygulanır."
+    ]
+   },
+   {
+    "title": "Seçilmiş parçalar sadece",
+    "steps": [
+     "Doğru tıklama ve seçimi optimize edin. Diğer tüm parçalar ortaya çıkıyor. Tam bir aramadan önce, tutmanız gereken herhangi bir pozisyon kilitle. Tekrar düzenlemelerini engellemek için onları iptal edin.",
+     "Başka bir sayfaya taşınmak zaten kullanımda uyumlu bir sayfa gerektirir. Duplicating ücretsiz alan için görünüyor ve sipariş parçaları için talep edilen miktarı artırır. Bölüm listesini kontrol edin.",
+     "Son düzenlemeyi ve Ctrl+Y'yi kırmızıya geri almak için Ctrl+Z'ye basın. Bir hareket reddedilirse, kontrol tutma bölgeleri, izinler ve rotasyonlar izin verilir."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "measure",
+  "title": "Ölçüler ve mesafeler",
+  "keywords": "Boyut noktası mesafe yarı çapı çemberi yatay tutma Ölç",
+  "intro": "Örneğin, bir fikre ve kesme kenarı arasındaki en küçük boşluk bulmak için aktif sayfaya ölçü kullanın.",
+  "topics": [
+   {
+    "title": "Bir ölçüm modu seçin",
+    "steps": [
+     "En kısa mesafe seçin. İki farklı parçaya tıklayın, levha kenarları veya devam bölgeleri. Hangi kondüktörlerin vurgulandığını kontrol edin.",
+     "Nokta-to-point, yatay veya dikey mesafe seçin. Başa ve sonuna tıklayın. Avlar için doğranmak için Alt tutun.",
+     "Orta ve yarı modda, bir kez tanınan bir çembere tıklayın. Kısa düz segmentlerden yapılan bir poligon, çember verileri eksikliği olabilir."
+    ]
+   },
+   {
+    "title": "Boyutları Keep Dimension",
+    "steps": [
+     "Bir sonraki düğmeyi kullanarak boyutu tut. Bölüm boşlukları bölüm pozisyonları takip eder. Ücretsiz nokta boyutları orijinal koordinatlarda kalır.",
+     "Bin, mevcut sayfada son kaydedilen boyutu ortadan kaldırır. Esc çıkışları ölçüm modu. Tamamen yeniden hesaplanmış bir düzen boyut hatları olmadan başlar."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "title": "Parça kütüphanesi",
+  "keywords": "Bölümler Kütüphane cmteile en sevdiği kategori klasör ithalat ihracat yedekleme Kitaplık",
+  "intro": "Yerel kütüphane bireysel 2D konsüsü ve onların operasyonlarını depolar. Proje dosyasını orijinal bir STEP model veya tüm bir iş için tutun.",
+  "topics": [
+   {
+    "title": "Mağaza ve bir parça bul",
+    "steps": [
+     "Kütüphaneyi açıp projeden bir parça kaydedin. Alternatif olarak plandaki parçaya sağ tıklayıp kütüphaneye kaydedin.",
+     "Ona bir tanımlayıcı isim, klasör ve kategori verin. Yıldız sık parçaları kullandı. Bir sonraki projenizde isim veya malzeme ile arama ve önizlemeyi inceler.",
+     "Malzeme, kalınlık ve miktar kontrol edin. Siparişe ek olarak parçalar listesini genişletin. Bir ekin için miktar ekstra sayısını sınırlar."
+    ]
+   },
+   {
+    "title": "Kütüphaneyi transfer edin",
+    "steps": [
+     "Kütüphaneyi ihracat. Bir yedekleme olarak .cmteile dosyasını tutun. Hedef bilgisayarda açık kütüphane, ithalat seçin ve bu dosyayı seçin.",
+     "Eklenen parçaları inceleyin. Mevcut kayıtlar korunur. Kitaplık en çok 500 parça ve toplam 25 MB veri saklayabilir."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fillers",
+  "title": "Boş alanları doldur",
+  "keywords": "Kullanımı olmayan alanları ekstra miktar önce turquoise rezerv otomatik minimum kesintiye uğratmak için dolduran parçalar doldurur Boş alanları doldur",
+  "intro": "Havuzlar zaten kullanımda levhalarda boş alanlar kullanıyor. Sipariş parçaları pozisyonlarında kalır. Tüm sipariş edilen parçalar ilk önce yerleştirilmelidir.",
+  "topics": [
+   {
+    "title": "Plan ekstra kopyalar",
+    "steps": [
+     "Bir bölüm sadece dolum için ise, siparişi ayarlamadan önce parçalar listesindeki çek kutusunu açıklayın. Bölümleri ayarla ve sayfayı seçmeyenlere bir sonraki alanı doldurun.",
+     "Mevcut sayfayı veya tüm meşgul levhaları seçin. Örneğin, minimum 0, maksimum 15 ve yüksek öncelik ile bir disk etkinleştirin. Asgari miktarlar ilk olarak kabul edilir. Genel limit 500 parçadır.",
+     "Gerekirse, her sayfada 300 × 200 mm gibi bir dikdörtgen rezerv. Hiçbir rezerv için 0 × 0 mm kullanın. Hazırlanmaya başlayın. Gereksinimler karşılanamazsa, minimumları veya rezervuar."
+    ]
+   },
+   {
+    "title": "İnceleme veya ekstralar kaldır",
+    "steps": [
+     "Kontrol turquoise parçaları F'yi düzende işaret etti. Sipariş miktarları değişmeden kalır. DXF dosyaları, normal işlem katmanlarında ekstra kondükleri içerir.",
+     "Doğru tıklayarak tek bir dolguyu çıkarın veya kullanımsız alanı doldurun. Ctrl+Z önceki durumu geri yükler.",
+     "Tekrar siparişler tüm levhaları seçer, düzenlemeden sonra doldurmayı ve kuralları kaydetmeyi sağlar. Otomatik dolum olmadan, arka düzenleme mevcut ekstraları kaldırır."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viewer",
+  "title": "3D'de bir düzen",
+  "keywords": "3D plan ahşap malzeme önbellek sarı siyah kırmızı yükseklikleri döndürüyor",
+  "intro": "3D planı, ayarlanmış parçalarıyla mevcut sayfayı gösterir. 3D model görüşü, ithal edilmiş bir STEP sağlamının desteğini seçmektir.",
+  "topics": [
+   {
+    "title": "Bağlama düzenini inceleme",
+    "steps": [
+     "Kesim planında bir levha seçip 3D planı açın. Döndürmek için sürükleyin, kaydırmak için Shift tuşuyla sürükleyin. Tekerlekle yakınlaştırın, F ile ekrana sığdırın.",
+     "Bir parça veya bir liste girişi tıklayın. Bunu tek başına görmek için seçimi izole edin. Tüm nesneleri tekrar genel bakışı geri yüklemek için gösterin. Yüksekliği karşılaştırmak için ön veya doğru görüşleri kullanın.",
+     "Siyah ve sarı, fikstürleri gösterir, kırmızı ve siyah kusurları gösterir. Yüksekliği göster veya kapalı bölgeleri şeffaf hale getirin. Malzemelerin önizlemesini değiştirmek veya saklanma parçaları bu kesme planını değiştirmez."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cnc",
+  "title": "Frezeler, köprüler ve kesim sırası",
+  "keywords": "CNC kesici aracı çapında derinlikleri geç sekmeler köprü sipariş süresine mal olur",
+  "intro": "İş hazırlamak ve bir tahmin almak için CNC kullanın. Daha sonra CAM'de gerçek işleme kurmak.",
+  "topics": [
+   {
+    "title": "Kontrol aleti veri",
+    "steps": [
+     "CNC menüsünde bir takım seçin veya oluşturun. Çapı, ilerlemeyi (mm/dk) ve paso derinliğini (mm) kontrol edin. Takımı kaydedip seçin.",
+     "Gerekirse takım çapını minimum parça aralığı olarak belirleyin. Aralık etkin frezenin çapından küçükse düzeltip yeniden hesaplayın. CAM içinde kenar boşluklarını ve takım telafisini de kontrol edin."
+    ]
+   },
+   {
+    "title": "İnceleme sekmeleri ve siparişi kesme",
+    "steps": [
+     "sekme genişliğini ayarlayın, sekme önerilerine izin verin ve uygulayın. CNC'yi yeniden yapılandırdıktan sonra ve kesme sırasını incele.",
+     "Bu iç operasyonların çevreleyen dış kondudan önce geldiğini kontrol edin. Ekran sekmelerini doğru dış kenarlara uygular. CAM'deki gerçek sekmeleri tanımlayın."
+    ],
+    "note": "Tahmin, kontraseferleri, geçiş, besleme ve boş hareketleri kullanır. Pockets ve engravings bir devre olarak sayılır. Kurulum, plunging, ivme ve tam cebi açık bir şekilde dışlanır."
+   }
+  ]
+ },
+ {
+  "id": "dxf",
+  "title": "Levhaları ve tek parçaları DXF olarak dışa aktarma",
+  "keywords": "DXF R12 R2000 ZIP ihracat katmanları renkler ACI sayfası işaretli çevreler yayları engraving DXF",
+  "intro": "DXF, milimetrelerde ihraç edilen geometrinin bir önbelleği açıyor. Onları ayarlamak için parçalar ihraç edebilirsiniz. Bir sayfa dosyası kesilmiş bir plan gerektirir.",
+  "topics": [
+   {
+    "title": "kapsamı ve kökeni seçin",
+    "steps": [
+     "Profil ve uyumlu bir DXF formatı seçin, R12 veya R2000. Bir sayfa veya kapsamın olduğu gibi bireysel bir bölüm seçin. Bireysel bir bölüm orijinal yönelimini tutar.",
+     "Birden fazla dosya için her levhaya veya parça türüne bir DXF dosyası içeren tek bir ZIP arşivi seçin. İkinci seçenekte adetten bağımsız olarak her etkin tür için bir dosya oluşturulur.",
+     "Tüm levhaları yan yanan, alt kenarlarını hizalar. levhalar arasındaki spacing girin. Daha sonra kökeni tüm çizim için geçerlidir. portakal haçı sadece önizlemede görünür."
+    ]
+   },
+   {
+    "title": "İnceleme katmanları ve eğrileri",
+    "steps": [
+     "Bilinen dairesel geometriyi korumak için gerçek daireleri ve yayları etkinleştirin. STEP izdüşümleri gibi nokta dizileri çoklu çizgi olarak kalır. Eğri kenarlardaki dar boşlukları inceleyin.",
+     "Açık tabakalar ve renkler. Dış kesintiler için, iç kesimler, delikler, cepler ve engraving, her katmanı, adını ve 1 ila 255 arasında renkli bir indeksi mi ihraç etmeyi seçin. Kontrolsüz tabakalar ihmal edilir.",
+     "Fare tekerleğiyle yakınlaştırın, çizimi sürükleyerek taşıyın ve pencereye sığdırmak için çift tıklayın. Uyarıları kontrol edin. Gerekirse ayarları kaydedin. DXF dosyasını veya birden fazla dosya için ZIP arşivini kaydedin."
+    ],
+    "note": "Formlar ve etiketler geometriyi ekler. Bölüm numaraları ve isimleri engraving Rushs. Etiketler uzayın yetersiz olduğu yerde emin olabilir. Hangi hatların aslında makineli olması gerektiğini belirtmek."
+   }
+  ]
+ },
+ {
+  "id": "estlcam",
+  "title": "Estlcam'a bir DXF gönder",
+  "keywords": "Estlcam Plus CAM açık araç derinliği katmanı adı sıra kökeni T02 kesici",
+  "intro": "Estlcam profili, alt sol bir kökenle milimetrelerde ASCII DXF R12 kullanır. Form ve etiketler devre dışı başlar. Estlcam Plus ayrıca plaka isimlerine araç ve derinlik ekleyebilir.",
+  "topics": [
+   {
+    "title": "Assign araçları ve derinlikleri",
+    "steps": [
+     "Open DXF ve Estlcam Plus'ı seçin. Pasaja karşı makine profilinden iş parçası kökenine göz atın. Hedeflenen kurulumla koordinat aralığıyla karşılaştırın.",
+     "Açık araçlar ve derinlikler. Her işlem için bir kesici seçin ve istenen tabaka adı ayrıntıları etkinleştirin. derinlikler etkinleştirilir, boş kes ve delik derinliği sayfa kalınlığı kullanır. Cepler, engravings ve metin için derinlikleri içerecek ayrı değerler girin.",
+     "AUSSEN_T02_D3P175_Z18 dış profil olarak, araç 2, çapında 3,175 mm ve derinlik 18 mm. Önerilen kesme sırasını oynayın veya adıma doğru bir şekilde denetim edin."
+    ]
+   },
+   {
+    "title": "Açık ve bir dosyayı kontrol edin",
+    "steps": [
+     "ZIP çıkışı yerine tek bir DXF seçin. Windows baskısında, Estlcam'da açmak için düğmeyi kullanın. Oluşturulan Estlcam CAM uygulamasını seçin ve sonra çizim hedefi.",
+     "CM Nesting, kaydedilen dosya adı başlatıyor. Estlcam versiyonunuz yükmezse, oraya manuel olarak açın. milimeters seçin ve bilinen bir kenar ölçün."
+    ],
+    "note": "Katman adları işlemleri tanımlamaya yardımcı olur. Takımları, derinlikleri, pasoları, tutma köprülerini ve sırayı CAM içinde ayarlayın. Sıfır noktasını, takım telafisini, yolları ve Z boşluğunu önizlemeden bağımsız olarak doğrulayın."
+   }
+  ]
+ },
+ {
+  "id": "reports",
+  "title": "Atölye belgeleri, etiketler ve maliyet tahminleri",
+  "keywords": "reports workshop PDF A3 A4 QR labels print Excel XLSX parts list CSV SVG ZIP price cost Raporlar",
+  "intro": "Raporlar atölye belgeleri yaratır. İhracat çizimler ve yerleştirme verileri sağlar. Operasyondan önce eksik kısım sayısını kontrol edin.",
+  "topics": [
+   {
+    "title": "Plan ve etiketlere basın",
+    "steps": [
+     "Açık Raporlar. Kes plan ve parçalar listesi ile A4 veya A3 PDF seçin. Dosyayı oluşturun. Her sayfa bir sayfa alır. Bu referans için bu genel bakışı sadece, tam ölçekli bir routing şablonu olarak kullanın.",
+     "Etiketler için, A4 QR etiketi PDF'yi seçin. En uygun şekilde% 100'de yazdırın. İki yakalı, yedi etiketli bir test baskısını karşılaştırın. Her etiket 94 × 37 mm."
+    ]
+   },
+   {
+    "title": "İhracat pozisyonları ve maliyetler",
+    "steps": [
+     "Raporlarda Excel tahminini seçin. Malzeme maliyetleri ile makine zamanı, pozisyonları, operasyon düzeni ve devam bölgeleri. Eksik işlerde, tahminler ve etiketler sadece parçalara kapılır.",
+     "Mevcut sayfa veya bir CSV parçaları için bir SVG'yi açın. CSV ve Excel pozisyonları, sayfanın alt solundan ölçülen diki çemberinin alt köşesine atıfta bulunur.",
+     "Tamam ZIP, dörtlü ve SVG dosyalarının başına artı paylaşılan bir CSV içerir. Bu pakette eğriler polilines. Gerçek yaylar adanmış DXF dialog kullanır."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "title": "Yardım ve klavye kısayolları",
+  "keywords": "F1 kullanıcı kılavuzu PDF baskı klavye kısayolları aramanıza yardımcı olur, Ctrl Alt fare Esci geri alındı",
+  "intro": "Bazı anahtarlar iş alanına bağlı olarak farklı eylemler gerçekleştirir. Bir aracı kısayolu kullanmadan önce metin veya numara alanları bırakın.",
+  "topics": [
+   {
+    "title": "Bir konu hakkında bir göz atın",
+    "steps": [
+     "İlgili çalışma alanında basın F1. “Köpek dışı bölgeler” veya “offcut” için arayın. Eşleme sonucu seçin ve ilgili adımları okuyun. Ellide, Ctrl+F arama alanını seçer. Sonuçlar arasında hareket etmek için orada yukarı ve aşağı okları kullanın. Esc, arama metnini ilk önce açıklar ve saha boş olduğunda yardım eder.",
+     "Kullanıcı kılavuzunu tam iş için açın. Windows baskısında, \" PDF olarak Kaydet\" butonuna tıklayın ve bir varış noktası seçin. PDF'yi yazdırın. Tarayıcı versiyonunda, baskı kullanın."
+    ]
+   },
+   {
+    "title": "Windows ve kesme planı",
+    "steps": [
+     "Ctrl+N yeni bir sekme, Ctrl+O bir proje, Ctrl+I CAD içe aktarma penceresi açar. Ctrl+S etkin işi kaydeder ve Ctrl+E dışa aktarmayı açar. Ctrl+Shift+N yeni bir pencere açar.",
+     "Alt Windows menüsünü gösterir. F11 tam ekranı açıp kapatır. R seçimi döndürür. Ctrl+tıklama ile birden fazla parça seçin. Sürüklerken Alt yakalamayı kapatır. Ctrl+Z geri alır, Ctrl+Y yineler."
+    ]
+   },
+   {
+    "title": "2D editörü",
+    "steps": [
+     "V seçim, L kement, H kaydırma, R dikdörtgen, C daire, B delik, P çokgen, F kırık çizgi, K düğüm düzenleme, M ölçüm.",
+     "Ctrl+A görünür yolları seçer, Ctrl+D çoğaltır, Ctrl+G gruplar ve Ctrl+Shift+G grubu çözer. Home görünümü sığdırır. Düzenleyicide Ctrl+S çizimi uygular. Projeyi ardından ayrı olarak kaydedin."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "troubleshooting",
+  "title": "Sorun Giderme",
+  "keywords": "Hata sorunu eksik yersiz boş yavaş yanlış büyüklükteki çarpışma güncelleme çevrimdışı geri yükleme",
+  "intro": "Sonuç beklediğinizden farklı olduğu ilk adımla başlayın. Projenin önemli değişiklikler yapmadan önce bir kopyasını kaydedin.",
+  "topics": [
+   {
+    "title": "Bir çizim boş veya parçalar eksik",
+    "steps": [
+     "Seçilen dosyayı kontrol edin, CAD seçimindeki katmanları ve bölüm kontrol kutuları. Sol listesinde herhangi bir arama metni açın. Bilinen bir uzunlukla ölçekle karşılaştırın.",
+     "Kırmızı kesik çizgilerin açık uçlarını kontrol edin. STEP için destek yüzünü ve görünür katıları kontrol edin. DWG veya DXF için kaynak programda yalnızca gerekli 2D geometrisini ASCII DXF olarak dışa aktarmayı deneyin."
+    ]
+   },
+   {
+    "title": "Sipariş uygun olmayacak",
+    "steps": [
+     "Her eksik kısmının materyali ve kalınlığını kontrol edin, sonra mevcut sayfa miktarları ve makine zarfı. Dış boyuta iki kez marj ekleyin. rotasyon kurallarına izin verin ve alanları bloke edin.",
+     "Ek levhalara izin verildiğini ve sabitlenmiş parçaları kontrol edin. Ancak bundan sonra arama süresini artırın. Takım için gerekli boşlukları her durumda koruyun."
+    ]
+   },
+   {
+    "title": "Çıktı veya bir güncelleştirme bloke edilir",
+    "steps": [
+     "Doküman raporları, bir kalabalık sayfası gerektirir. Çıktı devre dışı bırakılırsa, eğri boşlukları kontrol edin ve aktif makine profili. Eğer DXF hatları eksikse, kontrol kapsamı, izin verilen tabakalar ve açık konsüller.",
+     "Diğer pencerelerdekiler dahil olmak üzere her açık sekmeyi kaydet. Çalışan arama ve yakın diyalogları sona erdirmek. çevrimdışı olursa, yerel olarak çalışmaya devam edebilir ve güncelleme kontrolünü daha sonra yeniden başlatabilirsiniz."
+    ]
+   }
+  ]
+ }
+]

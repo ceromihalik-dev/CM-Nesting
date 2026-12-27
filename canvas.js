@@ -32,7 +32,7 @@ function draw(){
       !count()?['Werkstücke auswählen','Markiere die gewünschten Teile in der Zeichnung oder in der Teileliste.',()=>setMode('source'),'Zur CAD-Auswahl']:
       !validateSettings()?['Eingaben prüfen',$('invalid').textContent,()=>showPane('right'),'Platte bearbeiten']:
       result?['Kein Teil platziert','Kontrolliere die Werkstückmaße, Drehung und den Randabstand.',()=>showPane('right'),'Platte prüfen']:
-      ['Schnittplan berechnen',count()+' Stück für '+fmt(cfg.w)+' × '+fmt(cfg.h)+' mm ausgewählt.',calculate,'Teile anordnen'];
+      ['Schnittplan berechnen',count()+' Stück für '+units.size(cfg.w,cfg.h)+' ausgewählt.',calculate,'Teile anordnen'];
     $('empty').innerHTML=`<h2>${title}</h2><p>${esc(msg)}</p><button class="primary" id="emptyAction">${btn}</button>${!files.length?'<button class="link" id="sample">Beispiel laden</button>':''}`;
     $('emptyAction').onclick=action;if($('sample'))$('sample').onclick=loadDemo;
     return;
@@ -48,8 +48,8 @@ function draw(){
     <path d="M${ox} ${ty-5}v${d+1} M${ox+sw} ${ty-5}v${d+1} M${ox} ${ty}h${sw} M${tx-5} ${oy}h${d+1} M${tx-5} ${oy+sh}h${d+1} M${tx} ${oy}v${sh}"/>
     <path d="M${ox-3} ${ty+3}l6 -6 M${ox+sw-3} ${ty+3}l6 -6 M${tx-3} ${oy+3}l6 -6 M${tx-3} ${oy+sh+3}l6 -6"/>
    </g><g font-size="${font}" fill="var(--dim)" text-anchor="middle" font-family="Mono" stroke="var(--desk)" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
-    <text x="${ox+sw/2}" y="${ty+4}">${fmt(bb.w)} mm</text>
-    <text transform="translate(${tx+4} ${oy+sh/2}) rotate(-90)">${fmt(bb.h)} mm</text></g>`;
+    <text x="${ox+sw/2}" y="${ty+4}">${units.length(bb.w)}</text>
+    <text transform="translate(${tx+4} ${oy+sh/2}) rotate(-90)">${units.length(bb.h)}</text></g>`;
   if(!src){
     markup+=`<rect x="${ox+2}" y="${oy+3}" width="${sw}" height="${sh}" fill="#000" opacity=".22"/>
       <rect x="${ox}" y="${oy}" width="${sw}" height="${sh}" fill="url(#scrap)" stroke="var(--edge)" stroke-width="1.25"/>`;
@@ -69,7 +69,7 @@ function draw(){
     const stroke=invalid?'#fd3a37':chosen?'#ff8024':!enabled?'var(--measure)':extra?'#08655d':board?'#c7965d':p.color[1];
     const labelColor=!enabled?'var(--muted)':extra?'#093536':board?'#553417':p.color[1];
     if(!o.svgPath)o.svgPath=pathD(o.rings);
-    const title=(extra?'Füllteil F':'')+code(p.id)+' · '+p.name+' · '+fmt(o.w)+' × '+fmt(o.h)+' mm'+(src?'':' · '+a.angle+'°');
+    const title=(extra?'Füllteil F':'')+code(p.id)+' · '+p.name+' · '+units.size(o.w,o.h)+(src?'':' · '+a.angle+'°');
     markup+=`<g data-piece="${i++}" class="piece" ${chosen?'data-picked="true"':''} ${extra?'data-filler="true"':''} transform="translate(${a.x} ${a.y})"><title>${esc(title)}</title>
       <path d="${o.svgPath}" fill-rule="evenodd" fill="${fill}" stroke="${stroke}" stroke-width="${px(chosen?3:1.1)}" stroke-linejoin="round"/>`;
     for(const t of src?p.operations:(o.operations||[]))markup+=`<polyline points="${t.points.map(q=>q.join(',')).join(' ')}${t.closed?' '+t.points[0].join(','):''}" fill="none" stroke="${t.operation==='pocket'?'#9d54ef':'#027194'}" stroke-width="${px(1.7)}" pointer-events="none"/>`;

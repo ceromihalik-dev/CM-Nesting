@@ -25,7 +25,11 @@ async function test(temp){
   let ready,identity,api,menu,canceled=true,target,beeps=0,quit=false,renderer;
   const ipcRenderer=new EventEmitter();
   ipcRenderer.invoke=async(key,...args)=>handlers.get(key)({sender:renderer,senderFrame:renderer.mainFrame},...args);
-  const ipcMain={handle(key,fn){assert(!handlers.has(key));handlers.set(key,fn);}};
+  ipcRenderer.sendSync=key=>{
+    const event={sender:renderer,senderFrame:renderer.mainFrame};
+    handlers.get(key)(event);return event.returnValue;
+  };
+  const ipcMain={on(key,fn){assert(!handlers.has(key));handlers.set(key,fn);},handle(key,fn){assert(!handlers.has(key));handlers.set(key,fn);}};
   const contextBridge={exposeInMainWorld(key,obj){assert.equal(key,'desktopAPI');api=obj;}};
   class BrowserWindow extends EventEmitter{
     static fromWebContents(wc){return windows.find(w=>w.webContents===wc);}
@@ -80,7 +84,7 @@ async function test(temp){
   }finally{Module._load=original;}
   await ready;
   assert.equal(identity,'CM.Nesting.Desktop');assert.equal(windows.length,1);
-  assert.deepEqual(Object.keys(api).sort(),['checkUpdates','forgetProject','newWindow','onAction','onNotice','onSounds','onUpdate','openEstlcam','openInfoLink','openProject','save','saveProject','setSounds']);
+  assert.deepEqual(Object.keys(api).sort(),['checkUpdates','forgetProject','getLanguage','getSystemStats','newWindow','onAction','onDocument','onLanguage','onNotice','onSounds','onUpdate','openEstlcam','openInfoLink','openProject','save','saveManual','saveProject','setLanguage','setSounds']);
   const w=windows[0];renderer=w.webContents;
   assert.equal(w.file,page);
   assert.equal(w.shown,false);w.emit('ready-to-show');assert(w.shown&&w.isMaximized());
@@ -99,6 +103,34 @@ async function test(temp){
   api.onSounds(value=>tones.push(value));
   const tick=()=>new Promise(resolve=>setImmediate(resolve));
   const mute=path.join(temp,'notification-sounds-disabled');
+  const catalog=require(path.join(desktop,'native.json'));
+  const pref=path.join(temp,'language.txt'),changes=[];
+  api.onLanguage(value=>changes.push(value));
+  assert.equal(api.getLanguage(),'de');
+  await assert.rejects(api.setLanguage('__proto__'));
+  await assert.rejects(api.setLanguage(['en']));
+  await assert.rejects(handlers.get('set-language')({sender:renderer,senderFrame:{...renderer.mainFrame}},'fr'));
+  assert.equal((await api.getSystemStats()).cores,os.cpus().length);
+  const lang=require(path.join(desktop,'language.cjs'));
+  for(const [code,item] of Object.entries(catalog)){
+    assert.equal(await api.setLanguage(code),code);
+    assert.equal(changes.at(-1),code);
+    assert.equal(await fs.readFile(pref,'utf8'),code);
+    assert.equal(await lang.load(app),code);
+    assert.equal(api.getLanguage(),code);
+    assert.equal(menu[0].label,item.labels.file);
+    assert.equal(menu[2].submenu[1].label,item.labels.handbook);
+    assert.equal(await api.save('test.cmnest',Uint8Array.of(0)),false);
+    assert.equal(calls.at(-1)[1].title,item.labels.saveAs);
+    await assert.rejects(require(path.join(desktop,'updates.cjs')).latest({fetchFn:async()=>new Response('',{status:404})}),
+      e=>e.message===item.labels.empty);
+  }
+  await fs.writeFile(pref,'not a supported code');
+  assert.equal(await lang.load(app),'de');
+  await Promise.all(['fr','en','de'].map(code=>api.setLanguage(code)));
+  assert.equal(api.getLanguage(),'de');
+  assert.equal(await fs.readFile(pref,'utf8'),'de');
+  console.log('PASS native menu, installer language preference, update errors, persistence, invalid values and serialized writes for '+Object.keys(catalog).length+' languages.');
   const soundMenu=Menu.getApplicationMenu().getMenuItemById('sounds');
   renderer.emit('did-finish-load');assert.equal(tones.at(-1),true);
   const back=event();renderer.emit('will-prevent-unload',back);assert.equal(back.prevented,false);
@@ -141,6 +173,22 @@ async function test(temp){
     assert.deepEqual(actions.pop(),[expected]);
   }
   const bytes=Uint8Array.of(0,8,127,254,255);
+  target=path.join(temp,'handbook.pdf');
+  let printed=0;
+  renderer.printToPDF=async settings=>{
+    assert.deepEqual(settings,{printBackground:true,preferCSSPageSize:true,pageSize:'A4'});
+    printed++;return Buffer.from('%PDF-1.7');
+  };
+  await assert.rejects(api.saveManual('handbook.cmnest'));
+  await assert.rejects(api.saveManual('../other.pdf'));
+  assert.equal(printed,0);
+  assert.equal(await api.saveManual('handbook.pdf'),false);
+  await assert.rejects(fs.access(target),{code:'ENOENT'});
+  canceled=false;
+  assert.equal(await api.saveManual('handbook.pdf'),true);
+  assert.equal(await fs.readFile(target,'ascii'),'%PDF-1.7');
+  canceled=true;
+  console.log('PASS PDF manual, filename checks and canceled save.');
   target=path.join(temp,'test.cmnest');
   assert.equal(await api.save('test.cmnest',bytes),false);
   assert.deepEqual(calls.at(-1)[1].filters[0].extensions,['cmnest']);
@@ -198,6 +246,9 @@ async function test(temp){
   await assert.rejects(handlers.get('save')({sender:renderer,senderFrame:{...frame}},'doc.pdf',bytes),/Quelle/);
   renderer.mainFrame={url:'file:///untrusted.html'};
   await assert.rejects(api.newWindow(),/Quelle/);
+  await assert.rejects(api.getSystemStats(),/Quelle/);
+  await assert.rejects(api.setLanguage('fr'),/Quelle/);
+  await assert.rejects(api.saveManual('book.pdf'),/Quelle/);
   renderer.mainFrame=frame;
   assert.equal(await api.newWindow(),true);
   assert.equal(windows.length,2);
@@ -218,7 +269,29 @@ async function test(temp){
   assert.deepEqual(failures,[]);
   console.log('PASS desktop mocks: preload IPC, menu, restore, multiple displays, close confirmation, allowed formats, canceled/failed saves, atomic replacement, navigation and permissions.');
 }
+function metrics(){
+  let at=1000,probes=0;
+  const system={
+    cpus:()=>[.25,.75].map(load=>({times:{user:at*load,nice:0,sys:0,idle:at*(1-load),irq:0}})),
+    totalmem:()=>8192,freemem:()=>3072
+  };
+  const proc={getAppMetrics:()=>[.3,.5].map((rate,pid)=>({pid,creationTime:1000+pid,
+    cpu:{cumulativeCPUUsage:rate*at/1000},memory:{workingSetSize:10+pid}}))};
+  const monitor=require(path.join(desktop,'system.cjs'))(proc,system,()=>at,cb=>{probes++;cb(1);});
+  const first=monitor();
+  assert.equal(first.cpu,null);assert.equal(first.appCpu,null);
+  at+=100;assert.equal(monitor(),first);
+  at+=900;
+  assert.deepEqual(monitor(),{cores:2,physicalCores:1,perCore:[25,75],cpu:50,appCpu:40,
+    ramTotal:8192,ramUsed:5120,appRam:21504});
+  at+=20000;assert.equal(monitor().cpu,null);
+  assert.equal(probes,1);
+  const empty=require(path.join(desktop,'system.cjs'))({},system,()=>at,()=>{});
+  assert.equal(empty().appRam,null);assert.equal(empty().physicalCores,null);
+  console.log('PASS CPU deltas, per-core readings, application capacity, memory units, sampling cache, sleep and unavailable counters.');
+}
 (async()=>{
+  metrics();
   const temp=await fs.mkdtemp(path.join(os.tmpdir(),'cmnest-test-'));
   try{await test(temp);}finally{await fs.rm(temp,{recursive:true,force:true});}
 })().catch(err=>{console.error(err);process.exitCode=1;});

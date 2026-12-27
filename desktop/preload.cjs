@@ -1,7 +1,13 @@
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('desktopAPI',{
+  getLanguage:()=>ipcRenderer.sendSync('get-language'),
+  setLanguage:code=>ipcRenderer.invoke('set-language',code),
+  onLanguage:fn=>{ipcRenderer.on('language',(_,code)=>fn(code));},
+  getSystemStats:()=>ipcRenderer.invoke('system-stats'),
   openEstlcam:(name,data)=>ipcRenderer.invoke('open-estlcam',name,data),
+  saveManual:name=>ipcRenderer.invoke('save-manual',name),
   saveProject:(name,data)=>ipcRenderer.invoke('project-save',name,data),
+  onDocument:fn=>{ipcRenderer.on('open-document',(_,token)=>fn(token));},
   openProject:key=>ipcRenderer.invoke('project-open',key),
   forgetProject:key=>ipcRenderer.invoke('project-forget',key),
   save:(name,data)=>ipcRenderer.invoke('save',name,data),

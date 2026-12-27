@@ -1,0 +1,684 @@
+[
+  {
+    "id": "start",
+    "title": "Dein erster Schnittplan",
+    "keywords": "Einstieg Schnellstart Beispiel Übung Lautsprecherbox Tutorial Anfänger Fräsen Verschachteln",
+    "intro": "CM Nesting verteilt flache Werkstücke auf Platten. Probiere zuerst die mitgelieferte Lautsprecherbox aus. Dafür brauchst du weder eigene Zeichnungen noch eine angeschlossene Maschine.",
+    "topics": [
+      {
+        "title": "Die Beispielplatte untersuchen",
+        "steps": [
+          "Klicke nach dem ersten Start auf „Zum Schnittplan“. Links stehen die Werkstücke, in der Mitte liegt die Platte und rechts findest du Maße und Suchvorgaben. Über F1 und „Lautsprecherbox“ kannst du das Beispiel später aus dem Schnittplan erneut laden. Speichere vorher deine Arbeit.",
+          "Zoome mit dem Mausrad in einen großen Ausschnitt. Kleine Teile nutzen den Platz darin. Im Ausgangsplan passen 14 Teile auf eine Platte.",
+          "Schalte „Ausschnitte nutzen“ aus und klicke auf „Teile anordnen“. Vergleiche Plattenzahl, fehlende Teile und Auslastung. Schalte die Option für den nächsten Versuch wieder ein."
+        ]
+      },
+      {
+        "title": "Mit eigenen Teilen arbeiten",
+        "steps": [
+          "Öffne über das Plus neben den Projektreitern ein leeres Projekt. Gib oben einen Namen ein. Wähle Material, Plattenformat und Bestand passend zu deiner Werkstatt.",
+          "Lade CAD-Dateien oder wähle „Zeichnen“. Vergleiche die Maße mit einer bekannten Länge. Setze Stückzahlen, Drehungen und Abstände. Klicke auf „Prüfen“.",
+          "Ordne die Teile an. Vergleiche die platzierten Mengen mit dem Auftrag. Speichere das Projekt mit Strg+S. Für die Werkstatt wähle „Ausgabe“, für die Konturen „DXF“."
+        ],
+        "note": "Ein Schnittplan beschreibt die Lage der Teile. Das CAM-Programm berechnet später die tatsächlichen Werkzeugwege. CM Nesting erzeugt keinen G-Code und steuert keine Maschine."
+      }
+    ]
+  },
+  {
+    "id": "setup",
+    "title": "Installation, Sprache und Updates",
+    "keywords": "Windows Setup installieren Deutsch Englisch Sprache wechseln Einstellungen Töne Version Update Changelog Hilfe F1 Maßeinheit Zoll Zentimeter mm cm in",
+    "intro": "Die Windows-Version für 64-Bit-Rechner enthält die nötige Laufzeit. Zeichnungen und Hilfe stehen lokal zur Verfügung. Nur Onlinefunktionen wie die Updateprüfung brauchen Internet.",
+    "topics": [
+      {
+        "title": "Einrichten und anpassen",
+        "steps": [
+          "Starte das Setup und wähle die Sprache. Deutsch ist voreingestellt. Folge den Schritten im Fenster und öffne CM Nesting über die Verknüpfung.",
+          "Öffne für einen späteren Wechsel die Einstellungen und wähle die gewünschte Sprache. Eigene Projekt- und Teilenamen bleiben erhalten.",
+          "Schalte die Hinweistöne über den Lautsprecher in der Kopfzeile aus oder wieder ein. F1 öffnet die Hilfe. Suche dort zum Beispiel nach „Maserung“."
+        ]
+      },
+      {
+        "title": "Maßeinheit für Plattenmaße und Abstände wählen",
+        "steps": [
+          "Öffne „Einstellungen“ und wähle unter „Maßeinheit“ Millimeter (mm), Zentimeter (cm) oder Zoll (in). Die Auswahl gilt für die Maßfelder der Standardplatte sowie den Rand- und Teileabstand.",
+          "Ein Zoll entspricht 25,4 mm. Für eine 24 Zoll breite Platte gib bei gewähltem Zoll 24 ein. Intern entspricht das 609,6 mm. Prüfe bei weiteren Feldern die angezeigte Einheit."
+        ],
+        "note": "Das Projekt rechnet intern in Millimetern. DXF und CAM bleiben auf Millimeter ausgelegt. Die Zeichnungseinheit beim CAD-Import stellst du unabhängig davon passend zur Quelldatei ein."
+      },
+      {
+        "title": "Eine neue Version einspielen",
+        "steps": [
+          "Übernimm offene Editoränderungen und speichere jeden Projektreiter in allen Fenstern. Warte, bis Berechnungen abgeschlossen sind, und schließe Dialoge.",
+          "Klicke auf „Updates“. Wähle „Herunterladen und installieren“ oder „Später“. Während des Downloads kannst du über die Prozentanzeige abbrechen.",
+          "Prüfe nach dem Neustart die Versionsnummer in der Kopfzeile. Ein Klick darauf öffnet die Programminformationen mit Changelog. Die automatische Prüfung lässt sich über Alt im Hilfemenü umschalten."
+        ],
+        "note": "Das Setup hat keine digitale Herausgebersignatur. Verwende die offizielle Projektveröffentlichung. Bei einem internen Update prüft die Anwendung unter anderem die SHA-256-Prüfsumme."
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "title": "Startseite, Vorlagen und Arbeitsbereich",
+    "keywords": "Haus zuletzt verwendet Vorlage löschen Verlauf neues Fenster Monitor Leiste Layout Zoom Seiten tauschen",
+    "intro": "Vom Haus in der Kopfzeile gelangst du jederzeit zwischen Aufträgen zurück zur Startseite. Mit Esc kehrst du zum aktuellen Projekt zurück.",
+    "topics": [
+      {
+        "title": "Den richtigen Stand öffnen",
+        "steps": [
+          "Wähle unter „Zuletzt verwendet“ einen der letzten zwölf Einträge. Die Vorschau zeigt den damaligen Stand. Regulär geöffnete Dateien lädt das Programm beim Anklicken erneut vom Datenträger.",
+          "Bei per Maus abgelegten Projekten kann der Eintrag eine lokale Kopie sein. Bei verschobenen oder zwischenzeitlich geänderten Dateien öffne das Original über „Projekt öffnen“.",
+          "Entferne veraltete Einträge aus dem Verlauf. Die Originaldatei bleibt bestehen. Unten legst du fest, ob die Startseite beim nächsten Programmstart erscheint."
+        ]
+      },
+      {
+        "title": "Serienaufträge vorbereiten",
+        "steps": [
+          "Öffne ein fertig eingerichtetes Projekt. Klicke auf das Haus, dann auf „Vorlagen“ und „Als Vorlage speichern“. Gib einen Namen wie „Regal Birke 18 mm“ ein.",
+          "Öffne die Vorlage für den Folgeauftrag. Sie enthält auch Zeichnungen, Maschinenprofil und vorhandenen Plan. Kontrolliere Bestand, Sperrflächen und Stückzahlen. Speichere das neue Projekt unter eigenem Namen."
+        ]
+      },
+      {
+        "title": "Mehr Platz für die Zeichnung schaffen",
+        "steps": [
+          "Wähle „Ansicht“ und „Großer Plan“. Esc holt die Seitenleisten zurück. Im schmalen Fenster wechselst du unten zwischen Teileliste, Plan und Platte.",
+          "Doppelklicke in einem breiten Fenster auf die Überschrift einer Leiste. Ziehe sie am Titel und ändere ihre Größe unten rechts. Ein erneuter Doppelklick dockt sie an.",
+          "Mit „Layout merken“ und „Layout laden“ bewahrst du deine Anordnung. „Standard“ stellt die Grundansicht wieder her. „Neues Fenster“ öffnet ein eigenes Projekt, bei mehreren Monitoren auf dem nächsten Bildschirm."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "projects",
+    "title": "Projekte speichern und wiederherstellen",
+    "keywords": "cmnest Speichern Öffnen Sicherung Backup Wiederherstellen Datenverlust Datei Reiter Absturz AutoSave Dateizuordnung Explorer Doppelklick Symbol",
+    "intro": "Eine .cmnest-Datei enthält Zeichnungen, Einstellungen, Mengen und die gewählte Belegung. Ein DXF-Export enthält nur die ausgegebenen Konturen. Bewahre die Projektdatei separat auf.",
+    "topics": [
+      {
+        "title": "Mehrere Aufträge verwalten",
+        "steps": [
+          "Nutze „+“ für einen weiteren Reiter. „Neu“ ersetzt den Inhalt des aktuellen Reiters. Ein Punkt vor dem Reiternamen signalisiert ungespeicherte Änderungen.",
+          "Schließe die Arbeit im 2D-Editor mit „Übernehmen“ ab. Gehe dann in jeden geänderten Reiter und drücke Strg+S. Wähle einen Projektordner außerhalb des Installationsverzeichnisses.",
+          "Für einen Versuch mit anderen Mengen speichere vor der Änderung eine zweite Datei. Öffne eine vorhandene .cmnest über „Öffnen“ oder ziehe sie einzeln ins Fenster.",
+          "Im Windows-Explorer erkennst du .cmnest-Dateien am grün-türkisen Symbol. Ein Doppelklick öffnet das Projekt bei laufendem CM Nesting in einem eigenen Fenster. Startet stattdessen ein früher gewähltes Programm, klicke mit rechts auf die Datei und wähle „Öffnen mit“ und „CM Nesting“."
+        ]
+      },
+      {
+        "title": "Nach einer Unterbrechung weiterarbeiten",
+        "steps": [
+          "Wähle „Ansicht“ und „Lokale Sicherungen“. Vergleiche Projektnamen und Zeitstempel. Ein Klick auf eine Sicherung öffnet sie in einem neuen Reiter.",
+          "Prüfe Zeichnungen, Stückzahlen und Plan. Speichere den wiederhergestellten Stand zunächst unter einem neuen Namen. Lösche alte Sicherungen erst danach über den Papierkorb."
+        ],
+        "note": "Bei aktiver Sicherung prüft das Programm etwa jede Minute, ob es geänderte Projekte mit Zeichnungen sichern kann. Offene Dialoge, laufende Berechnungen und noch nicht übernommene Editoränderungen können die Sicherung verzögern. Sichere wichtige Dateien zusätzlich außerhalb des Rechners."
+      }
+    ]
+  },
+  {
+    "id": "import",
+    "title": "CAD-Dateien laden und maßhaltig einlesen",
+    "keywords": "DWG DXF ASCII SVG Import Maßstab Zoll Einheit Ebenen Zeichnungsrahmen Lasso Text Grenzen Toleranz",
+    "intro": "Beginne mit einer Zeichnung, deren Außenmaß du kennst. Bei einer falschen Einheit passen auch Abstände und Werkzeuggrößen nicht zum Bauteil.",
+    "topics": [
+      {
+        "title": "Dateien vorbereiten",
+        "steps": [
+          "Wandle Text in Konturen um. Speichere flache Zeichnungen als ASCII-DXF, SVG oder DWG mit 2D-Elementen im Modellbereich. DWG-Spezialobjekte und 3D-Körper können fehlen. Für Körper nutze unkomprimiertes STEP oder STP.",
+          "Klicke auf „CAD-Dateien laden“ oder ziehe mehrere Zeichnungen ins Fenster. Der erste Import ersetzt das unveränderte Beispiel. Lies die Importhinweise und vergleiche die Anzahl erkannter Werkstücke."
+        ],
+        "note": "Je Projekt sind höchstens 100 Zeichnungen, 25 MB je Quelldatei und insgesamt 65 MB CAD-Quelldaten möglich. Teile umfangreiche Aufträge bei Bedarf auf."
+      },
+      {
+        "title": "Einheiten und Ebenen berichtigen",
+        "steps": [
+          "Klicke auf den Regler neben dem Dateinamen. Ist ein 254 mm langes Bauteil nur 10 mm lang, prüfe, ob die ursprüngliche Zeichnung in Zoll angelegt wurde. Wähle bei Bedarf „Zoll“ als Zeichnungseinheit.",
+          "Deaktiviere Bemaßungen, Schriftfelder und Hilfsebenen. Ignoriere den äußersten Rahmen nur, wenn er tatsächlich zum Zeichnungsblatt gehört. Sonst fehlt die Außenkontur.",
+          "Wähle eine kleine Verbindungstoleranz. Erhöhe „Endpunkte verbinden bis“ nur bei echten Lücken. „Neu einlesen“ setzt Auswahl, Namen und Stückzahlen dieser Datei zurück. Vergleiche danach das bekannte Maß erneut."
+        ]
+      },
+      {
+        "title": "Werkstücke auswählen",
+        "steps": [
+          "Klicke auf den Dateinamen und öffne „CAD-Auswahl“. Ein Klick schaltet ein Teil ein oder aus. Das Lasso nimmt vollständig umschlossene Teile auf. Halte Umschalt gedrückt, um weitere hinzuzufügen.",
+          "Überprüfe die Verschachtelung. Eine geschlossene Kontur im Teil zählt als Ausschnitt, eine weitere darin als eigenes Teil. Offene Schnitte erscheinen rot gestrichelt und fehlen im Export."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step",
+    "title": "STEP-Modelle auf die Platte legen",
+    "keywords": "STEP STP 3D-Modell Projektion Auflage Körper Ansicht XY XZ YZ Materialstärke Bohrung",
+    "intro": "Die Auflage bestimmt, welche Seite des Körpers auf der Platte liegt. Bei einer Leiste von 400 × 60 × 18 mm kann die falsche Auflage aus 18 mm Stärke plötzlich 60 mm machen.",
+    "topics": [
+      {
+        "title": "Eine brauchbare Projektion wählen",
+        "steps": [
+          "Wähle die STEP- oder STP-Datei. Öffne „3D-Modell“. Drehe das Modell mit gedrückter Maustaste und wähle den gewünschten Körper in der Liste.",
+          "Klicke auf „Auflage wählen“ und dann auf eine ebene Außenfläche. Über „Kontur“ prüfst du den entstehenden Umriss. Bei achsparallelen Teilen kannst du auch in den Importeinstellungen XY, XZ oder YZ wählen.",
+          "Blende alle benötigten Körper ein. „Für Zuschnitt übernehmen“ verarbeitet nur sichtbare Körper. Eine neue Projektion ersetzt die bisherigen 2D-Änderungen dieser Datei."
+        ]
+      },
+      {
+        "title": "Bohrungen und Tiefe abgleichen",
+        "steps": [
+          "Prüfe die dritte Maßangabe in der Werkstückliste. Sie beschreibt die Projektionstiefe. Vergleiche sie mit der wirklichen Materialstärke und wähle den passenden Werkstoff.",
+          "Vergleiche Durchbrüche mit der Originalzeichnung. Plane Sacklöcher, Senkungen, Taschen und schräge Bohrungen separat im CAM. Bei offenen Schalen oder Freiformflächen kontrolliere auch den Außenumriss."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "editor",
+    "title": "Im 2D-Editor zeichnen und bearbeiten",
+    "keywords": "Zeichnen Rechteck Kreis Vieleck Polygon Bohrung Knoten Linienzug Gravur Tasche Hilfslinie Ebene Kontur Versatz Dogbone T-Bone",
+    "intro": "„Zeichnen“ beginnt eine neue Zeichnung. „2D-Editor“ bearbeitet die gewählte Datei. Die folgenden Maße sind ein Übungsbeispiel. Alle Angaben gelten in Millimetern, Y wächst nach unten.",
+    "topics": [
+      {
+        "title": "Übung mit Rechteck und Durchgangsbohrung",
+        "steps": [
+          "Klicke auf „Zeichnen“, dann „Rechteck“. Trage unter „Geometrie“ Start X und Y jeweils mit 0 ein, Breite 120 und Höhe 60. Klicke rechts auf „Zeichnen“. Passe die Ansicht mit Pos1 ein.",
+          "Wähle „Bohrung“. Setze Mitte X auf 20, Mitte Y auf 30 und den Durchmesser auf 6. Zeichne die Bohrung. Sie sollte links im Rechteck auf halber Höhe liegen.",
+          "Prüfe den Umriss, dann klicke auf „Übernehmen“. Kontrolliere in der CAD-Auswahl, ob genau ein Werkstück von 120 × 60 mm mit einem Durchbruch entstanden ist."
+        ]
+      },
+      {
+        "title": "Freie Formen und Änderungen",
+        "steps": [
+          "Setze mit „Linienzug“ nacheinander Punkte. Klicke zum Schließen auf den ersten Punkt. Eingabe beendet einen offenen Zug. Mit „Knoten“ verschiebst du Punkte oder fügst durch Klick auf eine Kante einen Punkt hinzu.",
+          "Wähle einen Pfad. Umschalt ergänzt die Auswahl, ein Doppelklick nimmt Innenkonturen mit. Ändere Position, Größe oder Drehung rechts. Gruppiere zusammengehörige Pfade mit Strg+G.",
+          "Unterscheide unter „Ebenen“ zwischen Kontur, Bohrung, Tasche, Gravur und Hilfslinie. Weise offenen Gravurlinien ausdrücklich „Gravur“ zu. Hilfslinien erscheinen nicht im Export."
+        ]
+      },
+      {
+        "title": "Ecken und Versatz gezielt ändern",
+        "steps": [
+          "Wähle eine passende Kontur und öffne „Reparatur“. Trage den vorgesehenen Fräserdurchmesser ein. „Dogbone“ und „T-Bone“ schaffen Platz an rechtwinkligen Innenecken. T-Bone 1 folgt der vorherigen, T-Bone 2 der nächsten Kante.",
+          "Kontrolliere nach „Auswahl freistellen“ die Lage jeder Freistellung. Mit Strg+Z kehrst du bei Bedarf zurück."
+        ],
+        "note": "„Versetzen“ verändert die Zeichnung dauerhaft. Ein positiver Wert vergrößert auch ausgewählte Ausschnitte. Berücksichtige diesen Eingriff bei der späteren Werkzeugkorrektur im CAM."
+      }
+    ]
+  },
+  {
+    "id": "checks",
+    "title": "Geometrie prüfen und Fehler beheben",
+    "keywords": "Prüfen offen gestrichelt doppelt Duplikate Lücke schließen Schnittpunkt Reparatur Werkzeugabstand Fehler Warnung",
+    "intro": "Prüfe die Zeichnung vor dem Anordnen und den fertigen Plan noch einmal danach. Eine geschlossene Kontur kann für den gewählten Fräser trotzdem zu klein sein.",
+    "topics": [
+      {
+        "title": "Fehlerstellen finden und berichtigen",
+        "steps": [
+          "Öffne „Prüfen“, wähle einen Befund und klicke auf „Detail“. Kläre zuerst, ob die Linie eine Schnittkante, eine Gravur oder eine Hilfslinie sein soll.",
+          "Bei passenden Befunden entfernt „Duplikate entfernen“ gleiche Pfade derselben Bearbeitung, Ebene und Gruppe. „Lücke schließen“ ergänzt bei geeigneten Lücken bis 0,5 mm eine gerade Kante.",
+          "Fehlt eine eindeutige Verbindung, bearbeite die Endpunkte im 2D-Editor. „Bereinigen und verbinden“ wirkt ohne Auswahl auf alle sichtbaren Pfade. Prüfe deshalb die Auswahl und die Verbindungstoleranz zuerst.",
+          "Kontrolliere die Änderung im Editor. Strg+Z nimmt sie zurück. Erst „Übernehmen“ ersetzt die bearbeitete Zeichnung und verwirft den bisherigen Plan. Ordne neu an."
+        ]
+      },
+      {
+        "title": "Den Plan vor dem Export prüfen",
+        "steps": [
+          "Kontrolliere Abstände zwischen Teilen, zum Rand und zu Sperrflächen. Prüfe Hinweise auf enge Innenecken und zu kleine Öffnungen anhand des tatsächlich gewählten Werkzeugs.",
+          "Bei einem älteren Plan mit dem Hinweis auf Kurvenabstände bleiben die Positionen zunächst erhalten. Korrigiere zu enge Stellen oder ordne neu an. Prüfe die Konturen anschließend erneut."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parts",
+    "title": "Stückzahlen, Maserung und Abstände",
+    "keywords": "Werkstücke Teileliste Eigenschaften Stückzahl Menge Drehung Drehschritt Faserrichtung Maserung Abstand Rand Spalt Ausschnitte",
+    "intro": "Die Liste links beschreibt die bestellten Teile. Ein Häkchen bestimmt, ob eine Position mitgerechnet wird. Die Lupe filtert nur die Anzeige.",
+    "topics": [
+      {
+        "title": "Mengen und Drehungen einstellen",
+        "steps": [
+          "Klicke auf einen Teilenamen oder öffne „Eigenschaften“. Trage Bezeichnung, Stückzahl und bei Bedarf ein abweichendes Material ein. „Wie Standardplatte“ folgt der Materialwahl rechts.",
+          "Wähle rechts unter „Erlaubte Drehung“ die Vorgabe für das Projekt. Für gleich ausgerichtete Holzfronten erlaubt 180° das Umdrehen in der Ebene, aber keine Vierteldrehung. Bei einem gerichteten Muster wähle „Keine Drehung“.",
+          "Über den Drehschritt in den Eigenschaften gibst du einzelnen Teilen eine eigene Regel. „Wie Projekt“ übernimmt wieder die globale Einstellung. Die Holzansicht erkennt keine Faserrichtung."
+        ]
+      },
+      {
+        "title": "Plattenrand und Zwischenräume planen",
+        "steps": [
+          "„Zum Rand“ hält die Außenkanten der Platte frei. „Zwischen Teilen“ bezeichnet den kleinsten Abstand der Nennkonturen. Bei 1.200 mm Breite und 10 mm Rand je Seite bleiben 1.180 mm nutzbare Breite.",
+          "Aktiviere „Ausschnitte nutzen“, wenn kleine Teile in Durchbrüche anderer Teile passen dürfen. Prüfe später die Aufspannung und die Reihenfolge der inneren Bearbeitungen im CAM."
+        ],
+        "note": "Änderungen an Mengen, Geometrie, Bestand oder Plattenmaßen können den Plan samt Fixierungen verwerfen. Sichere eine erhaltenswerte Anordnung vorher."
+      }
+    ]
+  },
+  {
+    "id": "materials",
+    "title": "Material und Standardplatte einrichten",
+    "keywords": "Materialstamm Materialbibliothek Werkstoff Preis Kosten Stärke Dicke Multiplex Standardplatte Format Breite Höhe",
+    "intro": "Die Stärke beschreibt die Materialdicke. Breite und Höhe rechts beschreiben dagegen die Fläche, die du von oben siehst. Eine Platte 1.200 × 800 × 18 mm braucht alle drei Angaben.",
+    "topics": [
+      {
+        "title": "Einen Werkstoff anlegen",
+        "steps": [
+          "Öffne „Material“ und wähle „Neu“. Vergib einen unterscheidbaren Namen wie „Birke B/BB“, wähle die Gruppe und trage Stärke und Preis pro Quadratmeter ein.",
+          "Setze bei Bedarf „Als Standard verwenden“ und speichere. Ein bestehender Eintrag lässt sich durch Anklicken ändern. Löschen ist nur für ungenutzte Werkstoffe verfügbar.",
+          "Wähle unter „Standardplatte“ das Material und ein Format oder trage Breite und Höhe selbst ein. Der Tauschknopf vertauscht diese beiden Maße. Kontrolliere danach die Orientierung."
+        ]
+      },
+      {
+        "title": "Verschiedene Stärken verarbeiten",
+        "steps": [
+          "Ordne abweichende Teile über „Eigenschaften“ zu. Für eine ganze Zeichnung gibt es „Material für alle Teile dieser Datei“. Prüfe vorher, ob wirklich alle darin enthaltenen Teile dasselbe Material brauchen.",
+          "Aktiviere bei Bedarf unter „Material“ die Übernahme der STEP-Stärke. Prüfe die vorgeschlagene Materialart und lege für jede Kombination aus Werkstoff und Stärke passende Platten im Lager an."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stock",
+    "title": "Bestand und Reststücke verwalten",
+    "keywords": "Lager Bestand Reststücke Format hinzufügen Vorlage abziehen Lagerort Stückpreis Plattenzahl Material fehlt",
+    "intro": "Das Lager gehört zum jeweiligen Projekt. Eine neue Berechnung verbraucht keinen Bestand. Mit einer lokalen Lagervorlage überträgst du den geprüften Stand in neue leere Projekte.",
+    "topics": [
+      {
+        "title": "Verfügbare Platten erfassen",
+        "steps": [
+          "Öffne „Lager“ und klicke auf die Standardplatte. Begrenze den Bestand auf die vorhandene Zahl. Schalte „Standardformat verwenden“ aus, wenn nur die übrigen Formate zur Verfügung stehen.",
+          "Wähle „Format hinzufügen“ oder „Reststück“. Trage Material, Breite, Höhe, Lagerort und Bestand ein. Ein leeres Stückpreisfeld verwendet den Quadratmeterpreis. 0 € bedeutet kostenfrei in der Kalkulation.",
+          "Aktiviere rechts „Weitere Platten zulassen“, wenn der Auftrag mehrere Platten benötigen kann. Prüfe den Bestand jeder Stärke, falls die Meldung „Passendes Material fehlt“ erscheint."
+        ]
+      },
+      {
+        "title": "Das Lager nach dem Zuschnitt fortschreiben",
+        "steps": [
+          "Miss den tatsächlich nutzbaren Rest nach. Öffne „Lager“ und „Vorlage“. Markiere die verwendeten Platten zum Abzug oder wähle passende rechteckige Reststücke aus.",
+          "Wenn du Reste übernimmst, zieht das Programm die verwendeten Platten in der Vorlage automatisch ab und rundet die Restmaße ab. Wähle „Vorlage speichern“. Prüfe den Stand im nächsten leeren Projekt."
+        ],
+        "note": "Eine neue Lagervorlage ersetzt die bisherige auf diesem Rechner. Bereits geöffnete Projekte behalten den eigenen Bestand. Bei parallelen Aufträgen musst du die Bestände selbst abgleichen."
+      }
+    ]
+  },
+  {
+    "id": "zones",
+    "title": "Sperrflächen für Spannmittel und Äste",
+    "keywords": "Spannvorrichtung Spannpratze Schraube Ast Fehlstelle Sperrbereich Hindernis Polygon Höhe Z Abstand Zugabe Einzelplatte abtrennen",
+    "intro": "Eine Sperrfläche hält Werkstücke aus einem Bereich heraus. Die Grundfläche blockiert den Platz auch bei Höhe 0. Die Höhe beschreibt den Überstand über der Plattenoberseite.",
+    "topics": [
+      {
+        "title": "Beispiel mit einer Spannvorrichtung",
+        "steps": [
+          "Öffne „Sperrflächen“ und wähle oben das Plattenformat. Für dieses Beispiel nutze eine Platte von 1.600 × 1.000 mm. Ziehe ein Rechteck auf oder klicke auf „+ Sperrfläche“.",
+          "Wähle „Spannvorrichtung“. Trage X 640, Y 385, Breite 180, Länge 130 und Höhe Z 145 mm ein. X läuft ab links nach rechts, Y ab oben nach unten. X und Y beziehen sich auf die linke obere Ecke des umschließenden Rechtecks.",
+          "Trage bei Bedarf eine „Zugabe“ ein. Bei 8 mm Teileabstand und 5 mm Zugabe plant die Suche mindestens 13 mm Abstand zu dieser Fläche. Prüfe Lage und Höhe in der 3D-Vorschau und übernimm den Entwurf."
+        ]
+      },
+      {
+        "title": "Eine Fehlstelle nur auf einer Platte aussparen",
+        "steps": [
+          "Wähle „Kreis“ oder „Ellipse“ für einen Ast. Für eine unregelmäßige Schadstelle wähle „Polygon“, klicke die Eckpunkte der Reihe nach an und wähle „Schließen“. Die Kanten dürfen sich nicht kreuzen.",
+          "Wähle als Typ „Ast“ oder „Fehlstelle“. Bei bündiger Oberfläche setze Z auf 0. Verschiebe oder drehe den Bereich. Wähle kleine oder überlappende Flächen über die Liste aus.",
+          "Enthält das Format mehrere gleichartige Platten, wähle vor dem Übernehmen „Einzelplatte abtrennen“. Nur diese eine Platte erhält den Entwurf. Ohne Trennung gilt die Änderung für das gesamte Format."
+        ]
+      },
+      {
+        "title": "Wiederkehrende Positionen speichern",
+        "steps": [
+          "Öffne „Vorlagen“, gib einen Namen ein und klicke auf „Anordnung speichern“. „Einfügen“ ergänzt die bisherigen Flächen an den gespeicherten Positionen. Prüfe, ob Bereiche doppelt vorhanden sind.",
+          "Pro Format sind bis zu 250 Sperrflächen möglich. Wenn die neue Fläche in ein Teil ragt, ordne neu an. Eine reine Höhenänderung im Sperrflächendialog erhält den Plan."
+        ],
+        "note": "Die DXF enthält keine Sperrflächen. Prüfe im CAM den tatsächlichen Platzbedarf von Werkzeug, Halter und Spindel sowie alle Fahrwege über den Spannmitteln."
+      }
+    ]
+  },
+  {
+    "id": "machines",
+    "title": "Maschinenprofile und Aufspannung",
+    "keywords": "CNC Maschine Fräser Maschinenprofil Nullpunkt X Y Z Arbeitsraum Werkzeugbibliothek Aufspannung Schraubenkopf Vorschub",
+    "intro": "Ein Maschinenprofil bündelt Arbeitsraum, Nullpunkte, Werkzeuge, Kosten und wiederkehrende Spannmittel. Eine gespeicherte Projektdatei enthält ihre eigene Kopie des verwendeten Profils.",
+    "topics": [
+      {
+        "title": "Maschine und Werkzeuge anlegen",
+        "steps": [
+          "Öffne „CNC“, klicke oben auf „Maschinenprofile“ oder den aktuellen Profilnamen und dann auf „Neu“. Gib Name, nutzbare Breite X, Länge Y und Nutzhöhe Z ab Tisch ein.",
+          "Wähle die XY-Nullpunkte für Maschine und Werkstück getrennt. Lege für Z die Ober- oder Unterseite der Platte fest. Trage Eilgang in mm/min und Maschinenkosten pro Stunde ein.",
+          "Unter „Werkzeuge“ ergänze Fräser mit Durchmesser, Vorschub und Zustellung je Durchgang. Wähle das Standardwerkzeug. Ersetze sämtliche Beispielwerte durch die geprüften Daten deiner Maschine."
+        ]
+      },
+      {
+        "title": "Spannmittel mit dem Profil übernehmen",
+        "steps": [
+          "Öffne „Aufspannung“ und „Spannmittel bearbeiten“. Ergänze Spannpratzen oder Schrauben. Für Schrauben gib den Platzbedarf des Kopfes und seinen Überstand an. Miss X und Y ab links oben auf der Standardplatte.",
+          "Klicke auf „In Profil übernehmen“, „Profil speichern“ und „Im Projekt verwenden“. Weitere Lagerformate behalten ihre eigenen Sperrflächen. Trage Äste direkt an der jeweiligen Platte ein.",
+          "Wenn du oft die Maschine wechselst, aktiviere die Profilwahl beim Öffnen einer Projektdatei. Nach Änderungen an einer lokalen Vorlage musst du sie erneut im Projekt verwenden."
+        ],
+        "note": "Bei 18 mm Plattenstärke und 45 mm höchstem Überstand vergleicht das Programm 63 mm mit der Nutzhöhe Z. Unpassende Platten fallen aus der Suche. Diese Maßprüfung deckt keine Kollisionen während der Fahrt ab."
+      }
+    ]
+  },
+  {
+    "id": "optimize",
+    "title": "Die Suche steuern",
+    "keywords": "optimieren Anordnung Berechnung Suchzeit Zeitlimit Schieberegler Verschnitt Ziel Kosten Restfläche fortlaufend abbrechen",
+    "intro": "Die Suche bevorzugt möglichst viele platzierte Teile. Bei gleicher Teilezahl entscheidet das gewählte Ziel. Eine längere Suche kann eine bessere Lösung finden, garantiert sie aber nicht.",
+    "topics": [
+      {
+        "title": "Ein Ziel auswählen",
+        "steps": [
+          "Öffne „Optimieren“. „Wenig Verschnitt“ berücksichtigt die ungenutzte Fläche. „Wenige Platten“ hilft, wenn jeder Plattenwechsel Zeit kostet. „Großes Reststück“ bevorzugt eine zusammenhängende rechteckige Reserve.",
+          "„Geringe Materialkosten“ vergleicht Preise ganzer Platten. „Kurze Fahrwege“ schätzt Leerfahrten zwischen den Konturen. Prüfe dafür zuerst Preise und Werkstücknullpunkt.",
+          "Setze für einen ersten Vergleich zum Beispiel 10 Sekunden und 3 Varianten. Wähle „Jetzt suchen“. Alternativ stelle die Regler über „Teile anordnen“ ein und starte dort."
+        ]
+      },
+      {
+        "title": "Eine laufende Suche beeinflussen",
+        "steps": [
+          "Setze das Zeitlimit zwischen 0,1 und 3.600 Sekunden und die Variantenanzahl zwischen 1 und 12. Die Vor- und Nachbereitung braucht zusätzlich Zeit. „Gründliche Suche“ prüft weitere Positionen und Tauschaktionen.",
+          "Beobachte in der Vorschau die Versuche und die bereits platzierten Teile. Mit „+ 30 s“ verlängerst du die begrenzte Suche. „Beste übernehmen“ beendet sie vorzeitig. Bei „Teilplan übernehmen“ fehlen noch Teile.",
+          "Aktiviere für eine offene Suche „Fortlaufend bis zur Übernahme suchen“. Das Zeitlimit gilt für die erste Runde. Weitere Runden können länger laufen. Übernimm das Ergebnis oder wähle „Abbrechen“, um zum vorigen Plan zurückzukehren."
+        ],
+        "note": "Schalte die fortlaufende Suche für den nächsten zeitlich begrenzten Lauf wieder aus."
+      }
+    ]
+  },
+  {
+    "id": "performance",
+    "title": "CPU, Rechenthreads und RAM ablesen",
+    "keywords": "Prozessor Kerne Mehrkern Threads CPU Last Auslastung RAM Speicher Arbeitsspeicher Leistung Fußzeile Laufzeit langsam",
+    "intro": "Die Auslastung des Schnittplans beschreibt die Materialnutzung. Die CPU-Anzeige in der Fußzeile beschreibt, wie stark dein Rechner beschäftigt ist. Die beiden Prozentwerte haben unterschiedliche Bedeutungen.",
+    "topics": [
+      {
+        "title": "Rechenleistung einstellen",
+        "steps": [
+          "Öffne „Optimieren“ und „CPU-Leistung“. „Energiesparend“ verwendet einen Rechenthread. „Ausgewogen“ nutzt ungefähr die Hälfte der erkannten logischen Prozessoren, höchstens vier.",
+          "Bei „Manuell“ wählst du die Obergrenze selbst. „Maximale Leistung“ erlaubt alle erkannten logischen Prozessoren. Bestätige mit „Übernehmen“. Die Auswahl gilt auf diesem Rechner.",
+          "Die Anzahl sinnvoller Suchversuche und der geschätzte Speicherbedarf begrenzen die tatsächlich gestarteten Threads. Einzelne Aufgaben werden früher fertig. Bei kleinen Projekten kann eine hohe Threadzahl kaum Zeit sparen."
+        ]
+      },
+      {
+        "title": "Die Fußzeile lesen",
+        "steps": [
+          "Aktiviere bei Bedarf „Leistungsdaten anzeigen“ in den Einstellungen. Klicke in der Windows-Version auf die Fußzeile. Vergleiche die Laufzeit und aktiven Rechenthreads während einer Suche.",
+          "Vergleiche die gesamte CPU-Last mit dem Anteil von CM Nesting. Die Einzelwerte zeigen logische Prozessoren. Ein physischer Kern kann mehrere logische Prozessoren bereitstellen. Die Kernzahl erscheint, sofern Windows sie meldet.",
+          "Beim RAM siehst du die gesamte Belegung und die vorhandene Kapazität. Der Wert für CM Nesting summiert näherungsweise den Speicher seiner Prozesse. Gemeinsame Bereiche können mehrfach zählen."
+        ],
+        "note": "Bei knappem RAM reduziere zuerst die Threadzahl und schließe ungenutzte, gespeicherte Projekte. Prüfe die Wirkung am selben Auftrag mit demselben Suchziel."
+      }
+    ]
+  },
+  {
+    "id": "variants",
+    "title": "Varianten vergleichen und übernehmen",
+    "keywords": "Varianten Ergebnis Auslastung Nettofläche Rest max Verschnitt fehlende Teile Vergleich Kosten",
+    "intro": "Zwei Pläne mit derselben Auslastung können ganz unterschiedliche Reste liefern. Ein durchgehender Streifen kann für den nächsten Auftrag wertvoller sein als viele kleine Lücken.",
+    "topics": [
+      {
+        "title": "Die Vorschläge beurteilen",
+        "steps": [
+          "Wähle vor dem Start unter „Optimieren“ mehr als eine Variante. Öffne nach der Suche „Varianten“. Es erscheinen nur unterschiedliche Lösungen. Die eingestellte Anzahl ist eine Obergrenze.",
+          "Vergleiche zuerst die fehlenden Teile und Plattenzahlen. Prüfe dann Materialkosten, Verschnitt, größte rechteckige Restfläche und geschätzte Wege. Wähle bei mehreren Platten nacheinander jede Plattennummer.",
+          "Klicke auf die gewünschte Vorschau. Du übernimmst den gesamten Vorschlag mit allen Platten. Speichere den gewählten Plan vor weiteren Änderungen."
+        ],
+        "note": "Bei 0,72 m² Nettofläche auf einer Platte mit 0,96 m² beträgt die Auslastung 75 %. Durchbrüche zählen nicht zur Nettofläche. Der Wert sagt nichts über die Vollständigkeit des Auftrags aus."
+      }
+    ]
+  },
+  {
+    "id": "manual",
+    "title": "Teile im Plan von Hand verschieben",
+    "keywords": "Manuell verschieben ausrichten verteilen duplizieren fixieren Position Winkel Gruppe Magnetfang Teiloptimierung Rechtsklick",
+    "intro": "Ändere die Lage eines Werkstücks im Schnittplan. Für Änderungen an seiner Form öffnest du den 2D-Editor.",
+    "topics": [
+      {
+        "title": "Eine Gruppe genau positionieren",
+        "steps": [
+          "Klicke ein Teil an. Ergänze weitere mit Strg+Klick. Ziehe die Auswahl gemeinsam an die gewünschte Stelle. Mit Alt setzt du den Magnetfang beim Ziehen vorübergehend aus.",
+          "Öffne per Rechtsklick „Position und Winkel“. X und Y beziehen sich auf das umschließende Rechteck. Y zählt von oben, mit „Y ab Unterkante“ von unten. Der Winkel einer Gruppe ist die zusätzliche Drehung.",
+          "Unter „Ausrichten und verteilen“ wählst du eine gemeinsame Kante oder gleichmäßige Abstände. Bei drei oder mehr Teilen bleiben ohne festen Abstand die äußeren Positionen erhalten. Die Abstände gelten für die umschließenden Rechtecke."
+        ]
+      },
+      {
+        "title": "Nur einzelne Teile neu planen",
+        "steps": [
+          "Wähle per Rechtsklick „Auswahl optimieren“. Alle anderen Teile bleiben an Ort und Stelle. Für eine neue Gesamtsuche schütze feste Positionen vorher mit „Auswahl fixieren“. Zur Bearbeitung wähle „Fixierung lösen“.",
+          "„Auf andere Platte verschieben“ benötigt eine passende bereits belegte Zielplatte. „Duplizieren“ sucht freien Platz und erhöht bei Auftragsteilen die bestellte Menge. Kontrolliere die Stückliste.",
+          "Mit Strg+Z machst du die letzte Bearbeitung rückgängig, mit Strg+Y wiederholst du sie. Bei abgewiesenen Bewegungen prüfe Sperrflächen, Abstände und erlaubte Drehungen."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "measure",
+    "title": "Konturen und Abstände messen",
+    "keywords": "Messen Maßlinie Punkt Abstand Radius Durchmesser Kreis horizontal vertikal Festhalten",
+    "intro": "Nutze „Messen“ auf der aktiven Platte, um beispielsweise den knappsten Abstand zwischen einer Spannpratze und einer Schnittkante zu bestimmen.",
+    "topics": [
+      {
+        "title": "Eine Messart wählen",
+        "steps": [
+          "Wähle „Kürzester Abstand“. Klicke zwei verschiedene Teile, Plattenkanten oder Sperrflächen an. Prüfe, welche Konturen hervorgehoben sind.",
+          "Für eine freie Strecke wähle „Punkt zu Punkt“, „Waagerecht“ oder „Senkrecht“. Klicke Anfang und Ende an. Alt umgeht den Konturfang.",
+          "Bei „Durchmesser / Radius“ genügt ein Klick auf eine bekannte Kreislinie. Ein Vieleck aus kurzen Geraden enthält unter Umständen keine Kreisinformation."
+        ]
+      },
+      {
+        "title": "Maßlinien erhalten",
+        "steps": [
+          "Klicke auf „Festhalten“. Abstände zwischen Teilen folgen deren Positionen. Freie Punktmaße bleiben an ihren ursprünglichen Koordinaten.",
+          "Der Papierkorb entfernt das zuletzt festgehaltene Maß der aktuellen Platte. Esc beendet den Messmodus. Ein vollständig neu berechneter Plan beginnt ohne Maßlinien."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "library",
+    "title": "Bauteile wiederverwenden",
+    "keywords": "Bauteilbibliothek cmteile speichern Favorit Kategorie Ordner importieren exportieren sichern",
+    "intro": "Die lokale Bibliothek speichert einzelne 2D-Konturen und ihre Bearbeitungen. Für ein ursprüngliches STEP-Modell oder einen ganzen Auftrag bewahre die Projektdatei auf.",
+    "topics": [
+      {
+        "title": "Ein Bauteil ablegen und wiederfinden",
+        "steps": [
+          "Öffne „Bibliothek“ und „Aus Projekt speichern“. Alternativ klicke im Plan mit rechts auf ein Teil und wähle „In Bibliothek speichern“.",
+          "Vergib einen aussagekräftigen Namen, Ordner und Kategorie. Markiere häufig benötigte Teile mit dem Stern. Suche im nächsten Projekt nach Name oder Material und prüfe die Vorschau.",
+          "Prüfe Material, Stärke und Menge. „Zum Auftrag“ ergänzt die Stückliste. Bei „Als Füllteil“ ist die Menge die Obergrenze für zusätzliche Exemplare."
+        ]
+      },
+      {
+        "title": "Die Bibliothek übertragen",
+        "steps": [
+          "Wähle in der Bibliothek „Exportieren“. Bewahre die .cmteile-Datei als Sicherung auf. Öffne am Zielrechner „Bibliothek“ und „Importieren“ und wähle die Datei.",
+          "Prüfe die hinzugefügten Teile. Bereits vorhandene Einträge bleiben erhalten. Die Bibliothek fasst bis zu 500 Bauteile mit insgesamt höchstens 25 MB."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fillers",
+    "title": "Restflächen mit Zusatzteilen füllen",
+    "keywords": "Füllteile Restfläche füllen Zusatzmenge Priorität türkis Reserve automatisch Mindestmenge Reststück",
+    "intro": "Füllteile nutzen freie Bereiche bereits belegter Platten. Die bestellten Teile bleiben an ihren Positionen. Zuerst muss der Auftrag vollständig platziert sein.",
+    "topics": [
+      {
+        "title": "Zusätzliche Exemplare einplanen",
+        "steps": [
+          "Soll ein Teil nur als Zusatz dienen, entferne vor dem Anordnen sein Häkchen in der Werkstückliste. Ordne den Auftrag an. Öffne neben der Plattenauswahl „Restflächen füllen“.",
+          "Wähle die aktuelle oder alle belegten Platten. Markiere zum Beispiel eine Scheibe mit Minimum 0, Maximum 15 und hoher Priorität. Mindestmengen werden zuerst berücksichtigt. Insgesamt sind höchstens 500 Teile möglich.",
+          "Halte unter „Reststück je Platte“ bei Bedarf ein Rechteck von beispielsweise 300 × 200 mm frei. 0 × 0 mm hebt die Reserve auf. Klicke auf „Flächen füllen“. Sind die Vorgaben unerfüllbar, reduziere Mindestmengen oder Reserve."
+        ]
+      },
+      {
+        "title": "Ergebnis kontrollieren oder entfernen",
+        "steps": [
+          "Prüfe türkis markierte Teile mit F im Plan. Die Bestellmenge bleibt unverändert. Die Platten-DXF enthält die zusätzlichen Schnittkonturen auf den üblichen Bearbeitungsebenen.",
+          "Entferne ein einzelnes Füllteil per Rechtsklick oder mehrere über „Restflächen füllen“ und „Füllteile entfernen“. Strg+Z stellt den vorherigen Stand wieder her.",
+          "Für wiederkehrende Aufträge wähle alle Platten, aktiviere „Nach dem Anordnen automatisch füllen“ und klicke auf „Vorgaben merken“. Ohne Automatik entfernt eine Neuanordnung die bisherigen Füllteile."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viewer",
+    "title": "Den Zuschnitt in 3D kontrollieren",
+    "keywords": "3D-Plan Holz Materialansicht drehen zoomen transparent gelb schwarz rot Höhen",
+    "intro": "„3D-Plan“ zeigt die aktuelle Platte mit den angeordneten Teilen. „3D-Modell“ ist für die Auflage eines importierten STEP-Körpers gedacht.",
+    "topics": [
+      {
+        "title": "Eine Aufspannung ansehen",
+        "steps": [
+          "Wähle im Schnittplan die Platte und öffne „3D-Plan“. Ziehen dreht die Ansicht. Umschalt+Ziehen verschiebt sie. Das Mausrad zoomt, F passt die Ansicht ein.",
+          "Klicke auf ein Werkstück oder einen Eintrag in der Liste. „Nur Auswahl“ isoliert das Objekt. Mit „Alle zeigen“ stellst du die Übersicht wieder her. Nutze „Vorn“ oder „Rechts“ für den Höhenvergleich.",
+          "Schwarz-gelb kennzeichnet Spannmittel, rot-schwarz Fehlstellen. Blende Höhen ein oder stelle Sperrflächen transparent dar. Die Materialansicht und ausgeblendete Teile verändern den Zuschnitt nicht."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cnc",
+    "title": "Fräser, Stege und Schnittfolge planen",
+    "keywords": "CNC Fräser Werkzeug Durchmesser Vorschub Zustellung Durchgang Stege Haltestege Reihenfolge Zeit Kosten CAM",
+    "intro": "Unter „CNC“ bereitest du den Zuschnitt vor und erhältst eine Schätzung. Die tatsächliche Bearbeitung richtest du anschließend im CAM ein.",
+    "topics": [
+      {
+        "title": "Werkzeugdaten kontrollieren",
+        "steps": [
+          "Öffne „CNC“. Klicke auf ein Werkzeug oder auf „Neues Werkzeug“. Prüfe Durchmesser, Vorschub in mm/min und Zustellung in mm je Durchgang. Bestätige mit „Speichern und wählen“.",
+          "Aktiviere bei Bedarf „Mindestens Werkzeug-Ø als Teileabstand“. Ist der Abstand kleiner als der aktive Fräser, korrigiere ihn und berechne den Plan neu. Kontrolliere zusätzlich den Rand und die Werkzeugkorrektur im CAM."
+        ]
+      },
+      {
+        "title": "Stege und Reihenfolge beurteilen",
+        "steps": [
+          "Trage die Stegbreite ein, aktiviere „Stegvorschläge einblenden“ und klicke auf „Anwenden“. Öffne nach der Berechnung erneut „CNC“ und „Schnittfolge“.",
+          "Prüfe, ob innenliegende Bearbeitungen vor der umgebenden Außenkontur vorgesehen sind. Die Vorschläge für Haltestege betreffen gerade Außenkanten. Lege die tatsächlichen Stege im CAM fest."
+        ],
+        "note": "Die Schätzung verwendet Konturlänge, Durchgänge, Vorschub und Leerfahrten. Taschen und Gravuren zählen als ein Umlauf. Rüsten, Einstechen, Beschleunigung und vollständiges Ausräumen von Taschen fehlen."
+      }
+    ]
+  },
+  {
+    "id": "dxf",
+    "title": "DXF für Platten und Einzelteile ausgeben",
+    "keywords": "DXF R12 R2000 ZIP Export Ebenen Farben ACI Plattenrand Nullpunkt Kreise Bögen Beschriftung Gravur",
+    "intro": "„DXF“ öffnet eine Vorschau der tatsächlichen Exportkonturen in Millimetern. Einzelteile lassen sich schon vor dem Anordnen ausgeben. Für eine Plattendatei brauchst du einen Schnittplan.",
+    "topics": [
+      {
+        "title": "Umfang und Nullpunkt festlegen",
+        "steps": [
+          "Wähle das Profil und das passende DXF-Format R12 oder R2000. Unter „Umfang“ wähle eine Platte oder ein einzelnes Werkstück. Das einzelne Werkstück erscheint in Originalausrichtung.",
+          "Für mehrere Dateien wähle „Je Platte eine DXF · ZIP“ oder „Je Werkstücktyp eine DXF · ZIP“. Alle Dateien liegen in einem ZIP-Archiv. Pro Werkstücktyp entsteht eine Datei, unabhängig von der bestellten Menge.",
+          "„Alle Platten nebeneinander“ richtet die Unterkanten aus. Trage den Abstand zwischen Platten ein. Der Nullpunkt bezieht sich bei dieser Wahl auf die gesamte Zeichnung. Das orange Fadenkreuz dient nur der Vorschau."
+        ]
+      },
+      {
+        "title": "Ebenen und Kurven kontrollieren",
+        "steps": [
+          "Wähle „Echte Kreise und Bögen“, wenn bekannte Kreisgeometrie erhalten bleiben soll. Reine Punktfolgen, etwa aus STEP-Projektionen, bleiben Polylinien. Prüfe bei engen Abständen auch die Zwischenräume entlang der Bögen.",
+          "Öffne „Ebenen und Farben“. Lege für Außenkonturen, Innenkonturen, Bohrungen, Taschen und Gravuren jeweils Ausgabe, Ebenennamen und Farbindex von 1 bis 255 fest. Abgewählte Ebenen fehlen in der Datei.",
+          "Zoome mit dem Mausrad, verschiebe die Zeichnung durch Ziehen und passe sie mit Doppelklick ein. Prüfe Warnungen. „Vorgabe speichern“ merkt sich die Einstellungen lokal. Klicke auf „DXF speichern“ oder bei mehreren Dateien auf „ZIP speichern“."
+        ],
+        "note": "Plattenumriss und Beschriftungen erzeugen zusätzliche Linien. Teilenummern und Namen sind Gravurstriche. Reicht der Platz nicht, kann die Beschriftung entfallen. Prüfe vor dem Fräsen, welche Linien tatsächlich bearbeitet werden sollen."
+      }
+    ]
+  },
+  {
+    "id": "estlcam",
+    "title": "DXF an Estlcam übergeben",
+    "keywords": "Estlcam Plus CAM Übergabe öffnen Werkzeug Tiefe Ebenenname Schnittfolge Nullpunkt T02 Fräser",
+    "intro": "Das Profil „Estlcam“ nutzt ASCII-DXF R12 in Millimetern mit Nullpunkt links unten. Plattenumriss und Beschriftungen sind anfangs aus. „Estlcam Plus“ kann zusätzlich Werkzeug und Tiefe im Ebenennamen vermerken.",
+    "topics": [
+      {
+        "title": "Werkzeuge und Tiefen zuordnen",
+        "steps": [
+          "Öffne „DXF“ und wähle „Estlcam Plus“. Prüfe den Werkstücknullpunkt aus dem Maschinenprofil am Fadenkreuz. Vergleiche den Koordinatenbereich mit der geplanten Aufspannung.",
+          "Öffne „Werkzeuge und Tiefen“. Wähle je Bearbeitung einen Fräser und aktiviere die gewünschten Angaben im Ebenennamen. Bei aktiver Tiefenangabe verwenden Schnitte und Bohrungen bei leerem Feld die Materialstärke. Taschen, Gravuren und Text benötigen einen eigenen Wert für die Tiefenangabe.",
+          "Lies AUSSEN_T02_D3P175_Z18 als Außenkontur, Werkzeug 2, Durchmesser 3,175 mm und Tiefe 18 mm. Spiele über „Schnittfolge“ die vorgeschlagene Reihenfolge ab oder prüfe sie schrittweise."
+        ]
+      },
+      {
+        "title": "Eine Datei öffnen und abgleichen",
+        "steps": [
+          "Wähle eine einzelne DXF statt einer ZIP-Ausgabe. Klicke in der Windows-Version auf „In Estlcam öffnen“. Wähle die installierte Estlcam-CAM-Anwendung und danach den Speicherort der Zeichnung.",
+          "CM Nesting übergibt den gespeicherten Dateinamen beim Start. Falls deine Estlcam-Version die Datei nicht übernimmt, öffne sie dort von Hand. Wähle Millimeter und miss eine bekannte Kante nach."
+        ],
+        "note": "Ebenennamen dienen der Zuordnung. Weise Werkzeuge, Tiefen, Zustellungen, Stege und Reihenfolge im CAM zu. Kontrolliere Nullpunkt, Werkzeugkorrektur, Fahrwege und Z-Freihöhe getrennt von der Vorschau."
+      }
+    ]
+  },
+  {
+    "id": "reports",
+    "title": "Werkstattunterlagen, Etiketten und Kalkulation",
+    "keywords": "Ausgabe Werkstatt PDF A3 A4 QR Etiketten Drucken Excel XLSX Stückliste CSV SVG ZIP Preise Kosten",
+    "intro": "„Ausgabe“ erstellt Unterlagen für die Werkstatt. „Exportieren“ liefert Zeichnungen und Positionsdaten. Prüfe vor beiden Schritten die Zahl fehlender Teile.",
+    "topics": [
+      {
+        "title": "Schnittplan und Etiketten drucken",
+        "steps": [
+          "Öffne „Ausgabe“. Wähle PDF A4 oder A3 mit Schnittplan und Stückliste. Klicke auf „Datei erstellen“. Jede Platte erhält eine eigene Seite. Das PDF dient der Übersicht. Als maßhaltige Frässchablone ist es ungeeignet.",
+          "Wähle für Etiketten „QR-Etiketten · PDF A4“. Drucke bei 100 % ohne Seitenanpassung. Lege einen Probedruck auf Normalpapier an den Bogen mit zwei Spalten und sieben Reihen an. Ein Feld misst 94 × 37 mm."
+        ]
+      },
+      {
+        "title": "Positionslisten und Kalkulation ausgeben",
+        "steps": [
+          "Wähle unter „Ausgabe“ die Excel-Kalkulation. Vergleiche Materialkosten, Maschinenzeit, Positionen, Bearbeitungsfolge und Sperrflächen. Bei unvollständigen Aufträgen beziehen sich Kosten und Etiketten nur auf platzierte Teile.",
+          "Über „Exportieren“ erhältst du SVG für die aktuelle Platte oder CSV mit den platzierten Teilen. In CSV und Excel beziehen sich die Positionen auf die linke untere Ecke des umschließenden Rechtecks, gemessen ab links unten auf der Platte.",
+          "Das Komplettpaket enthält pro Platte DXF und SVG sowie eine gemeinsame CSV. Kurven werden dort als Polylinien ausgegeben. Für echte Kreisbögen nutze den eigenen DXF-Dialog."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shortcuts",
+    "title": "Hilfe und Tastenkürzel",
+    "keywords": "F1 Handbuch Hilfe durchsuchen PDF Drucken Tastatur Shortcuts Strg Alt Maus Esc Rückgängig",
+    "intro": "Manche Tasten haben je nach Arbeitsbereich eine andere Funktion. Beende die Eingabe in einem Text- oder Zahlenfeld, bevor du ein Werkzeug per Taste auswählst.",
+    "topics": [
+      {
+        "title": "Ein Thema nachschlagen",
+        "steps": [
+          "Drücke F1 im betreffenden Arbeitsbereich. Suche zum Beispiel nach „Sperrflächen“, „Fräser“ oder „Reststück“. Wähle den passenden Treffer und lies die zugehörigen Schritte. Im Handbuch führt Strg+F ins Suchfeld. Mit den Pfeiltasten nach oben und unten wechselst du dort die Treffer. Esc löscht zuerst den Suchtext und schließt bei leerem Suchfeld die Hilfe.",
+          "Öffne das Handbuch für den vollständigen Ablauf. Klicke in der Windows-Version auf „Als PDF speichern“ und wähle den Speicherort. Für einen Ausdruck öffne die PDF-Datei. In der Browserfassung verwendest du „Drucken“."
+        ]
+      },
+      {
+        "title": "Windows und Schnittplan",
+        "steps": [
+          "Strg+N öffnet einen neuen Reiter, Strg+O ein Projekt, Strg+I den CAD-Import. Strg+S speichert den aktuellen Auftrag, Strg+E öffnet den Export. Strg+Umschalt+N öffnet ein neues Fenster.",
+          "Alt zeigt das Windows-Menü. F11 wechselt den Vollbildmodus. Im Plan dreht R die Auswahl. Strg+Klick wählt mehrere Teile, Alt beim Ziehen unterdrückt den Fang. Strg+Z macht eine Bearbeitung rückgängig, Strg+Y wiederholt sie."
+        ]
+      },
+      {
+        "title": "Im 2D-Editor",
+        "steps": [
+          "V wählt aus, L aktiviert das Lasso, H die Hand. R beginnt ein Rechteck, C einen Kreis, B eine Bohrung, P ein Vieleck und F einen Linienzug. K bearbeitet Knoten, M misst.",
+          "Strg+A wählt alle sichtbaren Pfade, Strg+D kopiert, Strg+G gruppiert und Strg+Umschalt+G löst die Gruppe. Pos1 passt die Ansicht ein. Strg+S übernimmt im Editor die Zeichnung. Speichere danach das Projekt separat."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "troubleshooting",
+    "title": "Wenn etwas nicht funktioniert",
+    "keywords": "Fehler Problem fehlt nicht platziert passt nicht ausgegraut leer langsam falsche Größe Absturz Update offline Wiederherstellen",
+    "intro": "Prüfe zuerst den Schritt, ab dem das Ergebnis von deiner Erwartung abweicht. Speichere vor größeren Änderungen eine Projektkopie.",
+    "topics": [
+      {
+        "title": "Eine Zeichnung ist leer oder Teile fehlen",
+        "steps": [
+          "Prüfe in der CAD-Auswahl die richtige Datei, die eingeblendeten Ebenen und die Häkchen der Werkstücke. Lösche den Suchtext in der linken Liste. Vergleiche den Maßstab mit einer bekannten Strecke.",
+          "Bei roten gestrichelten Linien prüfe offene Enden. Bei STEP kontrolliere Auflage und sichtbare Körper. Bei DWG oder DXF exportiere im Quellprogramm versuchsweise nur die benötigten 2D-Konturen als ASCII-DXF."
+        ]
+      },
+      {
+        "title": "Der Auftrag passt nicht auf die Platten",
+        "steps": [
+          "Prüfe Material und Stärke jedes fehlenden Teils, dann verfügbare Plattenmenge und Arbeitsraum. Addiere zum Außenmaß zweimal den Rand. Berücksichtige erlaubte Winkel und freizuhaltende Flächen.",
+          "Prüfe „Weitere Platten zulassen“ und bestehende Fixierungen. Erhöhe erst danach die Suchzeit. Verringere keine erforderlichen Werkzeugabstände, um eine rechnerisch passende Belegung zu erzwingen."
+        ]
+      },
+      {
+        "title": "Eine Ausgabe oder ein Update ist blockiert",
+        "steps": [
+          "Für Plattenberichte brauchst du eine belegte Platte. Prüfe bei gesperrter Ausgabe Kurvenabstände und das aktive Maschinenprofil. Fehlen Linien im DXF, prüfe Ausgabeumfang, Ebenenhäkchen und offene Konturen.",
+          "Speichere vor einem Update alle offenen Reiter, auch in weiteren Fenstern. Beende die laufende Suche und schließe Dialoge. Bei fehlender Verbindung kannst du lokal weiterarbeiten und die Prüfung später erneut starten."
+        ]
+      }
+    ]
+  }
+]

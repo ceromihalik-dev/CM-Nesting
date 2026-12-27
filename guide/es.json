@@ -1,0 +1,684 @@
+[
+ {
+  "id": "start",
+  "title": "Plan de corte",
+  "keywords": "inicio tutorial demo ejemplo alta altavoz flujo de trabajo principiante nidificación",
+  "intro": "CM Nesting distribuye piezas planas sobre tableros. Prueba primero el ejemplo de la caja acústica. No necesitas dibujos propios ni una máquina conectada.",
+  "topics": [
+   {
+    "title": "Explore la hoja de muestra",
+    "steps": [
+     "Abra el plan de corte. Las piezas aparecen a la izquierda, el tablero en el centro y sus medidas y las opciones de búsqueda a la derecha. Para volver al ejemplo, guarde el trabajo, pulse F1 en el plano y elija la caja acústica.",
+     "Acercamiento en una abertura grande con la rueda del ratón. Observe cómo las piezas pequeñas encajan dentro de ella. El diseño original se ajusta a 14 partes en una sola hoja.",
+     "Apaga la opción para usar los recortes y haga clic en el botón para organizar las piezas. Compare el recuento de las hojas, piezas perdidas y la utilización. Enciende la opción para tu próximo intento."
+    ]
+   },
+   {
+    "title": "Empieza tu propio trabajo",
+    "steps": [
+     "Utilice el signo más junto a las pestañas del proyecto para iniciar un proyecto en blanco. Dale un nombre en la parte superior. Establece el material, tamaño de la hoja y cantidad para que coincida con su stock.",
+     "Cargue archivos CAD o dibuje una parte. Revise las dimensiones contra una longitud conocida. Establecer cantidades, rotaciones y espacios libres. Ejecute los controles de geometría.",
+     "Distribuya las piezas y compare las cantidades con el pedido. Guarde el proyecto con Ctrl+S. Abra el panel de salida para los documentos de taller o DXF para los contornos."
+    ],
+    "note": "El plan de corte muestra la posición de las piezas. El programa CAM calcula las trayectorias reales. CM Nesting no genera código G ni controla máquinas."
+   }
+  ]
+ },
+ {
+  "id": "setup",
+  "title": "Instalación, idioma y actualizaciones",
+  "keywords": "Configuración de Windows instalar configuración de conmutador de idioma alemán en inglés sonidos versión de liberación ayuda F1 unidades pulgadas centímetros mm cm Idioma Configuración Unidad",
+  "intro": "La edición de Windows de 64 bits incluye su tiempo de ejecución. Sus dibujos y ayuda están disponibles localmente. Sólo las funciones en línea, como los cheques de actualización, necesitan una conexión a Internet.",
+  "topics": [
+   {
+    "title": "Configurar la aplicación",
+    "steps": [
+     "Ejecute el instalador y seleccione un idioma. Alemán es el predeterminado. Siga las indicaciones y abra CM Nesting desde su acceso directo.",
+     "Para cambiar más tarde, abra la configuración y seleccione su idioma preferido. Tu proyecto personalizado y nombres de piezas se conservan.",
+     "Pulse el altavoz de la barra superior para activar o silenciar los avisos. Pulse F1 y busque «veta»."
+    ]
+   },
+   {
+    "title": "Elija unidades para dimensiones de hoja y espaciamiento",
+    "steps": [
+     "En los ajustes, elija milímetros (mm), centímetros (cm) o pulgadas (in). La unidad se aplica a las dimensiones del tablero predeterminado, al margen y a la separación entre piezas.",
+     "Una pulgada es de 25,4 mm. Para una hoja de 24 pulgadas de ancho, introduzca 24 con pulgadas seleccionadas. Esto corresponde a 609,6 mm internamente. Revise la unidad mostrada para otros campos."
+    ],
+    "note": "El proyecto utiliza milímetros internamente. Los flujos de trabajo DXF y CAM todavía usan milímetros. Elija la unidad de importación CAD por separado según el archivo fuente."
+   },
+   {
+    "title": "Instalar una nueva versión",
+    "steps": [
+     "Aplicar cambios de editor pendientes y guardar cada pestaña de proyecto en cada ventana. Espere a que los cálculos terminen y cierren diálogos abiertos.",
+     "Actualizaciones abiertas. Elija descargar e instalar ahora o posponer. Mientras se descarga, haga clic en el indicador porcentual para cancelar.",
+     "Después de reiniciar, compruebe la versión en el encabezado. Haga clic en ella para información de aplicación y notas de liberación. Presione Alt y utilice el menú Ayuda para cambiar los cheques automáticos de actualización."
+    ],
+    "note": "El instalador no lleva firma digital del editor. Utiliza la versión oficial del proyecto. El actualizador integrado verifica, entre otros datos, la suma SHA-256."
+   }
+  ]
+ },
+ {
+  "id": "home",
+  "title": "Inicio, plantillas y espacio de trabajo",
+  "keywords": "inicio historia reciente plantilla borrar paneles de monitor de ventana diseño zoom barra lateral Inicio",
+  "intro": "Utilice el icono de la casa en el encabezado para volver a casa entre los trabajos. Pulse Esc para volver al proyecto actual.",
+  "topics": [
+   {
+    "title": "Abra la versión correcta",
+    "steps": [
+     "Elige una de las doce entradas más recientes. La vista previa muestra una instantánea. Cuando selecciona un archivo abierto a través del diálogo de archivos, el programa lo lee de nuevo desde el disco.",
+     "Los proyectos caídos en la ventana pueden ser listados como copias locales. Si ha movido o editado el archivo en otro lugar, abra el original a través del diálogo de archivo del proyecto.",
+     "Eliminar entradas de historia obsoletas. El archivo original se queda en disco. En la parte inferior puede elegir si mostrar la página de inicio al inicio."
+    ]
+   },
+   {
+    "title": "Preparar trabajos repetidos",
+    "steps": [
+     "Abra un proyecto configurado. Haga clic en la casa, vaya a plantillas y guarde el proyecto actual como plantilla. Dele un nombre como “Estante de abedul 18 mm”.",
+     "Abra la plantilla para el próximo pedido. Contiene los dibujos, el perfil de máquina y la distribución existente. Revise las existencias, las zonas excluidas y las cantidades. Guarde el pedido con un nombre nuevo."
+    ]
+   },
+   {
+    "title": "Hacer más espacio para el dibujo",
+    "steps": [
+     "Utilice los controles de vista para ampliar el plan. Presione Esc para restaurar las barras laterales. En una ventana estrecha, cambiar entre partes, plano y hoja en la parte inferior.",
+     "En una ventana amplia, haga doble clic en un panel encabezado. Arrastre por el título y redimensione desde la derecha inferior. Haga doble clic de nuevo para dock it.",
+     "Guardar y recordar su diseño preferido en los controles de vista. Restaurar el predeterminado para restablecerlo. Una nueva ventana abre su propio proyecto en la siguiente pantalla si está disponible."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Guardar y recuperar proyectos",
+  "keywords": "cmnest guardar la copia de seguridad abierta recuperar datos pérdida de archivos pestaña choque autosave asociación de archivo Explorer icono doble clic",
+  "intro": "Un archivo .cmnest contiene dibujos, ajustes, cantidades y el diseño seleccionado. Una exportación de DXF contiene sólo la geometría exportada. Mantenga el archivo del proyecto por separado.",
+  "topics": [
+   {
+    "title": "Gestionar varios empleos",
+    "steps": [
+     "Use “+” para una pestaña adicional. Nuevo reemplaza el contenido de la pestaña actual. Un punto antes de un nombre de la pestaña indica cambios no guardados.",
+     "Aplica tus cambios en el editor 2D primero. Luego visita cada ficha modificada y pulse Ctrl+S. Elija una carpeta de proyecto fuera del directorio de instalación.",
+     "Antes de probar diferentes cantidades, guardar una segunda copia. Abra un .cmnest existente utilizando el comando abierto o déjelo caer en la ventana por sí mismo.",
+     "En Windows File Explorer, busque el icono verde y turquesa en los archivos .cmnest. Hacer doble clic en un proyecto abre una ventana separada si CM Nesting ya está funcionando. Si Windows utiliza una opción anterior del programa, haga clic con el botón derecho en el archivo y seleccione Abrir con, luego CM Nesting."
+    ]
+   },
+   {
+    "title": "Reanúcese después de una interrupción",
+    "steps": [
+     "Abra respaldos locales del panel de vista. Compare los nombres de proyecto y los horarios. Seleccionar una copia de seguridad lo abre en una nueva pestaña.",
+     "Revisar dibujos, cantidades y el diseño. Primero guarda el proyecto recuperado bajo un nuevo nombre. Sólo entonces utilice el icono de la papelera para eliminar copias de seguridad anticuadas."
+    ],
+    "note": "Cuando está habilitado, los controles de copia de seguridad son aproximadamente una vez al minuto para proyectos cambiados con dibujos. Abrir diálogos, cálculos activos y ediciones de editor pendientes puede retrasar una copia de seguridad. Mantenga una copia separada de archivos importantes fuera del ordenador."
+   }
+  ]
+ },
+ {
+  "id": "import",
+  "title": "Importar archivos CAD a la escala correcta",
+  "keywords": "DWG DXF ASCII SVG escala de importación unidades de pulgada marco láser texto limita tolerancia",
+  "intro": "Comience con un dibujo cuya dimensión exterior sepa. Si la unidad está equivocada, las lagunas y los tamaños de las herramientas estarán fuera de proporción a la parte.",
+  "topics": [
+   {
+    "title": "Preparar archivos",
+    "steps": [
+     "Convertir texto en esquemas. Guardar planos como ASCII DXF, SVG o DWG con geometría 2D en el espacio modelo. Se pueden omitir objetos especiales de DWG y sólidos 3D. Para los sólidos usen STEP no comprimido o STP.",
+     "Cargue archivos CAD usando el botón de importación o suelte varios dibujos en la ventana. La primera importación reemplaza la demo sin tocar. Lea los avisos de importación y compare el número de piezas detectadas."
+    ],
+    "note": "Cada proyecto permite hasta 100 dibujos, 25 MB por archivo fuente y 65 MB de datos de fuentes CAD en total. Dividir órdenes grandes si es necesario."
+   },
+   {
+    "title": "Unidades y capas correctas",
+    "steps": [
+     "Haga clic en el icono de controles junto al nombre del archivo. Si una parte de 254 mm mide sólo 10 mm, compruebe si la fuente fue dibujada en pulgadas. Seleccione pulgadas como unidad de dibujo si es apropiado.",
+     "Deseleccionar dimensiones, bloques de título y capas de construcción. Ignora el marco más exterior sólo si es realmente la frontera de dibujo. De lo contrario perderás el contorno exterior.",
+     "Elige una pequeña tolerancia de unión. Aumentar el umbral de punto final sólo para las lagunas reales. Leer el archivo vuelve a restablecer la selección, nombres y cantidades para este archivo. Reprueba la dimensión conocida."
+    ]
+   },
+   {
+    "title": "Seleccione partes",
+    "steps": [
+     "Haga clic en un nombre de archivo y abra la selección CAD. Haga clic en una parte para cambiarla. El lasso selecciona partes completamente cerradas. Sostenga el turno para añadir más.",
+     "Revisa contornos anidados. Un contorno cerrado interior forma un corte. Otro contorno dentro de esa apertura forma una parte separada. Los cortes abiertos aparecen como líneas rojas desgarradas y se omiten de la exportación."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "step",
+  "title": "Proyectar modelos STEP sobre un tablero",
+  "keywords": "STEP STP Proyección de modelos 3D soporte cara cuerpos ver XY XZ agujero de espesor",
+  "intro": "La cara de soporte determina qué lado descansa en la hoja. Para una tira de 400 × 60 × 18 mm, elegir la cara equivocada puede convertir un espesor de 18 mm en 60 mm.",
+  "topics": [
+   {
+    "title": "Elija una proyección adecuada",
+    "steps": [
+     "Seleccione el archivo STEP o STP. Abra el modelo 3D, arrastre para girarlo y seleccione el cuerpo requerido en la lista.",
+     "Utilice el selector facial para seleccionar una cara exterior plana. Inspeccione el esquema resultante en la vista del contorno. Para piezas alineadas con eje también puede elegir XY, XZ o YZ en configuraciones de importación.",
+     "Mostrar todos los cuerpos requeridos. Aplicar la proyección utiliza sólo cuerpos visibles. Una nueva proyección reemplaza las ediciones 2D anteriores a este archivo."
+    ]
+   },
+   {
+    "title": "Verificar agujeros y profundidad",
+    "steps": [
+     "Revise la tercera dimensión en la lista de partes. Indica profundidad de proyección. Compare con el espesor real de la media y elija el material correcto.",
+     "Compare a través de aberturas con el dibujo original. Planifique agujeros ciegos, contrasinks, bolsillos y agujeros anguillados por separado en CAM. Para las superficies abiertas y de forma libre, consulte el perfil exterior también."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "editor",
+  "title": "Dibujar y editar en el editor 2D",
+  "keywords": "dibujo rectángulo círculo agujero poligonal nodo poliline grabado guía de bolsillo capa contorno offset perno T-bone",
+  "intro": "El dibujo comienza un nuevo dibujo. El editor 2D abre el archivo seleccionado. Las siguientes dimensiones son para la práctica. Todos los valores están en milímetros y aumenta hacia abajo.",
+  "topics": [
+   {
+    "title": "Ejercicio con rectángulo y agujero a través",
+    "steps": [
+     "Comience un nuevo dibujo y elija el rectángulo. En el panel geometría se establecen ambas coordenadas de inicio a 0, ancho a 120 y altura a 60. Haga clic en el botón de sorteo a la derecha. Presione el hogar para adaptarse a la vista.",
+     "Elija la herramienta de agujeros. El centro X a 20, el centro Y a 30 y el diámetro a 6. Dibuja el agujero. Debe estar a la izquierda dentro del rectángulo, a mitad de camino.",
+     "Revise el contorno y aplique el dibujo. En la selección CAD, confirme que hay exactamente una parte de 120 × 60 mm con un agujero a través."
+    ]
+   },
+   {
+    "title": "Contornos y ediciones de Freeform",
+    "steps": [
+     "Utilice la herramienta polilínea para añadir puntos en orden. Haga clic en el primer punto para cerrar el contorno. Entrar termina un camino abierto. Utilice la herramienta de nodo para arrastrar puntos o haga clic en un borde para añadir un punto.",
+     "Seleccione un camino. El cambio añade caminos a la selección y un doble clic incluye contornos interiores. Ajuste la posición, el tamaño o la rotación a la derecha. Pulse Ctrl+G para los caminos relacionados con grupos.",
+     "Use capas para distinguir contornos, agujeros, bolsillos, grabado y guías. Asignar exclusivamente grabado a caminos de grabado abierto. Las guías se quedan fuera de la exportación."
+    ]
+   },
+   {
+    "title": "Cambio de esquinas y compensaciones deliberadamente",
+    "steps": [
+     "Seleccione un contorno adecuado y herramientas de reparación abiertas. Introduzca el diámetro de cortador previsto. Dogbone y T-Bone añaden alivio a los rincones interiores cuadrados. T-Bone 1 sigue el borde anterior y T-Bone 2 el siguiente.",
+     "Después de aplicar el alivio, compruebe cada esquina modificada. Utilice Ctrl+Z para deshacerse si es necesario."
+    ],
+    "note": "El desactivado cambia el dibujo en sí mismo. Un valor positivo también aumenta los recortes seleccionados. Cuenta para este cambio al aplicar compensación de cortes en CAM."
+   }
+  ]
+ },
+ {
+  "id": "checks",
+  "title": "Comprobar la geometría y corregir errores",
+  "keywords": "check open dashed duplicate gap close intersección de reparación de herramientas de advertencia Comprobar",
+  "intro": "Revisa el dibujo antes de organizar piezas y revisa el diseño completo después. Incluso un contorno cerrado puede ser demasiado pequeño para el cortador seleccionado.",
+  "topics": [
+   {
+    "title": "Encontrar y corregir las áreas problemáticas",
+    "steps": [
+     "Open Check, seleccione un problema e inspeccione el detalle. Primero establece si la línea debe ser cortada, un grabado o una guía.",
+     "Para los problemas elegibles, la herramienta de eliminación duplicada elimina las rutas que coinciden con la misma operación, capa y grupo. La reparación de la brecha puede añadir un borde recto a través de una distancia adecuada de hasta 0,5 mm.",
+     "Si la conexión es ambigua, edite los puntos finales en el editor 2D. Con nada seleccionado, el comando limpio y ensamblado afecta todos los caminos visibles. Verifique primero la selección y tolerancia.",
+     "Inspeccione la edición en el editor. Ctrl+Z lo revierte. Aplicar los cambios reemplaza el dibujo editado y descarta el diseño antiguo. Arregla las partes otra vez."
+    ]
+   },
+   {
+    "title": "Compruebe el diseño antes de la exportación",
+    "steps": [
+     "Compruebe las desactivaciones entre partes y bordes de chapa y zonas excluidas. Revise las esquinas interiores y pequeñas aberturas contra la herramienta real.",
+     "Si un plan anterior activa una advertencia de limpieza curva, sus posiciones se mantienen inicialmente. Corrige las brechas estrechas o reorganiza las partes y vuelve a comprobar los contornos."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parts",
+  "title": "Cantidades, veta y separación",
+  "keywords": "partes lista propiedades cantidad de rotación ángulo de la distancia de dirección de la veta espaciamiento cortes del margen Piezas",
+  "intro": "La lista de la izquierda representa el orden. La casilla de verificación determina si se incluye un artículo. El icono de búsqueda sólo filtra lo que ves.",
+  "topics": [
+   {
+    "title": "Establecer cantidades y rotaciones",
+    "steps": [
+     "Haga clic en un nombre de parte o Propiedades abiertas. Establezca su nombre, cantidad y cualquier sobrevalor de material. Una parte que utiliza el material de hoja estándar sigue la elección a la derecha.",
+     "Defina la rotación a la derecha. Si los frentes ya están alineados con la veta, el paso de 180° permite media vuelta, pero impide los cuartos de vuelta. Desactive la rotación para dibujos con una dirección fija.",
+     "Utilice el aumento de rotación en Propiedades para anular la regla para una parte individual. Revertir al proyecto para heredar la elección global. La vista previa de la madera no puede detectar la dirección de la veta."
+    ]
+   },
+   {
+    "title": "Plan de margenes y lagunas",
+    "steps": [
+     "El margen mantiene los bordes claros. La brecha de la pieza es la distancia mínima entre los contornos nominales. Una hoja de 1200 mm con márgenes de 10 mm en ambos lados deja un ancho usable de 1180 mm.",
+     "Permitir el uso de recortes si las piezas pequeñas pueden encajar dentro de aberturas más grandes. Compruebe la posición y el orden de las operaciones internas más adelante en CAM."
+    ],
+    "note": "Cambiar las cantidades, la geometría, las existencias o las medidas del tablero puede borrar la distribución y las posiciones fijadas. Guarde el plano antes de hacer cambios."
+   }
+  ]
+ },
+ {
+  "id": "materials",
+  "title": "Material · Tablero predeterminado",
+  "keywords": "material catálogo biblioteca precio costo espesor madera de hoja tamaño ancho altura Material",
+  "intro": "La espesor describe la profundidad material. Ancho y altura a la derecha describen la superficie vista desde arriba. Una hoja de 1200 × 800 × 18 mm necesita los tres valores.",
+  "topics": [
+   {
+    "title": "Crear un material",
+    "steps": [
+     "Abrir material y elegir nuevo. Dele un nombre distinto como “Birch B/BB”, seleccionar el grupo y entrar en el espesor y precio por metro cuadrado.",
+     "Si lo desea, defínalo como predeterminado y guarde los cambios. Haga clic en un artículo existente para editarlo. Sólo se pueden eliminar los materiales no utilizados.",
+     "Bajo la hoja estándar, seleccione un material y tamaño o introduzca el ancho y la altura usted mismo. El botón de intercambio intercambia estas dos medidas. Reprueba la orientación después."
+    ]
+   },
+   {
+    "title": "Trabajar con varios espesores",
+    "steps": [
+     "Excepciones de asignación en Propiedades. Puedes aplicar un material a cada parte en un dibujo. Primero comprueba si todas las partes en ese archivo realmente comparten el mismo material.",
+     "Para importar el espesor de STEP, activa la opción en Material. Comprueba el material propuesto y añade en Stock los tableros necesarios de cada material y espesor."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stock",
+  "title": "Gestionar las existencias y los retales",
+  "keywords": "inventario de stock remanente añadir tamaño plantilla deduciendo precio de ubicación por hoja material perdido Stock",
+  "intro": "Stock pertenece al proyecto actual. La recalculación no utiliza el inventario. Una plantilla de stock local lleva su inventario revisado a nuevos proyectos en blanco.",
+  "topics": [
+   {
+    "title": "Fichas disponibles",
+    "steps": [
+     "Abrir Stock y hacer clic en la hoja estándar. Establece la cantidad al número disponible. Desactivar el formato estándar para utilizar sólo los tamaños restantes.",
+     "Agregue un tamaño de hoja o corte apagado. Introduzca material, ancho, altura, ubicación y cantidad. Un precio de unidad en blanco utiliza la tarifa de metro cuadrado. Un precio de 0 € cuenta con la cantidad gratuita en el presupuesto.",
+     "Permitir hojas adicionales a la derecha si el pedido puede necesitar varias. Revise el stock por cada espesor cuando el software reporte material perdido."
+    ]
+   },
+   {
+    "title": "Actualizar stock después de cortar",
+    "steps": [
+     "Medir el corte de uso. Abrir Stock y luego los controles de plantilla. Elija si deducir las hojas planificadas o seleccionar cortes rectangulares adecuados.",
+     "Si conserva retales, el programa descuenta los tableros usados de la plantilla y redondea las medidas de los retales hacia abajo. Guarde la plantilla y compruebe el resultado en el siguiente proyecto vacío."
+    ],
+    "note": "Ahorrar una plantilla de stock reemplaza al anterior en este ordenador. Los proyectos abiertos mantienen su propio stock. Reconcile órdenes concurrentes usted mismo."
+   }
+  ]
+ },
+ {
+  "id": "zones",
+  "title": "Zonas excluidas",
+  "keywords": "fijación tornillo de la araña de nudo defecto de zona de mantenimiento obstáculo de la altura de polígono Z margen de separación hoja Zonas excluidas",
+  "intro": "En una zona excluida no se colocan piezas, aunque la altura sea cero. La altura indica cuánto sobresale el objeto por encima del tablero.",
+  "topics": [
+   {
+    "title": "Ejemplo con una mordaza",
+    "steps": [
+     "Abrir zonas excluidas y elegir el formato de hoja en la parte superior. Use una hoja de 1600 × 1000 mm para este ejemplo. Arrastre un rectángulo o utilice el botón más para añadir una zona.",
+     "Elija un dispositivo y entre X 640, Y 385, ancho 180, longitud 130 y altura Z 145 mm. X corre a la derecha del borde izquierdo, Y abajo desde arriba. Las coordenadas se refieren a la parte superior izquierda del rectángulo delimitado.",
+     "Ingrese una asignación adicional si es necesario. Con una brecha de 8 mm y una asignación de 5 mm, la búsqueda mantiene al menos 13 mm despejado de esta zona. Revisar posición y altura en la vista previa 3D y aplicar los cambios."
+    ]
+   },
+   {
+    "title": "Excluir un defecto en una sola hoja",
+    "steps": [
+     "Elige un círculo o elipse para un nudo. Para un defecto irregular, elija un polígono, haga clic en los vértices en orden y cierre. Los bordes no deben cruzar.",
+     "Establece el tipo a nudo o defecto. Para una superficie de flujo, establece Z a 0. Mueva o gire la zona. Seleccione áreas pequeñas o superpuestas de la lista.",
+     "Si el formato tiene varias hojas en stock, dividir una hoja antes de aplicar los cambios. Sólo esa hoja recibirá el borrador. Sin dividir, el cambio se aplica a todo el formato."
+    ]
+   },
+   {
+    "title": "Posiciones recurribles reutilizadas",
+    "steps": [
+     "Abra plantillas, introduzca un nombre y guarde el arreglo. Insertar una plantilla añade sus zonas en sus posiciones almacenadas. Comprobación para duplicados.",
+     "Un formato permite hasta 250 zonas. Si una zona cambiada interseca una parte, arregle de nuevo. Cambiar sólo la altura en el diálogo de zona preserva el diseño."
+    ],
+    "note": "El DXF excluye las zonas reservadas. En CAM, comprueba el espacio libre para la herramienta, el portaherramientas y el husillo, y todos los desplazamientos sobre las mordazas."
+   }
+  ]
+ },
+ {
+  "id": "machines",
+  "title": "Perfiles de la máquina",
+  "keywords": "CNC máquina cortador perfil de origen trabajo sobre herramienta biblioteca de mantenimiento de la cabeza Perfiles de la máquina",
+  "intro": "El perfil reúne el área de trabajo, los puntos de origen, las herramientas, las tarifas y las sujeciones habituales. Cada proyecto guarda una copia del perfil activo.",
+  "topics": [
+   {
+    "title": "Define la máquina y las herramientas",
+    "steps": [
+     "Abra CNC, haga clic en los perfiles de la máquina o el nombre del perfil actual en la parte superior y seleccione Nuevo. Introduzca el nombre, ancho utilizable X, longitud Y altura disponible Z sobre la mesa.",
+     "Elija los orígenes XY separados para la máquina y la pieza de trabajo. Seleccione la parte superior o inferior de la hoja como referencia Z. Introduzca velocidad rápida en mm/min y la velocidad de máquina por hora.",
+     "Agregue cortadores bajo herramientas, incluyendo diámetro, velocidad de alimentación y profundidad por paso. Seleccione el cortador predeterminado. Reemplazar todos los valores de ejemplo con datos verificados para su máquina."
+    ]
+   },
+   {
+    "title": "Aplicar accesorios con el perfil",
+    "steps": [
+     "En la pestaña de sujeción, añada mordazas o tornillos. Para cada tornillo indique el tamaño y el saliente de la cabeza. Mida X e Y desde la esquina superior izquierda del tablero predeterminado.",
+     "Aplique las sujeciones, guarde el perfil y úselo en el proyecto. Los otros formatos conservan sus zonas excluidas. Marque los nudos en el tablero correspondiente.",
+     "Si cambias frecuentemente las máquinas, habilita la selección de perfiles al abrir un proyecto. Después de cambiar una plantilla local, aplicarla al proyecto de nuevo."
+    ],
+    "note": "Con un tablero de 18 mm y una altura máxima de 45 mm sobre su superficie, el programa compara 63 mm con la altura útil Z. Descarta los tableros incompatibles. Este control dimensional no detecta colisiones en movimiento."
+   }
+  ]
+ },
+ {
+  "id": "optimize",
+  "title": "Controla la optimización",
+  "keywords": "optimización organizar calcular tiempo de búsqueda límite deslizante pérdida de coste continuo cancelación Optimizar",
+  "intro": "La búsqueda favorece los diseños con más partes colocadas. Cuando los conteos coinciden, tu objetivo decide. Una búsqueda más larga puede mejorar un diseño pero no puede garantizar la mejor solución.",
+  "topics": [
+   {
+    "title": "Elija un objetivo",
+    "steps": [
+     "Optimise abierto. Elija desechos bajos para reducir el área no utilizada, menos hojas cuando cada cambio toma tiempo, o un corte grande para favorecer una sola reserva rectangular.",
+     "La opción de bajo costo de material compara precios de hoja entera. Estimaciones de viaje cortos movimientos vacíos entre contornos. Compruebe los precios y el origen de la pieza primero.",
+     "Para una primera comparación, prueba 10 segundos y 3 diseños. Comience la búsqueda inmediatamente o ajuste los deslizadores por encima de Arregle las partes y comience allí."
+    ]
+   },
+   {
+    "title": "Ajuste una búsqueda en marcha",
+    "steps": [
+     "Establecer el límite de tiempo entre 0,1 y 3600 segundos y el número de diseños de 1 a 12. La preparación y los cheques finales tardan más tiempo. Una búsqueda completa prueba más posiciones y swaps.",
+     "Vea los intentos y coloque cuenta en la vista previa. Utilice “+ 30 s” para ampliar una búsqueda de tiempo. Acepta el mejor diseño para terminar temprano. Aceptar un diseño parcial deja las partes desaparecidas.",
+     "Permite una búsqueda continua para ejecutar hasta que acepte un diseño. El plazo se aplica a la primera ronda y las rondas posteriores pueden tardar más tiempo. Aceptar el resultado o cancelar para volver a la disposición anterior."
+    ],
+    "note": "Apaga la búsqueda continua de nuevo para tu próxima carrera."
+   }
+  ]
+ },
+ {
+  "id": "performance",
+  "title": "Ejecución del sistema · CPU, RAM",
+  "keywords": "núcleos procesadores hilos multicore CPU carga uso RAM memoria rendimiento footer saltado lento CPU total",
+  "intro": "La utilización de los planes de corte mide el uso material. La figura de la CPU en el pie mide lo ocupado que está su computadora. Estos porcentajes describen cosas diferentes.",
+  "topics": [
+   {
+    "title": "Establecer recursos informáticos",
+    "steps": [
+     "Optimice y encuentre el selector de rendimiento de CPU. El ahorro de energía utiliza un hilo de cálculo. Utiliza aproximadamente la mitad de los procesadores lógicos detectados, hasta cuatro.",
+     "Elija un límite manual o permita que todos los procesadores lógicos detectados con el máximo rendimiento. Aplica el cambio. La preferencia es local a este ordenador.",
+     "El número de intentos útiles y necesidades estimadas de memoria limitan los hilos que se han iniciado. Algunas tareas terminan antes. Los pequeños proyectos pueden ganar poco de usar más hilos."
+    ]
+   },
+   {
+    "title": "Lea la pisadora",
+    "steps": [
+     "Permite Mostrar datos de rendimiento en Ajustes si es necesario. En la versión de Windows, haga clic en el pie. Vea el tiempo transcurrido y los hilos de cálculo activos durante una búsqueda.",
+     "Compare la carga global de CPU con la parte de CM Nesting. Las lecturas individuales representan procesadores lógicos. Un núcleo físico puede proporcionar varios procesadores lógicos. El recuento de núcleo físico aparece cuando está disponible en Windows.",
+     "Las lecturas de RAM muestran la memoria en uso y la capacidad total. La estimación CM Nesting agrega los conjuntos de trabajo de sus procesos. La memoria compartida puede ser contada más de una vez."
+    ],
+    "note": "Si la memoria es estrecha, reduce el límite de hilo y cierra proyectos no utilizados después de guardarlos. Compare las carreras usando el mismo trabajo y objetivo."
+   }
+  ]
+ },
+ {
+  "id": "variants",
+  "title": "Variantes",
+  "keywords": "diseños resultados utilización área neta desperdicios descomposición piezas faltantes comparan costo Variantes",
+  "intro": "Los diseños con la utilización idéntica pueden dejar cortes muy diferentes. Una tira continua puede ser más útil para el siguiente orden que muchas pequeñas brechas.",
+  "topics": [
+   {
+    "title": "Evaluar las alternativas",
+    "steps": [
+     "Solicitar más de un diseño en Optimise antes de comenzar. Abrir los diseños después de la búsqueda. Sólo aparecen soluciones distintas. El recuento solicitado es un máximo.",
+     "Compare primero las piezas y fichas perdidas. Luego repasa el costo del material, los residuos, el corte rectangular más grande y viajes estimados. Para varias hojas, inspeccione cada número de hoja a su vez.",
+     "Haga clic en su previsualización preferida. Esto selecciona el diseño completo en todas las hojas. Guardarlo antes de hacer nuevos cambios."
+    ],
+    "note": "Por ejemplo, 0,72 m² de superficie neta de la pieza en 0,96 m² de hoja da 75% de utilización. Los agujeros están excluidos de la zona neta. Este porcentaje no indica si la orden está completa."
+   }
+  ]
+ },
+ {
+  "id": "manual",
+  "title": "Mueva partes en el plan a mano",
+  "keywords": "movimiento manual alinear distribuir duplicado bloque posición ángulo grupo de optimización parcial rápido clic derecho",
+  "intro": "Cambia la ubicación de una parte en el plan de corte. Para cambiar su forma, abra el editor 2D.",
+  "topics": [
+   {
+    "title": "Posición de un grupo precisamente",
+    "steps": [
+     "Haga clic en una parte y agregue otros con Ctrl+click. Arrastre la selección juntos. Mantenga Alt para deshabilitar temporalmente el aprieto mientras arrastra.",
+     "Haga clic derecho para editar posición y ángulo. X y se refieren al rectángulo enlazado. Y comienza en la parte superior a menos que elijas el borde inferior. Un ángulo de grupo describe rotación adicional.",
+     "Utilice los controles de alineación y distribución para un borde compartido o igual espaciamiento. Con tres o más partes y sin brecha fija, las dos posiciones exteriores permanecen puestas. Los gaps se aplican a los rectángulos enlazados."
+    ]
+   },
+   {
+    "title": "Reparar las piezas seleccionadas solamente",
+    "steps": [
+     "Haga clic con el botón derecho y optimizar la selección. Todas las demás partes permanecen puestas. Antes de una búsqueda completa, cierre cualquier posición que necesite para mantener. Desbloquearlos para editar de nuevo.",
+     "Mover piezas a otra hoja requiere una hoja compatible ya en uso. Duplicar busca espacio libre y aumenta la cantidad solicitada para las partes de pedido. Revisa la lista de partes.",
+     "Pulse Ctrl+Z para deshacer la última edición y Ctrl+Y para rehacerla. Si se rechaza un movimiento, revise las zonas excluidas, las autorizaciones y las rotaciones permitidas."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "measure",
+  "title": "Medir los contornos y distancias",
+  "keywords": "medición punto distancia radio diámetro círculo horizontal vertical mantén Medir",
+  "intro": "Use Medida en la hoja activa para encontrar, por ejemplo, la brecha más pequeña entre una pinza y un borde de corte.",
+  "topics": [
+   {
+    "title": "Elija un modo de medición",
+    "steps": [
+     "Seleccione la distancia más corta. Haga clic en dos partes diferentes, bordes de hoja o zonas excluidas. Compruebe qué contornos se destacan.",
+     "Elija distancia punto a punto, horizontal o vertical. Haga clic en el inicio y final. Mantenga Alt para pasar a pasear a los contornos.",
+     "En modo de diámetro y radio, haga clic en un círculo reconocido una vez. Un polígono hecho de segmentos cortos rectos puede carecer de datos círculo."
+    ]
+   },
+   {
+    "title": "Mantener las dimensiones",
+    "steps": [
+     "Mantenga la dimensión usando el botón junto al modo. Las deficiencias de las partes siguen posiciones parciales. Las dimensiones de punto libre se mantienen en las coordenadas originales.",
+     "La papelera elimina la última dimensión guardada en la hoja actual. Esc sale del modo de medición. Un diseño completamente recalculado comienza sin líneas de dimensión."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "title": "Biblioteca de piezas",
+  "keywords": "partes biblioteca cmteile guardar carpeta favorita importación de la categoría copia de seguridad exportación Biblioteca",
+  "intro": "La biblioteca local almacena contornos 2D individuales y sus operaciones. Mantenga el archivo del proyecto para un modelo STEP original o un trabajo completo.",
+  "topics": [
+   {
+    "title": "Almacenar y encontrar una parte",
+    "steps": [
+     "Abrir la Biblioteca y guardar una parte del proyecto. Alternativamente, haga clic con el botón derecho en una parte del plan y guárdalo a la biblioteca.",
+     "Dale un nombre descriptivo, carpeta y categoría. Las partes usadas frecuentemente por la estrella. Busque por nombre o material en su próximo proyecto e inspeccione la vista previa.",
+     "Verificar el material, el espesor y la cantidad. Añadiendo al pedido se extiende la lista de partes. Para una parte de relleno la cantidad limita el número de extras."
+    ]
+   },
+   {
+    "title": "Transferir la biblioteca",
+    "steps": [
+     "Exporta la biblioteca. Mantenga el archivo .cmteile como respaldo. Abrir Biblioteca en el ordenador de destino, seleccione importar y seleccione ese archivo.",
+     "Revisa las partes agregadas. Se mantienen las entradas existentes. La biblioteca tiene hasta 500 partes con un límite combinado de 25 MB."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fillers",
+  "title": "Rellenar huecos",
+  "keywords": "repuestos relleno espacio no utilizado reserva de prioridad de la reserva de turquesa mínimo automático Rellenar huecos",
+  "intro": "Los Fillers usan áreas vacías en hojas ya en uso. Las partes de orden permanecen en sus posiciones. Todas las partes ordenadas deben ser colocadas primero.",
+  "topics": [
+   {
+    "title": "Planificar las piezas adicionales",
+    "steps": [
+     "Si una parte es sólo para llenar, despeje su casilla de verificación en la lista de partes antes de organizar el pedido. Arregle las piezas y abra Llene el espacio no utilizado junto al selector de hojas.",
+     "Seleccione la hoja actual o todas las hojas ocupadas. Por ejemplo, permite un disco con mínimo 0, máximo 15 y alta prioridad. Las cantidades mínimas se consideran primero. El límite general es de 500 partes.",
+     "Si es necesario, reserve un rectángulo como 300 × 200 mm en cada hoja. Use 0 × 0 mm para ninguna reserva. Comienza a llenar. Si no se pueden cumplir los requisitos, baje los mínimos o la reserva."
+    ]
+   },
+   {
+    "title": "Revisar o eliminar extras",
+    "steps": [
+     "Compruebe las piezas de turquesa marcadas con F en el diseño. Las cantidades de pedido permanecen sin cambios. Los archivos de hoja DXF incluyen los contornos extra en las capas de operación habituales.",
+     "Retire un solo relleno haciendo clic con el botón derecho o retírelo de varios de Llene espacio no utilizado. Ctrl+Z restaura el estado anterior.",
+     "Para pedidos repetidos seleccione todas las hojas, active el llenado después de la disposición y guarde las reglas. Sin relleno automático, la reorganización elimina los extras existentes."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viewer",
+  "title": "Inspeccione un diseño en 3D",
+  "keywords": "Plano 3D madera material vista preliminar zoom transparente amarillo negro rojo alturas",
+  "intro": "El plan 3D muestra la hoja actual con sus partes arregladas. La vista del modelo 3D es elegir la cara de soporte de un sólido STEP importado.",
+  "topics": [
+   {
+    "title": "Inspección de la retención de trabajo",
+    "steps": [
+     "Seleccione una hoja en el plan de corte y abra el plan 3D. Arrastre para girar. Panes de cambio y de tracción. Desplazarse para ampliar y presionar F para que se adapte.",
+     "Haga clic en una parte o en una lista de entrada. Aisla la selección para verla sola. Mostrar todos los objetos de nuevo para restaurar la visión general. Use vistas frontales o derechas para comparar alturas.",
+     "El negro y el amarillo indica los accesorios, rojo y negro indica defectos. Mostrar alturas o hacer zonas excluidas transparentes. Cambiar la vista previa del material o las piezas ocultas no altera este plan de corte."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cnc",
+  "title": "Fresas, puentes de sujeción y orden de corte",
+  "keywords": "CNC cortador herramienta diámetro de la profundidad de alimentación de las pestañas puentes tiempo de pedido CAM",
+  "intro": "Use CNC para preparar el trabajo y obtener una estimación. Configurar el mecanizado real después en CAM.",
+  "topics": [
+   {
+    "title": "Datos de la herramienta de verificación",
+    "steps": [
+     "Abra CNC. Elija o cree una herramienta. Compruebe el diámetro, el avance en mm/min y la profundidad por pasada en mm. Guarde la herramienta y selecciónela.",
+     "Si lo necesitas, fija como separación mínima el diámetro de la herramienta. Si el espacio es menor que el diámetro de la fresa activa, corrígelo y vuelve a calcular. Revisa también los márgenes y la compensación de la herramienta en CAM."
+    ]
+   },
+   {
+    "title": "Puentes de sujeción y orden de corte",
+    "steps": [
+     "Indique la anchura de los puentes, active las sugerencias y aplique los cambios. Tras el cálculo, vuelva a abrir CNC y compruebe el orden de corte.",
+     "Compruebe que los cortes interiores precedan al contorno exterior. Los puentes sugeridos se limitan a bordes exteriores rectos. Defina los puentes definitivos en CAM."
+    ],
+    "note": "La estimación incluye la longitud de los contornos, las pasadas, el avance y los desplazamientos en vacío. Cada cavidad y grabado cuenta como una vuelta. Se excluyen la preparación, la penetración, la aceleración y el vaciado completo."
+   }
+  ]
+ },
+ {
+  "id": "dxf",
+  "title": "Exportar tableros y piezas individuales a DXF",
+  "keywords": "DXF R12 R2000 ZIP capas de exportación colores ACI hoja perfil círculos de origen arcos etiquetas grabado DXF",
+  "intro": "DXF abre una vista previa de la geometría exportada en milímetros. Puedes exportar piezas antes de arreglarlas. Un archivo de hoja requiere un plan de corte.",
+  "topics": [
+   {
+    "title": "Elija el alcance y el origen",
+    "steps": [
+     "Seleccione el perfil y un formato DXF compatible, R12 o R2000. Elija una hoja o una parte individual como el alcance. Una parte individual mantiene su orientación original.",
+     "Para exportar varios archivos, elige un ZIP con un DXF por tablero o tipo de pieza. La segunda opción crea un archivo por cada tipo activo, sin importar la cantidad.",
+     "Colocar todas las hojas lado a lado alinea sus bordes inferiores. Entra en el espaciamiento entre las hojas. El origen se aplica entonces a todo el dibujo. El cruce naranja aparece sólo en la vista previa."
+    ]
+   },
+   {
+    "title": "Revise capas y curvas",
+    "steps": [
+     "Permitir círculos y arcos verdaderos para preservar la geometría circular conocida. Las secuencias de puntos como las proyecciones del STEP siguen siendo polilíneas. Compruebe las brechas estrechas a lo largo de los bordes curvados.",
+     "Abra capas y colores. Para cortes exteriores, cortes interiores, agujeros, bolsillos y grabados, elija si exportar cada capa, su nombre y un índice de color del 1 al 255. Las capas no comprobadas se omiten.",
+     "Usa la rueda para ampliar, arrastra para mover el dibujo y haz doble clic para encajarlo en la ventana. Revisa los avisos. Guarda la configuración si lo deseas. Guarda el DXF o, si hay varios archivos, el ZIP."
+    ],
+    "note": "Esbozos y etiquetas de hoja agregan geometría. Los números y nombres de la parte son golpes grabados. Las etiquetas pueden omitirse cuando el espacio es insuficiente. Verifique qué líneas deben ser realmente mecanizadas."
+   }
+  ]
+ },
+ {
+  "id": "estlcam",
+  "title": "Enviar un DXF a Estlcam",
+  "keywords": "Estlcam Plus CAM envían la secuencia de nombre de profundidad de herramienta abierta de la secuencia de nombre T02 cutter",
+  "intro": "El perfil de Estlcam utiliza ASCII DXF R12 en milímetros con un origen inferior a la izquierda. Esbozo de hoja y etiquetas comienzan deshabilitados. Estlcam Plus también puede añadir herramientas y profundidad a los nombres de capas.",
+  "topics": [
+   {
+    "title": "Asignar herramientas y profundidades",
+    "steps": [
+     "Abra DXF y elija Estlcam Plus. Revise el origen de la pieza del perfil de la máquina contra el crosshair. Compare el rango de coordenadas con la configuración prevista.",
+     "Abrir herramientas y profundidades. Elija un cortador para cada operación y active los detalles de nombre de capa deseados. Con profundidades activadas, corte en blanco y profundidades de agujeros utilizan espesor de hoja. Introduzca valores separados para incluir profundidades para bolsillos, grabados y texto.",
+     "Leer AUSSEN_T02_D3P175_Z18 como perfil exterior, herramienta 2, diámetro 3,175 mm y profundidad 18 mm. Juega la secuencia de corte sugerida o inspeccionarlo paso a paso."
+    ]
+   },
+   {
+    "title": "Abrir y comprobar un archivo",
+    "steps": [
+     "Elija un solo DXF en lugar de la salida ZIP. En la edición de Windows, utilice el botón para abrir en Estlcam. Seleccione la aplicación Estlcam CAM instalada y luego el destino de dibujo.",
+     "CM Nesting pasa el nombre de archivo guardado en el lanzamiento. Si su versión de Estlcam no la carga, ábrala manualmente allí. Elige milímetros y mide un borde conocido."
+    ],
+    "note": "Los nombres de capa identifican las operaciones. Configura herramientas, profundidades, pasadas, puentes de sujeción y orden en CAM. Verifica por separado el origen, la compensación de la herramienta, los recorridos y la altura libre en Z."
+   }
+  ]
+ },
+ {
+  "id": "reports",
+  "title": "Documentos, etiquetas y estimaciones de los talleres",
+  "keywords": "reportes taller PDF A3 A4 etiquetas QR imprimir Excel XLSX partes lista CSV SVG ZIP precio costo Informes",
+  "intro": "Los informes crean documentos de taller. Export proporciona datos de dibujo y colocación. Revisa la parte que falta cuenta antes de cualquier operación.",
+  "topics": [
+   {
+    "title": "Imprima el plan y las etiquetas",
+    "steps": [
+     "Informes Abiertos. Seleccione un PDF A4 o A3 con el plan de corte y la lista de partes. Crea el archivo. Cada hoja recibe una página. Utilice esta visión general para referencia solamente, nunca como una plantilla de enrutamiento a gran escala.",
+     "Para etiquetas, elija la etiqueta A4 QR PDF. Imprima al 100% sin escalar para caber. Compare una impresión de prueba en papel liso con la hoja de etiquetas de dos columnas y siete hojas. Cada etiqueta es de 94 × 37 mm."
+    ]
+   },
+   {
+    "title": "Posiciones y costos de exportación",
+    "steps": [
+     "Elija la estimación de Excel en Informes. Compare los costos de material, tiempo de máquina, posiciones, orden de operación y zonas excluidas. En trabajos incompletos, estimaciones y etiquetas cubren sólo las piezas colocadas.",
+     "Exportar un SVG para la hoja actual o un CSV de piezas colocadas. Las posiciones CSV y Excel se refieren a la esquina inferior izquierda del rectángulo de unión, medido desde el fondo izquierdo de la hoja.",
+     "El ZIP completo incluye archivos DXF y SVG por hoja más un CSV compartido. Las curvas en este paquete son polilíneas. Para los verdaderos arcos use el diálogo DXF dedicado."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "title": "Ayuda y atajos de teclado",
+  "keywords": "F1 usuario manual ayuda búsqueda PDF teclado accesos directos Ctrl Alt mouse Esc undo",
+  "intro": "Algunas teclas realizan diferentes acciones dependiendo del espacio de trabajo. Deje los campos de texto o número antes de usar un acceso directo a la herramienta.",
+  "topics": [
+   {
+    "title": "Mira un tema",
+    "steps": [
+     "Pulsa F1 en el área correspondiente. Busca «zonas excluidas», «fresa» o «retal» y selecciona el resultado. En el manual, Ctrl+F activa el buscador. Usa las flechas arriba y abajo para recorrer los resultados. Esc borra la búsqueda y, si está vacía, cierra la ayuda.",
+     "Abra el manual del usuario para el flujo de trabajo completo. En la edición de Windows, haga clic en \"Guardar como PDF\" y elegir un destino. Abre el PDF para imprimirlo. En la versión del navegador, utilice Print."
+    ]
+   },
+   {
+    "title": "Windows y el plan de corte",
+    "steps": [
+     "Ctrl+N abre una nueva pestaña, Ctrl+O un proyecto y Ctrl+I CAD importación. Ctrl+S guarda el proyecto activo y Ctrl+E abre Export. Ctrl+Shift+N abre una nueva ventana.",
+     "Alt muestra el menú de Windows. F11 se mueve en pantalla completa. En el plan, R gira la selección. Ctrl+click selecciona varias partes y Alt mientras arrastra las deshabilitaciones que se rompen. Ctrl+Z deshacerá una edición y Ctrl+Y la rehace."
+    ]
+   },
+   {
+    "title": "En el editor 2D",
+    "steps": [
+     "V selecciona, L activa las sartenes láser y H. R comienza un rectángulo, C un círculo, B un agujero, P un polígono y F un poliline. K edita nodos y medidas M.",
+     "Ctrl+A selecciona caminos visibles, duplicados Ctrl+D, grupos Ctrl+G y Ctrl+Shift+G desagrupa. La tecla Inicio ajusta la vista. En el editor, Ctrl+S aplica el dibujo. Guardar el proyecto por separado después."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "troubleshooting",
+  "title": "Solución de problemas",
+  "keywords": "error problema desaparecidos inplaced fit disabled blank lento tamaño incorrecto actualización de la actualización offline restaurar",
+  "intro": "Comience con el primer paso donde el resultado difiere de lo que esperaba. Guardar una copia del proyecto antes de realizar cambios sustanciales.",
+  "topics": [
+   {
+    "title": "Un dibujo está vacío o faltan partes",
+    "steps": [
+     "Compruebe el archivo seleccionado, las capas habilitadas y las casillas de verificación de partes en la selección CAD. Limpiar cualquier texto de búsqueda en la lista izquierda. Compare la escala con una longitud conocida.",
+     "Compruebe los puntos finales abiertos en líneas rojas desgarradas. Para el STEP revise la cara de soporte y los sólidos visibles. Para DWG o DXF trate de exportar sólo la geometría 2D necesaria del programa fuente como ASCII DXF."
+    ]
+   },
+   {
+    "title": "El orden no encajará",
+    "steps": [
+     "Compruebe el material y el espesor de cada parte desaparecida, luego las cantidades disponibles de la hoja y el sobre de la máquina. Añadir el doble del margen a la dimensión exterior. Permitir reglas de rotación y áreas bloqueadas.",
+     "Comprueba si se permiten más tableros y revisa las piezas fijadas. Solo después amplía el tiempo de búsqueda. Conserva siempre las distancias necesarias para la herramienta."
+    ]
+   },
+   {
+    "title": "Producto o una actualización se bloquea",
+    "steps": [
+     "Los informes de hoja requieren una hoja poblada. Si la salida es deshabilitada, compruebe las brechas curva y el perfil activo de la máquina. Si faltan líneas DXF, revise el alcance, las capas habilitadas y los contornos abiertos.",
+     "Guardar cada pestaña abierta antes de actualizar, incluyendo los de otras ventanas. Finalizar la búsqueda de funcionamiento y cerrar diálogos. Si está fuera de línea, puede continuar trabajando localmente y volver a iniciar el cheque de actualización más tarde."
+    ]
+   }
+  ]
+ }
+]

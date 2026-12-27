@@ -130,6 +130,7 @@ function initWorkspace(){
   $('baseMat').onchange=e=>{work.defaultMat=e.target.value;changedPlan();};
   $('layouts').onclick=layoutDialog;
   window.desktopAPI?.onAction(id=>{
+    if(id==='help'||id==='handbook'){openHandbook(id==='help');return;}
     if(startPage.visible()&&!blocked()&&['addProject','save','export','layouts'].includes(id))startPage.hide();
     if(id==='save'&&$('cadEditor'))$('ed-commit')?.click();
     else if(!blocked()){

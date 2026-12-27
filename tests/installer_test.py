@@ -62,11 +62,12 @@ def execute(commands, data, state):
 
 def simulate(tmp, payload):
     payload.mkdir()
-    example = {'CM-Nesting.exe', 'Schnellstart.txt', 'Hinweise.txt',
+    example = {'CM-Nesting.exe', 'project.ico', 'Schnellstart.txt', 'Hinweise.txt',
                'locales/de.pak', 'locales/en-US.pak', 'version', 'icudtl.dat',
                'chrome_100_percent.pak', 'chrome_200_percent.pak', 'resources.pak',
                'electron_wer.dll', 'ffmpeg.dll', 'v8_context_snapshot.bin',
                'resources/app/cm-nesting.html'}
+    example.update('locales/' + name for name in bundle.PACKS)
     for f in bundle.APP_FILES:
         example.add('resources/app/' + f)
     for name in sorted(example):
@@ -85,6 +86,25 @@ def simulate(tmp, payload):
     script = (ROOT / 'desktop/installer.nsi').read_text()
     manifest = (tmp / 'transaction.nsh').read_text()
     remove = (tmp / 'remove.nsh').read_text()
+    locales = (tmp / 'setup-languages.nsh').read_text(encoding='utf-8-sig')
+    assert set(bundle.CATALOG) == set('de en fr es it pt nl pl cs hu ro da sv fi tr uk ru id ja zh'.split())
+    assert len(bundle.PACKS) == len(bundle.CATALOG)
+    for code, item in bundle.CATALOG.items():
+        assert f'!insertmacro MUI_LANGUAGE "{item["name"]}"' in locales
+        assert 'StrCpy ${dest} "' + code + '"' in locales
+        assert '${If} "${code}" == "' + code + '"' in locales
+    assert 'StrCpy $LANGUAGE ${LANG_GERMAN}' in script
+    assert '!insertmacro MUI_LANGDLL_DISPLAY' in script
+    assert script.count('Call SaveLanguage') == 1
+    assert '${If} $UpdateMode == 0\n    Call SaveLanguage' in script
+    assert 'ReadRegStr $0 HKCR ".cmnest"' in script
+    assert r'"$INSTDIR\project.ico",0' in script
+    assert r'"$INSTDIR\CM-Nesting.exe" "%1"' in script
+    assert 'OpenWithProgids' in script and 'SHChangeNotify' in script
+    assert not re.search(r'(?im)^\s*(?:Write|Delete)Reg\w+ .*UserChoice', script)
+    assert 'DeleteRegKey /ifempty HKCU "${PROJECT_EXT}"' in script
+    assert 'project.ico' in remove and 'native.json' in remove
+    print('PASS German default, 20 installer locales, silent update retention, extension registration and icon manifest.')
     assert '/UPDATE' in script and 'SetSilent silent' in script
     assert 'CreateMutexW' in script and 'CreateFileW' in script
     assert 'GetDLLVersion' in script and 'IntCmpU $1 ${APP_VERSION_LS}' in script
@@ -102,7 +122,7 @@ def simulate(tmp, payload):
     assert set(new_renames) == managed
     # Some 0.9.1 files did not exist in 0.9.0. Include one project in a
     # nested directory to catch any destructive directory replacement.
-    previous = {f: 'previous:' + f for f in managed if not f.endswith(('channel.json', 'updates.cjs', 'updates-ui.cjs'))}
+    previous = {f: 'previous:' + f for f in managed if not f.endswith(('channel.json', 'updates.cjs', 'updates-ui.cjs', 'project.ico', 'native.json', 'language.cjs', 'system.cjs'))}
     user = {r'$INSTDIR\Projekt.cmnest': 'user', r'$INSTDIR\resources\app\MeinPlan.dxf': 'user'}
     expected = {f: 'new:' + f for f in managed}
     stage = {f.replace('$INSTDIR', '$Stage'): v for f, v in expected.items()}

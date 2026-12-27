@@ -1,0 +1,684 @@
+[
+ {
+  "id": "start",
+  "title": "Snijplan",
+  "keywords": "start tutorial demo voorbeeld luidspreker beginner workflow nesting frezen",
+  "intro": "CM Nesting verdeelt vlakke onderdelen over platen. Probeer eerst de meegeleverde luidsprekerkast. Dat kan zonder eigen tekeningen of aangesloten machine.",
+  "topics": [
+   {
+    "title": "Verken het sample sheet",
+    "steps": [
+     "Open het snijplan. Links ziet u de onderdelen, in het midden de plaat en rechts de afmetingen en zoekinstellingen. Sla uw werk op om het voorbeeld opnieuw te laden. Druk in het snijplan op F1 en kies de luidsprekerkast.",
+     "Zoom in op een grote opening met het muiswiel. Merk op hoe kleine onderdelen erin passen. De originele layout past 14 delen op één blad.",
+     "Schakel de optie om uitsparingen te gebruiken en klik op de knop om onderdelen te regelen. Vergelijk het aantal platen, ontbrekende onderdelen en gebruik. Zet de optie weer aan voor je volgende poging."
+    ]
+   },
+   {
+    "title": "Start je eigen job",
+    "steps": [
+     "Gebruik het plusteken naast de tabbladen van het project om een leeg project te starten. Geef het een naam bovenaan. Stel het materiaal, de grootte en de hoeveelheid in om bij uw voorraad te passen.",
+     "Laad CAD-bestanden of teken een onderdeel. Controleer de afmetingen op een bekende lengte. Stel hoeveelheden, rotaties en opruimingen in. Controleer de geometrie.",
+     "Verdeel de onderdelen en vergelijk de aantallen met de bestelling. Sla het project op met Ctrl+S. Open het uitvoerpaneel voor werkplaatsdocumenten of DXF voor de contouren."
+    ],
+    "note": "Het snijplan toont de posities van de onderdelen. CAM berekent de werkelijke gereedschapsbanen. CM Nesting genereert geen G-code en bestuurt geen machines."
+   }
+  ]
+ },
+ {
+  "id": "setup",
+  "title": "Installatie, taal en updates",
+  "keywords": "Windows installatie installeren Duitse Engels taal switch instellingen geluiden versie release help F1 eenheden inch centimeter mm cm in Taal Instellingen Maateenheid",
+  "intro": "De 64-bit Windows editie bevat de runtime. Uw tekeningen en hulp zijn lokaal beschikbaar. Alleen online functies zoals update controles hebben een internetverbinding nodig.",
+  "topics": [
+   {
+    "title": "De toepassing instellen",
+    "steps": [
+     "Voer het installatieprogramma uit en selecteer een taal. Duits is de standaard. Volg de aanwijzingen en open CM Nesting vanaf zijn snelkoppeling.",
+     "Om later te schakelen, open instellingen en selecteer uw gewenste taal. Uw aangepaste project en deelnamen worden bewaard.",
+     "Klik bovenaan op de luidspreker om meldingsgeluiden in of uit te schakelen. Druk op F1 en zoek op ‘nerfrichting’."
+    ]
+   },
+   {
+    "title": "Kies eenheden voor bladafmetingen en afstand",
+    "steps": [
+     "Kies in de instellingen millimeter (mm), centimeter (cm) of inch (in). De eenheid geldt voor de afmetingen van de standaardplaat, de randmarge en de afstand tussen onderdelen.",
+     "Een inch is gelijk aan 25,4 mm. Voor een vel van 24 inch breed, voer 24 met inches geselecteerd. Dit komt overeen met 609,6 mm intern. Controleer de getoonde eenheid voor andere velden."
+    ],
+    "note": "Het project gebruikt interne millimeters. DXF en CAM workflows gebruiken nog millimeters. Kies de CAD-importeenheid apart volgens het bronbestand."
+   },
+   {
+    "title": "Een nieuwe release installeren",
+    "steps": [
+     "Pas in afwachting van de editor wijzigingen toe en sla elk projecttabblad op in elk venster. Wacht tot de berekeningen klaar zijn en open dialoogvensters sluiten.",
+     "Updates openen. Kies om nu te downloaden en te installeren of uit te stellen. Tijdens het downloaden, klik op het percentage indicator om te annuleren.",
+     "Controleer na herstart de versie in de koptekst. Klik erop voor informatie over de toepassing en ontsla notities. Druk op Alt en gebruik het Help-menu om automatische updatecontroles aan te schakelen."
+    ],
+    "note": "De installateur heeft geen digitale uitgever handtekening. Gebruik de officiële projectrelease. De ingebouwde updater controleert de SHA-256 samenvatting onder andere controles."
+   }
+  ]
+ },
+ {
+  "id": "home",
+  "title": "Home, sjablonen en werkruimte",
+  "keywords": "home recente geschiedenis sjabloon verwijderen venster beeldscherm panelen layout zoom zijbalk dock Startpagina",
+  "intro": "Gebruik het huisicoon in de header om terug te keren naar huis tussen de banen. Druk op Esc om terug te keren naar het huidige project.",
+  "topics": [
+   {
+    "title": "De juiste versie openen",
+    "steps": [
+     "Kies één van de twaalf meest recente items. Het voorbeeld toont een momentopname. Wanneer u een bestand selecteert dat geopend wordt via het bestandsvenster, leest het programma het opnieuw op de schijf.",
+     "Projecten die in het venster zijn gedropt, kunnen als lokale kopieën worden vermeld. Als u het bestand ergens anders hebt verplaatst of bewerkt, opent u het origineel via het dialoogvenster Projectbestand.",
+     "Verwijder verouderde geschiedenisitems. Het originele bestand blijft op de schijf staan. Onderaan kunt u kiezen of u de startpagina wilt tonen bij het opstarten."
+    ]
+   },
+   {
+    "title": "Herhaalde taken voorbereiden",
+    "steps": [
+     "Open een geconfigureerd project. Klik op het huis, ga naar sjablonen en sla het huidige project op als een sjabloon. Geef het een naam zoals ‘Berkenplank 18 mm’.",
+     "Open de sjabloon voor de volgende opdracht. Deze bevat de tekeningen, het machineprofiel en de bestaande indeling. Controleer voorraad, verboden zones en aantallen. Sla de opdracht onder een nieuwe naam op."
+    ]
+   },
+   {
+    "title": "Maak meer ruimte voor de tekening",
+    "steps": [
+     "Gebruik de weergave-besturingen om het plan te vergroten. Druk op Esc om de zijbalken te herstellen. In een smalle venster, schakel tussen onderdelen, plan en blad aan de onderkant.",
+     "In een breed venster, dubbelklik op een paneel kop. Sleep door de titel en verklein van rechtsonder. Dubbelklik opnieuw om het aan te koppelen.",
+     "Opslaan en terugroepen van uw voorkeursindeling in de weergave-besturingen. Herstel de standaard om het te resetten. Een nieuw venster opent een eigen project op het volgende scherm indien beschikbaar."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Projecten opslaan en herstellen",
+  "keywords": "cmnest sla open back-up herstellen van gegevensverlies bestand tabblad crash autosave bestandsassociatie Verkenner dubbelklik pictogram",
+  "intro": "Een .cmnest bestand bevat tekeningen, instellingen, hoeveelheden en de geselecteerde indeling. Een DXF-export bevat alleen de geëxporteerde geometrie. Houd het projectbestand apart.",
+  "topics": [
+   {
+    "title": "Meerdere taken beheren",
+    "steps": [
+     "Gebruik “+” om een tabblad te openen. Nieuw vervangt de inhoud van het huidige tabblad. Een stip voor een tabbladnaam geeft niet opgeslagen wijzigingen aan.",
+     "Pas eerst uw wijzigingen toe in de 2D-editor. Ga dan naar elk aangepast tabblad en druk op Ctrl+S. Kies een projectmap buiten de installatiemap.",
+     "Voordat verschillende hoeveelheden worden getest, een tweede exemplaar opslaan. Open een bestaand .cmnest met het open commando of laat het op zichzelf in het venster vallen.",
+     "In Windows File Explorer, zoek naar het groene en turquoise pictogram op .cmnest bestanden. Dubbelklikken op een project opent een apart venster als CM Nesting al actief is. Als Windows een eerdere keuze van programma gebruikt, klik dan met de rechtermuisknop op het bestand en selecteer Openen met, dan CM Nesting."
+    ]
+   },
+   {
+    "title": "Hervatten na een onderbreking",
+    "steps": [
+     "Open lokale back-ups van het weergavepaneel. Vergelijk projectnamen en tijdstempels. Een reservekopie selecteren opent het in een nieuw tabblad.",
+     "Bekijk tekeningen, hoeveelheden en de indeling. Sla eerst het herstelde project op onder een nieuwe naam. Alleen dan gebruik maken van het prullenbakpictogram om verouderde back-ups te verwijderen."
+    ],
+    "note": "Wanneer ingeschakeld, controleert back-up ongeveer eenmaal per minuut voor gewijzigde projecten met tekeningen. Open dialoogvensters, actieve berekeningen en in behandeling zijnde editorbewerkingen kunnen een back-up vertragen. Houd een aparte kopie van belangrijke bestanden van de computer."
+   }
+  ]
+ },
+ {
+  "id": "import",
+  "title": "CAD-bestanden importeren op de juiste schaal",
+  "keywords": "DWG DXF ASCII SVG import schaal inch eenheden lagen frame lasso tekst limieten tolerantie",
+  "intro": "Begin met een tekening waarvan de buitendimensie je kent. Als de eenheid fout is, zullen gaten en gereedschapsgroottes niet in verhouding staan tot het onderdeel.",
+  "topics": [
+   {
+    "title": "Bestanden voorbereiden",
+    "steps": [
+     "Tekst omzetten naar contouren. Sla vlakke tekeningen op als ASCII DXF, SVG of DWG met 2D geometrie in modelruimte. Speciale DWG-objecten en 3D-volumes mogen worden weggelaten. Voor 3D-volumes gebruik ongecomprimeerd STEP of STP.",
+     "Laad CAD-bestanden met de importknop of laat meerdere tekeningen in het venster. De eerste import vervangt de ongerepte demo. Lees de importberichten en vergelijk het aantal gedetecteerde onderdelen."
+    ],
+    "note": "Elk project maakt maximaal 100 tekeningen, 25 MB per bronbestand en 65 MB CAD brongegevens in totaal mogelijk. Grote bestellingen splitsen indien nodig."
+   },
+   {
+    "title": "Correcte eenheden en lagen",
+    "steps": [
+     "Klik op het pictogram voor de besturing naast de bestandsnaam. Als een 254 mm-deel slechts 10 mm meet, controleer dan of de bron in centimeter is getekend. Selecteer inches als de tekeneenheid indien van toepassing.",
+     "Deselecteer afmetingen, titelblokken en bouwlagen. Negeer het buitenste frame alleen als het echt de tekenrand is. Anders verlies je de buitenste contour.",
+     "Kies een kleine verdraagzaamheid voor het verbinden. Verhoog de eindpuntdrempel alleen voor feitelijke hiaten. Het bestand opnieuw lezen stelt selectie, namen en hoeveelheden voor dit bestand opnieuw in. Controleer de bekende dimensie opnieuw."
+    ]
+   },
+   {
+    "title": "Selecteer delen",
+    "steps": [
+     "Klik op een bestandsnaam en open de CAD-selectie. Klik op een deel om het te schakelen. De lasso selecteert volledig omsloten onderdelen. Houd Shift vast om meer toe te voegen.",
+     "Controleer geneste contouren. Een binnenste gesloten contour vormt een uitsparing. Een andere contour binnenin die opening vormt een apart onderdeel. Open sneden verschijnen als gestreepte rode lijnen en worden weggelaten van de export."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "step",
+  "title": "STEP-modellen op een plaat projecteren",
+  "keywords": "STAP STP 3D model projectie ondersteuning gezicht lichamen bekijken XY XZ YZ dikte gat",
+  "intro": "De steunkop bepaalt welke kant op het blad rust. Voor een strip van 400 × 60 × 18 mm kan het kiezen van de verkeerde zijde een dikte van 18 mm omzetten in 60 mm.",
+  "topics": [
+   {
+    "title": "Kies een geschikte projectie",
+    "steps": [
+     "Selecteer het STEP- of STP-bestand. Open het 3D-model, sleep om te roteren en selecteer de vereiste body in de lijst.",
+     "Gebruik de gezichtspicker om een plat buitenvlak te selecteren. Controleer de resulterende omtrek in de contourweergave. Voor asgebonden delen kunt u ook XY, XZ of YZ kiezen in importinstellingen.",
+     "Toon alle vereiste lichamen. De projectie wordt alleen met zichtbare lichamen toegepast. Een nieuwe projectie vervangt eerdere 2D bewerkingen in dit bestand."
+    ]
+   },
+   {
+    "title": "Controleer gaten en diepte",
+    "steps": [
+     "Controleer de derde dimensie in de onderdelenlijst. Het geeft projectiediepte aan. Vergelijk het met de werkelijke voorraaddikte en kies het juiste materiaal.",
+     "Vergelijk door openingen met de originele tekening. Plan blindgaten, tegenspoelbakken, zakken en schuine gaten apart in CAM. Controleer ook het buitenprofiel voor open schalen en vrije oppervlakken."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "editor",
+  "title": "Teken en bewerk in de 2D-editor",
+  "keywords": "trekken rechthoek cirkel veelhoek gat knooppunt polyline graveren pocket gids laag contour offset hondbone T-bone",
+  "intro": "Teken begint een nieuwe tekening. De 2D-editor opent het geselecteerde bestand. De volgende dimensies zijn voor de praktijk. Alle waarden zijn in millimeter en Y neemt naar beneden toe.",
+  "topics": [
+   {
+    "title": "Oefening met een rechthoek en een doorsnee gat",
+    "steps": [
+     "Start een nieuwe tekening en kies de rechthoek. In het meetpaneel zijn beide startcoördinaten ingesteld op 0, breedte tot 120 en hoogte tot 60. Klik op de tekenknop rechts. Druk op Home om het uitzicht te passen.",
+     "Kies het gat gereedschap. Stel het midden X in op 20, centrum Y tot 30 en diameter tot 6. Teken het gat. Het moet links in de rechthoek zitten, halverwege.",
+     "Controleer de omtrek en breng de tekening aan. Bij de CAD-selectie moet u bevestigen dat er precies één 120 × 60 mm deel is met één doorsnee gat."
+    ]
+   },
+   {
+    "title": "Vrije vorm contouren en bewerkingen",
+    "steps": [
+     "Gebruik het polyline gereedschap om punten in volgorde toe te voegen. Klik op het eerste punt om de contour te sluiten. Enter eindigt een open pad. Gebruik het gereedschap node om punten te slepen of klik op een rand om een punt toe te voegen.",
+     "Selecteer een pad. Shift voegt paden toe aan de selectie en een dubbelklik bevat binnencontouren. Stel positie, grootte of rotatie aan de rechterkant in. Druk op Ctrl+G om gerelateerde paden te groeperen.",
+     "Gebruik lagen om contouren, gaten, zakken, gravures en gidsen te onderscheiden. Gravureer duidelijk aan gravures te openen paden. Gidsen worden niet geëxporteerd."
+    ]
+   },
+   {
+    "title": "Met opzet hoeken en verschuivingen wijzigen",
+    "steps": [
+     "Selecteer een geschikte contour en open reparatiegereedschappen. Voer de beoogde snijdiameter in. Hondenbeen en T-Bone voegen reliëf toe aan vierkante binnenhoeken. T-Bone 1 volgt de vorige rand en T-Bone 2 de volgende.",
+     "Controleer na het aanbrengen van reliëf elke aangepaste hoek. Gebruik Ctrl+Z om ongedaan te maken indien nodig."
+    ],
+    "note": "Verschuiving verandert de tekening zelf. Een positieve waarde vergroot ook geselecteerde uitsparingen. Deze wijziging wordt verwerkt bij het toepassen van een cuttercompensatie in CAM."
+   }
+  ]
+ },
+ {
+  "id": "checks",
+  "title": "Geometrie controleren en fouten herstellen",
+  "keywords": "controleer open gestreepte dubbele gat dicht kruispunt reparatie gereedschap klaring fout waarschuwing Controleren",
+  "intro": "Controleer de tekening voordat u onderdelen regelt en controleer daarna de voltooide indeling opnieuw. Zelfs een gesloten contour kan te klein zijn voor de geselecteerde snijder.",
+  "topics": [
+   {
+    "title": "probleemgebieden zoeken en corrigeren",
+    "steps": [
+     "Open Check, selecteer een probleem en controleer het detail. Eerst moet worden vastgesteld of de lijn moet worden gesneden, een gravure of een gids.",
+     "Voor in aanmerking komende problemen verwijdert het duplicaat verwijderingshulpmiddel de bijbehorende paden met dezelfde bewerking, laag en groep. De spleetreparatie kan een rechte rand over een geschikte opening van maximaal 0,5 mm toevoegen.",
+     "Als de verbinding dubbelzinnig is, bewerk dan de eindpunten in de 2D-editor. Met niets geselecteerd, beïnvloedt het commando clean en join alle zichtbare paden. Controleer eerst de selectie en tolerantie.",
+     "Controleer de bewerking in de editor. Ctrl+Z keert het om. De wijzigingen toepassen vervangt de bewerkte tekening en gooit de oude layout weg. Regel de onderdelen nog eens."
+    ]
+   },
+   {
+    "title": "De layout controleren vóór exporteren",
+    "steps": [
+     "Controleer de vrije ruimtes tussen onderdelen en de randen van de plaat en de uitloopzones. Bekijk strakke binnenhoeken en kleine openingen tegen het eigenlijke gereedschap.",
+     "Als een ouder plan een waarschuwing voor de krommeklaring in werking stelt, worden de posities ervan aanvankelijk behouden. Smal gatjes corrigeren of de onderdelen herschikken en de contouren opnieuw controleren."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parts",
+  "title": "Aantallen, nerfrichting en tussenruimte",
+  "keywords": "onderdelen lijst eigenschappen hoeveelheid rotatie hoek graan richting spatie marge uitsparingen Onderdelen",
+  "intro": "De lijst links staat voor de volgorde. Het selectievakje bepaalt of een item is opgenomen. Het zoekpictogram filtert alleen wat je ziet.",
+  "topics": [
+   {
+    "title": "Aantallen en rotaties instellen",
+    "steps": [
+     "Klik op een onderdeelnaam of open Eigenschappen. Stel zijn naam, hoeveelheid en eventuele materiaaloverschrijven. Een deel met het standaard bladmateriaal volgt de keuze rechts.",
+     "Kies rechts de draaistap. Als de fronten al in de nerfrichting liggen, staat een stap van 180° een halve slag toe en sluit deze een kwartslag uit. Schakel draaien uit bij een patroon met een vaste richting.",
+     "Gebruik de rotatieverhoging in Eigenschappen om de regel voor een individueel onderdeel te omzeilen. Terugkeren naar de projectinstelling om de globale keuze te erven. De houtpreview kan geen nerfrichting detecteren."
+    ]
+   },
+   {
+    "title": "Planmarges en lacunes",
+    "steps": [
+     "De marge houdt de randen vrij. De deelkloof is de minimale afstand tussen nominale contouren. Een 1200 mm blad met 10 mm marges aan beide zijden laat 1180 mm bruikbare breedte.",
+     "Schakel het gebruik van uitsparingen in als kleine onderdelen binnen grotere openingen kunnen passen. Controleer later in CAM de werkhouding en de volgorde van binnenoperaties."
+    ],
+    "note": "Als u aantallen, geometrie, voorraad of plaatmaten wijzigt, kunnen de indeling en vastgezette posities verloren gaan. Sla het plan vooraf op."
+   }
+  ]
+ },
+ {
+  "id": "materials",
+  "title": "Materiaal · Standaardplaat",
+  "keywords": "materiaal catalogus bibliotheek prijs kostprijs dikte multiplex standaard blad grootte breedte hoogte Materiaal",
+  "intro": "Dikte beschrijft de materiaaldiepte. Breedte en hoogte rechts beschrijven het oppervlak van bovenaf. Een 1200 × 800 × 18 mm plaat heeft alle drie de waarden nodig.",
+  "topics": [
+   {
+    "title": "Een materiaal aanmaken",
+    "steps": [
+     "Materiaal openen en Nieuw kiezen. Geef het een aparte naam zoals",
+     "Maak het standaard als dat nodig is en sla op. Klik op een bestaand item om het te bewerken. Alleen ongebruikte materialen kunnen worden verwijderd.",
+     "Onder het standaard blad, selecteer een materiaal en grootte of voer de breedte en hoogte zelf. De swapknop wisselt deze twee metingen uit. Controleer de oriëntatie daarna opnieuw."
+    ]
+   },
+   {
+    "title": "Werk met verschillende diktes",
+    "steps": [
+     "Toewijzen uitzonderingen in Eigenschappen. U kunt op elk onderdeel één materiaal aanbrengen in een tekening. Controleer eerst of alle delen in dat bestand echt hetzelfde materiaal delen.",
+     "Schakel indien gewenst de dikte uit STEP in bij Materiaal. Controleer het voorgestelde materiaal en voeg bijpassende platen toe aan de voorraad voor elke combinatie van materiaal en dikte."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stock",
+  "title": "Voorraad en reststukken beheren",
+  "keywords": "voorraad inventaris offcut restant voeg grootte template aftrekken locatie prijs per blad ontbrekende materiaal Voorraad",
+  "intro": "De voorraad behoort tot het huidige project. Herberekening maakt geen gebruik van inventaris. Een lokale voorraad template draagt uw beoordeelde inventaris over naar nieuwe blanco projecten.",
+  "topics": [
+   {
+    "title": "Beschikbare platen registreren",
+    "steps": [
+     "Open Stock en klik op het standaard blad. Stel de hoeveelheid in op het werkelijk beschikbare aantal. Schakel het standaardformaat uit om alleen de resterende afmetingen te gebruiken.",
+     "Voeg een velgrootte of afgesneden. Voer materiaal, breedte, hoogte, locatie en hoeveelheid in. Een blanco prijs per eenheid gebruikt het tarief van vierkante meter. Een prijs van €0 telt als gratis in de schatting.",
+     "Laat extra bladen rechts als de bestelling meerdere nodig heeft. Controleer de voorraad voor elke dikte wanneer de software ontbrekende materiaal meldt."
+    ]
+   },
+   {
+    "title": "Bijwerken van voorraad na het snijden",
+    "steps": [
+     "Meet de bruikbare afkoppeling. Open Stock en vervolgens de sjabloon controles. Kies of u geplande vellen wilt aftrekken of geschikte rechthoekige afsnijdingen wilt kiezen.",
+     "Bij het bewaren van reststukken trekt het programma de gebruikte platen van de sjabloonvoorraad af en rondt het de maten van de reststukken naar beneden af. Sla de sjabloon op en controleer het volgende lege project."
+    ],
+    "note": "Een voorraadsjabloon opslaan vervangt de vorige op deze computer. Open projecten houden hun eigen voorraad. Vergelijk jezelf met elkaar."
+   }
+  ]
+ },
+ {
+  "id": "zones",
+  "title": "Verboden zones",
+  "keywords": "bevestiging klem schroef knoop defect uithouding zone obstakel veelhoekhoogte Z klaring zakvermogen split sheet Sperzones",
+  "intro": "In een verboden zone komen geen onderdelen, ook bij een hoogte van nul. De hoogte geeft aan hoe ver het voorwerp boven de plaat uitsteekt.",
+  "topics": [
+   {
+    "title": "Voorbeeld met een klem",
+    "steps": [
+     "Open Verboden zones en kies het bladformaat bovenaan. Gebruik hiervoor een 1600 × 1000 mm vel. Sleep een rechthoek uit of gebruik de plus-knop om een zone toe te voegen.",
+     "Kies een armatuur en voer X 640, Y 385, breedte 180, lengte 130 en hoogte Z 145 mm in. X loopt rechts van de linkerkant, Y naar beneden vanaf de bovenkant. De coördinaten verwijzen naar de linkerbovenhoek van de gebonden rechthoek.",
+     "Geef indien nodig een extra vergoeding. Met een 8 mm deelspleet en 5 mm extraatje blijft de zoektocht ten minste 13 mm van deze zone af. Bekijk positie en hoogte in de 3D-voorvertoning en pas de wijzigingen toe."
+    ]
+   },
+   {
+    "title": "Een defect op één blad uitsluiten",
+    "steps": [
+     "Kies een cirkel of ellips voor een knoop. Voor een onregelmatig defect, kies een veelhoek, klik op de hoekpunten in volgorde en sluit het. Randen mogen niet oversteken.",
+     "Stel het type in op knoop of defect. Zet voor een flush-oppervlak Z op 0. Verplaatsen of roteren van het gebied. Selecteer kleine of overlappende gebieden uit de lijst.",
+     "Als het formaat meerdere bladen in voorraad heeft, splitst u één blad af voordat u de wijzigingen toepast. Alleen dat blad zal het ontwerp ontvangen. Zonder te splitsen, is de wijziging van toepassing op het gehele formaat."
+    ]
+   },
+   {
+    "title": "Herhalingsposities hergebruiken",
+    "steps": [
+     "Sjablonen openen, een naam invoeren en de regeling opslaan. Een sjabloon invoegen voegt zijn zones toe op hun opgeslagen posities. Controleer op duplicaten.",
+     "Een formaat maakt maximaal 250 zones mogelijk. Als een veranderde zone een deel kruist, regel dan opnieuw. Alleen de hoogte in het zonevenster wijzigen behoudt de indeling."
+    ],
+    "note": "Het DXF-bestand bevat geen sperzones. Controleer in CAM de vrije ruimte voor gereedschap, houder en spindel en alle bewegingen boven de klemmen."
+   }
+  ]
+ },
+ {
+  "id": "machines",
+  "title": "Machineprofielen",
+  "keywords": "CNC machinesnijder profiel oorsprong werk envelop gereedschap bibliotheek werkvast schroevenkop feed Machineprofielen",
+  "intro": "Het machineprofiel bevat het werkbereik, de nulpunten, gereedschappen, tarieven en vaste opspanmiddelen. Elk project bewaart een kopie van het actieve profiel.",
+  "topics": [
+   {
+    "title": "Definieer de machine en het gereedschap",
+    "steps": [
+     "Open CNC, klik op machineprofielen of de huidige profielnaam bovenaan en kies Nieuw. Voer de naam, de bruikbare breedte X, lengte Y en beschikbare hoogte Z boven de tabel in.",
+     "Kies aparte XY oorsprongen voor de machine en het werkstuk. Selecteer de bovenkant of onderkant van het vel als de Z-referentie. Voer een snelle snelheid in mm/min en de uurmachinesnelheid.",
+     "Voeg snijders toe onder gereedschap, inclusief diameter, voersnelheid en diepte per pas. Selecteer de standaard snijplotter. Vervang alle voorbeeldwaarden door geverifieerde gegevens voor uw machine."
+    ]
+   },
+   {
+    "title": "Armaturen met het profiel toepassen",
+    "steps": [
+     "Voeg bij de opspanmiddelen klemmen of schroeven toe. Geef voor elke schroef aan hoe groot de kop is en hoe ver deze uitsteekt. Meet X en Y vanaf de linkerbovenhoek van de standaardplaat.",
+     "Pas de opspanmiddelen toe, sla het profiel op en gebruik het in het project. Andere plaatformaten behouden hun eigen verboden zones. Markeer noesten op de betreffende plaat.",
+     "Als u vaak van machine wisselt, kunt u profielselectie inschakelen bij het openen van een project. Na het wijzigen van een lokale sjabloon, pas het opnieuw toe op het project."
+    ],
+    "note": "Bij een plaat van 18 mm en een maximale uitsteekhoogte van 45 mm vergelijkt het programma 63 mm met de beschikbare Z-hoogte. Ongeschikte platen vallen af. Deze maatcontrole detecteert geen botsingen tijdens bewegingen."
+   }
+  ]
+ },
+ {
+  "id": "optimize",
+  "title": "De optimalisatie controleren",
+  "keywords": "optimalisatie regelen berekenen zoektijd limiet schuifregelaar afval objectief kosten overblijfsel continue annulering Optimaliseren",
+  "intro": "De zoekopdracht is gunstig voor lay-outs met meer onderdelen geplaatst. Als de tellingen overeenkomen, beslist je doel. Een langere zoekopdracht kan een lay-out verbeteren maar kan niet de beste oplossing garanderen.",
+  "topics": [
+   {
+    "title": "Kies een doel",
+    "steps": [
+     "Optimise openen. Kies een laag afval om het ongebruikte oppervlak te verminderen, minder platen wanneer elke verandering tijd kost, of een grote afsplitsing om één rechthoekige reserve te bevorderen.",
+     "De lage materiaalkosten optie vergelijkt de prijzen van hele vellen. Korte reis schattingen lege bewegingen tussen contouren. Controleer eerst de prijzen en het werkstuk.",
+     "Voor een eerste vergelijking, probeer 10 seconden en 3 lay-outs. Start de zoekopdracht onmiddellijk of pas de schuifregelaars hierboven aan Schuif onderdelen aan en start daar."
+    ]
+   },
+   {
+    "title": "Een lopende zoekopdracht aanpassen",
+    "steps": [
+     "Stel de tijdslimiet in tussen 0,1 en 3600 seconden en het aantal lay-outs van 1 tot 12. Voorbereiding en de laatste controles nemen extra tijd in beslag. Een grondige zoekopdracht test meer posities en swaps.",
+     "Bekijk de pogingen en geplaatste delen. Met “+ 30 s” verleng je de zoektijd. Neem het beste plan over om eerder te stoppen. Bij een gedeeltelijk plan ontbreken onderdelen.",
+     "Doorlopende zoekopdracht inschakelen totdat u een lay-out accepteert. De termijn geldt voor de eerste ronde en de latere rondes kunnen langer duren. Accepteer het resultaat of annuleer om terug te keren naar de vorige layout."
+    ],
+    "note": "Zet continu zoeken weer uit voor uw volgende getimede run."
+   }
+  ]
+ },
+ {
+  "id": "performance",
+  "title": "Systeemprestaties · CPU, RAM",
+  "keywords": "processor cores multicore threads CPU belasting gebruik RAM geheugen prestaties voettekst langzaam verlopen CPU totaal",
+  "intro": "Snijd plan gebruik meet materiaalgebruik. De CPU figuur in de voettekst meet hoe druk uw computer is. Deze percentages beschrijven verschillende dingen.",
+  "topics": [
+   {
+    "title": "Computerbronnen instellen",
+    "steps": [
+     "Optimaliseer en vind de CPU-prestatie-selector. Energiebesparing maakt gebruik van één berekeningsdraad. Gebalanceerd gebruikt ongeveer de helft van de gedetecteerde logische processors, tot vier.",
+     "Kies een handmatige limiet of laat alle gedetecteerde logische processors met maximale prestaties. Pas het wisselgeld toe. De voorkeur is lokaal ten opzichte van deze computer.",
+     "Het aantal nuttige pogingen en geschatte geheugenbehoeften beperken de daadwerkelijk gestarte threads. Sommige taken zijn eerder klaar. Kleine projecten kunnen weinig winnen van het gebruik van meer draden."
+    ]
+   },
+   {
+    "title": "Lees de voettekst",
+    "steps": [
+     "Schakel zo nodig de prestatiegegevens in bij de instellingen. In de Windows-versie, klik op de voettekst. Let op verlopen tijd en actieve berekening threads tijdens een zoekopdracht.",
+     "Vergelijk de totale CPU belasting met CM Nesting. Individuele metingen vertegenwoordigen logische processors. Een fysieke kern kan meerdere logische processoren leveren. Het aantal fysieke kernen verschijnt wanneer beschikbaar vanuit Windows.",
+     "RAM-waarden tonen geheugen in gebruik en totale capaciteit. CM Nesting telt het werkgeheugen van alle eigen processen bij elkaar op. Gedeeld geheugen kan meer dan eens worden geteld."
+    ],
+    "note": "Als het geheugen strak is, verminder dan de limiet voor draad en sluit ongebruikte projecten na het opslaan ervan. Vergelijk loopt met dezelfde baan en doelstelling."
+   }
+  ]
+ },
+ {
+  "id": "variants",
+  "title": "Varianten",
+  "keywords": "lay-outs resultaten gebruik netto oppervlakte van het afgesneden afval ontbrekende delen kosten vergelijken Varianten",
+  "intro": "Indelingen met identieke gebruik kunnen zeer verschillende reststukken achterlaten. Een ononderbroken strook kan nuttiger zijn voor de volgende orde dan vele kleine gaten.",
+  "topics": [
+   {
+    "title": "Beoordeling van de alternatieven",
+    "steps": [
+     "Meer dan één layout aanvragen in Optimise voordat u start. Open lay-outs na de zoektocht. Alleen duidelijke oplossingen komen voor. Het gevraagde aantal is maximaal.",
+     "Vergelijk ontbrekende onderdelen en blad telt eerst. Bekijk dan materiaalkosten, afval, grootste rechthoekige afgesneden en geschatte reis. Voor meerdere vellen, controleer elk blad nummer op zijn beurt.",
+     "Klik op uw voorkeursvoorbeeld. Dit selecteert de volledige indeling in alle bladen. Bewaar het voordat u verdere wijzigingen aanbrengt."
+    ],
+    "note": "Zo geeft 0,72 m² netto oppervlakte op 0,96 m² plaat 75% gebruik. Gaten zijn uitgesloten van het net. Dit percentage geeft niet aan of de bestelling volledig is."
+   }
+  ]
+ },
+ {
+  "id": "manual",
+  "title": "Delen met de hand verplaatsen in het plan",
+  "keywords": "handmatige beweging uitlijning verdelen dubbele vergrendel positie hoek groep snap gedeeltelijke optimalisatie rechtsklik",
+  "intro": "Verander de locatie van een deel in het snijplan. Om de vorm te veranderen, open je de 2D-editor.",
+  "topics": [
+   {
+    "title": "Positioneer een groep precies",
+    "steps": [
+     "Klik op een onderdeel en voeg anderen toe met Ctrl+klik. Sleep de selectie samen. Houd Alt ingedrukt om het knippen tijdelijk uit te schakelen tijdens het slepen.",
+     "Klik met de rechtermuisknop om positie en hoek te bewerken. X en Y verwijzen naar de omliggende rechthoek. Y begint aan de bovenkant tenzij u de onderkant kiest. Een groepshoek beschrijft extra rotatie.",
+     "Gebruik de uitlijnings- en distributieknoppen voor een gedeelde rand of gelijke afstand. Met drie of meer delen en geen vaste spleet, blijven de twee buitenste posities zitten. De gaps gelden voor de omsloten rechthoeken."
+    ]
+   },
+   {
+    "title": "Alleen geselecteerde delen herschikken",
+    "steps": [
+     "Klik met de rechtermuisknop en optimaliseer de selectie. Alle andere onderdelen blijven hier. Voor een volledige zoektocht, sluit alle posities die u nodig hebt om te houden. Ontgrendel ze om opnieuw te bewerken.",
+     "Voor het verplaatsen van onderdelen naar een ander blad is een compatibele plaat nodig die al in gebruik is. Dupliceren zoekt vrije ruimte en verhoogt de gevraagde hoeveelheid voor bestelonderdelen. Kijk op de onderdelenlijst.",
+     "Druk op Ctrl+Z om de laatste bewerking ongedaan te maken en op Ctrl+Y om het opnieuw te doen. Indien een beweging wordt afgewezen, controleer de uitvalzones, de klaringen en de toegestane rotaties."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "measure",
+  "title": "Meet contouren en afstanden",
+  "keywords": "maat van de afstand tussen punt en radius diameter cirkel horizontaal verticaal houden Meten",
+  "intro": "Gebruik Meet op de actieve plaat om bijvoorbeeld de kleinste spleet tussen een klem en een snijkant te vinden.",
+  "topics": [
+   {
+    "title": "Kies een meetmodus",
+    "steps": [
+     "Selecteer de kortste afstand. Klik op twee verschillende onderdelen, bladranden of uithoudingsgebieden. Controleer welke contouren worden gemarkeerd.",
+     "Kies punt-tot-punt, horizontale of verticale afstand. Klik op het begin en einde. Houd Alt om te omzeilen snappen naar contouren.",
+     "Klik in diameter en radiusmodus eenmaal op een erkende cirkel. Een veelhoek uit korte rechte segmenten kan ontbreken cirkelgegevens."
+    ]
+   },
+   {
+    "title": "Afmetingen behouden",
+    "steps": [
+     "Houd de dimensie met de knop naast de modus. Deels gaat het om een deel van de posities. De afmetingen van het vrije punt blijven op de oorspronkelijke coördinaten.",
+     "De prullenbak verwijdert de laatst opgeslagen dimensie op het huidige blad. Esc-uitgangen meetmodus. Een volledig herberekende indeling begint zonder dimensielijnen."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "title": "Onderdelenbibliotheek",
+  "keywords": "onderdelen library cmteile opslaan favoriete categorie map importeren back-up Bibliotheek",
+  "intro": "De lokale bibliotheek slaat individuele 2D contouren en hun activiteiten. Bewaar het projectbestand voor een origineel STEP-model of een volledige job.",
+  "topics": [
+   {
+    "title": "Bewaar en vind een onderdeel",
+    "steps": [
+     "Open de bibliotheek en bewaar een deel van het project. Als alternatief klik met de rechtermuisknop op een deel in het plan en sla het op in de bibliotheek.",
+     "Geef het een beschrijvende naam, map en categorie. Ster vaak gebruikte onderdelen. Zoek op naam of materiaal in uw volgende project en controleer het voorbeeld.",
+     "Controleer materiaal, dikte en hoeveelheid. Het toevoegen aan de bestelling breidt de onderdelenlijst uit. Voor een vulmiddel beperkt de hoeveelheid het aantal extra's."
+    ]
+   },
+   {
+    "title": "De bibliotheek overzetten",
+    "steps": [
+     "Exporteer de bibliotheek. Bewaar het .cmteile bestand als back-up. Open de bibliotheek op de bestemmingscomputer, selecteer import en kies dat bestand.",
+     "Bekijk de toegevoegde onderdelen. Bestaande vermeldingen worden behouden. De bibliotheek bevat maximaal 500 onderdelen met een gecombineerde limiet van 25 MB."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fillers",
+  "title": "Restvlakken vullen",
+  "keywords": "vul onderdelen vullen ongebruikte ruimte extra hoeveelheid prioriteit turquoise reserve automatische minimum uitgesneden Restvlakken vullen",
+  "intro": "Fillers gebruiken lege gebieden op reeds in gebruik zijnde bladen. Bestel onderdelen blijven in hun posities. Alle bestelde onderdelen moeten eerst geplaatst worden.",
+  "topics": [
+   {
+    "title": "Plan extra kopieën",
+    "steps": [
+     "Als een onderdeel alleen voor het vullen is, wis dan het selectievakje in de onderdelenlijst voordat u de bestelling regelt. Schik de onderdelen en open Vul ongebruikte ruimte naast de velkiezer.",
+     "Selecteer het huidige blad of alle bezette bladen. Stel bijvoorbeeld een schijf in met minimaal 0, maximaal 15 en hoge prioriteit. De minimumhoeveelheden worden eerst in aanmerking genomen. De totale limiet is 500 delen.",
+     "Indien nodig, een rechthoek zoals 300 × 200 mm op elk blad reserveren. Gebruik 0 × 0 mm voor geen reserve. Begin met vullen. Indien niet aan de vereisten kan worden voldaan, verlagen de minimumwaarden of de reserve."
+    ]
+   },
+   {
+    "title": "Extra's bekijken of verwijderen",
+    "steps": [
+     "Controleer turquoise delen gemarkeerd F in de indeling. Bestelhoeveelheden blijven ongewijzigd. Sheet DXF-bestanden bevatten de extra contouren op de gebruikelijke werklagen.",
+     "Verwijder een enkele vuller door er met de rechtermuisknop op te klikken of meerdere uit de ongebruikte ruimte vullen. Ctrl+Z herstelt de vorige status.",
+     "Voor herhaalde bestellingen selecteert u alle bladen, kunt u vullen na regeling en opslaan van de regels. Zonder automatische vulling verwijdert herschikken bestaande extra's."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viewer",
+  "title": "Een lay-out in 3D bekijken",
+  "keywords": "3D plan hout materiaal preview roteren zoom transparant geel zwart rood hoogten",
+  "intro": "Het 3D-plan toont het huidige blad met de gearrangeerde delen. De 3D modelweergave is voor het kiezen van de steunvlak van een geïmporteerd STEP-vast.",
+  "topics": [
+   {
+    "title": "Inspecteren van het werkbeheer",
+    "steps": [
+     "Selecteer een vel in het snijplan en open het 3D-plan. Sleep om te draaien. Shift+sleep pannen. Scroll naar zoom en druk op F om te passen.",
+     "Klik op een onderdeel of een lijst item. Isoleer de selectie om het alleen te zien. Alle objecten opnieuw tonen om het overzicht te herstellen. Gebruik voor- of rechtse weergaven om hoogtes te vergelijken.",
+     "Zwart en geel geeft aan dat rood en zwart gebreken vertonen. Hoogtes tonen of de uithoudingsgebieden transparant maken. Het veranderen van de materiaalvoorbeeld of verbergen delen verandert niets aan dit snijplan."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cnc",
+  "title": "Frezen, verbindingsbruggen en snijvolgorde",
+  "keywords": "CNC snijgereedschap diameter voerdiepte pass tabs bruggen bestel tijd kosten CAM",
+  "intro": "Gebruik CNC om de baan voor te bereiden en een schatting te verkrijgen. Maak daarna een bewerking in CAM.",
+  "topics": [
+   {
+    "title": "Hulpmiddelgegevens controleren",
+    "steps": [
+     "Open CNC. Kies een gereedschap of maak er een aan. Controleer diameter, voeding in mm/min en diepte per gang in mm. Sla het gereedschap op en selecteer het.",
+     "Stel zo nodig de gereedschapsdiameter in als minimale tussenruimte. Is de afstand kleiner dan de diameter van de actieve frees, pas deze dan aan en bereken opnieuw. Controleer ook randafstanden en freescompensatie in CAM."
+    ]
+   },
+   {
+    "title": "Verbindingsbruggen en snijvolgorde",
+    "steps": [
+     "Stel de breedte van de bruggen in, schakel suggesties in en pas de wijzigingen toe. Open na de berekening CNC opnieuw en controleer de snijvolgorde.",
+     "Controleer of de binnenbewerkingen vóór de buitencontour komen. Het programma stelt alleen bruggen op rechte buitenranden voor. Leg de definitieve bruggen vast in CAM."
+    ],
+    "note": "De schatting gebruikt contourlengtes, gangen, voeding en onbelaste bewegingen. Elke kamer en gravure telt als één omloop. Instellen, induiken, versnellen en volledig uitfrezen van kamers tellen niet mee."
+   }
+  ]
+ },
+ {
+  "id": "dxf",
+  "title": "Platen en losse onderdelen als DXF exporteren",
+  "keywords": "DXF R12 R2000 ZIP-exportlagen kleuren ACI-blad omtrek oorsprong cirkels boog etiketten graveren DXF",
+  "intro": "DXF opent een voorbeeld van de geëxporteerde geometrie in millimeters. U kunt delen exporteren voordat u ze regelt. Een bladbestand vereist een knipplan.",
+  "topics": [
+   {
+    "title": "Kies het toepassingsgebied en de oorsprong",
+    "steps": [
+     "Selecteer het profiel en een compatibel DXF-formaat, R12 of R2000. Kies één blad of een individueel onderdeel als scope. Een individueel onderdeel behoudt zijn oorspronkelijke oriëntatie.",
+     "Kies voor meerdere bestanden één ZIP met één DXF per plaat of per type onderdeel. In het tweede geval wordt per actief type één bestand gemaakt, ongeacht het aantal stuks.",
+     "Het plaatsen van alle bladen naast elkaar brengt hun onderkanten uit. Voer de afstand tussen de bladen in. De oorsprong geldt dan voor de hele tekening. Het oranje kruishaar verschijnt alleen in de voorvertoning."
+    ]
+   },
+   {
+    "title": "Lagen en curves bekijken",
+    "steps": [
+     "Schakel echte cirkels en boogjes in om bekende circulaire geometrie te behouden. Puntsequenties zoals STEP-projecties blijven polylijnen. Controleer smalle gaten langs gebogen randen.",
+     "Lagen en kleuren openen. Voor buitendelen, binnensneden, gaten, zakken en gravures kiest u of u elke laag, de naam en een kleurindex van 1 tot 255 exporteert. Niet-gecontroleerde lagen worden weggelaten.",
+     "Zoom met het muiswiel, sleep om de tekening te verschuiven en dubbelklik om de hele tekening te zien. Controleer de waarschuwingen. Bewaar zo nodig de instellingen. Sla de DXF op of kies bij meerdere bestanden voor ZIP."
+    ],
+    "note": "Sheet contouren en labels voegen geometrie toe. Deelnummers en namen zijn gravurestrepen. De etiketten mogen worden weggelaten wanneer de ruimte onvoldoende is. Controleer welke lijnen eigenlijk bewerkt moeten worden."
+   }
+  ]
+ },
+ {
+  "id": "estlcam",
+  "title": "Stuur een DXF naar Estlcam",
+  "keywords": "Estlcam Plus CAM stuur open gereedschap diepte laag naam volgorde oorsprong T02 cutter",
+  "intro": "Het Estlcam-profiel gebruikt ASCII DXF R12 in millimeters met een linksonder. Sheet outline en labels starten uitgeschakeld. Estlcam Plus kan ook gereedschap en diepte toevoegen aan laagnamen.",
+  "topics": [
+   {
+    "title": "Gereedschappen en diepten toewijzen",
+    "steps": [
+     "Open DXF en kies Estlcam Plus. Controleer de oorsprong van het werkstuk uit het machineprofiel tegen het kruisdraad. Vergelijk het coördinatenbereik met de beoogde instelling.",
+     "Open gereedschappen en diepten. Kies een snijplotter voor elke bewerking en activeer de gewenste laagnaam details. Met dieptes ingeschakeld, blanco snede en gatdieptes gebruiken bladdikte. Voer aparte waarden in om dieptes voor zakken, gravures en tekst te omvatten.",
+     "Lees AUSSEN_T02_D3P175_Z18 als buitenprofiel, gereedschap 2, diameter 3,175 mm en diepte 18 mm. Speel de voorgestelde snijsequentie of inspecteer het stap voor stap."
+    ]
+   },
+   {
+    "title": "Openen en controleren van een bestand",
+    "steps": [
+     "Kies een enkele DXF in plaats van ZIP-uitvoer. In de Windows-editie, gebruik de knop om te openen in Estlcam. Selecteer de geïnstalleerde Estlcam CAM-toepassing en vervolgens de bestemming van de tekening.",
+     "CM Nesting passeert de opgeslagen bestandsnaam bij opstarten. Als uw Estlcam versie niet laadt, open het dan handmatig daar. Kies millimeters en meet een bekende rand."
+    ],
+    "note": "Laagnamen helpen bij het toewijzen van bewerkingen. Stel gereedschap, dieptes, gangen, verbindingsbruggen en volgorde in CAM in. Controleer nulpunt, gereedschapscorrectie, banen en vrije hoogte in Z los van het voorbeeld."
+   }
+  ]
+ },
+ {
+  "id": "reports",
+  "title": "Werkplaatsdocumenten, etiketten en ramingen",
+  "keywords": "rapporten workshop PDF A3 A4 QR labels print Excel XLSX onderdelenlijst CSV SVG ZIP prijs kosten Rapporten",
+  "intro": "Verslagen maken workshopdocumenten. Export levert tekeningen en plaatsingsgegevens. Controleer het ontbrekende deel voordat een van beide operatie.",
+  "topics": [
+   {
+    "title": "Plan en labels afdrukken",
+    "steps": [
+     "Open Rapporten. Selecteer een A4 of A3 PDF met het snijplan en de onderdelenlijst. Maak het bestand aan. Elk blad krijgt een pagina. Gebruik dit overzicht alleen als referentie, nooit als een full-scale routering sjabloon.",
+     "Kies voor labels het A4 QR label PDF. Print 100% zonder schalen te passen. Vergelijk een testprint op gewoon papier met de twee-kolom, zeven-rijen etiket blad. Elk etiket is 94 × 37 mm."
+    ]
+   },
+   {
+    "title": "Uitvoerposities en -kosten",
+    "steps": [
+     "Kies de Excel schatting in Rapporten. Vergelijk materiaalkosten, machinetijd, posities, bedrijfsorder en uitloopzones. In onvolledige banen hebben schattingen en etiketten alleen betrekking op geplaatste onderdelen.",
+     "Exporteer een SVG voor het huidige blad of een CSV van geplaatste onderdelen. CSV en Excel-posities verwijzen naar de linkeronderhoek van de omsloten rechthoek, gemeten vanaf links onderaan het blad.",
+     "De complete ZIP bevat DXF en SVG bestanden per sheet plus een gedeelde CSV. Curves in dit pakket zijn polylijnen. Voor echte boogbestanden wordt het DXF-dialoogvenster gebruikt."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "title": "Hulp en sneltoetsen",
+  "keywords": "F1 gebruikershandleiding helpen zoeken naar sneltoetsen voor PDF-print Ctrl Alt muis Esc ongedaan maken",
+  "intro": "Sommige toetsen voeren verschillende acties uit afhankelijk van de werkruimte. Tekst- of nummervelden verlaten voordat u een snelkoppeling gebruikt.",
+  "topics": [
+   {
+    "title": "Zoek een onderwerp op",
+    "steps": [
+     "Druk op F1 in de betreffende werkruimte. Zoek naar ..uit-zones .. ..uit- of uit-cut . Selecteer het bijbehorende resultaat en lees de bijbehorende stappen. In de handleiding selecteert Ctrl+F het zoekveld. Gebruik de pijlen op en neer om tussen resultaten te bewegen. Esc wist eerst de zoektekst en sluit hulp wanneer het veld leeg is.",
+     "Open de gebruikershandleiding voor de volledige workflow. Kies in Windows ‘Opslaan als PDF’ en kies een locatie. Open de PDF om het af te drukken. Gebruik Print in de browserversie."
+    ]
+   },
+   {
+    "title": "Ramen en het snijplan",
+    "steps": [
+     "Ctrl+N opent een nieuw tabblad, Ctrl+O een project en Ctrl+I CAD import. Ctrl+S slaat de actieve taak op en Ctrl+E opent Export. Ctrl+Shift+N opent een nieuw venster.",
+     "Alt toont het Windows-menu. F11 schakelt het volledige scherm in. In het plan draait R de selectie. Ctrl+klik op Selecteer meerdere delen en Alt tijdens het slepen schakelt knappen uit. Ctrl+Z maakt een bewerking ongedaan en Ctrl+Y herlaadt het."
+    ]
+   },
+   {
+    "title": "In de 2D-editor",
+    "steps": [
+     "V selecteert, L activeert de lasso en H pannen. R start een rechthoek, C een cirkel, B een gat, P een veelhoek en F een polylijn. K bewerkt nodes en M maten.",
+     "Ctrl+A selecteert zichtbare paden, Ctrl+D dupliceert, Ctrl+G groepen en Ctrl+Shift+G heft de groepering op. Met Home past de tekening in beeld. In de editor past Ctrl+S de tekening toe. Bewaar het project daarna apart."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "troubleshooting",
+  "title": "Problemen oplossen",
+  "keywords": "fout probleem ontbrekende unplaced fit uitgeschakelde lege trage foutgrootte crash update offline herstellen",
+  "intro": "Begin met de eerste stap waar het resultaat verschilt van wat je verwachtte. Sla een kopie van het project op voordat u substantiële wijzigingen aanbrengt.",
+  "topics": [
+   {
+    "title": "Een tekening is leeg of onderdelen ontbreken",
+    "steps": [
+     "Controleer in de CAD-selectie het bestand, de ingeschakelde lagen en de aangevinkte onderdelen. Wis de zoektekst in de linkerlijst. Vergelijk de schaal met een bekende lengte.",
+     "Controleer open eindpunten op gestreepte rode lijnen. Voor STEP de steunwand en zichtbare 3D-volumes te bekijken. Voor DWG of DXF probeer het exporteren van alleen de benodigde 2D geometrie uit het bronprogramma als ASCII DXF."
+    ]
+   },
+   {
+    "title": "De bestelling past niet",
+    "steps": [
+     "Controleer het materiaal en de dikte van elk ontbrekende onderdeel, vervolgens beschikbare bladhoeveelheden en de machine omhulsel. Doe twee keer de marge aan de buitenmaat. Sta roulatieregels en geblokkeerde gebieden toe.",
+     "Controleer of extra platen zijn toegestaan en bekijk de vergrendelde onderdelen. Verleng dan pas de zoektijd. Behoud altijd de benodigde vrije ruimte voor het gereedschap."
+    ]
+   },
+   {
+    "title": "Uitvoer of een update is geblokkeerd",
+    "steps": [
+     "Voor de rapporten is een bevolkte plaat nodig. Als de uitvoer is uitgeschakeld, controleer curve gaten en het actieve machineprofiel. Als er geen DXF-lijnen zijn, controleer dan de scope, ingeschakelde lagen en open contouren.",
+     "Sla elk geopend tabblad op voordat u updates, inclusief die in andere vensters. Beëindig de lopende zoekopdracht en sluit dialoogvensters. Als u offline bent, kunt u lokaal blijven werken en later de updatecontrole opnieuw proberen."
+    ]
+   }
+  ]
+ }
+]

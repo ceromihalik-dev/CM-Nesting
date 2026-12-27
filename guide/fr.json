@@ -1,0 +1,684 @@
+[
+  {
+    "id": "start",
+    "title": "Votre premier plan de coupe",
+    "keywords": "débuter prise en main exemple enceinte tutoriel fraisage imbrication",
+    "intro": "CM Nesting répartit les pièces planes sur des panneaux. Pour commencer, essayez l’enceinte fournie en exemple. Vous pouvez faire cet exercice sans dessin personnel ni machine raccordée.",
+    "topics": [
+      {
+        "title": "Observer le panneau de démonstration",
+        "steps": [
+          "Au premier démarrage, passez au plan de coupe. Les pièces figurent à gauche, le panneau au centre et les dimensions et paramètres de recherche à droite. Pour retrouver l’exemple, enregistrez votre travail puis appuyez sur F1 dans le plan de coupe et choisissez « Enceinte ».",
+          "Agrandissez une grande ouverture avec la molette. De petites pièces occupent cet espace. Le plan initial regroupe 14 pièces sur un seul panneau.",
+          "Désactivez l’utilisation des ouvertures et cliquez sur « Placer les pièces ». Comparez le nombre de panneaux, les pièces manquantes et le taux de remplissage. Réactivez l’option pour l’essai suivant."
+        ]
+      },
+      {
+        "title": "Préparer vos propres pièces",
+        "steps": [
+          "Cliquez sur le signe plus à côté des onglets pour commencer un projet vide. Nommez-le en haut. Choisissez le matériau, le format et la quantité disponibles dans votre atelier.",
+          "Chargez vos fichiers CAO ou dessinez une pièce. Contrôlez une dimension connue. Indiquez les quantités, les rotations permises et les espacements. Cliquez sur « Vérifier ».",
+          "Placez les pièces et comparez les quantités avec la commande. Enregistrez le projet avec Ctrl+S. Ouvrez « Documents » pour les fiches d’atelier ou « DXF » pour les contours."
+        ],
+        "note": "Le plan indique la position des pièces. Votre logiciel de FAO calcule ensuite les trajectoires réelles. CM Nesting ne génère pas de G-code et ne pilote aucune machine."
+      }
+    ]
+  },
+  {
+    "id": "setup",
+    "title": "Installation, langue et mises à jour",
+    "keywords": "Windows installer allemand anglais français langue paramètres sons version aide F1 unité pouce centimètre mm cm in",
+    "intro": "La version Windows 64 bits comprend son environnement d’exécution. Vos dessins et l’aide sont disponibles localement. Seules les fonctions en ligne comme la recherche de mises à jour nécessitent Internet.",
+    "topics": [
+      {
+        "title": "Configurer le logiciel",
+        "steps": [
+          "Lancez le programme d’installation et choisissez votre langue. L’allemand est présélectionné. Suivez les indications puis ouvrez CM Nesting avec son raccourci.",
+          "Pour changer de langue plus tard, ouvrez « Paramètres » et choisissez « Langue ». Vos noms de projets et de pièces restent inchangés.",
+          "Cliquez sur le haut-parleur en haut pour activer ou couper les sons. F1 ouvre l’aide. Essayez de rechercher « fil du bois »."
+        ]
+      },
+      {
+        "title": "Choisir les unités des dimensions et des espacements",
+        "steps": [
+          "Dans « Paramètres », choisissez sous « Unité » les millimètres (mm), centimètres (cm) ou pouces (in). Ce réglage concerne les dimensions du panneau standard, la marge au bord et l’espacement des pièces.",
+          "Un pouce vaut 25,4 mm. Pour une largeur de 24 pouces, saisissez 24 en mode pouces. Cela correspond à 609,6 mm en interne. Pour les autres champs, vérifiez l’unité affichée."
+        ],
+        "note": "Le projet calcule en millimètres. Les échanges DXF et FAO restent en millimètres. Choisissez séparément l’unité d’importation CAO selon le fichier source."
+      },
+      {
+        "title": "Installer une nouvelle version",
+        "steps": [
+          "Appliquez les modifications de l’éditeur et enregistrez chaque onglet dans toutes les fenêtres. Attendez la fin des calculs et fermez les boîtes de dialogue.",
+          "Ouvrez les mises à jour. Choisissez de télécharger et d’installer ou de reporter. Pendant le téléchargement, cliquez sur le pourcentage pour annuler.",
+          "Après le redémarrage, contrôlez le numéro de version en haut. Un clic affiche les informations et l’historique des versions. Appuyez sur Alt pour accéder au menu d’aide et régler la vérification automatique."
+        ],
+        "note": "Le programme d’installation ne porte pas de signature numérique de l’éditeur. Utilisez la version officielle du projet. La mise à jour intégrée vérifie notamment l’empreinte SHA-256."
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "title": "Accueil, modèles et espace de travail",
+    "keywords": "maison historique récent supprimer modèle fenêtre écran panneaux disposition zoom",
+    "intro": "L’icône maison dans la barre supérieure ramène à l’accueil. Échap permet de revenir au projet en cours.",
+    "topics": [
+      {
+        "title": "Retrouver la bonne version",
+        "steps": [
+          "Choisissez l’un des douze derniers éléments. L’aperçu correspond à l’état enregistré à ce moment. Les fichiers ouverts avec la boîte de dialogue sont relus sur le disque.",
+          "Pour un projet déposé à la souris, il peut s’agir d’une copie locale. Si le fichier a changé ou a été déplacé, utilisez la commande d’ouverture de projet pour sélectionner l’original.",
+          "Retirez les anciennes entrées de l’historique. Le fichier d’origine est conservé. En bas de la page, choisissez si l’accueil doit s’afficher au démarrage."
+        ]
+      },
+      {
+        "title": "Préparer des commandes répétitives",
+        "steps": [
+          "Ouvrez un projet configuré. Cliquez sur la maison, ouvrez les modèles et enregistrez le projet comme modèle. Donnez-lui un nom comme « Étagère bouleau 18 mm ».",
+          "Ouvrez ce modèle pour la prochaine commande. Il inclut dessins, profil machine et plan existant. Vérifiez le stock, les zones interdites et les quantités. Enregistrez le nouveau projet sous un autre nom."
+        ]
+      },
+      {
+        "title": "Agrandir la zone de dessin",
+        "steps": [
+          "Utilisez « Affichage » pour agrandir le plan. Échap rétablit les volets. Dans une fenêtre étroite, passez des pièces au plan ou au panneau en bas.",
+          "Dans une fenêtre large, double-cliquez sur le titre d’un volet. Déplacez-le par son titre et redimensionnez-le en bas à droite. Double-cliquez à nouveau pour le rattacher.",
+          "Mémorisez ou rappelez votre disposition dans « Affichage ». La disposition standard rétablit la vue initiale. Une nouvelle fenêtre ouvre un projet indépendant sur l’écran suivant si vous en utilisez plusieurs."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "projects",
+    "title": "Enregistrer et récupérer les projets",
+    "keywords": "cmnest enregistrer ouvrir sauvegarde restauration perte fichier onglet panne automatique association fichier Explorateur double-clic icône",
+    "intro": "Le fichier .cmnest contient les dessins, les réglages, les quantités et le plan choisi. Le DXF contient uniquement la géométrie exportée. Conservez séparément le fichier du projet.",
+    "topics": [
+      {
+        "title": "Gérer plusieurs commandes",
+        "steps": [
+          "Utilisez « + » pour créer un onglet. « Nouveau » remplace le contenu de l’onglet actif. Un point devant son nom indique des modifications non enregistrées.",
+          "Appliquez les modifications de l’éditeur 2D. Passez ensuite dans chaque onglet modifié et appuyez sur Ctrl+S. Choisissez un dossier de travail distinct du répertoire d’installation.",
+          "Avant d’essayer d’autres quantités, enregistrez une deuxième copie. Pour charger un .cmnest, utilisez « Ouvrir » ou déposez ce fichier seul dans la fenêtre.",
+          "Dans l’Explorateur Windows, repérez l’icône verte et turquoise des fichiers .cmnest. Un double-clic ouvre une fenêtre séparée si CM Nesting fonctionne déjà. Si Windows utilise une ancienne association, faites un clic droit sur le fichier et choisissez « Ouvrir avec » puis « CM Nesting »."
+        ]
+      },
+      {
+        "title": "Reprendre après une interruption",
+        "steps": [
+          "Dans « Affichage », ouvrez les sauvegardes locales. Comparez les noms et les dates. Cliquez sur une sauvegarde pour l’ouvrir dans un nouvel onglet.",
+          "Vérifiez les dessins, les quantités et le plan. Enregistrez d’abord le projet récupéré sous un autre nom. Supprimez ensuite les anciennes sauvegardes avec la corbeille."
+        ],
+        "note": "Si la sauvegarde automatique est active, le logiciel examine environ chaque minute les projets modifiés contenant des dessins. Un dialogue ouvert, un calcul ou des modifications en attente peuvent retarder la sauvegarde. Conservez aussi une copie ailleurs que sur cet ordinateur."
+      }
+    ]
+  },
+  {
+    "id": "import",
+    "title": "Importer la CAO à la bonne échelle",
+    "keywords": "DWG DXF ASCII SVG import échelle pouce unité calques cadre lasso texte limites tolérance",
+    "intro": "Commencez par un dessin dont vous connaissez une dimension extérieure. Une unité incorrecte fausse le rapport entre les pièces, les espacements et le diamètre des outils.",
+    "topics": [
+      {
+        "title": "Préparer les fichiers",
+        "steps": [
+          "Convertissez les textes en contours. Pour les dessins plans, utilisez DXF ASCII, SVG ou DWG avec des éléments 2D dans l’espace objet. Certains objets DWG spéciaux et solides 3D peuvent manquer. Pour les solides, utilisez STEP ou STP non compressé.",
+          "Chargez les fichiers CAO avec le bouton d’importation ou déposez plusieurs dessins dans la fenêtre. Le premier import remplace l’exemple intact. Lisez les remarques et vérifiez le nombre de pièces détectées."
+        ],
+        "note": "Un projet accepte jusqu’à 100 dessins, 25 Mo par fichier source et 65 Mo de données CAO au total. Répartissez les grosses commandes sur plusieurs projets."
+      },
+      {
+        "title": "Corriger les unités et les calques",
+        "steps": [
+          "Cliquez sur l’icône de réglage près du nom de fichier. Si une pièce de 254 mm mesure 10 mm, vérifiez si le dessin est en pouces. Choisissez cette unité si nécessaire.",
+          "Désactivez les cotes, cartouches et calques de construction. Ignorez le cadre extérieur seulement s’il s’agit réellement de la bordure du dessin. Sinon le contour extérieur sera perdu.",
+          "Choisissez une faible tolérance de raccordement. Augmentez-la seulement en présence de petits écarts réels. La relecture réinitialise la sélection, les noms et les quantités du fichier. Contrôlez à nouveau la dimension connue."
+        ]
+      },
+      {
+        "title": "Sélectionner les pièces",
+        "steps": [
+          "Cliquez sur le fichier et ouvrez « Sélection CAO ». Un clic inclut ou exclut une pièce. Le lasso prend les pièces entièrement entourées. Maintenez Maj pour en ajouter.",
+          "Contrôlez les contours imbriqués. Un contour fermé à l’intérieur crée une ouverture. Un contour dans cette ouverture devient une autre pièce. Les coupes ouvertes en pointillés rouges sont absentes de l’export."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step",
+    "title": "Poser un modèle STEP sur le panneau",
+    "keywords": "STEP STP modèle 3D projection appui corps vue XY XZ YZ épaisseur trou",
+    "intro": "La face d’appui détermine le côté posé sur le panneau. Pour une latte de 400 × 60 × 18 mm, un mauvais choix peut donner une épaisseur de 60 mm au lieu de 18.",
+    "topics": [
+      {
+        "title": "Choisir la projection",
+        "steps": [
+          "Sélectionnez le fichier STEP ou STP. Ouvrez le modèle 3D, faites-le tourner par glissement et sélectionnez le corps souhaité dans la liste.",
+          "Activez la sélection de l’appui, puis cliquez sur une face extérieure plane. Examinez le contour obtenu. Pour des pièces alignées sur les axes, vous pouvez également choisir XY, XZ ou YZ dans les réglages d’importation.",
+          "Affichez tous les corps nécessaires. Seuls les corps visibles sont repris dans la projection. Une nouvelle projection remplace les modifications 2D de ce fichier."
+        ]
+      },
+      {
+        "title": "Contrôler les ouvertures et la profondeur",
+        "steps": [
+          "La troisième dimension dans la liste des pièces indique la profondeur de projection. Comparez-la à l’épaisseur réelle et choisissez le matériau adapté.",
+          "Comparez les ouvertures traversantes au dessin initial. Préparez séparément les trous borgnes, fraisures, poches et perçages inclinés en FAO. Vérifiez aussi le contour extérieur des coques ouvertes ou surfaces complexes."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "editor",
+    "title": "Dessiner et modifier dans l’éditeur 2D",
+    "keywords": "dessiner rectangle cercle polygone perçage nœud polyligne gravure poche guide calque décalage Dogbone T-Bone",
+    "intro": "La commande de dessin crée un nouveau fichier. L’éditeur 2D modifie le fichier choisi. Dans l’exercice suivant, les dimensions sont en millimètres et Y augmente vers le bas.",
+    "topics": [
+      {
+        "title": "Exercice avec un rectangle et un trou traversant",
+        "steps": [
+          "Créez un dessin et sélectionnez le rectangle. Dans la géométrie, entrez 0 pour les deux coordonnées de départ, 120 pour la largeur et 60 pour la hauteur. Dessinez avec le bouton de droite. Appuyez sur Origine pour ajuster la vue.",
+          "Sélectionnez le perçage. Entrez 20 pour le centre X, 30 pour le centre Y et 6 pour le diamètre. Tracez le trou. Il doit se trouver à gauche dans le rectangle, à mi-hauteur.",
+          "Contrôlez le contour et appliquez le dessin. Dans « Sélection CAO », vérifiez qu’une seule pièce de 120 × 60 mm avec un trou a été créée."
+        ]
+      },
+      {
+        "title": "Contours libres et modifications",
+        "steps": [
+          "Placez des points avec la polyligne. Cliquez sur le premier pour fermer le contour. Entrée termine un tracé ouvert. L’outil de nœuds permet de déplacer des points ou d’en ajouter en cliquant sur un segment.",
+          "Sélectionnez un tracé. Maj complète la sélection et un double-clic inclut les contours intérieurs. Ajustez la position, les dimensions ou la rotation à droite. Ctrl+G groupe les tracés.",
+          "Dans les calques, distinguez contour, perçage, poche, gravure et ligne de construction. Affectez explicitement la gravure aux tracés de gravure ouverts. Les lignes de construction sont exclues de l’export."
+        ]
+      },
+      {
+        "title": "Modifier les angles et le décalage",
+        "steps": [
+          "Sélectionnez un contour et ouvrez les outils de réparation. Indiquez le diamètre de fraise. Dogbone et T-Bone dégagent les angles intérieurs droits. T-Bone 1 suit le bord précédent et T-Bone 2 le suivant.",
+          "Après application, contrôlez chaque dégagement. Annulez avec Ctrl+Z si nécessaire."
+        ],
+        "note": "Le décalage change le dessin lui-même. Une valeur positive agrandit aussi les ouvertures sélectionnées. Tenez-en compte pour la compensation de l’outil en FAO."
+      }
+    ]
+  },
+  {
+    "id": "checks",
+    "title": "Vérifier et réparer la géométrie",
+    "keywords": "vérifier ouvert pointillés doublons écart fermer intersection réparation outil distance erreur avertissement",
+    "intro": "Vérifiez le dessin avant le placement puis contrôlez le plan terminé. Même un contour fermé peut être trop petit pour la fraise choisie.",
+    "topics": [
+      {
+        "title": "Localiser et corriger les défauts",
+        "steps": [
+          "Ouvrez « Vérifier », sélectionnez une anomalie et affichez le détail. Déterminez si la ligne doit servir à la coupe, à la gravure ou à la construction.",
+          "Si la correction est disponible, supprimez les doublons des tracés de même opération, calque et groupe. La fermeture d’un petit écart peut ajouter un segment droit jusqu’à 0,5 mm.",
+          "En cas de raccord ambigu, ajustez les points dans l’éditeur 2D. Sans sélection, le nettoyage et le raccordement concernent tous les tracés visibles. Vérifiez donc la sélection et la tolérance.",
+          "Examinez la correction dans l’éditeur. Ctrl+Z l’annule. L’application des changements remplace le dessin modifié et supprime le plan précédent. Relancez le placement."
+        ]
+      },
+      {
+        "title": "Vérifier le plan avant export",
+        "steps": [
+          "Contrôlez les distances entre les pièces, au bord et aux zones interdites. Examinez les angles intérieurs étroits et les petites ouvertures avec les dimensions de l’outil réel.",
+          "Si un ancien plan déclenche un avertissement concernant les courbes, les positions restent d’abord intactes. Corrigez les passages étroits ou recommencez le placement, puis vérifiez de nouveau les contours."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parts",
+    "title": "Quantités, fil du bois et espacements",
+    "keywords": "pièces liste propriétés quantité rotation angle fil du bois fibres marge bord distance ouverture",
+    "intro": "La liste de gauche représente la commande. La case cochée inclut une référence dans le calcul. La loupe filtre seulement l’affichage.",
+    "topics": [
+      {
+        "title": "Régler les quantités et rotations",
+        "steps": [
+          "Cliquez sur le nom d’une pièce ou sur « Propriétés ». Indiquez le nom, la quantité et le matériau particulier éventuel. Le matériau du panneau standard suit la sélection de droite.",
+          "Réglez la rotation permise à droite. Pour des façades orientées dans le sens du fil, 180° autorise un demi-tour sans permettre de quart de tour. Pour un motif directionnel, interdisez toute rotation.",
+          "Dans les propriétés, choisissez un pas de rotation spécifique à une pièce. Revenez au réglage du projet pour rétablir la règle générale. L’aperçu bois ne détecte pas le fil."
+        ]
+      },
+      {
+        "title": "Prévoir les marges et les intervalles",
+        "steps": [
+          "La marge réserve les bords. L’espacement des pièces est la distance minimale entre les contours nominaux. Sur une largeur de 1 200 mm avec 10 mm de chaque côté, il reste 1 180 mm utiles.",
+          "Autorisez l’utilisation des ouvertures pour placer de petites pièces dans les découpes. Vérifiez ensuite le bridage et l’ordre des opérations intérieures en FAO."
+        ],
+        "note": "Une modification des quantités, de la géométrie, du stock ou des dimensions du panneau peut supprimer le plan et ses verrouillages. Enregistrez au préalable le plan à conserver."
+      }
+    ]
+  },
+  {
+    "id": "materials",
+    "title": "Configurer le matériau et le panneau standard",
+    "keywords": "matériau catalogue prix coût épaisseur contreplaqué panneau standard format largeur hauteur",
+    "intro": "L’épaisseur correspond à la profondeur du matériau. La largeur et la hauteur à droite décrivent la surface vue de dessus. Pour un panneau de 1 200 × 800 × 18 mm, indiquez les trois valeurs.",
+    "topics": [
+      {
+        "title": "Créer un matériau",
+        "steps": [
+          "Ouvrez « Matériau » et choisissez « Nouveau ». Donnez un nom distinctif comme « Bouleau B/BB », choisissez un groupe puis entrez l’épaisseur et le prix au mètre carré.",
+          "Définissez-le par défaut si nécessaire et enregistrez. Cliquez sur une référence pour la modifier. Seuls les matériaux inutilisés peuvent être supprimés.",
+          "Dans le panneau standard, choisissez le matériau et le format ou saisissez la largeur et la hauteur. Le bouton d’échange inverse ces dimensions. Vérifiez ensuite l’orientation."
+        ]
+      },
+      {
+        "title": "Utiliser plusieurs épaisseurs",
+        "steps": [
+          "Affectez les exceptions dans « Propriétés ». Vous pouvez attribuer le même matériau à toutes les pièces d’un fichier. Vérifiez d’abord qu’elles utilisent bien toutes ce matériau.",
+          "Au besoin, activez dans « Matériau » la reprise de l’épaisseur STEP. Vérifiez le type proposé et ajoutez au stock des panneaux pour chaque combinaison de matériau et d’épaisseur."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stock",
+    "title": "Gérer le stock et les chutes",
+    "keywords": "stock inventaire chutes restes ajouter format modèle déduire emplacement prix unitaire matériau manquant",
+    "intro": "Le stock appartient au projet. Un nouveau calcul ne déduit aucune quantité. Un modèle de stock local transmet l’inventaire vérifié aux prochains projets vides.",
+    "topics": [
+      {
+        "title": "Enregistrer les panneaux disponibles",
+        "steps": [
+          "Ouvrez « Stock » et cliquez sur le panneau standard. Limitez la quantité au nombre disponible. Désactivez le format standard pour utiliser uniquement les autres formats.",
+          "Ajoutez un format ou une chute. Indiquez matériau, largeur, hauteur, emplacement et quantité. Si le prix unitaire est vide, le prix au mètre carré s’applique. 0 € représente un panneau gratuit dans le calcul.",
+          "Autorisez les panneaux supplémentaires à droite si la commande en nécessite plusieurs. Si le matériau manque, vérifiez le stock pour chaque épaisseur."
+        ]
+      },
+      {
+        "title": "Actualiser le stock après la coupe",
+        "steps": [
+          "Mesurez la chute réellement utilisable. Ouvrez « Stock » puis le modèle. Choisissez la déduction des panneaux prévus ou sélectionnez les chutes rectangulaires appropriées.",
+          "En reprenant les chutes, le logiciel déduit automatiquement les panneaux utilisés du modèle et arrondit les dimensions des restes à l’entier inférieur. Enregistrez le modèle. Contrôlez le prochain projet vide."
+        ],
+        "note": "L’enregistrement remplace le modèle de stock précédent sur ce poste. Les projets déjà ouverts conservent leur propre stock. Rapprochez vous-même les quantités si plusieurs commandes sont en cours."
+      }
+    ]
+  },
+  {
+    "id": "zones",
+    "title": "Zones interdites pour les brides et les nœuds",
+    "keywords": "bridage fixation bride vis nœud défaut zone interdite obstacle polygone hauteur Z marge panneau individuel",
+    "intro": "Une zone interdite empêche de placer des pièces à cet endroit. Son empreinte reste exclue même avec une hauteur nulle. La hauteur indique le dépassement au-dessus du panneau.",
+    "topics": [
+      {
+        "title": "Exemple avec un dispositif de serrage",
+        "steps": [
+          "Ouvrez « Zones interdites » et choisissez le format en haut. Pour cet exemple, prenez un panneau de 1 600 × 1 000 mm. Tracez un rectangle ou ajoutez une zone avec le signe plus.",
+          "Choisissez un dispositif de serrage. Indiquez X 640, Y 385, largeur 180, longueur 130 et hauteur Z 145 mm. X progresse vers la droite et Y vers le bas. Les coordonnées désignent le coin supérieur gauche du rectangle englobant.",
+          "Ajoutez une marge supplémentaire si nécessaire. Avec un espacement de 8 mm et une marge de 5 mm, la recherche maintient au moins 13 mm autour de cette zone. Vérifiez la position et la hauteur en 3D puis appliquez."
+        ]
+      },
+      {
+        "title": "Exclure un défaut sur un seul panneau",
+        "steps": [
+          "Pour un nœud, utilisez le cercle ou l’ellipse. Pour un défaut irrégulier, choisissez le polygone, placez les sommets dans l’ordre et fermez-le. Les bords ne doivent pas se croiser.",
+          "Choisissez le type nœud ou défaut. Pour une surface affleurante, réglez Z sur 0. Déplacez ou tournez la zone. La liste permet de sélectionner les petites zones ou celles qui se chevauchent.",
+          "Si le format regroupe plusieurs panneaux identiques, séparez un seul panneau avant d’appliquer. Lui seul recevra les modifications. Sans séparation, le changement s’applique à tout le format."
+        ]
+      },
+      {
+        "title": "Réutiliser des positions",
+        "steps": [
+          "Ouvrez les modèles, entrez un nom et enregistrez la disposition. L’insertion ajoute les zones aux positions mémorisées. Vérifiez les éventuels doublons.",
+          "Chaque format accepte 250 zones au maximum. Si une nouvelle zone touche une pièce, relancez le placement. Une simple modification de hauteur dans ce dialogue conserve le plan."
+        ],
+        "note": "Le DXF ne contient aucune zone interdite. Vérifiez en FAO l’encombrement de l’outil, du porte-outil et de la broche ainsi que tous les déplacements au-dessus des brides."
+      }
+    ]
+  },
+  {
+    "id": "machines",
+    "title": "Profils machines et bridage",
+    "keywords": "CNC fraise machine profil origine volume de travail outils bridage vis avance",
+    "intro": "Un profil réunit le volume utile, les origines, les outils, les coûts et les fixations récurrentes. Chaque projet enregistré contient sa propre copie du profil actif.",
+    "topics": [
+      {
+        "title": "Définir la machine et les outils",
+        "steps": [
+          "Ouvrez « CNC », cliquez en haut sur les profils machines ou le profil actif puis sur « Nouveau ». Indiquez le nom, la largeur X, la longueur Y et la hauteur utile Z depuis la table.",
+          "Choisissez séparément les origines XY de la machine et de la pièce. Pour Z, choisissez la face supérieure ou inférieure du panneau. Indiquez la vitesse rapide en mm/min et le tarif horaire.",
+          "Dans les outils, ajoutez des fraises avec diamètre, avance et profondeur par passe. Choisissez la fraise par défaut. Remplacez les valeurs d’exemple par les données vérifiées de la machine."
+        ]
+      },
+      {
+        "title": "Appliquer le bridage du profil",
+        "steps": [
+          "Ouvrez l’onglet de bridage et modifiez les fixations. Ajoutez brides ou vis. Pour les vis, indiquez l’encombrement de la tête et son dépassement. Mesurez X et Y depuis le coin supérieur gauche du panneau standard.",
+          "Appliquez au profil, enregistrez-le et utilisez-le dans le projet. Les autres formats gardent leurs propres zones interdites. Saisissez les nœuds directement sur le panneau correspondant.",
+          "Si vous changez souvent de machine, activez le choix du profil à l’ouverture du projet. Après modification d’un modèle local, appliquez-le de nouveau au projet."
+        ],
+        "note": "Avec 18 mm d’épaisseur et un dépassement maximal de 45 mm, le logiciel compare 63 mm à la hauteur utile Z. Les panneaux incompatibles sont écartés. Ce contrôle dimensionnel ne détecte pas les collisions en déplacement."
+      }
+    ]
+  },
+  {
+    "id": "optimize",
+    "title": "Piloter l’optimisation",
+    "keywords": "optimiser placement calcul temps limite curseur perte objectif coût chute continu annuler",
+    "intro": "La recherche privilégie le nombre de pièces placées. À quantité égale, votre objectif départage les solutions. Une recherche prolongée peut améliorer le résultat sans garantir l’optimum.",
+    "topics": [
+      {
+        "title": "Choisir un objectif",
+        "steps": [
+          "Ouvrez « Optimiser ». Réduisez les pertes pour limiter la surface inutilisée, le nombre de panneaux pour éviter les changements ou privilégiez une grande chute rectangulaire.",
+          "Le coût des matériaux compare les prix des panneaux entiers. Les trajets courts reposent sur une estimation des déplacements à vide entre contours. Vérifiez les prix et l’origine pièce.",
+          "Essayez par exemple 10 secondes et 3 variantes. Lancez la recherche immédiatement ou ajustez les curseurs au-dessus de « Placer les pièces » et démarrez à cet endroit."
+        ]
+      },
+      {
+        "title": "Intervenir pendant la recherche",
+        "steps": [
+          "Choisissez une durée entre 0,1 et 3 600 secondes et de 1 à 12 variantes. La préparation et les contrôles finaux demandent du temps supplémentaire. La recherche approfondie essaie d’autres positions et permutations.",
+          "Observez les essais et les pièces placées. « + 30 s » prolonge la recherche limitée. Acceptez la meilleure solution pour terminer plus tôt. Un plan partiel laisse des pièces manquantes.",
+          "Activez la recherche continue pour poursuivre jusqu’à validation. La durée concerne le premier tour. Les tours suivants peuvent durer davantage. Acceptez le résultat ou annulez pour revenir au plan précédent."
+        ],
+        "note": "Désactivez la recherche continue pour votre prochain calcul à durée limitée."
+      }
+    ]
+  },
+  {
+    "id": "performance",
+    "title": "Lire les statistiques CPU, tâches et RAM",
+    "keywords": "processeur cœurs multicœur threads CPU charge utilisation RAM mémoire performances pied de page durée lenteur",
+    "intro": "Le taux de remplissage du plan mesure l’utilisation du matériau. Le pourcentage CPU au bas de la fenêtre mesure la charge de l’ordinateur. Ce sont deux grandeurs différentes.",
+    "topics": [
+      {
+        "title": "Régler les ressources",
+        "steps": [
+          "Ouvrez « Optimiser » et les réglages CPU. Le mode économie utilise une seule tâche de calcul. Le mode équilibré utilise environ la moitié des processeurs logiques détectés, jusqu’à quatre.",
+          "En mode manuel, fixez votre limite. Les performances maximales autorisent tous les processeurs logiques détectés. Appliquez le réglage. Ce choix reste local à ce poste.",
+          "Le nombre d’essais utiles et la mémoire estimée limitent le nombre de tâches lancées. Certaines se terminent plus tôt. Sur les petits projets, augmenter leur nombre peut apporter peu de gain."
+        ]
+      },
+      {
+        "title": "Lire le pied de page",
+        "steps": [
+          "Si nécessaire, activez « Afficher les performances » dans « Paramètres ». Sous Windows, cliquez sur le pied de page. Observez la durée et les tâches de calcul actives pendant une recherche.",
+          "Comparez la charge CPU globale à celle de CM Nesting. Les relevés individuels concernent les processeurs logiques. Un cœur physique peut fournir plusieurs processeurs logiques. Le nombre de cœurs apparaît si Windows le communique.",
+          "La RAM affiche la mémoire utilisée et la capacité totale. L’estimation de CM Nesting additionne la mémoire résidente de ses processus. Des zones partagées peuvent être comptées plusieurs fois."
+        ],
+        "note": "Si la RAM manque, réduisez le nombre de tâches et fermez les projets inutilisés après sauvegarde. Comparez les résultats sur la même commande avec le même objectif."
+      }
+    ]
+  },
+  {
+    "id": "variants",
+    "title": "Comparer et choisir les variantes",
+    "keywords": "variantes résultat remplissage surface nette chute perte pièces manquantes comparaison coût",
+    "intro": "Deux plans de même taux de remplissage peuvent donner des chutes très différentes. Une bande continue est parfois plus utile qu’une multitude de petits espaces.",
+    "topics": [
+      {
+        "title": "Évaluer les propositions",
+        "steps": [
+          "Dans « Optimiser », demandez plusieurs variantes avant de démarrer. Ouvrez ensuite « Variantes ». Seules les solutions distinctes figurent dans la liste. La valeur demandée est un maximum.",
+          "Comparez d’abord les pièces manquantes et le nombre de panneaux. Examinez ensuite le coût du matériau, les pertes, la plus grande chute rectangulaire et les trajets estimés. Vérifiez chaque numéro de panneau.",
+          "Cliquez sur l’aperçu voulu. Le choix reprend la totalité de la variante avec tous ses panneaux. Enregistrez le plan avant de le modifier."
+        ],
+        "note": "Par exemple, 0,72 m² de pièces nettes sur 0,96 m² de panneau donnent 75 %. Les ouvertures sont exclues de la surface nette. Ce pourcentage ne signifie pas que la commande est complète."
+      }
+    ]
+  },
+  {
+    "id": "manual",
+    "title": "Déplacer les pièces manuellement",
+    "keywords": "manuel déplacer aligner répartir dupliquer verrouiller position angle groupe aimantation optimisation partielle clic droit",
+    "intro": "Modifiez l’emplacement d’une pièce dans le plan de coupe. Pour changer sa forme, ouvrez l’éditeur 2D.",
+    "topics": [
+      {
+        "title": "Positionner précisément un groupe",
+        "steps": [
+          "Cliquez sur une pièce. Ajoutez-en d’autres avec Ctrl+clic. Déplacez la sélection ensemble. Maintenez Alt pour suspendre temporairement l’aimantation.",
+          "Par clic droit, ouvrez la position et l’angle. X et Y se rapportent au rectangle englobant. Y part du haut sauf si vous choisissez le bord inférieur. Pour un groupe, l’angle indique la rotation supplémentaire.",
+          "Dans l’alignement et la répartition, choisissez un bord commun ou un espacement régulier. À partir de trois pièces, sans intervalle imposé, les deux extrêmes restent en place. Les distances concernent les rectangles englobants."
+        ]
+      },
+      {
+        "title": "Replacer seulement certaines pièces",
+        "steps": [
+          "Cliquez avec le bouton droit et optimisez la sélection. Les autres pièces restent en place. Avant une recherche générale, verrouillez les positions à conserver. Déverrouillez-les pour les modifier.",
+          "Le déplacement vers un autre panneau exige un panneau compatible déjà utilisé. La duplication recherche une place libre et augmente la quantité commandée pour les pièces de la commande. Vérifiez la liste.",
+          "Ctrl+Z annule la dernière modification et Ctrl+Y la rétablit. Si un déplacement est refusé, vérifiez les zones interdites, les espacements et les rotations permises."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "measure",
+    "title": "Mesurer les contours et les distances",
+    "keywords": "mesurer cote point distance rayon diamètre cercle horizontal vertical conserver",
+    "intro": "Sur le panneau actif, utilisez « Mesurer » pour trouver par exemple la distance minimale entre une bride et un bord de coupe.",
+    "topics": [
+      {
+        "title": "Choisir un mode de mesure",
+        "steps": [
+          "Choisissez la distance minimale. Cliquez sur deux éléments différents parmi les pièces, bords du panneau ou zones interdites. Vérifiez les contours mis en évidence.",
+          "Pour une distance libre, choisissez point à point, horizontal ou vertical. Cliquez sur les deux extrémités. Alt désactive l’accrochage aux contours.",
+          "En mode diamètre et rayon, cliquez sur un cercle reconnu. Un polygone composé de petits segments peut ne contenir aucune donnée circulaire."
+        ]
+      },
+      {
+        "title": "Conserver les cotes",
+        "steps": [
+          "Conservez la mesure avec le bouton voisin du mode. Les distances entre pièces suivent leur déplacement. Les points libres restent à leurs coordonnées initiales.",
+          "La corbeille supprime la dernière cote conservée sur le panneau actuel. Échap quitte la mesure. Un plan entièrement recalculé démarre sans cotes."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "library",
+    "title": "Réutiliser les pièces de la bibliothèque",
+    "keywords": "bibliothèque pièces cmteile enregistrer favoris catégorie dossier importer exporter sauvegarde",
+    "intro": "La bibliothèque locale conserve les contours 2D et leurs opérations. Pour garder le modèle STEP d’origine ou la commande entière, conservez le projet.",
+    "topics": [
+      {
+        "title": "Enregistrer et retrouver une pièce",
+        "steps": [
+          "Ouvrez « Bibliothèque » et enregistrez une pièce du projet. Vous pouvez aussi cliquer avec le bouton droit sur une pièce du plan et l’ajouter à la bibliothèque.",
+          "Indiquez un nom clair, un dossier et une catégorie. Utilisez l’étoile pour les favoris. Dans un autre projet, recherchez la pièce par nom ou matériau et vérifiez l’aperçu.",
+          "Contrôlez le matériau, l’épaisseur et la quantité. L’ajout à la commande complète la liste des pièces. Pour une pièce de remplissage, la quantité limite le nombre d’exemplaires supplémentaires."
+        ]
+      },
+      {
+        "title": "Transférer la bibliothèque",
+        "steps": [
+          "Exportez la bibliothèque. Conservez le fichier .cmteile comme sauvegarde. Sur l’autre ordinateur, ouvrez « Bibliothèque », choisissez l’importation puis ce fichier.",
+          "Vérifiez les ajouts. Les entrées existantes sont conservées. La bibliothèque accepte jusqu’à 500 pièces pour un total de 25 Mo."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fillers",
+    "title": "Combler les espaces avec des pièces supplémentaires",
+    "keywords": "remplissage combler espaces supplémentaires priorité turquoise réserve automatique minimum chute",
+    "intro": "Les pièces de remplissage occupent les zones libres des panneaux utilisés. Les pièces de la commande gardent leurs positions. Toute la commande doit déjà être placée.",
+    "topics": [
+      {
+        "title": "Prévoir les quantités supplémentaires",
+        "steps": [
+          "Si une pièce sert uniquement au remplissage, décochez-la dans la liste avant le placement. Placez la commande puis ouvrez « Combler les espaces » près du choix du panneau.",
+          "Choisissez le panneau actif ou tous les panneaux utilisés. Par exemple, activez un disque avec minimum 0, maximum 15 et priorité haute. Les minima passent en premier. La limite globale est de 500 pièces.",
+          "Si nécessaire, réservez par panneau un rectangle de 300 × 200 mm par exemple. 0 × 0 mm supprime la réserve. Lancez le remplissage. Si les conditions sont impossibles, réduisez les minima ou la réserve."
+        ]
+      },
+      {
+        "title": "Contrôler ou retirer les suppléments",
+        "steps": [
+          "Vérifiez les pièces turquoise marquées F. La quantité commandée reste inchangée. Le DXF du panneau contient leurs contours sur les calques d’usinage habituels.",
+          "Supprimez une seule pièce de remplissage par clic droit ou plusieurs via « Combler les espaces ». Ctrl+Z rétablit l’état précédent.",
+          "Pour les commandes répétitives, sélectionnez tous les panneaux, activez le remplissage automatique après placement et mémorisez les règles. Sans automatisme, un nouveau placement retire les suppléments précédents."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viewer",
+    "title": "Examiner le plan en 3D",
+    "keywords": "plan 3D bois aspect tourner zoom transparent jaune noir rouge hauteur",
+    "intro": "Le plan 3D montre le panneau actif avec les pièces placées. La vue du modèle 3D sert au choix de la face d’appui d’un solide STEP importé.",
+    "topics": [
+      {
+        "title": "Examiner le bridage",
+        "steps": [
+          "Sélectionnez un panneau dans le plan de coupe et ouvrez le plan 3D. Glissez pour tourner. Maj+glissement déplace la vue. La molette règle le zoom et F ajuste la vue.",
+          "Cliquez sur une pièce ou une entrée de la liste. Isolez la sélection pour la voir seule. Affichez à nouveau tous les objets pour retrouver l’ensemble. Comparez les hauteurs de face ou de droite.",
+          "Le noir et jaune indique les fixations, le rouge et noir les défauts. Affichez les hauteurs ou rendez les zones interdites transparentes. L’apparence du matériau et les pièces masquées dans le plan 3D ne changent pas la découpe."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cnc",
+    "title": "Prévoir les fraises, attaches et séquences de coupe",
+    "keywords": "CNC fraise outil diamètre avance profondeur passe attaches ponts ordre temps coût FAO",
+    "intro": "Dans « CNC », préparez la découpe et consultez une estimation. Réglez ensuite l’usinage effectif dans la FAO.",
+    "topics": [
+      {
+        "title": "Contrôler les outils",
+        "steps": [
+          "Ouvrez « CNC ». Cliquez sur un outil ou créez-en un. Contrôlez le diamètre, l’avance en mm/min et la profondeur en mm par passe. Enregistrez et sélectionnez l’outil.",
+          "Au besoin, imposez au minimum le diamètre de l’outil comme espacement. Si l’écart est inférieur au diamètre actif, corrigez-le et recalculez. Vérifiez aussi les marges et la compensation de l’outil en FAO."
+        ]
+      },
+      {
+        "title": "Examiner les attaches et l’ordre des opérations",
+        "steps": [
+          "Indiquez la largeur des attaches, activez les suggestions et appliquez. Après le calcul, rouvrez « CNC » et examinez la séquence de coupe.",
+          "Vérifiez que les opérations intérieures précèdent le contour extérieur correspondant. Les attaches proposées concernent les bords extérieurs rectilignes. Définissez les attaches réelles en FAO."
+        ],
+        "note": "L’estimation utilise les longueurs de contours, les passes, l’avance et les déplacements à vide. Les poches et gravures comptent pour un tour. La préparation, la plongée, l’accélération et le vidage complet des poches sont exclus."
+      }
+    ]
+  },
+  {
+    "id": "dxf",
+    "title": "Exporter les panneaux et les pièces en DXF",
+    "keywords": "DXF R12 R2000 ZIP export calques couleurs ACI bord origine cercles arcs texte gravure",
+    "intro": "« DXF » ouvre un aperçu de la géométrie exportée en millimètres. Les pièces peuvent être exportées avant placement. Pour un panneau, il faut un plan de coupe.",
+    "topics": [
+      {
+        "title": "Définir le contenu et l’origine",
+        "steps": [
+          "Choisissez un profil et un format DXF compatible, R12 ou R2000. Sélectionnez un panneau ou une seule pièce. La pièce seule conserve son orientation d’origine.",
+          "Pour plusieurs fichiers, choisissez une archive ZIP avec un DXF par panneau ou type de pièce. Par type, vous obtenez un fichier par référence active, quelle que soit la quantité commandée.",
+          "La disposition côte à côte aligne les bords inférieurs. Saisissez l’écart entre les panneaux. L’origine concerne alors tout le dessin. Le réticule orange apparaît uniquement dans l’aperçu."
+        ]
+      },
+      {
+        "title": "Contrôler les calques et courbes",
+        "steps": [
+          "Activez les vrais cercles et arcs pour préserver les courbes reconnues. Les suites de points issues par exemple de projections STEP restent des polylignes. Vérifiez les passages étroits le long des arcs.",
+          "Ouvrez les calques et couleurs. Pour chaque contour extérieur ou intérieur, perçage, poche et gravure, choisissez l’export, le nom du calque et la couleur indexée de 1 à 255. Les calques décochés sont exclus.",
+          "Utilisez la molette pour zoomer, faites glisser le dessin pour le déplacer et double-cliquez pour le recadrer. Lisez les avertissements. Mémorisez éventuellement ces réglages. Enregistrez le DXF ou l’archive ZIP pour plusieurs fichiers."
+        ],
+        "note": "Le contour du panneau et les annotations créent des lignes supplémentaires. Les noms et numéros sont des traits de gravure. Si la place manque, certaines annotations peuvent être omises. Vérifiez quelles lignes doivent être usinées."
+      }
+    ]
+  },
+  {
+    "id": "estlcam",
+    "title": "Transmettre un DXF à Estlcam",
+    "keywords": "Estlcam Plus FAO transfert ouvrir outil profondeur calque séquence origine T02 fraise",
+    "intro": "Le profil Estlcam utilise le DXF ASCII R12 en millimètres, origine en bas à gauche. Le contour du panneau et les annotations sont désactivés au départ. Estlcam Plus peut aussi inscrire l’outil et la profondeur dans les noms de calques.",
+    "topics": [
+      {
+        "title": "Affecter les outils et profondeurs",
+        "steps": [
+          "Ouvrez « DXF » et choisissez « Estlcam Plus ». Vérifiez au réticule l’origine pièce issue du profil machine. Comparez les coordonnées avec le bridage prévu.",
+          "Ouvrez les outils et profondeurs. Choisissez une fraise par opération et activez les mentions voulues dans les noms de calques. Pour les coupes et perçages, un champ vide reprend l’épaisseur si les profondeurs sont activées. Pour les poches, gravures et textes, indiquez vos propres valeurs.",
+          "AUSSEN_T02_D3P175_Z18 désigne un contour extérieur, l’outil 2, le diamètre 3,175 mm et une profondeur de 18 mm. Lancez l’animation de la séquence proposée ou examinez chaque étape."
+        ]
+      },
+      {
+        "title": "Ouvrir et vérifier un fichier",
+        "steps": [
+          "Choisissez un DXF unique au lieu d’un ZIP. Sous Windows, cliquez sur le bouton d’ouverture dans Estlcam. Sélectionnez l’application de FAO Estlcam installée, puis la destination du dessin.",
+          "CM Nesting transmet le nom du fichier enregistré au lancement. Si votre version d’Estlcam ne le charge pas, ouvrez-le manuellement. Choisissez les millimètres et mesurez un bord connu."
+        ],
+        "note": "Les noms de calques facilitent l’affectation des opérations. Réglez outils, profondeurs, passes, attaches et ordre dans la FAO. Vérifiez l’origine, la compensation, les trajectoires et le dégagement Z indépendamment de l’aperçu."
+      }
+    ]
+  },
+  {
+    "id": "reports",
+    "title": "Documents d’atelier, étiquettes et devis",
+    "keywords": "documents atelier PDF A3 A4 QR étiquettes imprimer Excel XLSX liste pièces CSV SVG ZIP coût prix",
+    "intro": "« Documents » crée les fiches d’atelier. « Exporter » fournit dessins et données de position. Avant chaque opération, vérifiez le nombre de pièces manquantes.",
+    "topics": [
+      {
+        "title": "Imprimer le plan et les étiquettes",
+        "steps": [
+          "Ouvrez « Documents ». Choisissez un PDF A4 ou A3 avec plan et liste des pièces. Créez le fichier. Chaque panneau a sa page. Ce document est une vue d’ensemble à ne pas utiliser comme gabarit d’usinage à taille réelle.",
+          "Pour les étiquettes, choisissez le PDF QR A4. Imprimez à 100 % sans ajustement. Comparez un essai sur papier ordinaire à la planche de deux colonnes et sept rangées. Chaque étiquette mesure 94 × 37 mm."
+        ]
+      },
+      {
+        "title": "Exporter les positions et les coûts",
+        "steps": [
+          "Dans « Documents », choisissez le calcul Excel. Comparez coût du matériau, durée machine, positions, opérations et zones interdites. Si la commande est incomplète, seuls les éléments placés figurent dans les coûts et étiquettes.",
+          "« Exporter » propose un SVG du panneau actif ou un CSV des pièces placées. Dans CSV et Excel, les coordonnées désignent le coin inférieur gauche du rectangle englobant, mesuré depuis le coin inférieur gauche du panneau.",
+          "L’archive ZIP complète contient DXF et SVG par panneau et un CSV commun. Les courbes y sont des polylignes. Pour les vrais arcs, utilisez la boîte de dialogue DXF dédiée."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shortcuts",
+    "title": "Aide et raccourcis clavier",
+    "keywords": "F1 manuel aide recherche PDF imprimer clavier raccourcis Ctrl Alt souris Échap annuler",
+    "intro": "Les touches changent parfois de fonction selon la zone de travail. Sortez des champs de texte ou de nombres avant d’utiliser un raccourci d’outil.",
+    "topics": [
+      {
+        "title": "Chercher un sujet",
+        "steps": [
+          "Appuyez sur F1 dans la zone concernée. Recherchez par exemple « zones interdites », « fraise » ou « chute ». Sélectionnez le résultat correspondant et suivez les étapes. Dans le manuel, Ctrl+F sélectionne la recherche. Les flèches haut et bas parcourent les résultats depuis ce champ. Échap efface la recherche puis ferme l’aide si le champ est vide.",
+          "Ouvrez le « Manuel d’utilisation » pour la procédure complète. Sous Windows, cliquez sur « Enregistrer en PDF » et choisissez une destination. Ouvrez le PDF pour l’imprimer. Dans le navigateur, utilisez la commande d’impression."
+        ]
+      },
+      {
+        "title": "Windows et plan de coupe",
+        "steps": [
+          "Ctrl+N ouvre un onglet, Ctrl+O un projet et Ctrl+I l’import CAO. Ctrl+S enregistre la commande active et Ctrl+E ouvre l’export. Ctrl+Maj+N ouvre une fenêtre.",
+          "Alt affiche le menu Windows. F11 bascule le plein écran. Dans le plan, R tourne la sélection. Ctrl+clic sélectionne plusieurs pièces, Alt pendant le déplacement suspend l’aimantation. Ctrl+Z annule et Ctrl+Y rétablit."
+        ]
+      },
+      {
+        "title": "Dans l’éditeur 2D",
+        "steps": [
+          "V sélectionne, L active le lasso, H la main. R commence un rectangle, C un cercle, B un perçage, P un polygone et F une polyligne. K modifie les nœuds et M mesure.",
+          "Ctrl+A sélectionne les tracés visibles, Ctrl+D copie, Ctrl+G groupe et Ctrl+Maj+G dissocie. Origine ajuste la vue. Dans l’éditeur, Ctrl+S applique le dessin. Enregistrez ensuite séparément le projet."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "troubleshooting",
+    "title": "Résoudre les problèmes",
+    "keywords": "erreur problème manque placement impossible désactivé vide lent dimensions panne mise à jour hors ligne restaurer",
+    "intro": "Repérez la première étape où le résultat s’écarte de vos attentes. Enregistrez une copie du projet avant de grandes modifications.",
+    "topics": [
+      {
+        "title": "Le dessin est vide ou des pièces manquent",
+        "steps": [
+          "Vérifiez le fichier, les calques actifs et les cases des pièces dans « Sélection CAO ». Effacez le filtre de la liste à gauche. Comparez l’échelle à une longueur connue.",
+          "Vérifiez les extrémités ouvertes des pointillés rouges. En STEP, contrôlez la face d’appui et les corps visibles. Pour DWG ou DXF, essayez d’exporter du logiciel d’origine les seuls contours 2D utiles en DXF ASCII."
+        ]
+      },
+      {
+        "title": "La commande ne tient pas sur les panneaux",
+        "steps": [
+          "Vérifiez le matériau et l’épaisseur des pièces manquantes, puis les quantités de panneaux et le volume utile. Ajoutez deux fois la marge à la dimension extérieure. Tenez compte des angles permis et des zones interdites.",
+          "Vérifiez l’autorisation des panneaux supplémentaires et les verrouillages. Augmentez ensuite la durée de recherche. Gardez les dégagements nécessaires à l’outil même si une réduction permettrait de placer les pièces."
+        ]
+      },
+      {
+        "title": "L’export ou la mise à jour est bloqué",
+        "steps": [
+          "Les documents des panneaux exigent au moins un panneau occupé. Si la sortie est bloquée, vérifiez les écarts entre courbes et le profil machine actif. Pour les lignes manquantes en DXF, contrôlez la portée, les calques et les contours ouverts.",
+          "Avant la mise à jour, enregistrez tous les onglets, y compris dans les autres fenêtres. Terminez la recherche et fermez les dialogues. Hors ligne, continuez à travailler localement puis relancez la vérification plus tard."
+        ]
+      }
+    ]
+  }
+]

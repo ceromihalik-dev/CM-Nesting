@@ -1,5 +1,12 @@
 # CM Nesting
 
+## 0.9.7 · 27.12.2026
+- Das durchsuchbare Benutzerhandbuch öffnet sich mit F1 passend zum Arbeitsschritt. Alle Kapitel sind offline verfügbar und lassen sich als PDF speichern.
+- Bei der Installation und unter Einstellungen stehen 20 Sprachen einschließlich Ungarisch zur Auswahl. Deutsch ist voreingestellt.
+- Die Fußzeile zeigt die laufende Rechenzeit, aktive Suchthreads und in der Desktopversion die CPU- und RAM-Nutzung. Ein Klick öffnet die Details je logischem Prozessor.
+- Projektdateien erhalten im Explorer ein türkisfarbenes Symbol. Ein Doppelklick öffnet das Projekt in CM Nesting.
+- Plattenmaße und Abstände lassen sich auch in Zentimetern und Zoll eingeben. DXF und gespeicherte Maße bleiben in Millimetern.
+
 ## 0.9.6 · 27.12.2026
 
 - Die Optimierung verteilt unterschiedliche Suchläufe auf mehrere CPU-Kerne. Wähle das Leistungsprofil, die Zahl der Rechenthreads und auf Wunsch eine fortlaufende Suche.

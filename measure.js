@@ -58,7 +58,7 @@ const dimensions=(()=>{
       const a=ctx.objects.get(d.from),b=ctx.objects.get(d.to);
       if(!a||!b)return null;
       const q=G.closest(a,b);
-      return q&&{...q,text:fmt(q.distance,3)+' mm'};
+      return q&&{...q,text:units.length(q.distance,3)};
     }
     if(d.kind==='circle'){
       let x,y,r;
@@ -72,12 +72,12 @@ const dimensions=(()=>{
         x=a.x+arc.x;y=a.y+arc.y;r=arc.r;
       }
       const c=Math.cos(d.angle),s=Math.sin(d.angle);
-      return {a:[x-r*c,y-r*s],b:[x+r*c,y+r*s],text:'Ø '+fmt(2*r,3)+' · R '+fmt(r,3)+' mm'};
+      return {a:[x-r*c,y-r*s],b:[x+r*c,y+r*s],text:'Ø '+units.decimal(2*r,3)+' · R '+units.length(r,3)};
     }
     const a=d.from,b=d.to.slice();
     if(d.kind==='x')b[1]=a[1];
     if(d.kind==='y')b[0]=a[0];
-    return {a,b,guide:d.to,text:fmt(Math.sqrt(G.sq(a,b)),3)+' mm'};
+    return {a,b,guide:d.to,text:units.length(Math.sqrt(G.sq(a,b)),3)};
   }
   function find(e,ctx){
     const pos=point(e),pt=G.line(pos);
@@ -145,7 +145,14 @@ const dimensions=(()=>{
     let markup=kept.map(d=>paint(resolve(d,ctx),px)).join('');
     if(activePlan){
       $('dropMeasure').disabled=!kept.length;
-      if(draft)markup+=paint(resolve(draft,ctx),px,true);
+      if(draft){
+        const line=resolve(draft,ctx);
+        if(line&&$('measureTip').dataset.unit!==units.get()){
+          $('measureTip').textContent=line.text+' · Festhalten oder neu messen.';
+          $('measureTip').dataset.unit=units.get();
+        }
+        markup+=paint(line,px,true);
+      }
       if(first){
         if(Array.isArray(first))markup+='<circle cx="'+first[0]+'" cy="'+first[1]+'" r="'+px(4)+'" fill="#ffbf6a" pointer-events="none"/>';
         else{
@@ -165,7 +172,7 @@ const dimensions=(()=>{
         const b=G.closest(a,obj,best?.distance);
         if(b)best=b;
       }
-      if(best)markup+=paint({...best,text:fmt(best.distance,3)+' mm'},px,true);
+      if(best)markup+=paint({...best,text:units.length(best.distance,3)},px,true);
     }
     return markup;
   }

@@ -1,0 +1,684 @@
+[
+  {
+    "id": "start",
+    "title": "Your first cutting plan",
+    "keywords": "start tutorial demo example loudspeaker beginner workflow nesting milling",
+    "intro": "CM Nesting arranges flat parts on sheets. Try the included loudspeaker cabinet first. You can do this without your own drawings or a connected machine.",
+    "topics": [
+      {
+        "title": "Explore the sample sheet",
+        "steps": [
+          "On first launch, go to the cutting plan. Parts appear on the left, the sheet in the centre and the sheet size and search settings on the right. To reload the sample later, save your work, press F1 in the cut plan and choose Speaker cabinet.",
+          "Zoom into a large opening with the mouse wheel. Notice how small parts fit inside it. The original layout fits 14 parts onto one sheet.",
+          "Turn off the option to use cutouts and click the button to arrange parts. Compare the sheet count, missing parts and utilisation. Turn the option back on for your next attempt."
+        ]
+      },
+      {
+        "title": "Start your own job",
+        "steps": [
+          "Use the plus sign next to the project tabs to start a blank project. Give it a name at the top. Set the material, sheet size and quantity to match your stock.",
+          "Load CAD files or draw a part. Check the dimensions against a known length. Set quantities, rotations and clearances. Run the geometry checks.",
+          "Arrange the parts. Compare placed quantities with the order. Press Ctrl+S to save the project. Open the output panel for workshop documents or DXF for contours."
+        ],
+        "note": "A cutting plan describes part positions. Your CAM program calculates the actual toolpaths later. CM Nesting does not generate G-code or control machinery."
+      }
+    ]
+  },
+  {
+    "id": "setup",
+    "title": "Installation, language and updates",
+    "keywords": "Windows setup install German English language switch settings sounds version release help F1 units inch inches centimetres mm cm in",
+    "intro": "The 64-bit Windows edition includes its runtime. Your drawings and help are available locally. Only online features such as update checks need an internet connection.",
+    "topics": [
+      {
+        "title": "Set up the application",
+        "steps": [
+          "Run the installer and select a language. German is the default. Follow the prompts and open CM Nesting from its shortcut.",
+          "To switch later, open settings and select your preferred language. Your custom project and part names are preserved.",
+          "Use the speaker in the header to mute or enable notification sounds. Press F1 for help. Try searching for “grain”."
+        ]
+      },
+      {
+        "title": "Choose units for sheet dimensions and spacing",
+        "steps": [
+          "Open Settings and select millimetres (mm), centimetres (cm) or inches (in) under Length unit. Your choice applies to the standard sheet dimensions, edge margin and part spacing inputs.",
+          "One inch equals 25.4 mm. For a sheet 24 inches wide, enter 24 with inches selected. This corresponds to 609.6 mm internally. Check the unit shown for other fields."
+        ],
+        "note": "The project uses millimetres internally. DXF and CAM workflows still use millimetres. Choose the CAD import unit separately according to the source file."
+      },
+      {
+        "title": "Install a new release",
+        "steps": [
+          "Apply pending editor changes and save each project tab in every window. Wait for calculations to finish and close open dialogs.",
+          "Open Updates. Choose to download and install now or postpone. While downloading, click the percentage indicator to cancel.",
+          "After restart, check the version in the header. Click it for application information and release notes. Press Alt and use the Help menu to toggle automatic update checks."
+        ],
+        "note": "The installer has no digital publisher signature. Use the official project release. The built-in updater checks the SHA-256 digest among other checks."
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "title": "Home, templates and workspace",
+    "keywords": "home recent history template delete window monitor panels layout zoom sidebar dock",
+    "intro": "Use the house icon in the header to return home between jobs. Press Esc to return to the current project.",
+    "topics": [
+      {
+        "title": "Open the right version",
+        "steps": [
+          "Choose one of the twelve most recent entries. The preview shows a snapshot. When you select a file opened through the file dialog, the program reads it again from disk.",
+          "Projects dropped into the window may be listed as local copies. If you have moved or edited the file elsewhere, open the original through the project file dialog.",
+          "Remove outdated history entries. The original file stays on disk. At the bottom you can choose whether to show the home page at startup."
+        ]
+      },
+      {
+        "title": "Prepare repeat jobs",
+        "steps": [
+          "Open a configured project. Click the house, go to templates and save the current project as a template. Give it a name such as “Birch shelf 18 mm”.",
+          "Open the template for the next order. It includes drawings, the machine profile and any existing layout. Review stock, keep-out zones and quantities. Save the new job under its own name."
+        ]
+      },
+      {
+        "title": "Make more room for the drawing",
+        "steps": [
+          "Use the view controls to enlarge the plan. Press Esc to restore the sidebars. In a narrow window, switch between parts, plan and sheet at the bottom.",
+          "In a wide window, double-click a panel heading. Drag by the title and resize from the lower right. Double-click again to dock it.",
+          "Save and recall your preferred layout in the view controls. Restore the default to reset it. A new window opens its own project on the next display if available."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "projects",
+    "title": "Save and recover projects",
+    "keywords": "cmnest save open backup restore recovery data loss file tab crash autosave file association Explorer double-click icon",
+    "intro": "A .cmnest file contains drawings, settings, quantities and the selected layout. A DXF export contains only the exported geometry. Keep the project file separately.",
+    "topics": [
+      {
+        "title": "Manage several jobs",
+        "steps": [
+          "Use “+” for an additional tab. New replaces the contents of the current tab. A dot before a tab name indicates unsaved changes.",
+          "Apply your changes in the 2D editor first. Then visit each modified tab and press Ctrl+S. Choose a project folder outside the installation directory.",
+          "Before testing different quantities, save a second copy. Open an existing .cmnest using the open command or drop it into the window on its own.",
+          "In Windows File Explorer, look for the green and turquoise icon on .cmnest files. Double-clicking a project opens a separate window if CM Nesting is already running. If Windows uses an earlier choice of program, right-click the file and select Open with, then CM Nesting."
+        ]
+      },
+      {
+        "title": "Resume after an interruption",
+        "steps": [
+          "Open local backups from the view panel. Compare project names and timestamps. Selecting a backup opens it in a new tab.",
+          "Review drawings, quantities and the layout. First save the recovered project under a new name. Only then use the bin icon to remove outdated backups."
+        ],
+        "note": "When enabled, backup checks roughly once a minute for changed projects with drawings. Open dialogs, active calculations and pending editor edits can delay a backup. Keep a separate copy of important files off the computer."
+      }
+    ]
+  },
+  {
+    "id": "import",
+    "title": "Import CAD files at the correct scale",
+    "keywords": "DWG DXF ASCII SVG import scale inch units layers frame lasso text limits tolerance",
+    "intro": "Start with a drawing whose outside dimension you know. If the unit is wrong, gaps and tool sizes will be out of proportion to the part.",
+    "topics": [
+      {
+        "title": "Prepare files",
+        "steps": [
+          "Convert text to outlines. Save flat drawings as ASCII DXF, SVG or DWG with 2D geometry in model space. Special DWG objects and 3D solids may be omitted. For solids use uncompressed STEP or STP.",
+          "Load CAD files using the import button or drop several drawings into the window. The first import replaces the untouched demo. Read the import notices and compare the number of detected parts."
+        ],
+        "note": "Each project allows up to 100 drawings, 25 MB per source file and 65 MB of CAD source data in total. Split large orders if needed."
+      },
+      {
+        "title": "Correct units and layers",
+        "steps": [
+          "Click the controls icon next to the file name. If a 254 mm part measures only 10 mm, check whether the source was drawn in inches. Select inches as the drawing unit if appropriate.",
+          "Deselect dimensions, title blocks and construction layers. Ignore the outermost frame only if it really is the drawing border. Otherwise you will lose the outer contour.",
+          "Choose a small joining tolerance. Increase the endpoint threshold only for actual gaps. Reading the file again resets selection, names and quantities for this file. Recheck the known dimension."
+        ]
+      },
+      {
+        "title": "Select parts",
+        "steps": [
+          "Click a file name and open the CAD selection. Click a part to toggle it. The lasso selects fully enclosed parts. Hold Shift to add more.",
+          "Check nested contours. An inner closed contour forms a cutout. Another contour inside that opening forms a separate part. Open cuts appear as dashed red lines and are omitted from export."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step",
+    "title": "Project STEP models onto a sheet",
+    "keywords": "STEP STP 3D model projection support face bodies view XY XZ YZ thickness hole",
+    "intro": "The support face determines which side rests on the sheet. For a 400 × 60 × 18 mm strip, choosing the wrong face can turn an 18 mm thickness into 60 mm.",
+    "topics": [
+      {
+        "title": "Choose a suitable projection",
+        "steps": [
+          "Select the STEP or STP file. Open the 3D model, drag to rotate it and select the required body in the list.",
+          "Use the face picker to select a flat outer face. Inspect the resulting outline in the contour view. For axis-aligned parts you can also choose XY, XZ or YZ in import settings.",
+          "Show all required bodies. Applying the projection uses only visible bodies. A new projection replaces previous 2D edits to this file."
+        ]
+      },
+      {
+        "title": "Check holes and depth",
+        "steps": [
+          "Check the third dimension in the parts list. It indicates projection depth. Compare it with the actual stock thickness and choose the correct material.",
+          "Compare through openings with the original drawing. Plan blind holes, countersinks, pockets and angled holes separately in CAM. For open shells and freeform surfaces, check the outer profile too."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "editor",
+    "title": "Draw and edit in the 2D editor",
+    "keywords": "draw rectangle circle polygon hole node polyline engraving pocket guide layer contour offset dogbone T-bone",
+    "intro": "Draw starts a new drawing. The 2D editor opens the selected file. The following dimensions are for practice. All values are in millimetres and Y increases downwards.",
+    "topics": [
+      {
+        "title": "Exercise with a rectangle and a through hole",
+        "steps": [
+          "Start a new drawing and choose the rectangle. In the geometry panel set both start coordinates to 0, width to 120 and height to 60. Click the draw button on the right. Press Home to fit the view.",
+          "Choose the hole tool. Set centre X to 20, centre Y to 30 and diameter to 6. Draw the hole. It should be on the left inside the rectangle, halfway up.",
+          "Check the outline and apply the drawing. In CAD selection, confirm there is exactly one 120 × 60 mm part with one through hole."
+        ]
+      },
+      {
+        "title": "Freeform outlines and edits",
+        "steps": [
+          "Use the polyline tool to add points in order. Click the first point to close the contour. Enter finishes an open path. Use the node tool to drag points or click an edge to add a point.",
+          "Select a path. Shift adds paths to the selection and a double-click includes inner contours. Adjust position, size or rotation on the right. Press Ctrl+G to group related paths.",
+          "Use layers to distinguish contours, holes, pockets, engraving and guides. Explicitly assign engraving to open engraving paths. Guides are left out of the export."
+        ]
+      },
+      {
+        "title": "Change corners and offsets deliberately",
+        "steps": [
+          "Select a suitable contour and open repair tools. Enter the intended cutter diameter. Dogbone and T-Bone add relief to square inside corners. T-Bone 1 follows the preceding edge and T-Bone 2 the next one.",
+          "After applying relief, check each modified corner. Use Ctrl+Z to undo if necessary."
+        ],
+        "note": "Offset changes the drawing itself. A positive value also enlarges selected cutouts. Account for this change when applying cutter compensation in CAM."
+      }
+    ]
+  },
+  {
+    "id": "checks",
+    "title": "Check geometry and repair errors",
+    "keywords": "check open dashed duplicate gap close intersection repair tool clearance error warning",
+    "intro": "Check the drawing before arranging parts and check the completed layout again afterwards. Even a closed contour may be too small for the selected cutter.",
+    "topics": [
+      {
+        "title": "Find and correct problem areas",
+        "steps": [
+          "Open Check, select an issue and inspect the detail. First establish whether the line should be a cut, an engraving or a guide.",
+          "For eligible issues, the duplicate removal tool removes matching paths with the same operation, layer and group. The gap repair can add a straight edge across a suitable gap of up to 0.5 mm.",
+          "If the connection is ambiguous, edit the endpoints in the 2D editor. With nothing selected, the clean and join command affects all visible paths. Check the selection and tolerance first.",
+          "Inspect the edit in the editor. Ctrl+Z reverses it. Applying the changes replaces the edited drawing and discards the old layout. Arrange the parts again."
+        ]
+      },
+      {
+        "title": "Check the layout before export",
+        "steps": [
+          "Check clearances between parts and to sheet edges and keep-out zones. Review tight inside corners and small openings against the actual tool.",
+          "If an older plan triggers a curve clearance warning, its positions are initially retained. Correct narrow gaps or rearrange the parts and check the contours again."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parts",
+    "title": "Quantities, grain and spacing",
+    "keywords": "parts list properties quantity rotation angle grain direction gap spacing margin cutouts",
+    "intro": "The list on the left represents the order. The checkbox determines whether an item is included. The search icon only filters what you see.",
+    "topics": [
+      {
+        "title": "Set quantities and rotations",
+        "steps": [
+          "Click a part name or open Properties. Set its name, quantity and any material override. A part using the standard sheet material follows the choice on the right.",
+          "Set the project rotation rule on the right. For wood fronts already aligned with the grain, 180° allows a half turn in the plane but excludes quarter turns. For a directional pattern, disable rotation.",
+          "Use the rotation increment in Properties to override the rule for an individual part. Revert to the project setting to inherit the global choice. The wood preview cannot detect grain direction."
+        ]
+      },
+      {
+        "title": "Plan margins and gaps",
+        "steps": [
+          "The margin keeps the edges clear. The part gap is the minimum distance between nominal outlines. A 1,200 mm sheet with 10 mm margins on both sides leaves 1,180 mm usable width.",
+          "Enable the use of cutouts if small parts may fit inside larger openings. Check the workholding and the order of inner operations later in CAM."
+        ],
+        "note": "Changing quantities, geometry, stock or sheet dimensions can discard the layout and its locks. Save any layout you want to keep first."
+      }
+    ]
+  },
+  {
+    "id": "materials",
+    "title": "Set up materials and the standard sheet",
+    "keywords": "material catalogue library price cost thickness plywood standard sheet size width height",
+    "intro": "Thickness describes the material depth. Width and height on the right describe the surface seen from above. A 1,200 × 800 × 18 mm sheet needs all three values.",
+    "topics": [
+      {
+        "title": "Create a material",
+        "steps": [
+          "Open Material and choose New. Give it a distinct name such as “Birch B/BB”, select the group and enter thickness and price per square metre.",
+          "Make it the default if required and save. Click an existing item to edit it. Only unused materials can be deleted.",
+          "Under the standard sheet, select a material and size or enter width and height yourself. The swap button exchanges these two measurements. Recheck orientation afterwards."
+        ]
+      },
+      {
+        "title": "Work with several thicknesses",
+        "steps": [
+          "Assign exceptions in Properties. You can apply one material to every part in a drawing. First check whether all parts in that file really share the same material.",
+          "If useful, enable thickness from STEP under Material. Review the suggested material type and add matching sheets in Stock for each combination of material and thickness."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stock",
+    "title": "Manage inventory and offcuts",
+    "keywords": "stock inventory offcut remnant add size template deduct location price per sheet missing material",
+    "intro": "Stock belongs to the current project. Recalculating does not use up inventory. A local stock template carries your reviewed inventory over to new blank projects.",
+    "topics": [
+      {
+        "title": "Record available sheets",
+        "steps": [
+          "Open Stock and click the standard sheet. Set the quantity to the number actually available. Disable the standard format to use only the remaining sizes.",
+          "Add a sheet size or offcut. Enter material, width, height, location and quantity. A blank unit price uses the square metre rate. A price of €0 counts as free in the estimate.",
+          "Allow additional sheets on the right if the order may need several. Check stock for each thickness when the software reports missing material."
+        ]
+      },
+      {
+        "title": "Update stock after cutting",
+        "steps": [
+          "Measure the usable offcut. Open Stock and then the template controls. Choose whether to deduct planned sheets or select suitable rectangular offcuts.",
+          "When keeping offcuts, the program automatically deducts the sheets used in the template and rounds offcut dimensions down. Save the template. Check the result in your next blank project."
+        ],
+        "note": "Saving a stock template replaces the previous one on this computer. Open projects keep their own stock. Reconcile concurrent orders yourself."
+      }
+    ]
+  },
+  {
+    "id": "zones",
+    "title": "Keep-out zones for clamps and knots",
+    "keywords": "fixture clamp screw knot defect keep-out zone obstacle polygon height Z clearance allowance split sheet",
+    "intro": "A keep-out zone excludes parts from an area. Its footprint remains blocked even at zero height. Height is the amount protruding above the sheet surface.",
+    "topics": [
+      {
+        "title": "Example with a fixture",
+        "steps": [
+          "Open Keep-out zones and choose the sheet format at the top. Use a 1,600 × 1,000 mm sheet for this example. Drag out a rectangle or use the plus button to add a zone.",
+          "Choose a fixture and enter X 640, Y 385, width 180, length 130 and height Z 145 mm. X runs right from the left edge, Y down from the top. The coordinates refer to the top left of the bounding rectangle.",
+          "Enter an extra allowance if needed. With an 8 mm part gap and a 5 mm allowance, the search keeps at least 13 mm clear of this zone. Review position and height in the 3D preview and apply the changes."
+        ]
+      },
+      {
+        "title": "Exclude a defect on just one sheet",
+        "steps": [
+          "Choose a circle or ellipse for a knot. For an irregular defect, choose a polygon, click the vertices in order and close it. Edges must not cross.",
+          "Set the type to knot or defect. For a flush surface, set Z to 0. Move or rotate the area. Select small or overlapping areas from the list.",
+          "If the format has several sheets in stock, split off one sheet before applying the changes. Only that sheet will receive the draft. Without splitting, the change applies to the whole format."
+        ]
+      },
+      {
+        "title": "Reuse recurring positions",
+        "steps": [
+          "Open templates, enter a name and save the arrangement. Inserting a template adds its zones at their stored positions. Check for duplicates.",
+          "A format allows up to 250 zones. If a changed zone intersects a part, arrange again. Changing only the height in the zone dialog preserves the layout."
+        ],
+        "note": "The DXF omits keep-out zones. In CAM, check actual tool, holder and spindle clearance and all moves over fixtures."
+      }
+    ]
+  },
+  {
+    "id": "machines",
+    "title": "Machine profiles and workholding",
+    "keywords": "CNC machine cutter profile origin work envelope tool library workholding screw head feed",
+    "intro": "A machine profile combines the work envelope, origins, tools, rates and recurring fixtures. A saved project keeps its own copy of the active profile.",
+    "topics": [
+      {
+        "title": "Define the machine and tools",
+        "steps": [
+          "Open CNC, click machine profiles or the current profile name at the top and choose New. Enter the name, usable width X, length Y and available height Z above the table.",
+          "Choose separate XY origins for the machine and workpiece. Select the top or bottom of the sheet as the Z reference. Enter rapid speed in mm/min and the hourly machine rate.",
+          "Add cutters under tools, including diameter, feed rate and depth per pass. Select the default cutter. Replace all example values with verified data for your machine."
+        ]
+      },
+      {
+        "title": "Apply fixtures with the profile",
+        "steps": [
+          "Open the workholding tab and edit fixtures. Add clamps or screws. For screws, enter the head footprint and protrusion. Measure X and Y from the top left of the standard sheet.",
+          "Apply fixtures to the profile, save it and use it in the project. Additional sheet sizes retain their own keep-out zones. Record knots on the corresponding sheet.",
+          "If you frequently switch machines, enable profile selection when opening a project. After changing a local template, apply it to the project again."
+        ],
+        "note": "For an 18 mm sheet with a maximum protrusion of 45 mm, the program compares 63 mm with the available Z height. Incompatible sheets are skipped. This dimensional check cannot detect collisions during motion."
+      }
+    ]
+  },
+  {
+    "id": "optimize",
+    "title": "Control the optimisation",
+    "keywords": "optimise arrange calculate search time limit slider waste objective cost remnant continuous cancel",
+    "intro": "The search favours layouts with more parts placed. When the counts match, your objective decides. A longer search can improve a layout but cannot guarantee the best solution.",
+    "topics": [
+      {
+        "title": "Choose an objective",
+        "steps": [
+          "Open Optimise. Choose low waste to reduce unused area, fewer sheets when each change takes time, or a large offcut to favour a single rectangular reserve.",
+          "The low material cost option compares whole-sheet prices. Short travel estimates empty moves between contours. Check prices and the workpiece origin first.",
+          "For a first comparison, try 10 seconds and 3 layouts. Start the search immediately or adjust the sliders above Arrange parts and start there."
+        ]
+      },
+      {
+        "title": "Adjust a running search",
+        "steps": [
+          "Set the time limit between 0.1 and 3,600 seconds and the number of layouts from 1 to 12. Preparation and final checks take additional time. A thorough search tests more positions and swaps.",
+          "Watch the attempts and placed count in the preview. Use “+ 30 s” to extend a timed search. Accept the best layout to finish early. Accepting a partial layout leaves parts missing.",
+          "Enable continuous search to run until you accept a layout. The time limit applies to the first round and later rounds may take longer. Accept the result or cancel to return to the previous layout."
+        ],
+        "note": "Turn continuous search off again for your next timed run."
+      }
+    ]
+  },
+  {
+    "id": "performance",
+    "title": "Read CPU, thread and RAM statistics",
+    "keywords": "processor cores multicore threads CPU load utilisation RAM memory performance footer elapsed slow",
+    "intro": "Cut plan utilisation measures material use. The CPU figure in the footer measures how busy your computer is. These percentages describe different things.",
+    "topics": [
+      {
+        "title": "Set computing resources",
+        "steps": [
+          "Open Optimise and find the CPU performance selector. Energy saving uses one calculation thread. Balanced uses about half the detected logical processors, up to four.",
+          "Choose a manual limit or allow all detected logical processors with maximum performance. Apply the change. The preference is local to this computer.",
+          "The number of useful attempts and estimated memory needs limit the threads actually started. Some tasks finish earlier. Small projects may gain little from using more threads."
+        ]
+      },
+      {
+        "title": "Read the footer",
+        "steps": [
+          "Enable Show performance data in Settings if needed. In the Windows version, click the footer. Watch elapsed time and active calculation threads during a search.",
+          "Compare overall CPU load with CM Nesting’s share. Individual readings represent logical processors. A physical core can provide several logical processors. The physical core count appears when available from Windows.",
+          "RAM readings show memory in use and total capacity. The CM Nesting estimate adds up its processes’ working sets. Shared memory may be counted more than once."
+        ],
+        "note": "If memory is tight, reduce the thread limit and close unused projects after saving them. Compare runs using the same job and objective."
+      }
+    ]
+  },
+  {
+    "id": "variants",
+    "title": "Compare and select layouts",
+    "keywords": "layouts results utilisation net area offcut waste missing parts compare cost",
+    "intro": "Layouts with identical utilisation can leave very different offcuts. One continuous strip may be more useful for the next order than many small gaps.",
+    "topics": [
+      {
+        "title": "Assess the alternatives",
+        "steps": [
+          "Request more than one layout in Optimise before starting. Open Layouts after the search. Only distinct solutions appear. The requested count is a maximum.",
+          "Compare missing parts and sheet counts first. Then review material cost, waste, largest rectangular offcut and estimated travel. For several sheets, inspect each sheet number in turn.",
+          "Click your preferred preview. This selects the complete layout across all sheets. Save it before making further changes."
+        ],
+        "note": "For example, 0.72 m² of net part area on 0.96 m² of sheet gives 75% utilisation. Holes are excluded from net area. This percentage does not indicate whether the order is complete."
+      }
+    ]
+  },
+  {
+    "id": "manual",
+    "title": "Move parts in the plan by hand",
+    "keywords": "manual move align distribute duplicate lock position angle group snap partial optimisation right-click",
+    "intro": "Change the location of a part in the cut plan. To change its shape, open the 2D editor.",
+    "topics": [
+      {
+        "title": "Position a group precisely",
+        "steps": [
+          "Click a part and add others with Ctrl+click. Drag the selection together. Hold Alt to temporarily disable snapping while dragging.",
+          "Right-click to edit position and angle. X and Y refer to the bounding rectangle. Y starts at the top unless you choose the bottom edge. A group angle describes additional rotation.",
+          "Use the alignment and distribution controls for a shared edge or equal spacing. With three or more parts and no fixed gap, the two outer positions stay put. Gaps apply to the bounding rectangles."
+        ]
+      },
+      {
+        "title": "Rearrange selected parts only",
+        "steps": [
+          "Right-click and optimise the selection. All other parts stay put. Before a full search, lock any positions you need to keep. Unlock them to edit again.",
+          "Moving parts to another sheet requires a compatible sheet already in use. Duplicating looks for free space and increases the requested quantity for order parts. Check the parts list.",
+          "Press Ctrl+Z to undo the last edit and Ctrl+Y to redo it. If a move is rejected, check keep-out zones, clearances and allowed rotations."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "measure",
+    "title": "Measure contours and distances",
+    "keywords": "measure dimension point distance radius diameter circle horizontal vertical keep",
+    "intro": "Use Measure on the active sheet to find, for example, the smallest gap between a clamp and a cutting edge.",
+    "topics": [
+      {
+        "title": "Choose a measurement mode",
+        "steps": [
+          "Select shortest distance. Click two different parts, sheet edges or keep-out zones. Check which contours are highlighted.",
+          "Choose point-to-point, horizontal or vertical distance. Click the start and end. Hold Alt to bypass snapping to contours.",
+          "In diameter and radius mode, click a recognised circle once. A polygon made of short straight segments may lack circle data."
+        ]
+      },
+      {
+        "title": "Keep dimensions",
+        "steps": [
+          "Keep the dimension using the button next to the mode. Part gaps follow part positions. Free point dimensions stay at the original coordinates.",
+          "The bin removes the last saved dimension on the current sheet. Esc exits measurement mode. A completely recalculated layout starts without dimension lines."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "library",
+    "title": "Reuse parts from the library",
+    "keywords": "parts library cmteile save favourite category folder import export backup",
+    "intro": "The local library stores individual 2D contours and their operations. Keep the project file for an original STEP model or an entire job.",
+    "topics": [
+      {
+        "title": "Store and find a part",
+        "steps": [
+          "Open Library and save a part from the project. Alternatively, right-click a part in the plan and save it to the library.",
+          "Give it a descriptive name, folder and category. Star frequently used parts. Search by name or material in your next project and inspect the preview.",
+          "Check material, thickness and quantity. Adding to the order extends the parts list. For a filler part the quantity limits the number of extras."
+        ]
+      },
+      {
+        "title": "Transfer the library",
+        "steps": [
+          "Export the library. Keep the .cmteile file as a backup. Open Library on the destination computer, select import and choose that file.",
+          "Review the added parts. Existing entries are retained. The library holds up to 500 parts with a combined limit of 25 MB."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fillers",
+    "title": "Fill unused space with extra parts",
+    "keywords": "filler parts fill unused space extra quantity priority turquoise reserve automatic minimum offcut",
+    "intro": "Fillers use empty areas on sheets already in use. Order parts stay in their positions. All ordered parts must be placed first.",
+    "topics": [
+      {
+        "title": "Plan extra copies",
+        "steps": [
+          "If a part is only for filling, clear its checkbox in the parts list before arranging the order. Arrange the parts and open Fill unused space next to the sheet selector.",
+          "Select the current sheet or all occupied sheets. For example, enable a disc with minimum 0, maximum 15 and high priority. Minimum quantities are considered first. The overall limit is 500 parts.",
+          "If needed, reserve a rectangle such as 300 × 200 mm on each sheet. Use 0 × 0 mm for no reserve. Start filling. If the requirements cannot be met, lower the minimums or the reserve."
+        ]
+      },
+      {
+        "title": "Review or remove extras",
+        "steps": [
+          "Check turquoise parts marked F in the layout. Order quantities stay unchanged. Sheet DXF files include the extra contours on the usual operation layers.",
+          "Remove a single filler by right-clicking it or remove several from Fill unused space. Ctrl+Z restores the previous state.",
+          "For repeat orders select all sheets, enable filling after arrangement and save the rules. Without automatic filling, rearranging removes existing extras."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viewer",
+    "title": "Inspect a layout in 3D",
+    "keywords": "3D plan wood material preview rotate zoom transparent yellow black red heights",
+    "intro": "The 3D plan displays the current sheet with its arranged parts. The 3D model view is for choosing the support face of an imported STEP solid.",
+    "topics": [
+      {
+        "title": "Inspect workholding",
+        "steps": [
+          "Select a sheet in the cut plan and open the 3D plan. Drag to rotate. Shift+drag pans. Scroll to zoom and press F to fit.",
+          "Click a part or a list entry. Isolate the selection to see it alone. Show all objects again to restore the overview. Use front or right views to compare heights.",
+          "Black and yellow indicates fixtures, red and black indicates defects. Show heights or make keep-out zones transparent. Changing the material preview or hiding parts does not alter this cut plan."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cnc",
+    "title": "Plan cutters, tabs and cutting order",
+    "keywords": "CNC cutter tool diameter feed depth pass tabs bridges order time cost CAM",
+    "intro": "Use CNC to prepare the job and obtain an estimate. Set up actual machining afterwards in CAM.",
+    "topics": [
+      {
+        "title": "Check tool data",
+        "steps": [
+          "Open CNC. Click a tool or create a new one. Check diameter, feed in mm/min and depth in mm per pass. Save and select the tool.",
+          "If required, enforce at least the tool diameter as part spacing. If the gap is smaller than the active cutter, correct it and recalculate. Also check margins and cutter compensation in CAM."
+        ]
+      },
+      {
+        "title": "Review tabs and cutting order",
+        "steps": [
+          "Set the tab width, enable tab suggestions and apply. After calculation reopen CNC and inspect the cutting sequence.",
+          "Check that inner operations precede the surrounding outer contour. Suggested holding tabs apply to straight outer edges. Define the actual tabs in CAM."
+        ],
+        "note": "The estimate uses contour lengths, passes, feed and empty moves. Pockets and engravings count as one circuit. Setup, plunging, acceleration and complete pocket clearing are excluded."
+      }
+    ]
+  },
+  {
+    "id": "dxf",
+    "title": "Export sheets and individual parts as DXF",
+    "keywords": "DXF R12 R2000 ZIP export layers colours ACI sheet outline origin circles arcs labels engraving",
+    "intro": "DXF opens a preview of the exported geometry in millimetres. You can export parts before arranging them. A sheet file requires a cut plan.",
+    "topics": [
+      {
+        "title": "Choose the scope and origin",
+        "steps": [
+          "Select the profile and a compatible DXF format, R12 or R2000. Choose one sheet or an individual part as the scope. An individual part keeps its original orientation.",
+          "For multiple files, choose a ZIP with one DXF per sheet or per part type. Part types produce one file per active item regardless of quantity.",
+          "Placing all sheets side by side aligns their bottom edges. Enter the spacing between sheets. The origin then applies to the whole drawing. The orange crosshair appears only in the preview."
+        ]
+      },
+      {
+        "title": "Review layers and curves",
+        "steps": [
+          "Enable true circles and arcs to preserve known circular geometry. Point sequences such as STEP projections remain polylines. Check narrow gaps along curved edges.",
+          "Open layers and colours. For outer cuts, inner cuts, holes, pockets and engraving, choose whether to export each layer, its name and a colour index from 1 to 255. Unchecked layers are omitted.",
+          "Scroll to zoom, drag to move the drawing and double-click to fit it to the window. Review warnings. Save the preset locally if needed. Save the DXF or the ZIP archive for multiple files."
+        ],
+        "note": "Sheet outlines and labels add geometry. Part numbers and names are engraving strokes. Labels may be omitted where space is insufficient. Verify which lines should actually be machined."
+      }
+    ]
+  },
+  {
+    "id": "estlcam",
+    "title": "Send a DXF to Estlcam",
+    "keywords": "Estlcam Plus CAM send open tool depth layer name sequence origin T02 cutter",
+    "intro": "The Estlcam profile uses ASCII DXF R12 in millimetres with a bottom-left origin. Sheet outline and labels start disabled. Estlcam Plus can also add tool and depth to layer names.",
+    "topics": [
+      {
+        "title": "Assign tools and depths",
+        "steps": [
+          "Open DXF and choose Estlcam Plus. Check the workpiece origin from the machine profile against the crosshair. Compare the coordinate range with the intended setup.",
+          "Open tools and depths. Choose a cutter for each operation and enable the desired layer name details. With depths enabled, blank cut and hole depths use sheet thickness. Enter separate values to include depths for pockets, engravings and text.",
+          "Read AUSSEN_T02_D3P175_Z18 as outer profile, tool 2, diameter 3.175 mm and depth 18 mm. Play the suggested cutting sequence or inspect it step by step."
+        ]
+      },
+      {
+        "title": "Open and check a file",
+        "steps": [
+          "Choose a single DXF instead of ZIP output. In the Windows edition, use the button to open in Estlcam. Select the installed Estlcam CAM application and then the drawing destination.",
+          "CM Nesting passes the saved file name on launch. If your Estlcam version does not load it, open it manually there. Choose millimetres and measure a known edge."
+        ],
+        "note": "Layer names are labels for assigning operations. Set the tools, depths, passes, tabs and sequence in CAM. Verify the origin, compensation, travel and Z clearance independently of the preview."
+      }
+    ]
+  },
+  {
+    "id": "reports",
+    "title": "Workshop documents, labels and estimates",
+    "keywords": "reports workshop PDF A3 A4 QR labels print Excel XLSX parts list CSV SVG ZIP price cost",
+    "intro": "Reports creates workshop documents. Export provides drawings and placement data. Check the missing part count before either operation.",
+    "topics": [
+      {
+        "title": "Print the plan and labels",
+        "steps": [
+          "Open Reports. Select an A4 or A3 PDF with the cut plan and parts list. Create the file. Each sheet gets a page. Use this overview for reference only, never as a full-scale routing template.",
+          "For labels, choose the A4 QR label PDF. Print at 100% without scaling to fit. Compare a test print on plain paper with the two-column, seven-row label sheet. Each label is 94 × 37 mm."
+        ]
+      },
+      {
+        "title": "Export positions and costs",
+        "steps": [
+          "Choose the Excel estimate in Reports. Compare material costs, machine time, positions, operation order and keep-out zones. In incomplete jobs, estimates and labels cover only placed parts.",
+          "Export an SVG for the current sheet or a CSV of placed parts. CSV and Excel positions refer to the lower-left corner of the bounding rectangle, measured from the bottom left of the sheet.",
+          "The complete ZIP includes DXF and SVG files per sheet plus a shared CSV. Curves in this package are polylines. For true arcs use the dedicated DXF dialog."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shortcuts",
+    "title": "Help and keyboard shortcuts",
+    "keywords": "F1 user manual help search PDF print keyboard shortcuts Ctrl Alt mouse Esc undo",
+    "intro": "Some keys perform different actions depending on the workspace. Leave text or number fields before using a tool shortcut.",
+    "topics": [
+      {
+        "title": "Look up a topic",
+        "steps": [
+          "Press F1 in the relevant workspace. Search for “keep-out zones”, “cutter” or “offcut”. Select the matching result and read the related steps. In the manual, Ctrl+F selects the search field. Use the up and down arrows there to move between results. Esc clears the search text first and closes help when the field is empty.",
+          "Open the User manual for the complete workflow. In the Windows edition, click “Save as PDF” and choose a destination. Open the PDF to print it. In the browser version, use Print."
+        ]
+      },
+      {
+        "title": "Windows and the cut plan",
+        "steps": [
+          "Ctrl+N opens a new tab, Ctrl+O a project and Ctrl+I CAD import. Ctrl+S saves the active job and Ctrl+E opens Export. Ctrl+Shift+N opens a new window.",
+          "Alt shows the Windows menu. F11 toggles full screen. In the plan, R rotates the selection. Ctrl+click selects several parts and Alt while dragging disables snapping. Ctrl+Z undoes an edit and Ctrl+Y redoes it."
+        ]
+      },
+      {
+        "title": "In the 2D editor",
+        "steps": [
+          "V selects, L activates the lasso and H pans. R starts a rectangle, C a circle, B a hole, P a polygon and F a polyline. K edits nodes and M measures.",
+          "Ctrl+A selects visible paths, Ctrl+D duplicates, Ctrl+G groups and Ctrl+Shift+G ungroups. Home fits the view. In the editor, Ctrl+S applies the drawing. Save the project separately afterwards."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "troubleshooting",
+    "title": "Troubleshooting",
+    "keywords": "error problem missing unplaced fit disabled blank slow wrong size crash update offline restore",
+    "intro": "Start with the first step where the result differs from what you expected. Save a copy of the project before making substantial changes.",
+    "topics": [
+      {
+        "title": "A drawing is empty or parts are missing",
+        "steps": [
+          "Check the selected file, enabled layers and part checkboxes in CAD selection. Clear any search text in the left list. Compare scale with a known length.",
+          "Check open endpoints on dashed red lines. For STEP review the support face and visible solids. For DWG or DXF try exporting just the needed 2D geometry from the source program as ASCII DXF."
+        ]
+      },
+      {
+        "title": "The order will not fit",
+        "steps": [
+          "Check the material and thickness of each missing part, then available sheet quantities and the machine envelope. Add twice the margin to the outside dimension. Allow for rotation rules and blocked areas.",
+          "Check whether additional sheets are allowed and review locked parts. Only then increase search time. Keep required tool clearances intact even if a smaller gap would make the layout fit."
+        ]
+      },
+      {
+        "title": "Output or an update is blocked",
+        "steps": [
+          "Sheet reports require a populated sheet. If output is disabled, check curve gaps and the active machine profile. If DXF lines are missing, check scope, enabled layers and open contours.",
+          "Save every open tab before updating, including those in other windows. End the running search and close dialogs. If offline, you can continue working locally and retry the update check later."
+        ]
+      }
+    ]
+  }
+]

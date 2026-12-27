@@ -1,0 +1,137 @@
+/* The status strip sits below the work area, including during optimisation. */
+#body{height:calc(100% - var(--head) - var(--band) - var(--mobile) - var(--foot,0px))}
+#startPage,#busy{bottom:var(--foot,0px)}
+#busy>div:has(#livePreview){max-height:calc(97dvh - var(--foot,0px))}
+#performanceBar{height:var(--foot);position:fixed;inset:auto 0 0;background:var(--nav);border-top:1px solid var(--line);z-index:13}
+#showStats{display:flex;width:100%;height:100%;min-height:0;padding:0 15px;gap:22px;border-radius:0;font:11px DM,Segoe UI,sans-serif;color:var(--muted)}
+#showStats>span{display:flex;align-items:center;gap:6px;min-width:0}
+#showStats b,#perfSummary b,#coreGraph b{font:11px Mono,monospace;color:var(--title)}
+#showStats .ic{width:14px;color:var(--muted)}
+#showStats .meterStatus{margin-right:auto;overflow:hidden}
+#showStats .meterStatus i{flex:none;width:6px;height:6px;background:var(--green);border-radius:50%}
+#showStats .meterStatus.calculating i{background:var(--accent)}
+#performanceBar meter,#coreGraph meter{width:52px;height:11px;border:0}
+meter::-webkit-meter-bar{border:0;background:var(--line2)}
+meter::-webkit-meter-optimum-value{background:var(--green)}
+#perfDetails{padding:22px;gap:12px;overflow:auto;width:min(560px,96vw)}
+#perfDetails .heading,#perfDetails h3{margin:0;justify-content:space-between}
+#perfDetails h3{margin-top:8px}
+#perfSummary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#perfSummary>div{background:var(--sub);padding:10px 14px;border-radius:7px;color:var(--muted);font-size:12px}
+#perfSummary b{display:block;font-size:14px;margin-top:3px}
+#coreGraph{display:grid;grid-template-columns:repeat(auto-fit,minmax(143px,1fr));gap:8px 18px;font:11px Mono,monospace;color:var(--muted)}
+#coreGraph>div{display:flex;gap:7px;align-items:center}
+#coreGraph meter{flex:1}
+#perfNote,.autoText{font-size:12px;color:var(--muted);line-height:1.55}
+#languageError{color:#ef8561}
+#appLanguage{margin-bottom:13px}
+#guidePanel{width:min(1110px,96vw);height:min(820px,93dvh);max-height:96dvh;overflow:hidden}
+.guideHead,.guideLinks,.bookBrand,.guideArrows,.chapterTop,.guideFind{display:flex;align-items:center;gap:9px}
+.guideHead{background:var(--nav);padding:13px 20px;flex-shrink:0;border-bottom:1px solid var(--line)}
+.bookBrand{margin-right:auto;color:var(--accent)}
+.bookBrand .ic{height:23px;width:23px}
+.bookBrand small{font:11px Mono,monospace;color:var(--soft);margin-left:7px}
+#saveBook{background:var(--tint);color:var(--accent)}
+.bookGrid{display:grid;grid-template-columns:clamp(245px,27vw,318px) 1fr;min-height:0;flex:1}
+.bookSide{min-height:0;display:flex;flex-direction:column;background:var(--nav);border-right:1px solid var(--line)}
+.guideFind{margin:18px 16px 14px;position:relative}
+.guideFind>.ic{position:absolute;left:11px;color:var(--muted)}
+#helpQuery{padding-inline:36px 29px;margin:0;height:40px;background:var(--sub)}
+#helpQuery::-webkit-search-cancel-button{appearance:none}
+#clearHelp{position:absolute;right:4px;width:23px;min-height:23px}
+.chaptersLead,.chapterTop{font-weight:bold;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px}
+.chaptersLead{padding:1px 21px 10px}
+#bookIndex{padding:0 9px 15px}
+#bookIndex button{padding:8px 12px;width:100%;display:block;position:relative;padding-left:40px;text-align:left;white-space:normal;line-height:1.4;font-weight:400;overflow-wrap:anywhere}
+#bookIndex span{position:absolute;left:11px;color:var(--soft);font:11px Mono,monospace;top:11px}
+#bookIndex button[aria-current=true],#bookIndex button[aria-current=true] span{color:var(--accent);font-weight:bold}
+#bookIndex button[aria-current=true]{background:var(--active)}
+#bookPage{padding:clamp(20px,3vw,40px) clamp(20px,4vw,55px);min-width:0;overflow-wrap:anywhere;font-size:15px;line-height:1.6}
+.chapterTop{justify-content:space-between;color:var(--accent)}
+.chapterTop b{font:12px Mono,monospace;color:var(--muted)}
+#bookPage h1{font-size:clamp(23px,2.4vw,31px);letter-spacing:-.7px;color:var(--title);line-height:1.2;margin:11px 0 15px}
+#bookPage .lead{font-size:16px;color:var(--muted);margin:0 0 25px}
+#bookPage h3{font-size:18px;margin:27px 0 10px}
+#bookPage ol{list-style:none;padding:0;margin:0;counter-reset:guideStep}
+#bookPage li{counter-increment:guideStep;position:relative;padding-left:36px;margin-bottom:12px}
+#bookPage li::before{content:counter(guideStep);font:bold 12px DM,sans-serif;position:absolute;left:0;top:0;width:24px;line-height:24px;text-align:center;border-radius:50%;background:var(--sub);color:var(--green)}
+#bookPage pre{white-space:pre-wrap;font-size:12px}
+.guideNote{border-left:3px solid var(--accent);padding:13px 16px;margin-block:21px;background:var(--tint);font-size:14px}
+.guideNote b{display:block;margin-bottom:3px;color:var(--accent)}
+.guideArrows{justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:27px;gap:4px}
+.guideArrows button{color:var(--accent);white-space:normal;line-height:1.4}
+#guidePanel mark{background:#ffcf77;color:#1c2025;border-radius:2px}
+.guideLinks{padding:8px 15px;background:var(--nav);border-top:1px solid var(--line);overflow:auto;flex-shrink:0;scrollbar-width:thin}
+.guideLinks button{flex:none;min-height:28px;font-size:12px;padding:0 9px;color:var(--muted)}
+#bookMessage{font-size:12px;color:var(--green)}
+#bookMessage:empty{display:none}
+#bookMessage:not(:empty){position:absolute;top:62px;right:32px;background:var(--field);padding:8px;border-radius:5px}
+#guidePanel .nothingFound{color:var(--muted)}
+#guidePanel .autoText{display:block;padding:18px 0 0}
+#guidePanel button:hover{color:var(--accent)}
+@media(max-width:1300px){header nav{gap:1px}nav button{padding-inline:7px}}
+@media(max-width:1160px){nav button span{display:none}header nav button{min-width:30px}}
+@media(max-width:850px){
+ #showStats{gap:14px;padding-inline:9px}
+ #showStats meter,#showStats .physical,.bookBrand small{display:none}
+ .bookGrid{grid-template-columns:215px 1fr}
+ #bookPage{font-size:14px}
+ .guideFind{margin:12px}
+}
+@media(max-width:680px){
+ #showStats{gap:10px;font-size:10px}
+ #showStats .ramTotal,#showStats .meterStatus span,#showStats .coresLine{display:none}
+ .bookGrid{display:flex;flex-direction:column}
+ .bookSide{border-bottom:1px solid var(--line);border-right:0;flex-shrink:0}
+ #bookIndex{max-height:17dvh;padding-bottom:5px}
+ #bookIndex button{font-size:12px;min-height:27px;padding-block:5px}
+ #bookIndex span{top:7px}
+ .chaptersLead{padding-bottom:4px}
+ .guideFind{margin:8px 12px}
+ .guideHead{padding:7px 10px;gap:5px}
+ .bookBrand h2{font-size:14px}
+ #saveBook{white-space:normal;line-height:1.25;font-size:12px}
+ #saveBook .ic,.bookBrand .ic{display:none}
+ #bookPage{flex:1}
+ .guideLinks{padding:5px}
+}
+@media(max-width:480px){nav .export{margin-left:2px;padding:0 6px}header nav button,header nav button.icon{width:27px;min-width:25px}#titleEdit{display:none}#showStats .ic{display:none}}
+#printBook{display:none}
+@page{
+ size:A4;
+ margin:16mm 18mm 18mm;
+ @bottom-left{content:"CM Nesting";font:9pt DM,Arial;color:#556575}
+ @bottom-right{content:counter(page) " / " counter(pages);font:9pt Mono,monospace;color:#556575}
+}
+@media print{
+ html:root,html:root.light,body{height:auto!important;overflow:visible!important;display:block!important;background:white!important;color:#1f303c!important;print-color-adjust:exact;color-scheme:light}
+ body>*:not(#printBook),dialog[open],dialog::backdrop{display:none!important}
+ #printBook{display:block;line-height:1.47;font-size:11pt}
+ #printBook .bookBanner{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #e59138;padding:0 0 3mm;color:#334859;font:bold 12pt DM,Arial,sans-serif}
+ #printBook .bookBanner b{font:10pt Mono,monospace}
+ #printBook h1{font-size:22pt;margin:6mm 0 4mm;line-height:1.2;color:#182a38}
+ #printBook h3{font-size:13pt;margin:6mm 0 3mm;color:#1b645c;break-after:avoid}
+ #printBook p.lead{font-size:11.5pt;color:#405665;margin-bottom:5mm}
+ #printBook a{color:#233b4d;text-decoration:none}
+ #bookToc a{display:block;padding:1.3mm 0;font-size:10.4pt;border-bottom:1px solid #e1e8eb}
+ #bookToc a b{font:9pt Mono,monospace;color:#227266;padding-right:3mm}
+ #bookToc p{font-size:10pt;margin-top:4mm}
+ #printBook article{break-before:page}
+ #printBook ol{padding-left:6mm;margin:0}
+ #printBook li{padding-left:1.5mm;margin-bottom:2.5mm;break-inside:avoid}
+ #printBook li::marker{font-weight:bold;color:#28766b}
+ #printBook .guideNote{padding:3mm 4mm;margin:4mm 0;background:#fff2df;border-left:3px solid #d9842c;font-size:10.5pt;break-inside:avoid}
+ #printBook .guideNote b{color:#924e0b}
+ #printBook .tocLink{display:block;margin-top:5mm;color:#385c75;font-size:9pt}
+}
+@media print{
+ #bookToc a{padding:1mm 0}
+ #printBook article:nth-child(3){font-size:10.4pt;line-height:1.35}
+ #printBook article:nth-child(3) h3{margin:4mm 0 2mm}
+ #printBook article:nth-child(3) h1{font-size:20pt;margin:4mm 0}
+ #printBook article:nth-child(3) .lead{font-size:10.8pt;margin-bottom:3mm}
+ #printBook article:nth-child(3) li{margin-bottom:1.8mm}
+ #printBook article:nth-child(3) .guideNote{font-size:10pt;padding:2mm 3mm;margin:3mm 0}
+}
+.guideArt{display:block;width:100%;margin:12px auto 16px;max-width:620px;border-radius:8px;background:#f3f6f9}
+@media print{.guideArt{max-height:86pt;break-inside:avoid;margin:3mm auto}}

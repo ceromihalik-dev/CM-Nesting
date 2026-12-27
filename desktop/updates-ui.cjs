@@ -1,4 +1,5 @@
 'use strict';
+const {t}=require('./language.cjs');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const service=require('./updates.cjs');
@@ -31,7 +32,7 @@ function updateController({app,dialog,windows,backend=service,platform=process.p
     automatic=v;publish(phase,progress);
   }
   async function notify(w,message,detail='',kind='info'){
-    if(live(w))await dialog.showMessageBox(w,{kind,message,detail,buttons:['Schließen']});
+    if(live(w))await dialog.showMessageBox(w,{kind,message,detail,buttons:[t('close')]});
   }
   async function guard(freeze=false){
     // Leave all tabs and projects untouched when there is anything to save.
@@ -49,15 +50,15 @@ function updateController({app,dialog,windows,backend=service,platform=process.p
     await Promise.all([...windows].map(w=>w.webContents.executeJavaScript('document.body.inert=false').catch(()=>{})));
     starting=false;
   }
-  const busyNotice=w=>notify(w,'Bitte zuerst die Projekte speichern.','Speichere Änderungen in allen Fenstern, schließe offene Dialoge und warte auf laufende Berechnungen. Starte die Prüfung anschließend erneut über „Updates“.');
+  const busyNotice=w=>notify(w,t('saveFirst'),t('saveDetails'));
   async function check(w,manual=false){
     if(!live(w))return;
-    if(!enabled){if(manual)await notify(w,'Updates sind nur in der installierten Windows-Version verfügbar.');return;}
+    if(!enabled){if(manual)await notify(w,t('installedOnly'));return;}
     if(active||starting){
       if(manual&&phase==='download'&&!cancelPrompt){
         const pending=active;
-        cancelPrompt=dialog.showMessageBox(w,{kind:'cancel',message:'Download abbrechen?',
-          detail:'Du kannst den Download später unter „Updates“ neu starten.',buttons:['Weiterladen','Download abbrechen'],cancelId:0});
+        cancelPrompt=dialog.showMessageBox(w,{kind:'cancel',message:t('cancelDownload'),
+          detail:t('laterDownload'),buttons:[t('continue'),t('cancel')],cancelId:0});
         try{
           const {response}=await cancelPrompt;
           if(response===1&&active===pending)cancel();
@@ -71,12 +72,12 @@ function updateController({app,dialog,windows,backend=service,platform=process.p
       publish('check');
       const target=await backend.latest({signal:AbortSignal.any([controller.signal,AbortSignal.timeout(10000)])});
       if(!live(w)||controller.signal.aborted)return;
-      if(!target){if(manual)await notify(w,'CM Nesting '+backend.current+' ist aktuell.');return;}
+      if(!target){if(manual)await notify(w,t('current',backend.current));return;}
       offered=true;publish('offer');
       const {response}=await dialog.showMessageBox(w,{kind:'offer',from:backend.current,to:target.version,mb:Math.ceil(target.size/1e6),
-        message:'CM Nesting '+target.version+' ist verfügbar.',
-        detail:'CM Nesting lädt das Setup von GitHub, prüft die Datei und startet nach der Installation neu. Deine Projekte und Einstellungen bleiben erhalten.',
-        buttons:['Herunterladen und installieren','Später'],cancelId:1});
+        message:t('available',target.version),
+        detail:t('offer'),
+        buttons:[t('install'),t('later')],cancelId:1});
       if(response!==0||!live(w)||controller.signal.aborted)return;
       if(!await guard())return await busyNotice(w);
       publish('download');
@@ -95,10 +96,10 @@ function updateController({app,dialog,windows,backend=service,platform=process.p
     }catch(error){
       if(freezing)await thaw();
       if(cancelPrompt)await cancelPrompt;
-      if(controller.signal.aborted){if(live(w)&&offered)await notify(w,'Der Download wurde abgebrochen.');}
+      if(controller.signal.aborted){if(live(w)&&offered)await notify(w,t('canceled'));}
       else if(manual||offered){
-        const reason=error instanceof service.UpdateError?error.message:error.name==='TimeoutError'?'Die Verbindung zu GitHub hat zu lange gedauert.':'Prüfe die Internetverbindung, den freien Speicher und die Schreibrechte.';
-        await notify(w,'Update konnte nicht abgeschlossen werden.',reason,'error');
+        const reason=error instanceof service.UpdateError?error.message:error.name==='TimeoutError'?t('timeout'):t('check');
+        await notify(w,t('failed'),reason,'error');
       }
     }finally{
       if(file)await fs.unlink(file).catch(()=>{});

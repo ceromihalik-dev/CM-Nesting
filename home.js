@@ -150,6 +150,7 @@ const startPage=(()=>{
     return '<button id="'+id+'" class="homeAction">'+icon(symbol)+'<span><b>'+text+'</b><small>'+detail+'</small></span>'+icon('arrow')+'</button>';
   }
   function init(){
+    native?.onDocument?.(key=>open(key,true));
     exampleCard=cardInfo();
     icons.home='M3 10 12 3 21 10V21H14V14H10V21H3Z';
     const button=document.createElement('button');

@@ -1,0 +1,684 @@
+[
+ {
+  "id": "start",
+  "title": "Leikkaussuunnitelma",
+  "keywords": "Käynnistä tutorial demo esimerkki kaiutin aloittelija työnkulun pesimisjyrsintä",
+  "intro": "CM Nesting sijoittaa tasomaiset osat levyille. Kokeile ensin kaiutinkotelon esimerkkiä. Et tarvitse omia piirustuksia tai kytkettyä konetta.",
+  "topics": [
+   {
+    "title": "Tutki näytelevyä",
+    "steps": [
+     "Avaa leikkaussuunnitelma ensimmäisellä käynnistyskerralla. Vasemmalla ovat osat, keskellä levy ja oikealla levyn mitat ja hakuasetukset. Voit avata esimerkin uudelleen tallentamalla työsi, painamalla suunnitelmassa F1 ja valitsemalla kaiutinkotelon.",
+     "Suurenna aukkoa hiiren rullalla. Huomaa pienet osat aukon sisällä. Alkuperäisessä suunnitelmassa yhdelle levylle mahtuu 14 osaa.",
+     "Poista aukkojen käyttö käytöstä ja käynnistä osien sijoittelu. Vertaa levyjen määrää, puuttuvia osia ja käyttöastetta. Ota valinta takaisin käyttöön seuraavaa yritystä varten."
+    ]
+   },
+   {
+    "title": "Aloita oma työsi",
+    "steps": [
+     "Käytä projektin välilehtien vieressä olevaa plusmerkkiä aloittaaksesi tyhjän projektin. - Anna sille nimi huipulla. Aseta materiaali, arkin koko ja määrä vastaamaan varastosi.",
+     "Lataa CAD-tiedostoja tai piirrä osa. Tarkista mitat tunnetun pituuden mukaan. Määrät, kierrosten ja tulliselvitysten määrä. Tarkistakaa geometria.",
+     "Järjestä osat. Vertaa tehtyjä määriä tilaukseen. Paina Ctrl+S tallentaaksesi projektin. Avaa tulostuspaneeli työpajoja varten tai DXF ääriviivoja varten."
+    ],
+    "note": "Leikkaussuunnitelma näyttää osien paikat. CAM laskee todelliset työkaluradat. CM Nesting ei luo G-koodia eikä ohjaa koneita."
+   }
+  ]
+ },
+ {
+  "id": "setup",
+  "title": "Asennus, kieli ja päivitykset",
+  "keywords": "Windows-asetukset asentaa saksan kielen kytkin asetukset äänet versio julkaisu auttaa F1 yksikköä tuumaa senttimetriä mm cm Kieli Asetukset Mittayksikkö",
+  "intro": "64-bittinen Windows-versio sisältää sen ajoajan. Piirustuksesi ja apusi ovat saatavilla paikallisesti. Vain verkko-ominaisuudet, kuten päivitystarkastukset, tarvitsevat internetyhteyden.",
+  "topics": [
+   {
+    "title": "Määritä sovellus",
+    "steps": [
+     "Suorita asennus ja valitse kieli. Saksa on oletus. Seuraa ohjeita ja avaa CM Nesting sen pikanäppäintä.",
+     "Voit vaihtaa myöhemmin, avaa asetukset ja valitse haluamasi kieli. Oma projektisi ja osanimet säilyvät.",
+     "Käytä otsikkoon kuuluvaa kaiutinta vaimentamaan tai sallimaan ilmoitusäänet. Paina F1:tä saadaksesi apua. Yritä etsiä Grain."
+    ]
+   },
+   {
+    "title": "Valitse arkkien mitat ja välit",
+    "steps": [
+     "Valitse asetuksissa millimetrit (mm), senttimetrit (cm) tai tuumat (in). Valinta koskee oletuslevyn mittoja, reunavaraa ja osien välistä etäisyyttä.",
+     "Yksi tuuma on 25,4 mm. 24 tuumaa leveää arkkia varten kirjoita 24 tuumaa valitulla tuuman kohdalla. Tämä vastaa 609,6 mm:n sisäistä pituutta. Tarkista näytetty yksikkö muiden kenttien varalta."
+    ],
+    "note": "Hankkeessa käytetään mm sisäpuolelta. DXF- ja CAM-työvirtojen määrä on edelleen millimetreinä. Valitse CAD-tuontiyksikkö erikseen lähdetiedoston mukaan."
+   },
+   {
+    "title": "Asenna uusi versio",
+    "steps": [
+     "Käytä odottavia muokkaimen muutoksia ja tallenna jokainen projektivälilehti jokaiseen ikkunaan. Odota laskelmia loppuun ja sulje avoimet ikkunat.",
+     "Avaa päivitykset. Valitse ladata ja asentaa nyt tai lykätä. Kun lataat, klikkaa prosenttiindikaattori peruuttaa.",
+     "Kun olet aloittanut alusta, tarkista versio otsikosta. Klikkaa sitä sovellustietoja ja julkaisutiedot. Paina Alt ja käytä Ohje-valikkoa, jotta voit valita automaattisen päivityksen tarkistukset."
+    ],
+    "note": "Asentajalla ei ole digitaalista kustantajan allekirjoitusta. Käytä virallista projektin julkaisua. Sisäänrakennettu päivityslaite tarkastaa SHA-256:n muun tarkastuksen lisäksi."
+   }
+  ]
+ },
+ {
+  "id": "home",
+  "title": "Koti, mallit ja työtila",
+  "keywords": "koti viime historia malli poistaa ikkunanäyttö paneelien asettelu zoom sidebar laituri Aloitussivu",
+  "intro": "Käytä talon kuvaketta otsikossa palata kotiin välillä työpaikkoja. Paina Esc palataksesi nykyiseen projektiin.",
+  "topics": [
+   {
+    "title": "Avaa oikea versio",
+    "steps": [
+     "Valitse yksi kahdestatoista uusimmasta kirjauksesta. Esikatselussa näkyy kuva. Kun valitset tiedostoikkunan kautta avatun tiedoston, ohjelma lukee sen uudelleen levyltä.",
+     "Ikkunassa pudotetut hankkeet voidaan luetella paikallisiksi kopioiksi. Jos olet siirtänyt tai muokannut tiedostoa muualla, avaa alkuperäinen projektitiedostoikkunan kautta.",
+     "Poista vanhentuneet historiamerkinnät. Alkuperäinen tiedosto pysyy levyllä. Pohjalla voit valita, näytetäänkö kotisivu startup."
+    ]
+   },
+   {
+    "title": "Valmistautukaa toistamaan työt",
+    "steps": [
+     "Avaa määritetty projekti. Klikkaa taloa, mene malleja ja tallenna nykyinen projekti mallina. Anna sille nimi, kuten ...Kirjahylly 18 mm.",
+     "Avaa malli seuraavaan tilaukseen. Se sisältää piirustukset, koneen profiilin ja kaikki olemassa olevat asettelut. Tarkistakaa varastot, pysykää poissa alueelta ja määristä. Tallenna uusi työ omalla nimellään."
+    ]
+   },
+   {
+    "title": "Tee enemmän tilaa piirustukseen",
+    "steps": [
+     "Käytä näkymän ohjaimia suunnitelman laajentamiseen. Paina Esc palauttaaksesi sivupalkit. Kapeassa ikkunassa, vaihda osien välillä, suunnitelma ja arkki pohjassa.",
+     "Laajassa ikkunassa, kaksoisnapsauta paneelin suunta. Vedä otsikko ja muuttaa kokoa alaoikealla. Tuplaklikkaa uudestaan telakoidaksesi sen.",
+     "Tallenna ja muista haluamasi ulkoasu näkymän ohjaimissa. Palauta oletus nollata se. Uusi ikkuna avaa oman projektinsa seuraavassa näytössä, jos se on saatavilla."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Projektien tallennus ja palautus",
+  "keywords": "cmnest tallenna avannut varmuuskopio palauttaa palautuksen tietojen menetys -tiedosto tab kaatuu autosave -tiedosto yhdistys Explorer kaksoisnapsauta kuvaketta",
+  "intro": "A .cmnest tiedosto sisältää piirustuksia, asetuksia, määriä ja valitun ulkoasun. DXF-vienti sisältää vain viedyn geometrian. Pidä projektitiedosto erillään.",
+  "topics": [
+   {
+    "title": "Hallitse useita työpaikkoja",
+    "steps": [
+     "Avaa lisävälilehti painikkeella +. Uusi korvaa nykyisen välilehden sisällön. Piste nimen edessä tarkoittaa tallentamattomia muutoksia.",
+     "Käytä ensin 2D-editorin muutoksia. Käy sitten jokaisen muunnellun välilehden luona ja paina Ctrl+S. Valitse projektikansio asennushakemiston ulkopuolelta.",
+     "Tallenna toinen kopio ennen eri määrien testausta. Avaa olemassa oleva .cmnest käyttämällä avointa komentoa tai pudota se ikkunaan yksinään.",
+     "Windows File Explorer, etsi vihreä ja turkoosi kuvake .cmnest tiedostoja. Projektin kaksoisnapsauttaminen avaa erillisen ikkunan, jos CM Nesting on jo käynnissä. Jos Windows käyttää aikaisempaa ohjelmaa, napsauta tiedostoa hiiren oikealla painikkeella ja valitse Avaa, sitten CM Nesting."
+    ]
+   },
+   {
+    "title": "Jatkakaa keskeytyksen jälkeen",
+    "steps": [
+     "Avaa paikalliset varmuuskopiot näkymäpaneelista. Vertaa projektin nimiä ja aikaleimat. Varmuuskopioinnin valinta avaa sen uudessa välilehdessä.",
+     "Tarkista piirustukset, määrät ja ulkoasu. Tallenna ensin takaisinperitty projekti uudella nimellä. Vasta sitten käytä bin-kuvaketta poistaaksesi vanhentuneet varmuuskopiot."
+    ],
+    "note": "Kun käytössä, varmuuskopio tarkistaa noin kerran minuutissa muuttuneiden projektien piirustukset. Avaa ikkunat, aktiiviset laskelmat ja vireillä olevat muokkaimen muokkaukset voivat viivästyttää varmuuskopiota. Pidä tietokoneella erillinen kopio tärkeistä tiedostoista."
+   }
+  ]
+ },
+ {
+  "id": "import",
+  "title": "Tuo CAD-tiedostoja oikeaan mittakaavaan",
+  "keywords": "DWG DXF ASCII SVG tuonti mittakaava tuumaa yksiköt runko lasso teksti rajoittaa sietoa",
+  "intro": "Aloita piirroksesta, jonka ulkonäkö on tuttu. Jos yksikkö on väärässä, aukot ja työkalujen koot ovat suhteettomia osaan nähden.",
+  "topics": [
+   {
+    "title": "Valmistele tiedostot",
+    "steps": [
+     "Muunna teksti ääriviivoihin. Tallenna litteät piirustukset ASCII DXF:nä, SVG:nä tai DWG:nä, jossa on 2D-geometria mallitilassa. DWG:n kohteita ja 3D-komponentteja ei saa jättää pois. Kiintoaineissa käytetään pakkaamatonta STEPiä tai STP:tä.",
+     "Lataa CAD-tiedostoja tuontipainikkeella tai pudota useita piirustuksia ikkunaan. Ensimmäinen tuonti korvaa koskemattoman demo. Lue tuontiilmoitukset ja vertaa havaittujen osien määrää."
+    ],
+    "note": "Jokaisessa projektissa on mahdollista piirtää jopa 100 kappaletta, 25 MB/lähdetiedosto ja 65 MB CAD-lähdetietoja yhteensä. Jaa suuria tilauksia tarvittaessa."
+   },
+   {
+    "title": "Oikeat yksiköt ja kerrokset",
+    "steps": [
+     "Napsauta hallintatiedoston nimen vieressä olevaa kuvaketta. Jos 254 mm:n osan pituus on vain 10 mm, tarkista, onko lähde piirretty tuumaa. Valitse tarvittaessa piirustusyksikkö.",
+     "Poista mitat, otsikko lohkot ja rakennus kerrokset. Älä välitä uloimmasta kehyksestä, jos se todella on vetoraja. Muuten menetät ulkoreunan.",
+     "Valitse pieni liitotoleranssi. Kohotetaan päätepisteen kynnysarvoa ainoastaan todellisten aukkojen osalta. Tiedoston lukeminen palauttaa tämän tiedoston valinnan, nimet ja määrät. Tarkistakaa tunnettu ulottuvuus."
+    ]
+   },
+   {
+    "title": "Valitse osat",
+    "steps": [
+     "Napsauta tiedostonimeä ja avaa CAD-valinta. Klikkaa osa vaihtaa sen. Lasso valitsee täysin suljetut osat. Pidä Shift lisätä lisää.",
+     "Tarkista pesiytyneet ääriviivat. Sisäinen suljettu ääriviiva muodostaa katkaisun. Toinen ääriviiva aukon sisällä muodostaa erillisen osan. Avoimet leikkaukset näyttävät punaisilta viivoilta, jotka jätetään pois viennistä."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "step",
+  "title": "STEP-mallien projektio levylle",
+  "keywords": "STEP STP 3D malli projektio tuki kasvot tarkastella XY XZ YZ paksuus reikä",
+  "intro": "Tuki kasvot määrittää, mikä puoli sijaitsee arkki. 400 × 60 × 18 mm:n levyn osalta väärän pinnan valitseminen voi muuttaa 18 mm:n paksuisuuden 60 mm:ksi.",
+  "topics": [
+   {
+    "title": "Valitse sopiva projektio",
+    "steps": [
+     "Valitse STEP tai STP-tiedosto. Avaa 3D-malli, vedä sitä kiertääksesi ja valitse listan vaadittu runko.",
+     "Käytä kasvojen poimija valita tasainen ulkopinnat. Tarkasta tuloksena oleva ääriviiva. Akseliohjattujen osien osalta voit valita myös XY, XZ tai YZ tuontiasetuksissa.",
+     "Näytä kaikki tarvittavat ruumiit. Projektin soveltaminen käyttää vain näkyviä vartaloita. Uusi projektio korvaa aiemmat 2D-muokkaukset tähän tiedostoon."
+    ]
+   },
+   {
+    "title": "Tarkista reiät ja syvyys",
+    "steps": [
+     "Tarkista kolmas ulottuvuus varaosaluettelosta. Se osoittaa projektion syvyyttä. Vertaa sitä todellisen kannan paksuus ja valitse oikea materiaali.",
+     "Vertaa aukoilla alkuperäiseen piirustukseen. Suunnittele CAM:ssa erikseen sokeat reiät, vastaneistöt, taskut ja kulmareiät. Avoin kuori ja vapaamuotoinen pinnat, tarkista ulkoprofiili myös."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "editor",
+  "title": "Piirtäminen ja muokkaaminen 2D-editorissa",
+  "keywords": "piirtää suorakulmio ympyrän monikulmio reiän solmu polylinja kaiverrus taskun opas kerroksen ääriviiva offset koiranluu T-luu",
+  "intro": "Piirrä alkaa uusi piirustus. 2D-editori avaa valitun tiedoston. Seuraavat mitat ovat harjoituksia varten. Kaikki arvot ovat millimetreinä ja Y nousee alaspäin.",
+  "topics": [
+   {
+    "title": "Harjoitus suorakulmiolla ja läpi reiän",
+    "steps": [
+     "Aloita uusi piirustus ja valitse suorakulmio. Geometriapaneelissa molemmat käynnistä koordinaatit 0, leveys 120 ja korkeus 60. Napsauta oikealla olevaa piirtopainiketta. Paina kotia, jotta se sopii näköalaan.",
+     "Valitse reikätyökalu. Aseta keskipiste X-20, keskipiste Y-30 ja halkaisija 6. Piirrä aukko. Sen pitäisi olla vasemmalla suorakulmion sisällä, puoliksi.",
+     "Tarkista ääriviivat ja käytä piirustusta. CAD-valinnassa on yksi 120 × 60 mm:n osa, jossa on yksi reiästä."
+    ]
+   },
+   {
+    "title": "Vapaamuotoiset ääriviivat ja muokkaukset",
+    "steps": [
+     "Käytä monilinjatyökalua lisätäksesi pisteitä. Napsauta ensimmäistä kohtaa sulkeaksesi ääriviivan. Enter viimeistelee avoimen polun. Käytä solmutyökalua vetämään pisteitä tai napsauta reunaa lisätäksesi pisteen.",
+     "Valitse polku. Vaihto lisää polkuja valintaan ja kaksoisnapsautus sisältää sisäkarttoja. Säädä oikealle asentoa, kokoa tai pyörimiskulmaa. Paina Ctrl+G ryhmälle liittyviä polkuja.",
+     "Käytä kerroksia erottaa ääriviivat, reiät, taskut, kaiverrus ja oppaat. Nimenomaan kaiverruksen avulla kaiverrukset avataan kaiverruspolkuja. Oppaat jätetään pois viennistä."
+    ]
+   },
+   {
+    "title": "Vaihda kulmat ja vastikkeet tarkoituksellisesti",
+    "steps": [
+     "Valitse sopiva ääriviiva ja avoimet korjaustyökalut. Syötä suunniteltu leikkurin halkaisija. Koiranluu ja T-Bone lisätä helpotus neliön sisäkulmia. T-Bone 1 seuraa edellistä reunaa ja T-Bone 2 seuraavaa.",
+     "Kun olet käyttänyt helpotusta, tarkista jokainen muutettu kulma. Käytä Ctrl+Z:a tarvittaessa peruuttaaksesi sen."
+    ],
+    "note": "Offset muuttaa piirroksen itse. Positiivinen arvo myös suurentaa valittuja cutouts. Tämä muutos otetaan huomioon sovellettaessa leikkuun korvausta CAM:ssä."
+   }
+  ]
+ },
+ {
+  "id": "checks",
+  "title": "Tarkista geometria ja korjaa virheet",
+  "keywords": "Tarkista avoin katkottu kaksoisrakon lähellä leikkauspiste korjaustyökalun korjausvara virhevaroitus Tarkista",
+  "intro": "Tarkista piirustus ennen osien järjestämistä ja tarkista valmistunut ulkoasu uudelleen jälkikäteen. Jopa suljettu ääriviiva voi olla liian pieni valitulle leikkurille.",
+  "topics": [
+   {
+    "title": "Etsi ja korjaa ongelma-alueita",
+    "steps": [
+     "Avaa Tarkista, valitse ongelma ja tarkista yksityiskohdat. Ensin selvitetään, pitäisikö viivan olla leikkaus, kaiverrus vai opas.",
+     "Tukikelpoisten kysymysten osalta kaksoispoistamistyökalu poistaa saman toiminnan, tason ja ryhmän kanssa yhteensopivat polut. Rako korjaus voi lisätä suoran reunan sopivan aukon yli jopa 0,5 mm.",
+     "Jos yhteys on epäselvä, muokkaa 2D-editorin päätetapahtumia. Kun mitään ei ole valittu, puhdas ja liitä komento vaikuttaa kaikkiin näkyviin poluille. Tarkista valinta ja sieto ensin.",
+     "Tarkista muokkauksen muokkaus. Ctrl+Z kääntää sen. Muutosten soveltaminen korvaa muokatun piirroksen ja hylkää vanhan ulkoasun. Järjestä osat uudelleen."
+    ]
+   },
+   {
+    "title": "Tarkista ulkoasu ennen vientiä",
+    "steps": [
+     "Tarkista aukkojen väliset ja arkkien reunat ja lokeroiden pysyvyys. Tarkista tiukka sisäkulmia ja pieniä aukkoja vastaan todellinen työkalu.",
+     "Jos vanhempi suunnitelma käynnistää käyrän tyhjenemisvaroituksen, sen asemat säilytetään aluksi. Oikein kapeat aukot tai järjestele osat uudelleen ja tarkista ääriviivat uudelleen."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parts",
+  "title": "Määrät, syysuunta ja välit",
+  "keywords": "Osaluettelo ominaisuudet määrä pyörimiskulman raeväli marginaalin raja-arvot Osat",
+  "intro": "Vasemmalla oleva lista edustaa järjestystä. Valitsemalla voit määrittää, onko kohde mukana. Hakukuvake suodattaa vain sen, mitä näet.",
+  "topics": [
+   {
+    "title": "Määrät ja pyörimiset",
+    "steps": [
+     "Napsauta osa nimeä tai avaa ominaisuudet. Määritä sen nimi, määrä ja kaikki materiaaliset ohitus. Vakioarkkimateriaalia käyttävä osa seuraa oikealle valittua osaa.",
+     "Aseta projektin kiertosääntö oikealle. Puun etupinnoilla, jotka on jo suunnattu viljan kanssa, 180° mahdollistaa puoli käännöksen koneessa, mutta ei neljänneskierrosta. Suuntakuvion vuoksi, pois pyörimiskielto.",
+     "Käytä pyörimislisäystä Ominaisuuksissa ohittaaksesi säännön yksittäiselle osalle. Peru projektin asetukset periä globaali valinta. Puun esikatselu ei havaitse viljan suuntaa."
+    ]
+   },
+   {
+    "title": "Suunnitelman marginaalit ja puutteet",
+    "steps": [
+     "Marginaali pitää reunat auki. Osaväli on nimellisten ääriviivan vähimmäisetäisyys. 1200 mm levy, jonka molemmin puolin on 10 mm:n reunus, on 1180 mm:n käyttökelpoinen leveys.",
+     "Käytä cutouts jos pienet osat voivat mahtua sisällä suurempia aukkoja. Tarkista työnpito ja sisäisten toimintojen järjestys myöhemmin CAM."
+    ],
+    "note": "Muuttuvat määrät, geometria, varaston tai arkin mitat voivat hylätä ulkoasu ja sen lukot. Tallenna kaikki pohjapiirrokset, jotka haluat pitää ensin."
+   }
+  ]
+ },
+ {
+  "id": "materials",
+  "title": "Materiaali · Oletuslevy",
+  "keywords": "materiaaliluettelo Kirjasto hinta paksuus vaneri vakioarkki koko korkeus Materiaali",
+  "intro": "Paksuus kuvaa materiaalin syvyyttä. Leveys ja korkeus oikealla kuvaa ylhäältä näkyvää pintaa. A 1200 × 800 × 18 mm levy tarvitsee kaikki kolme arvoa.",
+  "topics": [
+   {
+    "title": "Luo materiaali",
+    "steps": [
+     "Avaa materiaali ja valitse Uusi. Anna sille erillinen nimi, kuten ...Birch B/BB. Valitse ryhmä ja kirjoita paksuus ja hinta neliömetriä kohti.",
+     "Tee siitä oletusarvo tarvittaessa ja tallenna. Napsauta olemassa olevaa kohdetta muokataksesi sitä. Vain käyttämätöntä materiaalia voidaan poistaa.",
+     "Valitse vakioarkkisi alla materiaali ja koko tai kirjoita leveys ja korkeus itse. Vaihto-painike vaihtaa nämä kaksi mittausta. Tarkistakaa suunta."
+    ]
+   },
+   {
+    "title": "Työ, jonka paksuus on useita",
+    "steps": [
+     "Määrittele poikkeukset Ominaisuuksissa. Voit soveltaa yhtä materiaalia piirroksen jokaiseen osaan. Tarkista ensin, onko kaikilla tiedoston osilla sama materiaali.",
+     "Jos se on hyödyllistä, ota käyttöön paksuus STEP-alustasta Materiaalin alla. Tarkastele ehdotettu materiaalityyppi ja lisää vastaavat lomakkeet varastoon kunkin materiaalin ja paksuuden yhdistelmän osalta."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stock",
+  "title": "Varaston ja jäännöspalojen hallinta",
+  "keywords": "varaston offcut-jäännöslisän koko malli vähentää sijainnin hinta arkin puuttuva materiaali Varasto",
+  "intro": "Osakkeet kuuluvat nykyiseen projektiin. Uudelleenlaskennassa ei käytetä varastoa. Paikallinen varastomalli kuljettaa uudelleen arvioitu varaston uusiin tyhjiin projekteihin.",
+  "topics": [
+   {
+    "title": "Tallenna saatavilla olevat tiedot",
+    "steps": [
+     "Avaa Varasto ja klikkaa vakioarkki. Aseta määrä todella käytettävissä olevaan numeroon. Poista vakiomuoto käytöstä vain jäljellä olevien kokojen osalta.",
+     "Lisää arkin koko tai offcut. Anna materiaali, leveys, korkeus, sijainti ja määrä. Tyhjä yksikköhinta käyttää neliömetriä. Arviossa ilmaiseksi lasketaan 0 euron hinta.",
+     "Salli lisäsivut oikealla, jos tilaus voi tarvita useita. Tarkista kunkin paksuuden varasto, kun ohjelmisto ilmoittaa puuttuvan materiaalin."
+    ]
+   },
+   {
+    "title": "Päivitä varasto leikannan jälkeen",
+    "steps": [
+     "Mittaa käytettävissä oleva katkaisulaite. Avoin varasto ja sitten malli ohjaa. Valitse, vähennetäänkö suunnitellut levyt vai valitaanko sopivat suorakulmaiset katkokset.",
+     "Kun pidät pois katkaisimet, ohjelma vähentää automaattisesti levyt käytetään malli ja pyöristää pois päältä mitat alas. Tallenna malli. Tarkista tulos seuraavasta tyhjästä projektista."
+    ],
+    "note": "Tallentaminen osakemalli korvaa edellisen tällä tietokoneella. Avoin projekti pitää oman varastonsa. - Reconcile suspensiokäsky."
+   }
+  ]
+ },
+ {
+  "id": "zones",
+  "title": "Kielletyt alueet",
+  "keywords": "kiinnityspidike ruuvi solmu vika pitää-out vyöhyke este monikulmio korkeus Z vapaa osa jako-levy Kielletyt alueet",
+  "intro": "Kielletylle alueelle ei sijoiteta osia, vaikka korkeus olisi nolla. Korkeus kertoo, kuinka paljon este ulottuu levyn pinnan yläpuolelle.",
+  "topics": [
+   {
+    "title": "Esimerkki laitteella",
+    "steps": [
+     "Avaa kielletyt alueet ja valitse levykoko ylhäältä. Käytä esimerkissä 1600 × 1000 mm:n levyä. Lisää alue piirtämällä suorakulmio tai painamalla painiketta +.",
+     "Valitse kiinnitys ja kirjoita X 640, Y 385, leveys 180, pituus 130 ja korkeus Z 145 mm. X kulkee vasemmalta reunalta, Y ylhäältä alaspäin. Koordinaatit viittaavat rajausruudun vasemman yläkulmaan.",
+     "Syötä tarvittaessa lisäavustus. 8 mm:n osavälillä ja 5 mm:n lisävaralla etsintä pitää vähintään 13 mm:n etäisyydellä tästä alueesta. Tarkista sijainti ja korkeus 3D-esikatselussa ja sovella muutoksia."
+    ]
+   },
+   {
+    "title": "Poista virhe vain yhdellä arkilla",
+    "steps": [
+     "Valitse solmulle ympyrä tai ellipsi. Epäsäännöllisen vian, valitse monikulmio, klikkaa vertices järjestyksessä ja sulje se. Reunat eivät saa ylittää.",
+     "Valitse oksa tai materiaalivika. Jos pinta on tasainen, aseta Z-arvoksi 0. Siirrä tai kierrä aluetta. Pienet tai päällekkäiset alueet voit valita luettelosta.",
+     "Jos lomakkeessa on useita arkit varastossa, jaa yksi arkki ennen muutosten soveltamista. Vain tämä lomake saa luonnoksen. Ilman jakamista muutos koskee koko muotoa."
+    ]
+   },
+   {
+    "title": "Uudelleenkäytä toistuvia positioita",
+    "steps": [
+     "Avaa mallit, kirjoita nimi ja tallenna järjestely. Mallin lisääminen lisää sen vyöhykkeitä niiden varastoituihin paikkoihin. Etsikää kopioita.",
+     "Muoto sallii jopa 250 aluetta. Jos muuttunut alue leikkaa osan, järjestä uudelleen. Vain vyöhykeikkunan korkeuden muuttaminen säilyttää pohjapiirroksen."
+    ],
+    "note": "DXF-tiedosto ei sisällä kieltoalueita. Tarkista CAM-ohjelmassa työkalun, pitimen ja karan vapaa tila sekä kaikki liikkeet kiinnittimien yli."
+   }
+  ]
+ },
+ {
+  "id": "machines",
+  "title": "Koneprofiilit",
+  "keywords": "CNC kone leikkuri profiilin alkuperä työ kirjekuori työkalu kirjasto työnpidikkeellä ruuvi pää rehu Koneprofiilit",
+  "intro": "Koneprofiilissa yhdistyvät työkuoren, alkuperÃ¤n, työkalujen, hinnat ja toistuvat kalusteet. Tallennetussa projektissa on oma kopio aktiivisesta profiilista.",
+  "topics": [
+   {
+    "title": "Määrittele kone ja työkalut",
+    "steps": [
+     "Avaa CNC, napsauta koneen profiilit tai nykyinen profiilin nimi yläosassa ja valitse Uusi. Anna nimi, käytettävissä oleva leveys X, pituus Y ja korkeus Z taulukon yläpuolella.",
+     "Valitse erilliset XY-alkuperät koneelle ja työkappaleelle. Valitse arkin ylä- tai alaosa Z-viittaukseksi. Syötä nopea nopeus millimetreinä minuutissa ja tuntitaksa.",
+     "Lisää leikkurit työkalujen alle, mukaan lukien halkaisija, syöttönopeus ja syvyys per syöttö. Valitse oletusleikkuri. Korvaa kaikki esimerkkiarvot koneen oikeilla tiedoilla."
+    ]
+   },
+   {
+    "title": "Käytä profiililla varustettuja kalusteita",
+    "steps": [
+     "Lisää puristimet tai ruuvit kiinnitysvälilehdellä. Määritä ruuvin kannan ääriviivat ja korkeus levyn pinnasta. Mittaa X ja Y oletuslevyn vasemmasta yläkulmasta.",
+     "Käytä profiiliin asennettuja kalusteita, tallenna ne ja käytä niitä projektissa. Lisäarkkikoot säilyttävät omat pitoalueensa. Tallennussolmut vastaavalla arkkilla.",
+     "Jos vaihdat usein koneita, ota profiilivalinta käyttöön projektia avattaessa. Kun olet vaihtanut paikallisen mallin, käytä sitä projektiin uudelleen."
+    ],
+    "note": "Kun levy on 18 mm paksu ja suurin ulkonema on 45 mm, ohjelma vertaa 63 mm:n summaa käytettävissä olevaan Z-korkeuteen. Sopimattomat levyt ohitetaan. Mittatarkistus ei havaitse törmäyksiä liikkeen aikana."
+   }
+  ]
+ },
+ {
+  "id": "optimize",
+  "title": "Hallitse optimointia",
+  "keywords": "optimoida laske hakuaikarajoitus liukusäädin tavoite kustannus jäännös jatkuva peruutus Optimoi",
+  "intro": "Haku suosii asetteluja, joissa on enemmän osia. Kun laskut täsmäävät, päämääräsi päättää. Pidempi haku voi parantaa asettelua, mutta se ei takaa parasta ratkaisua.",
+  "topics": [
+   {
+    "title": "Valitse tavoite",
+    "steps": [
+     "Avaa Optimisi. Valitse pieni jäte vähentää käyttämätön alue, vähemmän levyt, kun jokainen muutos vie aikaa, tai suuri offcut suosia yksi suorakulmainen reservi.",
+     "Alhainen materiaalikustannus vaihtoehto vertaa koko taulun hintoja. Lyhyt matka arvioi tyhjät liikkeet ääriviivojen välillä. Tarkista hinnat ja työkappaleen alkuperä ensin.",
+     "Kokeile 10 sekuntia ja 3 asettelua ensimmäisen vertailun jälkeen. Aloita haku välittömästi tai säädä liukusäätimiä järjestele osat ja aloita sieltä."
+    ]
+   },
+   {
+    "title": "Säädä käynnissä olevaa hakua",
+    "steps": [
+     "Aseta aikaväli 0,1-3600 sekuntia ja määrä asetteluja 1-12. Valmistelu ja lopputarkastukset vievät lisäaikaa. Perusteellinen hakutestit lisää kantoja ja vaihtokauppoja.",
+     "Katso yrityksiä ja aseta laskea esikatselu. Käytä ..+ 30 s... - Jatka ajastettua hakua. Hyväksy paras pohjaratkaisu valmiiksi ajoissa. Osittainen layout-hyväksyntä jättää osia kateissa.",
+     "Käytä jatkuvaa hakua, kunnes hyväksyt pohjapiirroksen. Määräaikaa sovelletaan ensimmäiseen kierrokseen ja myöhempiin kierroksiin. Hyväksy tulos tai peruuta palataksesi edelliseen ulkoasuon."
+    ],
+    "note": "Sammuta jatkuva etsintä uudelleen seuraavan kerran ajaa."
+   }
+  ]
+ },
+ {
+  "id": "performance",
+  "title": "Järjestelmän suorituskyky · CPU, RAM",
+  "keywords": "prosessorin ytimet moniydinlangat CPU kuormitusta käyttö RAM muistin suorituskyky alatunniste kulunut hidas CPU yhteensä",
+  "intro": "Leikataan suunnitelman käyttö mittaa materiaalin käyttöä. Alatunnisteen CPU-luku mittaa tietokoneen kiireisyyttä. Nämä prosenttiluvut kuvaavat eri asioita.",
+  "topics": [
+   {
+    "title": "Aseta laskentaresurssit",
+    "steps": [
+     "Avaa Optimoi ja etsi suorittimen suorituskyvyn valitsin. Energiansäästössä käytetään yhtä laskentalankaa. Tasapainoinen käyttää noin puolet havaituista loogisista prosessorit, jopa neljä.",
+     "Valitse manuaalinen raja tai salli kaikki havaitut loogiset prosessorit, joilla on suurin suorituskyky. Käytä vaihtorahaa. Mieluiten tämä tietokone.",
+     "Hyödyllisten yritysten ja arvioitujen muistitarpeiden määrä rajoittaa itse aloitettuja kierteitä. Jotkut tehtävät ovat ohi aiemmin. Pienet hankkeet eivät juurikaan hyödy siitä, että niissä käytetään enemmän lankaa."
+    ]
+   },
+   {
+    "title": "Lue alatunniste",
+    "steps": [
+     "Ota tarvittaessa käyttöön Näytä suoritustiedot Asetukset. Windows-versiossa klikkaa alatunnistetta. Katso kulunut aika ja aktiiviset laskentalangat haun aikana.",
+     "Vertaa kokonaissuoritin kuormitus CM Nesting. Yksittäiset lukemat edustavat loogisia prosessoria. Fyysinen ydin voi tarjota useita loogisia prosessorit. Fyysinen ydinmäärä näkyy, kun se on saatavilla Windowsista.",
+     "RAM-lukemissa näkyy muisti käytössä ja kokonaiskapasiteetti. CM Nesting -arviossa lasketaan yhteen sen prosessit. Jaettu muisti voidaan laskea useamman kuin kerran."
+    ],
+    "note": "Jos muisti on tiukka, vähennä lankarajaa ja sulje käyttämättömät projektit niiden säästämisen jälkeen. Vertaa toimii käyttäen samaa työtä ja tavoite."
+   }
+  ]
+ },
+ {
+  "id": "variants",
+  "title": "Vaihtoehdot",
+  "keywords": "asettelut tulokset käyttö nettopinta-ala poisleikattu jäte puuttuvat osat vertailla kustannuksia Vaihtoehdot",
+  "intro": "Samanlaiset asettelut voivat jättää hyvin erilaisia offcutteja. Yksi jatkuva nauha voi olla hyödyllisempi seuraavassa järjestyksessä kuin monet pienet aukot.",
+  "topics": [
+   {
+    "title": "Arvioi vaihtoehdot",
+    "steps": [
+     "Pyydä useampia kuin yksi asettelu Optimise ennen aloittamista. Avaa asettelut etsinnän jälkeen. Vain erillisiä ratkaisuja näyttää olevan. Pyydetty määrä on maksimissaan.",
+     "Vertaa puuttuvia osia ja arkkien määrää ensin. Sitten tarkistaa materiaalikustannukset, jätteet, suurin suorakulmainen offcut ja arvioitu matka. Tarkastakaa useiden arkkien osalta vuorollaan kunkin arkin numerot.",
+     "Napsauta haluamaasi esikatselua. Tämä valitsee täydellisen ulkoasun kaikkien arkkien kohdalla. Tallenna se ennen uusien muutosten tekemistä."
+    ],
+    "note": "Esimerkiksi 0,72 m² netto-osan pinta-alasta 0,96 m²:n levyn alueella antaa 75%:n käyttöasteen. Reiät eivät kuulu verkkoalueen piiriin. Tämä prosenttiosuus ei osoita, onko tilaus täydellinen."
+   }
+  ]
+ },
+ {
+  "id": "manual",
+  "title": "Siirrä osia suunnitelmassa käsin",
+  "keywords": "manuaalinen siirto yhdenmukaistaa jakaa kaksinkertainen lukitus kulma ryhmä napsauta osittain optimointi oikea-klikkaa",
+  "intro": "Muuta leikkaussuunnitelman osan sijaintia. Muuttaakseen muotoaan, avaa 2D-editori.",
+  "topics": [
+   {
+    "title": "Asema ryhmä tarkasti",
+    "steps": [
+     "Klikkaa osaa ja lisää muita Ctrl+klikkaamalla. Vedä valinta yhteen. Pidä Alt tilapäisesti pois päältä napsauttamalla vetäessä.",
+     "Napsauta hiiren oikealla napsautuksella muokataksesi asentoa ja kulmaa. X ja Y viittaavat rajausruutuun. Y alkaa ylhäältä, ellet valitse alareunaa. Ryhmäkulma kuvaa lisäkiertoa.",
+     "Käytä linjaus- ja jakeluohjaimia jaetun reunan tai tasaisen välin osalta. Kolmella tai useammalla osalla eikä kiinteällä aukolla, kaksi ulko-asentoa pysyvät paikallaan. Viivat koskevat raja suorakulmioita."
+    ]
+   },
+   {
+    "title": "Vain uudelleenjärjestää valitut osat",
+    "steps": [
+     "Napsauta hiiren oikealla napsautuksella ja optimoi valinta. Kaikki muut osat pysyvät paikallaan. Ennen täyttä etsintää lukitkaa kaikki asemat, jotka teidän on pidettävä. Avaa ne editoida uudelleen.",
+     "Osien siirtäminen toiselle levylle edellyttää jo käytössä olevaa yhteensopivaa arkkia. Kaksinkertainen etsii vapaata tilaa ja lisää pyydettyä määrää tilauksen osia. Tarkistakaa osien luettelo.",
+     "Paina Ctrl+Z peruaksesi edellisen muokkauksen ja Ctrl+Y tehdäksesi sen uudelleen. Jos siirto hylätään, tarkista vartiointialueet, vapaat kulkuluvat ja sallitut kiertoajat."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "measure",
+  "title": "Mittaa ääriviivat ja etäisyydet",
+  "keywords": "Mittaa mittojen välinen etäisyys säteen halkaisija ympyrä vaakasuunnassa pystysuunnassa Mittaa",
+  "intro": "Käytä Measure aktiivisen arkin löytää esimerkiksi pienin väli pihti ja huippureuna.",
+  "topics": [
+   {
+    "title": "Valitse mittaustila",
+    "steps": [
+     "Valitse lyhin etäisyys. Klikkaa kahta eri osaa, levyn reunat tai pysy poissa vyöhykkeiltä. Tarkista, mitkä ääriviivat on korostettu.",
+     "Valitse pisteestä pisteeseen, vaaka- tai pystyetäisyys. Napsauta alkua ja päätä. Pidä Alt ohita katkaisu ääriviivat.",
+     "Halkaisijassa ja sädetilassa napsauta tunnustettua ympyrää kerran. Monikulmio tehty lyhyistä suorista segmenteistä voi olla puute ympyrän tiedot."
+    ]
+   },
+   {
+    "title": "Säilytä mitat",
+    "steps": [
+     "Pidä ulottuvuus painikkeella vieressä tilassa. Osassa olevat aukot seuraavat osittain kantoja. Vapaan pisteen mitat pysyvät alkuperäisissä koordinaateissa.",
+     "Säiliö poistaa viimeisen tallennetun ulottuvuuden nykyisestä arkista. Esc poistuu mittaustilasta. Täysin uudelleen laskettu ulkoasu alkaa ilman mittaviivoja."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "title": "Osakirjasto",
+  "keywords": "osat kirjasto cmteile tallenna suosikki luokka kansio tuonti varmuuskopio Kirjasto",
+  "intro": "Paikalliskirjasto tallentaa yksilöllisiä 2D-piirteitä ja niiden toimintaa. Säilytä projektitiedosto alkuperäisen STEP-mallin tai kokonaisen työn varalta.",
+  "topics": [
+   {
+    "title": "Säilytä ja etsi osa",
+    "steps": [
+     "Avaa kirjasto ja säästä osa projektista. Vaihtoehtoisesti napsauta hiiren oikealla napsauttamalla osaa suunnitelmasta ja tallenna se kirjastoon.",
+     "Anna sille kuvaileva nimi, kansio ja luokka. Tähti usein käytetyt osat. Etsi nimi tai materiaali seuraavassa projektissa ja tarkista esikatselu.",
+     "Tarkista materiaali, paksuus ja määrä. Lisää tilaukseen laajentaa osaluetteloa. Täyteosan määrä rajoittaa lisäosien määrää."
+    ]
+   },
+   {
+    "title": "Siirrä kirjasto",
+    "steps": [
+     "Viekää kirjasto. Pidä .cmteile-tiedosto varmuuskopiona. Avaa kirjasto kohdetietokoneella, valitse tuonti ja valitse tämä tiedosto.",
+     "Tarkista lisätyt osat. Olemassa olevat merkinnät säilytetään. Kirjastossa on jopa 500 osaa, joiden yhteenlaskettu raja on 25 MB."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fillers",
+  "title": "Täytä vapaat alueet",
+  "keywords": "täyteosat täyttävät käyttämättömän tilan ylimääräisiä määriä prioriteetti turkoosi varauksen automaattinen minimi offcut Täytä vapaat alueet",
+  "intro": "Täyttäjät käyttävät tyhjiä alueita jo käytössä olevissa levyissä. - Tilaa osat paikoilleen. Kaikki määrätyt osat on asetettava etusijalle.",
+  "topics": [
+   {
+    "title": "Suunnittele ylimääräisiä kopioita",
+    "steps": [
+     "Jos osa on vain täytettäväksi, tyhjennä sen valintaruutu varaosien luettelossa ennen tilauksen järjestämistä. Järjestä osat ja avaa Täytä käyttämätön tila arkinvalitsimen vieressä.",
+     "Valitse nykyinen tai kaikki käytetyt levyt. Esimerkiksi, ota käyttöön levy vähintään 0, enintään 15 ja korkea prioriteetti. Vähimmäismäärät otetaan huomioon ensin. Kokonaisraja on 500 osaa.",
+     "Tarvittaessa on varattava suorakulmio, kuten 300 × 200 mm, kullekin levylle. Käytetään 0 × 0 mm ilman varajärjestelmää. Ala täyttää. Jos vaatimuksia ei voida täyttää, vähimmäis- tai reserviä on alennettava."
+    ]
+   },
+   {
+    "title": "Tarkista tai poista lisät",
+    "steps": [
+     "Tarkista turkoosiosista merkitty F ulkoasu. Tilausmäärät pysyvät ennallaan. Arkki DXF-tiedostot sisältävät ylimääräisiä ääriviivat tavallisissa toimintakerroksissa.",
+     "Poista yksi täyteaine napsauttamalla sitä oikealla napsautuksella tai poista useita Fill käyttämättömästä tilasta. Ctrl+Z palauttaa edellisen tilan.",
+     "Toistaa tilaukset valitse kaikki levyt, mahdollistaa täyttö jälkeen järjestely ja tallentaa säännöt. Ilman automaattista täyttämistä, uudelleenjärjestäminen poistaa olemassa olevia lisäravinteita."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viewer",
+  "title": "Tarkasta 3D-asettelu",
+  "keywords": "3D-suunnitelman puumateriaali esikatselu pyörittää zoom läpinäkyvä keltainen musta punainen korkeuksia",
+  "intro": "3D-suunnitelma näyttää nykyisen arkin sen järjestettyinä osina. 3D-mallinäkymä on sellaisen tuotteen tukipinnan valintaa varten, joka on tuotu STEP-kiinteälle.",
+  "topics": [
+   {
+    "title": "Tutki työnjako",
+    "steps": [
+     "Valitse levy ja avaa 3D-suunnitelma. Kierrä vetämällä ja siirrä näkymää vetämällä Shift pohjassa. Zoomaa hiiren rullalla ja sovita näkymä painamalla F.",
+     "Klikkaa osaa tai listaa. Eristä valinta nähdäksesi sen yksin. Näytä kaikki objektit uudelleen palauttaa yleiskuva. Käytä etu- tai oikeaa näköalaa verrataksesi korkeutta.",
+     "Musta ja keltainen osoittaa kalusteet, punainen ja musta osoittavat vikoja. Näytä korkeudet tai tee vartioimisesta läpinäkyvä. Materiaaliesikatselun tai piilotettujen osien muuttaminen ei muuta tätä leikkaussuunnitelmaa."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cnc",
+  "title": "Jyrsinterät, kiinnityssillat ja leikkausjärjestys",
+  "keywords": "CNC leikkuri työkalun halkaisija rehun syvyys pass välilehdet sillat tilausaika kustannukset CAM",
+  "intro": "Käytä CNC valmistella työtä ja saada arvio. Asenna koneistus CAM:iin.",
+  "topics": [
+   {
+    "title": "Tarkista työkalun tiedot",
+    "steps": [
+     "Avaa CNC. Napsauta työkalua tai luo uusi työkalu. Tarkista halkaisija, rehu millimetreinä ja syvyys millimetreinä per syöttö. Tallenna ja valitse työkalu.",
+     "Aseta tarvittaessa työkalun halkaisija vähimmäisväliksi. Jos väli alittaa valitun terän halkaisijan, korjaa se ja laske uudelleen. Tarkista myös reunavarat ja työkalukorjaus CAM-ohjelmassa."
+    ]
+   },
+   {
+    "title": "Tarkista välilehdet ja leikkausjärjestys",
+    "steps": [
+     "Aseta välilehden leveys, ota välilehden ehdotukset käyttöön ja käytä. Laskelman jälkeen CNC avataan uudelleen ja tarkastetaan leikkaussarja.",
+     "Tarkista, että sisätoiminnot ovat ympäröivän ulkoreunan yläpuolella. Suositellut pitelemisvälilehdet koskevat suoria ulkoreunoja. Määrittele todelliset välilehdet CAMissa."
+    ],
+    "note": "Arviossa käytetään ääriviivojen pituudet, kulkuajat, syöte ja tyhjät liikkeet. Taskut ja kaiverrukset lasketaan yhdeksi piiriksi. Ei oteta huomioon asennusta, syöttämistä, nopeuttamista eikä täydellistä taskun tyhjentämistä."
+   }
+  ]
+ },
+ {
+  "id": "dxf",
+  "title": "Levyjen ja yksittäisten osien DXF-vienti",
+  "keywords": "DXF R12 R2000 ZIP vienti kerrokset värit ACI-arkki ääriviivat alkuperä piireissä kaaret tarrat kaiverrus DXF",
+  "intro": "DXF avaa viedyn geometrian esikatselun millimetreinä. Voit viedä osia ennen niiden järjestämistä. Arkkitiedosto vaatii leikkaussuunnitelman.",
+  "topics": [
+   {
+    "title": "Valitse soveltamisala ja alkuperä",
+    "steps": [
+     "Valitse profiili ja yhteensopiva DXF-muoto, R12 tai R2000. Valitse yksi arkki tai yksittäinen osa soveltamisalan. Yksittäinen osa pitää alkuperäisen suuntansa.",
+     "Jos haluat useita tiedostoja, valitse ZIP-arkisto, jossa on yksi DXF-tiedosto levyä tai osatyyppiä kohti. Jälkimmäinen valinta luo yhden tiedoston kutakin aktiivista tyyppiä kohti kappalemäärästä riippumatta.",
+     "Kaikkien sivujen asettaminen sivulta tasaa niiden pohjareunat. Anna levyjen väli. Alkuperä koskee sitten koko piirustus. Oranssi ristikko näkyy vain esikatselussa."
+    ]
+   },
+   {
+    "title": "Tarkista kerrokset ja käyriä",
+    "steps": [
+     "Käytä todellisia piireissä ja kaaria säilyttää tunnettu pyöreä geometria. Pistesekvenssit, kuten STEP-projektiot, pysyvät polylineina. Tarkista kapeat aukot kaarretuista reunoista.",
+     "Avaa kerrokset ja värit. Ulkoleikattujen leikkauksien, sisäpalojen, reikien, taskujen ja kaiverrusten osalta on valittava, viedäänkö kukin kerros, sen nimi ja väri-indeksi 1-255. Tarkistetut kerrokset on jätetty pois.",
+     "Zoomaa hiiren rullalla, siirrä piirustusta vetämällä ja sovita se ikkunaan kaksoisnapsauttamalla. Tarkista varoitukset. Tallenna asetukset tarvittaessa. Tallenna DXF-tiedosto tai usean tiedoston ZIP-arkisto."
+    ],
+    "note": "Arkin ääriviivat ja tarrat lisäävät geometriaa. Osanumerot ja nimet ovat kaiverruksia. Merkinnät voidaan jättää pois, jos tila on riittämätön. Tarkistakaa, mitkä viivat pitäisi oikeastaan koneistaa."
+   }
+  ]
+ },
+ {
+  "id": "estlcam",
+  "title": "Lähetä DXF Estlcamille",
+  "keywords": "Estlcam Plus CAM lähettää avoimen työkalun syvyys kerros nimi sarjan alkuperä T02 leikkuri",
+  "intro": "Estlcam-profiilissa käytetään ASCII DXF R12 -mittaa millimetreinä, joista on peräisin alavasemmalla. Levyn ääriviivat ja tarrat alkavat käytöstä. Estlcam Plus voi myös lisätä työkalun ja syvyyden kerrosnimiin.",
+  "topics": [
+   {
+    "title": "Työkalut ja syvyys",
+    "steps": [
+     "Avaa DXF ja valitse Estlcam Plus. Tarkista työkappaleen alkuperä koneen profiilia vasten tähtäimessä. Vertaa koordinaattialuetta suunniteltuun asennukseen.",
+     "Avaa työkalut ja syvyys. Valitse leikkuri kullekin toiminnolle ja ota käyttöön haluamasi kerroksen nimitiedot. Kun syvyys on käytössä, tyhjä leikkaus ja reiän syvyys käyttävät arkin paksuus. Anna erilliset arvot, joihin sisältyy taskujen, kaiverrusten ja tekstin syvyys.",
+     "Lue AUSSEN_T02_D3P175_Z18 ulkoprofiilina, työkalu 2, halkaisija 3,175 mm ja syvyys 18 mm. Pelaa ehdotettu leikkaussarja tai tarkastaa se askel askeleelta."
+    ]
+   },
+   {
+    "title": "Avaa ja tarkista tiedosto",
+    "steps": [
+     "Valitse ZIP-ulostulon sijasta yksi DXF. Windows-versiossa käytä painiketta avataksesi Estlcam. Valitse asennettu Estlcam CAM-sovellus ja sen jälkeen piirustuskohde.",
+     "CM Nesting ohittaa tallennetun tiedoston nimen käynnistämisen yhteydessä. Jos Estlcam-versiosi ei lataa sitä, avaa se manuaalisesti. Valitse millimetreinä ja mittaa tunnettu reuna."
+    ],
+    "note": "Tasojen nimet auttavat kohdistamaan työvaiheet. Määritä työkalut, syvyydet, työstökerrat, kiinnityssillat ja järjestys CAM-ohjelmassa. Tarkista nollapiste, työkalukorjaus, radat ja vapaa Z-korkeus erikseen."
+   }
+  ]
+ },
+ {
+  "id": "reports",
+  "title": "Työpaja-asiakirjat, -merkinnät ja -arviot",
+  "keywords": "raportoi työpaja PDF A3 A4 QR tarroja tulosta Excel XLSX osat luettelo CSV SVG ZIP hinta Raportit",
+  "intro": "Raportit luovat työpaja-asiakirjoja. Viennin avulla saadaan piirustuksia ja sijoitustietoja. Tarkista puuttuva osa ennen kuin kumpikaan operoin.",
+  "topics": [
+   {
+    "title": "Tulosta suunnitelma ja etiketit",
+    "steps": [
+     "Avaa raportit. Valitse A4- tai A3-kokoinen PDF, jossa ovat leikkaussuunnitelma ja osaluettelo. Luo tiedosto. Jokainen levy saa oman sivun. PDF on yleiskuva, ei mittatarkka jyrsintämalli.",
+     "Valitse tarroille A4 QR tarra PDF. Tulosta 100% ilman skaalausta. Vertaa testitulostetta tavalliseen paperiin kahden sarakkeen seitsemän rivin etiketillä. Kukin etiketti on 94 × 37 mm."
+    ]
+   },
+   {
+    "title": "Vientipaikat ja -kustannukset",
+    "steps": [
+     "Valitse Excel-arvio raporteissa. Vertaa materiaalikustannuksia, koneen aikaa, paikkoja, toimintatilaus ja piha-alueita. Puutteellisissa työpaikoissa arviot ja merkinnät kattavat vain osat.",
+     "Vie SVG nykyisen arkin tai CSV sijoitettuja osia. CSV ja Excel-asennot viittaavat sidotun suorakulmion alavasempaan kulmaan mitattuna levyn alavasempaan.",
+     "Täydellinen ZIP sisältää DXF- ja SVG-tiedostot arkin ja yhteisen CSV:n. Tässä paketissa on käyrät polylines. Käytä aitojen kaarien DXF-ikkunaa."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "title": "Ohje ja pikanäppäimet",
+  "keywords": "F1 käyttöohje auttaa hakuun PDF tulostaa näppäimistön pikanäppäimiä Ctrl Alt hiiri Esc perua",
+  "intro": "Jotkut avaimet suorittavat erilaisia toimintoja työtilasta riippuen. Jätä teksti- tai numerokentät ennen työkalun pikanäppäintä.",
+  "topics": [
+   {
+    "title": "Etsi aiheesta",
+    "steps": [
+     "Paina F1 asianomaisessa työtilassa. Etsi ... Säilytä vyöhykkeet..., ... cutter... tai ... Valitse vastaava tulos ja lue siihen liittyvät vaiheet. Käsikirjassa Ctrl+F valitsee hakukentän. Käytä ylös ja alas nuolia siellä liikkua tuloksia. Esc tyhjentää hakutekstin ensin ja sulkee apuvälineen, kun kenttä on tyhjä.",
+     "Avaa käyttöohje. Valitse Windowsissa Tallenna PDF-muodossa ja tallennuskansio. Avaa PDF-tiedosto tulostusta varten. Käytä selaimessa tulostustoimintoa."
+    ]
+   },
+   {
+    "title": "Windows ja leikkaussuunnitelma",
+    "steps": [
+     "Ctrl+N avaa uuden välilehden, Ctrl+O-projektin ja Ctrl+I CAD-tuonti. Ctrl+S tallentaa aktiivisen työn ja Ctrl+E avaa Export-palvelun. Ctrl+Shift+N avaa uuden ikkunan.",
+     "Alt näyttää Windows-valikon. F11 vaihtaa koko näytön. Suunnitelmassa R kiertää valintaa. Ctrl+klikkaa Valitsee useita osia ja Alt vetämällä pois päältä napsautuksia. Ctrl+Z avaa muokkauksen ja Ctrl+Y redottaa sen."
+    ]
+   },
+   {
+    "title": "2D-editorissa",
+    "steps": [
+     "V valitsee, L aktivoi lasso ja H-pannut. R alkaa suorakulmio, C ympyrän, B reiän, P polygon ja F polyline. K muokkaa solmuja ja M-mittareita.",
+     "Ctrl+A valitsee näkyviä polkuja, Ctrl+D-kopioita, Ctrl+G-ryhmiä ja Ctrl+Shift+G-konfiguraatioita. Koti sopii näköalaan. Ctrl+S käyttää piirustusta päätoimittajassa. Tallenna projekti erikseen jälkikäteen."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "troubleshooting",
+  "title": "Vianmääritys",
+  "keywords": "virheongelma puuttuu pois päältä käytöstä pois päältä -tilassa hidas väärä koko - päivityksen offline-järjestelmän palautus",
+  "intro": "Aloita ensimmäisestä vaiheesta, jossa tulos eroaa odotuksistasi. Tallenna kopio projektista ennen merkittävien muutosten tekemistä.",
+  "topics": [
+   {
+    "title": "Piirustus on tyhjä tai osia puuttuu",
+    "steps": [
+     "Tarkista valittu tiedosto, käytössä olevat kerrokset ja osavalintaruutu CAD-valikosta. Tyhjennä kaikki vasemman listan hakutekstit. Vertaa asteikkoa tunnettuun pituuteen.",
+     "Tarkista avoimet päätepisteet punaisista viivoista. STEP-katselua varten tukikasvot ja näkyvät kiintoaineet. DWG:lle tai DXF:lle yritä viedä vain tarvittava 2D-geometria lähdeohjelmasta ASCII DXF:nä."
+    ]
+   },
+   {
+    "title": "Tilaus ei mahdu",
+    "steps": [
+     "Tarkista kunkin puuttuvan osan materiaali ja paksuus, sitten käytettävissä olevat arkin määrät ja koneen kuoren. Lisätään ulkoulottuvuuteen kaksi kertaa marginaali. Sallitaan kiertosäännöt ja tukossa olevat alueet.",
+     "Tarkista lisälevyjen käyttö ja lukitut osat. Pidennä hakuaikaa vasta sen jälkeen. Säilytä aina työkalun vaatimat vähimmäisetäisyydet."
+    ]
+   },
+   {
+    "title": "Tuloste tai päivitys on estetty",
+    "steps": [
+     "Arkkiraportit edellyttävät asuttua arkkia. Jos tuloste on pois käytöstä, tarkista käyrän aukot ja aktiivinen koneprofiili. Jos DXF-viivoja ei ole, tarkista laajuus, käytössä olevat kerrokset ja avoimet ääriviivat.",
+     "Tallenna kaikki avoimet välilehdet ennen päivitystä, myös muissa ikkunoissa olevat. Lopeta käynnissä haku ja sulje ikkunat. Jos olet offline-tilassa, voit jatkaa työskentelyä paikallisesti ja yrittää uudelleen päivitystarkistus myöhemmin."
+    ]
+   }
+  ]
+ }
+]

@@ -1,4 +1,5 @@
 'use strict';
+const {t}=require('./language.cjs');
 // A single public repository. Renderer input cannot select a URL, executable or target path.
 const {createHash}=require('node:crypto');
 const fs=require('node:fs/promises');
@@ -13,7 +14,7 @@ const requestHeaders={'User-Agent':'CM-Nesting/'+current,'X-GitHub-Api-Version':
 class UpdateError extends Error {
   constructor(code,message){super(message);this.code=code;}
 }
-function bad(){throw new UpdateError('invalid','Die Angaben zur Windows-Version sind unvollständig oder ungültig.');}
+function bad(){throw new UpdateError('invalid',t('invalid'));}
 function version(s){
   if(typeof s!=='string'||!/^(?:0|[1-9]\d{0,4})(?:\.(?:0|[1-9]\d{0,4})){2}$/.test(s)||s.split('.').some(x=>Number(x)>65535))bad();
   return s.split('.').map(Number);
@@ -42,14 +43,14 @@ async function request(fetchFn,url,accept,signal){
   let r;
   try{r=await fetchFn(url,{method:'GET',redirect:'manual',signal,credentials:'omit',
     headers:{...requestHeaders,Accept:accept,'Cache-Control':'no-cache'}});}
-  catch{signal.throwIfAborted();throw new UpdateError('offline','GitHub ist zurzeit nicht erreichbar. Deine installierte Version bleibt nutzbar.');}
-  if(r.status===403||r.status===429)throw new UpdateError('limit','GitHub begrenzt derzeit die Anfragen. Bitte versuche es später erneut.');
+  catch{signal.throwIfAborted();throw new UpdateError('offline',t('offline'));}
+  if(r.status===403||r.status===429)throw new UpdateError('limit',t('limit'));
   return r;
 }
 async function latest({fetchFn=fetch,installed=current,signal=AbortSignal.timeout(10000)}={}){
   const r=await request(fetchFn,api+'/releases/latest','application/vnd.github+json',signal);
-  if(r.status===404)throw new UpdateError('empty','Auf GitHub ist noch keine stabile Version abrufbar.');
-  if(r.status!==200||!r.body)throw new UpdateError('unavailable','Die Versionsabfrage ist fehlgeschlagen. Bitte später erneut versuchen.');
+  if(r.status===404)throw new UpdateError('empty',t('empty'));
+  if(r.status!==200||!r.body)throw new UpdateError('unavailable',t('unavailable'));
   let bytes=0,buf=[];
   for await(const b of r.body){signal.throwIfAborted();bytes+=b.length;if(bytes>1024*1024)bad();buf.push(b);}
   let doc;
@@ -76,7 +77,7 @@ async function verify(file,target){
     if(offset<64||offset+6>size||(await f.read(chunk,0,6,offset)).bytesRead!==6||chunk.readUInt32LE(0)!==0x4550||![0x14c,0x8664].includes(chunk.readUInt16LE(4)))bad();
     for await(const buf of f.createReadStream({start:0,autoClose:false}))hash.update(buf);
   }finally{await f.close();}
-  if(hash.digest('hex')!==target.sha256)throw new UpdateError('hash','Die SHA-256-Prüfsumme stimmt nicht mit GitHub überein. Das Update wurde verworfen.');
+  if(hash.digest('hex')!==target.sha256)throw new UpdateError('hash',t('hash'));
 }
 async function download(target,{directory,fetchFn=fetch,signal=AbortSignal.timeout(600000),progress=()=>{}}){
   if(!newer(target.version,current)||target.name!=='CM-Nesting-'+target.version+'-Setup-x64.exe'||
@@ -88,7 +89,7 @@ async function download(target,{directory,fetchFn=fetch,signal=AbortSignal.timeo
     const url=trustedLocation(r.headers.get('location'));
     stream=await request(fetchFn,url,'application/octet-stream',signal);
   }
-  if(stream.status!==200||!stream.body)throw new UpdateError('http','Die Installationsdatei ist nicht verfügbar.');
+  if(stream.status!==200||!stream.body)throw new UpdateError('http',t('http'));
   if(stream.headers.has('content-length')&&Number(stream.headers.get('content-length'))!==target.size)bad();
   await fs.mkdir(directory,{recursive:true});
   const dir=await fs.mkdtemp(path.join(directory,'cm-update-'));
@@ -104,7 +105,7 @@ async function download(target,{directory,fetchFn=fetch,signal=AbortSignal.timeo
         const pc=Math.floor(100*count/target.size);if(pc!==last){last=pc;progress(pc);}
       }
       signal.throwIfAborted();
-      if(count!==target.size)throw new UpdateError('short','Der Download wurde vorzeitig beendet.');
+      if(count!==target.size)throw new UpdateError('short',t('short'));
       await handle.sync();
     }finally{await handle.close();}
     await verify(temp,target);signal.throwIfAborted();

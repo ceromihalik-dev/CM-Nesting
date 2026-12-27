@@ -1,0 +1,684 @@
+[
+ {
+  "id": "start",
+  "title": "Plan de debitare",
+  "keywords": "începe tutorial demo exemplu difuzor începător fluxul de lucru cuib de măcinare",
+  "intro": "CM Nesting distribuie piese plane pe panouri. Încercați exemplul cu incinta acustică. Nu aveți nevoie de desene proprii sau de un utilaj conectat.",
+  "topics": [
+   {
+    "title": "Explorează foaia de eșantion",
+    "steps": [
+     "La prima pornire, deschideți planul de debitare. În stânga vedeți piesele, în centru panoul, iar în dreapta dimensiunile și setările de căutare. Pentru a reîncărca exemplul, salvați proiectul, apăsați F1 în plan și alegeți incinta acustică.",
+     "Apropiați imaginea unei deschideri mari cu rotița mouse-ului. Observați piesele mici din interior. În planul inițial încap 14 piese pe un panou.",
+     "Dezactivați utilizarea decupajelor și porniți aranjarea pieselor. Comparați numărul de panouri, piesele lipsă și gradul de utilizare. Reactivați opțiunea pentru următoarea încercare."
+    ]
+   },
+   {
+    "title": "Începe-ţi propria slujbă",
+    "steps": [
+     "Utilizați semnul plus lângă filele proiectului pentru a începe un proiect în alb. Dă-i un nume de sus. Setaţi materialul, mărimea foii şi cantitatea pentru a se potrivi cu stocul dumneavoastră.",
+     "Încărcați fișiere CAD sau trageți o parte. Verificați dimensiunile pe o lungime cunoscută. Setați cantități, rotație și clearance-uri. Verifică geometria.",
+     "Aranjează piesele. Comparați cantitățile plasate cu ordinul. Apăsați Ctrl+S pentru a salva proiectul. Deschide panoul de ieșire pentru documentele atelierului sau DXF pentru contururi."
+    ],
+    "note": "Planul de tăiere arată poziția pieselor. Programul CAM calculează traseele reale. CM Nesting nu generează cod G și nu comandă utilaje."
+   }
+  ]
+ },
+ {
+  "id": "setup",
+  "title": "Instalarea, limba și actualizările",
+  "keywords": "Set Windows instala setări de schimb limba engleză germană sună versiune de eliberare ajutor F1 unități inch centimetri cm mm cm în Limbă Setări Unitate de măsură",
+  "intro": "Ediția de 64 biți Windows include timpul său de funcționare. Desenele şi ajutoarele sunt disponibile la nivel local. Doar caracteristicile online, cum ar fi controalele de actualizare au nevoie de o conexiune la internet.",
+  "topics": [
+   {
+    "title": "Configurați aplicația",
+    "steps": [
+     "Rulați instalatorul și selectați o limbă. Germana este implicit. Urmați prompts și deschide CM Nesting de pe scurtătură.",
+     "Pentru a comuta mai târziu, deschideți setările și selectați limba preferată. Proiectul dvs. personalizat și numele părților sunt conservate.",
+     "Utilizaţi difuzorul din antet pentru a muta sau a permite sunetele de notificare. Apasă F1 pentru ajutor. Încearcă să cauţi"
+    ]
+   },
+   {
+    "title": "Alegeți unități pentru dimensiunile foii și distanța dintre acestea",
+    "steps": [
+     "În setări, alegeți milimetri (mm), centimetri (cm) sau inci (in). Unitatea se aplică dimensiunilor panoului standard, marginii și distanței dintre piese.",
+     "Un inch egal cu 25,4 mm. Pentru o foaie de 24 inci lățime, introduceți 24 cu inch selectate. Aceasta corespunde la 609,6 mm pe plan intern. Verificați unitatea afișată pentru alte câmpuri."
+    ],
+    "note": "Proiectul utilizează milimetri interni. Fluxurile de lucru DXF și CAM încă folosesc milimetri. Alegeți unitatea de import CAD separat în conformitate cu fișierul sursă."
+   },
+   {
+    "title": "Instalați o nouă versiune",
+    "steps": [
+     "Aplicați modificările în curs de editare și salvați fiecare filă de proiect din fiecare fereastră. Așteptați calculele pentru a termina și închide dialogurile deschise.",
+     "Deschide actualizările. Alegeți să descărcați și instalați acum sau amânați. În timpul descarcării, faceți clic pe indicatorul procent pentru a anula.",
+     "După repornire, verificați versiunea din antet. Faceți clic pe ea pentru informații de aplicare și note de eliberare. Apăsați Alt și utilizați meniul Ajutor pentru a comuta controale de actualizare automată."
+    ],
+    "note": "Instalatorul nu are semnătură digitală a editorului. Utilizați lansarea oficială a proiectului. Actualizator încorporat verifică SHA-256 digera printre alte controale."
+   }
+  ]
+ },
+ {
+  "id": "home",
+  "title": "Acasă, șabloane și spațiu de lucru",
+  "keywords": "acasă istoric recent șablon ștergeți panouri monitor fereastră layout zoom sidebar doc Pagina de start",
+  "intro": "Utilizați pictograma casei în antet pentru a reveni acasă între locuri de muncă. Apăsați Esc pentru a reveni la proiectul curent.",
+  "topics": [
+   {
+    "title": "Deschide versiunea corectă",
+    "steps": [
+     "Alegeți unul dintre ultimele douăsprezece proiecte. Previzualizarea arată o stare anterioară. Proiectele deschise prin dialogul de fișiere sunt recitite de pe disc.",
+     "Proiectele care au fost aruncate în fereastră pot fi enumerate ca copii locale. Dacă ați mutat sau editat fișierul în altă parte, deschideți originalul prin intermediul dialogului de fișier proiect.",
+     "Eliminați intrările de istorie depășite. Fişierul original rămâne pe disc. În partea de jos puteți alege dacă să arate pagina principală la pornire."
+    ]
+   },
+   {
+    "title": "Pregăteşte-ţi slujbe repetate",
+    "steps": [
+     "Deschideți un proiect configurat. Apăsați pictograma casei și salvați proiectul ca șablon, de exemplu „Raft mesteacăn 18 mm”.",
+     "Deschide șablonul pentru următoarea comandă. Acesta include desene, profilul mașinii și orice aspect existent. Retrospectiva stocurilor, zone de pastrare-out si cantitati. Salvează noul loc de muncă sub numele său."
+    ]
+   },
+   {
+    "title": "Face mai mult loc pentru desen",
+    "steps": [
+     "Utilizați comenzile de vizualizare pentru a mări planul. Apăsați Esc pentru a restabili bara laterală. Intr-o fereastra ingusta, intre parti, plan si foi la baza.",
+     "Într-o fereastră largă, dublu clic pe un panou de direcție. Trageți de titlu și redimensiona din dreapta jos. Fă din nou dublu clic pentru a-l andoca.",
+     "Salvează și rechemă aspectul preferat în comenzile de vizualizare. Restaurare implicit pentru a-l reseta. O fereastră nouă își deschide propriul proiect pe următorul ecran, dacă este disponibil."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Salvarea și recuperarea proiectelor",
+  "keywords": "cmnest salvați backup deschis restaura recuperarea datelor pierdere file accident file autosave asociere Explorer dublu-click icon",
+  "intro": "Un fișier .cmnest conține desene, setări, cantități și aspectul selectat. Un export DXF conține numai geometria exportată. Păstrați fișierul proiectului separat.",
+  "topics": [
+   {
+    "title": "Gestionează mai multe locuri de muncă",
+    "steps": [
+     "Apăsați + pentru o filă suplimentară. Comanda Nou înlocuiește conținutul filei curente. Un punct înaintea numelui indică modificări nesalvate.",
+     "Aplicați modificările în editorul 2D mai întâi. Apoi vizitaţi fiecare filă modificată şi apăsaţi Ctrl+S. Alegeți un dosar de proiect în afara dosarului de instalare.",
+     "Înainte de a testa cantități diferite, salvați o a doua copie. Deschide un .cmnest existent folosind comanda deschisă sau arunc-o în fereastră pe cont propriu.",
+     "În Windows File Explorer, căutați pictograma verde și turcoaz pe .cmnest fișiere. Dublu-clic un proiect deschide o fereastră separată dacă CM Nesting este deja în funcțiune. Dacă Windows utilizează o alegere anterioară a programului, faceți clic dreapta pe fișier și selectați Deschideți cu, apoi CM Nesting."
+    ]
+   },
+   {
+    "title": "Reluare după întrerupere",
+    "steps": [
+     "Deschideți copii de rezervă locale din panoul de vizualizare. Comparați numele proiectului și marcajele temporale. Selectarea unei copii de rezervă îl deschide într-o filă nouă.",
+     "Review desene, cantități și aspectul. Mai întâi salvează proiectul recuperat sub un nume nou. Numai atunci folosiţi pictograma bin pentru a elimina copii de rezervă învechite."
+    ],
+    "note": "Atunci când este activat, backup verifică aproximativ o dată pe minut pentru a schimba proiectele cu desene. Deschide dialoguri, calcule active și editorul în curs de editare poate întârzia o copie de rezervă. Păstrați o copie separată a fișierelor importante de pe computer."
+   }
+  ]
+ },
+ {
+  "id": "import",
+  "title": "Importă fișiere CAD la scara corectă",
+  "keywords": "DWG DXF ASCII SVG import scală inch unități straturi cadru laso text limite toleranta",
+  "intro": "Începe cu un desen a cărui dimensiune exterioară știi. Dacă unitatea este greșită, golurile și dimensiunile uneltelor vor fi disproporționate față de partea respectivă.",
+  "topics": [
+   {
+    "title": "Pregătește fișierele",
+    "steps": [
+     "Convertiți textul în contururi. Salvați desenele plane ca ASCII DXF, SVG sau DWG cu geometrie 2D în spațiul modelului. Unele obiecte DWG și solide 3D pot lipsi. Pentru solide utilizați STEP sau STP necomprimat.",
+     "Încărcați fișiere CAD folosind butonul de import sau fixați mai multe desene în fereastră. Primul import înlocuiește demo neatins. Citiți anunțurile de import și comparați numărul de piese detectate."
+    ],
+    "note": "Fiecare proiect permite până la 100 de desene, 25 MB pe fișier sursă și 65 MB din datele sursă CAD în total. Împărţim comenzile mari dacă e nevoie."
+   },
+   {
+    "title": "Unități și straturi corecte",
+    "steps": [
+     "Faceți clic pe pictograma de control lângă numele fișierului. Dacă o parte de 254 mm măsoară doar 10 mm, verificați dacă sursa a fost trasă în inci. Se selectează inch ca unitate de desen, dacă este cazul.",
+     "Deselectează dimensiunile, blocurile de titlu și straturile de construcție. Ignoră cadrul cel mai exterior doar dacă este într-adevăr granița de desen. Altfel vei pierde conturul exterior.",
+     "Alege o mică toleranţă de unire. Creșterea pragului de evaluare numai pentru lacunele reale. Citirea fișierului resetează din nou selecția, numele și cantitățile pentru acest fișier. Reverifică dimensiunea cunoscută."
+    ]
+   },
+   {
+    "title": "Alegeți piesele",
+    "steps": [
+     "Faceți clic pe un nume de fișier și deschideți selecția CAD. Faceţi clic pe o parte pentru a-l comuta. Lasoul alege piese complet închise. Ţine Shift pentru a adăuga mai mult.",
+     "Verificaţi contururile cuibului. Un contur închis interior formează o decupare. Un alt contur interior care deschide formează o parte separată. Tăieturile deschise apar ca linii roșii și sunt omise din export."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "step",
+  "title": "Proiecția modelelor STEP pe panou",
+  "keywords": "PASUL STP 3D model de proiectie suport corps fata vizualizare XY XZ gaura grosime YZ",
+  "intro": "Fața de sprijin determină care parte se bazează pe foaie. Pentru o bandă de 400 × 60 × 18 mm, alegerea feței greșite poate transforma o grosime de 18 mm în 60 mm.",
+  "topics": [
+   {
+    "title": "Alegeţi o proiecţie potrivită",
+    "steps": [
+     "Selectați fișierul STEP sau STP. Deschideți modelul 3D, trageți pentru a-l roti și selectați corpul dorit din listă.",
+     "Utilizați culegatorul de față pentru a selecta o față exterioară plată. Inspectaţi conturul rezultat în vizualizarea conturului. Pentru piesele aliniate la axe puteți alege, de asemenea, XY, XZ sau YZ în setările de import.",
+     "Arată toate corpurile necesare. Aplicarea proiecției utilizează numai corpuri vizibile. O nouă proiecție înlocuiește editări 2D anterioare în acest fișier."
+    ]
+   },
+   {
+    "title": "Verificați găurile și adâncimea",
+    "steps": [
+     "Verificați a treia dimensiune din lista de piese. Aceasta indică adâncimea proiecției. Compară-l cu grosimea reală a stocului și alege materialul corect.",
+     "Comparați prin deschideri cu desenul original. Planificaţi găurile oarbe, contrascufundările, buzunarele şi găurile unghiulare separat în CAM. Pentru coji deschise și suprafețe de freefform, verificați și profilul exterior."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "editor",
+  "title": "Desenare și modificare în editorul 2D",
+  "keywords": "desen cerc poligon gaura nod poliline ghid de buzunar contur offset dogbone T-bone",
+  "intro": "Trageţi începe un nou desen. Editorul 2D deschide fișierul selectat. Următoarele dimensiuni sunt pentru practică. Toate valorile sunt în milimetri și Y crește în jos.",
+  "topics": [
+   {
+    "title": "Exerciții cu dreptunghi și o gaură prin",
+    "steps": [
+     "Începe un desen nou și alege dreptunghiul. În panoul geometric setați ambele coordonate de pornire la 0, lățime la 120 și înălțime la 60. Faceţi clic pe butonul de tragere din dreapta. Apăsați Home pentru a se potrivi vizual.",
+     "Alegeţi instrumentul gaura. Set centru X la 20, centru Y la 30 și diametrul la 6. Trage gaura. Ar trebui să fie pe stânga în interiorul dreptunghiului, la jumătatea drumului în sus.",
+     "Verificați conturul și aplicați desenul. În selecția CAD, confirmați că există exact o parte 120 × 60 mm cu o gaură prin gaura."
+    ]
+   },
+   {
+    "title": "Schițe și editări Freeform",
+    "steps": [
+     "Utilizați instrumentul poliline pentru a adăuga puncte în ordine. Faceți clic pe primul punct pentru a închide conturul. Introduceți termină o cale deschisă. Utilizați instrumentul nod pentru a trage puncte sau faceți clic pe un margine pentru a adăuga un punct.",
+     "Alege o cale. Shift adaugă trasee la selecție și un dublu clic include contururi interioare. Reglaţi poziţia, mărimea sau rotaţia pe dreapta. Apăsați Ctrl+G pe căi legate de grup.",
+     "Utilizaţi straturi pentru a distinge contururi, găuri, buzunare, gravura şi ghiduri. Atribui explicit gravura pe căi de gravură deschise. Ghidurile nu sunt lăsate la export."
+    ]
+   },
+   {
+    "title": "Schimbați colțurile și offset-urile în mod deliberat",
+    "steps": [
+     "Selectaţi un contur adecvat şi instrumente de reparaţii deschise. Introduceţi diametrul dorit al tăietorului. Dogbone și T-Bone adaugă relief la pătrat în interiorul colțurilor. T-Bone 1 urmează marginea anterioară și T-Bone 2 următoarea.",
+     "După aplicarea unei măsuri de relief, verificați fiecare colț modificat. Utilizați Ctrl+Z pentru a anula, dacă este necesar."
+    ],
+    "note": "Declanşarea schimbă desenul în sine. O valoare pozitivă măreşte şi decupajele selectate. Contează această modificare atunci când aplică o compensație pentru tăiere în CAM."
+   }
+  ]
+ },
+ {
+  "id": "checks",
+  "title": "Verificarea geometriei și corectarea erorilor",
+  "keywords": "Verificați deschiderea decoltată dublu gol închide intersecția instrument de reparare avertizare eroare clearance Verifică",
+  "intro": "Verificați desenul înainte de aranjarea pieselor și verificați din nou aspectul completat după aceea. Chiar și un contur închis poate fi prea mic pentru tăietorul selectat.",
+  "topics": [
+   {
+    "title": "Găsirea și corectarea domeniilor problematice",
+    "steps": [
+     "Deschideți Verificați, selectați o problemă și inspectați detaliile. Mai întâi să stabilim dacă linia ar trebui să fie o tăietură, o gravură sau un ghid.",
+     "Pentru problemele eligibile, instrumentul duplicat de îndepărtare elimină căile de potrivire cu aceeași operațiune, strat și grup. Reparația decalajului poate adăuga o margine dreaptă peste un decalaj adecvat de până la 0,5 mm.",
+     "Dacă conexiunea este ambiguă, editați obiectivele în editorul 2D. Cu nimic selectat, comanda curată și unește afectează toate căile vizibile. Verificați mai întâi selecția și toleranța.",
+     "Inspectaţi editarea în editor. Ctrl+Z inversează. Aplicarea modificărilor înlocuiește desenul editat și aruncă vechiul aspect. Aranjează piesele din nou."
+    ]
+   },
+   {
+    "title": "Verificați aspectul înainte de export",
+    "steps": [
+     "Verificați clearance-urile între părți și la marginile foii și zonele de păstrare-out. Revizuiți colțurile interioare strânse și deschideri mici împotriva instrumentului real.",
+     "Dacă un plan mai vechi declanşează un avertisment privind clearance-ul curbei, poziţiile acestuia sunt iniţial păstrate. Corectează golurile înguste sau rearanjează părțile și verifică contururile din nou."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parts",
+  "title": "Cantități, direcția fibrei și distanțe",
+  "keywords": "piese listă proprietăți cantitate unghi de rotație cereale decalaj distanță marja de decupaje Piese",
+  "intro": "Lista din stânga reprezintă ordinul. Caseta de verificare stabilește dacă un element este inclus. Pictograma de căutare filtrează doar ceea ce vezi.",
+  "topics": [
+   {
+    "title": "Setează cantitățile și rotațiile",
+    "steps": [
+     "Faceți clic pe un nume de parte sau deschide Proprietăți. Setează numele, cantitatea și orice alt material de anulare. O parte care utilizează materialul standard din foaie urmează alegerea din dreapta.",
+     "Setează regula de rotaţie a proiectului pe dreapta. Pentru fronturile de lemn deja aliniate cu cerealele, 180° permite o jumătate de cotitură în plan, dar exclude sfertul de viraj. Pentru un model direcţional, dezactivaţi rotaţia.",
+     "Utilizați incrementul de rotație în Proprietăți pentru a suprascrie regula pentru o parte individuală. Revenind la stabilirea proiectului pentru a moșteni alegerea globală. Previzualizarea lemnului nu poate detecta direcția cerealelor."
+    ]
+   },
+   {
+    "title": "Marjele și lacunele planului",
+    "steps": [
+     "Marginea ţine marginile clare. Decalajul partial este distanta minima intre contururile nominale. O foaie de 1200 mm cu margini de 10 mm pe ambele laturi lasă o lățime utilizabilă de 1180 mm.",
+     "Activați utilizarea de decupaje dacă piesele mici pot încăpea în interiorul deschiderilor mai mari. Verificați workholding și ordinea operațiunilor interne mai târziu în CAM."
+    ],
+    "note": "Schimbarea cantităților, geometriei, a dimensiunilor stocurilor sau ale foii poate arunca aspectul și încuietorile acestuia. Salvați orice aspect pe care doriți să păstrați mai întâi."
+   }
+  ]
+ },
+ {
+  "id": "materials",
+  "title": "Material · Placă implicită",
+  "keywords": "catalog material biblioteca preț grosime placaj standard dimensiune foaie înălțime lățime Material",
+  "intro": "Grosimea descrie adâncimea materială. Lățimea și înălțimea pe dreapta descrie suprafața văzută de sus. O foaie de 1200 × 800 × 18 mm necesită toate cele trei valori.",
+  "topics": [
+   {
+    "title": "Creează un material",
+    "steps": [
+     "Deschide materialul și alege nou. Dă-i un nume distinct, cum ar fi",
+     "Asigurați-l implicit, dacă este necesar și salvați. Faceţi clic pe un element existent pentru a-l edita. Numai materialele neutilizate pot fi șterse.",
+     "Sub foaia standard, selectați un material și dimensiunea sau introduceți lățimea și înălțimea. Butonul swap schimbă aceste două măsurători. Reverifică orientarea după aceea."
+    ]
+   },
+   {
+    "title": "Lucru cu mai multe grosimi",
+    "steps": [
+     "Atribui excepții în Proprietăți. Puteți aplica câte un material pentru fiecare parte dintr-un desen. Mai întâi verificați dacă toate părțile din acel fișier au într-adevăr același material.",
+     "La nevoie activați preluarea grosimii din STEP în secțiunea Material. Verificați materialul propus și adăugați în stoc panourile potrivite pentru fiecare material și grosime."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stock",
+  "title": "Gestionarea stocului și a resturilor",
+  "keywords": "stoc inventar offcut resturi adăuga dimensiunea șablon deduce prețul locației pe foaie lipsesc materiale Stoc",
+  "intro": "Stocul aparţine proiectului actual. Recalcularea nu utilizează inventarul. Un şablon local de acţiuni îţi duce inventarul revizuit la noi proiecte necompletate.",
+  "topics": [
+   {
+    "title": "Înregistrați foile disponibile",
+    "steps": [
+     "Deschide stoc și faceți clic pe foaia standard. Setează cantitatea la numărul disponibil efectiv. Dezactivează formatul standard pentru a utiliza numai dimensiunile rămase.",
+     "Adaugă o dimensiune a foii sau offcut. Introduceți materialul, lățimea, înălțimea, localizarea și cantitatea. Un preţ unitar în alb foloseşte rata metru pătrat. Un preț de 0 € contează ca fiind gratuit în estimare.",
+     "Permiteți foi suplimentare pe dreapta dacă ordinul poate avea nevoie de mai multe. Verificați stocul pentru fiecare grosime atunci când software-ul raportează materiale lipsă."
+    ]
+   },
+   {
+    "title": "Actualizare stoc după tăiere",
+    "steps": [
+     "Măsurați offcut utilizabil. Deschide stoc și apoi șablonul de control. Alegeți dacă să deduceți foile planificate sau selectați offcut-uri dreptunghiulare adecvate.",
+     "Atunci când se păstrează offcuts, programul deduce automat foile utilizate în șablon și rotunji dimensiuni offcut jos. Salvați șablonul. Verificați rezultatul în următorul proiect gol."
+    ],
+    "note": "Salvarea unui șablon de stoc înlocuiește cel anterior pe acest computer. Proiectele deschise îşi păstrează propriile stocuri. Reconcile ordinele concurente te."
+   }
+  ]
+ },
+ {
+  "id": "zones",
+  "title": "Zone interzise",
+  "keywords": "clemă de fixare șurub nod defect ține-out zona obstacol înălțimea Z clearance-ul foaie de divizare Zone interzise",
+  "intro": "În zona interzisă nu se plasează piese, chiar dacă înălțimea este zero. Înălțimea indică cât depășește obstacolul suprafața panoului.",
+  "topics": [
+   {
+    "title": "Exemplu cu dispozitiv de fixare",
+    "steps": [
+     "Deschideți zonele interzise și selectați sus formatul panoului. Folosiți un panou de 1600 × 1000 mm. Trasați un dreptunghi sau apăsați + pentru a adăuga o zonă.",
+     "Alegeţi un dispozitiv şi introduceţi X 640, Y 385, lăţime 180, lungime 130 şi înălţime Z 145 mm. X merge chiar de la marginea stângă, Y jos de sus. Coordonatele se referă la partea stângă superioară a dreptunghiului de legare.",
+     "Introduceți o alocație suplimentară, dacă este necesar. Cu un decalaj de 8 mm și o alocație de 5 mm, căutarea păstrează cel puțin 13 mm în afara acestei zone. Poziția și înălțimea de revizuire în previzualizare 3D și să aplice modificările."
+    ]
+   },
+   {
+    "title": "Exclude un defect pe o singură foaie",
+    "steps": [
+     "Alege un cerc sau o elipsă pentru un nod. Pentru un defect neregulat, alegeţi un poligon, faceţi clic pe vertice în ordine şi închideţi-l. Marginile nu trebuie să treacă.",
+     "Setează tipul la nod sau defect. Pentru o suprafaţă de culoare, setaţi Z la 0. Mutaţi sau rotiţi zona. Selectaţi zone mici sau suprapuse din listă.",
+     "Dacă formatul are mai multe foi în stoc, se împarte o foaie înainte de aplicarea modificărilor. Numai acea foaie va primi proiectul. Fără divizare, modificarea se aplică întregului format."
+    ]
+   },
+   {
+    "title": "Reutilizați pozițiile recurente",
+    "steps": [
+     "Deschide șabloane, introduceți un nume și salvați aranjamentul. Introducerea unui model adaugă zonele sale la pozițiile lor stocate. Verificaţi dacă sunt duplicate.",
+     "Un format permite până la 250 de zone. Dacă o zonă schimbată intersectează un rol, aranjează din nou. Schimbarea numai a înălțimii în dialogul de zonă păstrează aspectul."
+    ],
+    "note": "Fișierul DXF nu include zonele interzise. În CAM verificați spațiul liber pentru sculă, portsculă și arbore, precum și toate deplasările deasupra clemelor."
+   }
+  ]
+ },
+ {
+  "id": "machines",
+  "title": "Profile pentru mașini",
+  "keywords": "CNC machine cutter profil origine de lucru plic instrument bibliotecă de lucru escorta șurub cap alimentare Profile pentru mașini",
+  "intro": "Un profil de mașină combină plicul de lucru, originile, uneltele, ratele și corpurile de fixare recurente. Un proiect salvat păstrează propria copie a profilului activ.",
+  "topics": [
+   {
+    "title": "Defineşte maşina şi uneltele",
+    "steps": [
+     "Deschide CNC, apasă pe profilele maşinii sau numele actual al profilului de sus şi alege Nou. Introduceți denumirea, lățimea utilă X, lungimea Y și înălțimea Z disponibilă deasupra tabelului.",
+     "Alegeţi origini XY separate pentru maşină şi piesa de lucru. Alegeți partea de sus sau de jos a foii ca referință Z. Se introduce viteza rapidă în mm/min și viteza de funcționare pe oră.",
+     "Adăugați tăietori sub unelte, inclusiv diametrul, rata de alimentare și adâncimea per trecere. Selectaţi cutterul implicit. Înlocuiți toate valorile de exemplu cu date verificate pentru mașina dumneavoastră."
+    ]
+   },
+   {
+    "title": "Aplică dispozitive cu profilul",
+    "steps": [
+     "În fila de fixare adăugați cleme sau șuruburi. Pentru șuruburi introduceți amprenta capului și înălțimea deasupra panoului. Măsurați X și Y din colțul stânga sus al panoului standard.",
+     "Aplicați dispozitive de fixare pe profil, salvați-l și utilizați-l în proiect. Dimensiunile suplimentare ale foilor păstrează zonele de păstrare. Înregistrează nodurile pe foaia corespunzătoare.",
+     "Dacă comutați frecvent mașini, permiteți selectarea profilului la deschiderea unui proiect. După schimbarea unui șablon local, aplicați-l din nou la proiect."
+    ],
+    "note": "Pentru un panou de 18 mm cu o proeminență maximă de 45 mm, programul compară 63 mm cu înălțimea utilă Z. Omite panourile incompatibile. Controlul dimensional nu detectează coliziuni în mișcare."
+   }
+  ]
+ },
+ {
+  "id": "optimize",
+  "title": "Controlul optimizării",
+  "keywords": "optimizează planificarea calculării timpului de căutare limită a deşeurilor de deşeuri obiective de cost pentru anularea continuă Optimizare",
+  "intro": "Căutarea favorizează dispunerea de mai multe piese plasate. Când contează, obiectivul tău decide. O căutare mai lungă poate îmbunătăți un aspect, dar nu poate garanta cea mai bună soluție.",
+  "topics": [
+   {
+    "title": "Alege un obiectiv",
+    "steps": [
+     "Deschide Optimise. Alegeţi deşeuri mici pentru a reduce suprafaţa neutilizată, mai puţine foi atunci când fiecare schimbare necesită timp sau o detaşare mare pentru a favoriza o singură rezervă dreptunghiulară.",
+     "Opțiunea costului material scăzut compară prețurile întregii foi. Călătoria scurtă estimează că nu se mişcă nimic între contururi. Verificați prețurile și originea piesei de prelucrat mai întâi.",
+     "Pentru prima comparaţie, încercaţi 10 secunde şi 3 layout-uri. Începeţi căutarea imediat sau ajustaţi cursoarele de deasupra Aranjaţi părţile şi începeţi de acolo."
+    ]
+   },
+   {
+    "title": "Reglează o căutare în curs",
+    "steps": [
+     "Setează limita de timp între 0,1 și 3600 secunde și numărul de la 1 la 12. Pregătirea şi verificările finale durează mai mult. O căutare completă teste mai multe poziții și swap-uri.",
+     "Urmăriți încercările și numărul pieselor plasate. Folosiți „+ 30 s” pentru a prelungi o căutare limitată. Acceptați cea mai bună soluție pentru a termina mai devreme. Un plan parțial lasă piese neplasate.",
+     "Activați căutarea continuă pentru a rula până când acceptați un aspect. Termenul se aplică în cazul primei runde, iar rundele ulterioare pot dura mai mult. Acceptă rezultatul sau anulează pentru a reveni la aspectul anterior."
+    ],
+    "note": "Opriţi căutarea continuă din nou pentru următoarea dată."
+   }
+  ]
+ },
+ {
+  "id": "performance",
+  "title": "Performanța sistemului · CPU, RAM",
+  "keywords": "miezuri procesor fire multicore utilizare sarcină CPU RAM performanță footer de memorie a trecut lent CPU total",
+  "intro": "Se taie utilizarea planului de măsură a utilizării materialelor. Figura procesorului din subsol măsoară cât de ocupat este computerul tău. Aceste procente descriu lucruri diferite.",
+  "topics": [
+   {
+    "title": "Stabilește resurse de calcul",
+    "steps": [
+     "Deschide Optimise și găsește selectorul de performanță al procesorului. Economiile de energie folosesc un fir de calcul. Echilibrate folosește aproximativ jumătate din procesoarele logice detectate, până la patru.",
+     "Alegeți o limită manuală sau permiteți tuturor procesoarelor logice detectate cu performanță maximă. Aplică restul. Preferinţa este locală pentru acest computer.",
+     "Numărul de încercări utile și de nevoi de memorie estimate limitează firele efectiv începute. Unele sarcini se termină mai devreme. Proiectele mici pot avea puține rezultate din utilizarea mai multor fire."
+    ]
+   },
+   {
+    "title": "Citeşte subsolul",
+    "steps": [
+     "Activează Afișează datele de performanță în Setări, dacă este necesar. În versiunea Windows, faceți clic pe subsol. Urmăriți timpul scurs și firele de calcul active în timpul unei căutări.",
+     "Comparați sarcina totală CPU cu cota CM Nesting Citirile individuale reprezintă procesoare logice. Un miez fizic poate furniza mai multe procesoare logice. Numărul de nuclee fizice apare atunci când este disponibil din Windows.",
+     "Citirile RAM arată memorie în utilizare și capacitate totală. Estimarea CM Nesting adaugă până seturi sale de lucru. Memoria partajată poate fi luată în considerare de mai multe ori."
+    ],
+    "note": "Dacă memoria este strânsă, reduceți limita firului și închideți proiectele neutilizate după ce le salvați. Comparați ruleaza folosind același loc de muncă și obiectiv."
+   }
+  ]
+ },
+ {
+  "id": "variants",
+  "title": "Variante",
+  "keywords": "rezultatele design-uri utilizarea net zona offcut deșeuri lipsă piese compara costul Variante",
+  "intro": "Layouts cu utilizare identică poate lăsa offcut-uri foarte diferite. O bandă continuă poate fi mai utilă pentru următoarea comandă decât multe mici lacune.",
+  "topics": [
+   {
+    "title": "Evaluarea alternativelor",
+    "steps": [
+     "Solicitați mai multe formate în Optimise înainte de a începe. Deschideţi aranjamentele după căutare. Apar doar soluţii distincte. Numărul cerut este maxim.",
+     "Compară mai întâi piesele lipsă şi fişa. Apoi revizuiesc costul materialelor, deşeurile, cele mai mari offcut dreptunghiulare şi călătoriile estimate. Pentru mai multe foi, inspectaţi fiecare număr de foaie la rândul său.",
+     "Faceţi clic pe previzualizare preferată. Aceasta selectează aspectul complet pe toate foile. Salvați-l înainte de a face schimbări suplimentare."
+    ],
+    "note": "De exemplu, 0,72 m² din suprafața netă a părții la 0,96 m² a foii oferă o utilizare de 75%. Găurile sunt excluse din zona netă. Acest procent nu indică dacă ordinul este complet."
+   }
+  ]
+ },
+ {
+  "id": "manual",
+  "title": "Mută părțile din plan manual",
+  "keywords": "mutare manuală aliniere distribuie dublu blocare unghi grup de blocare optimizare parțială clic dreapta",
+  "intro": "Schimbaţi locaţia unei părţi din planul de tăiere. Pentru a-şi schimba forma, deschide editorul 2D.",
+  "topics": [
+   {
+    "title": "Poziţionează un grup exact",
+    "steps": [
+     "Faceți clic pe o parte și adăugați altele cu Ctrl+click. Trageţi selecţia împreună. Ţine-l pe Alt să dezactiveze temporar ruptura în timp ce trageţi.",
+     "Click pe dreapta pentru a edita poziţia şi unghiul. X și Y se referă la dreptunghiul de legare. Y începe de sus dacă nu alegi marginea de jos. Un unghi de grup descrie rotaţia suplimentară.",
+     "Utilizați comenzile de aliniere și distribuție pentru o margine comună sau spațiu egal. Cu trei sau mai multe piese şi fără goluri fixe, cele două poziţii exterioare rămân pe loc. Se aplică la dreptunghiurile de legare."
+    ]
+   },
+   {
+    "title": "Rearanjează numai piesele selectate",
+    "steps": [
+     "Faceți clic dreapta și optimizați selecția. Toate celelalte părţi să stea pe loc. Înainte de o căutare completă, blocaţi poziţiile pe care trebuie să le păstraţi. Deblochează-le să editeze din nou.",
+     "Mutarea pieselor într-o altă foaie necesită o foaie compatibilă deja utilizată. Duplicarea caută spațiu liber și crește cantitatea solicitată pentru piese de comandă. Verifică lista pieselor.",
+     "Apăsați Ctrl+Z pentru a anula ultima editare și Ctrl+Y pentru a o redecora. Dacă o mișcare este respinsă, verificați zonele de așteptare-out, clearance-uri și rotiri permise."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "measure",
+  "title": "Măsurarea contururilor și a distanțelor",
+  "keywords": "Măsurați dimensiunea punctului de distanță raza diametrul cerc orizontal vertical Măsoară",
+  "intro": "Utilizați măsura pe foaia activă pentru a găsi, de exemplu, cel mai mic decalaj între o clemă și o margine de tăiere.",
+  "topics": [
+   {
+    "title": "Alegeți un mod de măsurare",
+    "steps": [
+     "Selectaţi distanţa cea mai scurtă. Faceţi clic pe două părţi diferite, margini de foaie sau zone de retenţie-out. Verificați contururile care sunt evidențiate.",
+     "Alegeți distanța punct cu punct, orizontală sau verticală. Faceţi clic pe start şi sfârşit. Ţineţi-l pe Alt să treacă de contururi.",
+     "În modul diametru și radius, faceți clic pe un cerc recunoscut o dată. Un poligon din segmente scurte drepte poate lipsi date cerc."
+    ]
+   },
+   {
+    "title": "Păstrează dimensiunile",
+    "steps": [
+     "Menţineţi dimensiunea folosind butonul de lângă modul. Parte din goluri urmează pozițiile parțiale. Dimensiunile punctelor libere rămân la coordonatele originale.",
+     "Rezervorul elimină ultima dimensiune salvată de pe foaia curentă. Modul de măsurare a ieșirilor ESC. Un aspect complet recalculat începe fără linii de dimensiune."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "title": "Bibliotecă de piese",
+  "keywords": "piese bibliotecă cmteile salva dosarul de categorie preferat import export backup Bibliotecă",
+  "intro": "Biblioteca locală stochează contururi 2D individuale și operațiunile lor. Păstrați fișierul proiectului pentru un model STEP original sau un întreg loc de muncă.",
+  "topics": [
+   {
+    "title": "Ascunde și găsește o parte",
+    "steps": [
+     "Deschide biblioteca și salvează o parte din proiect. Alternativ, faceți clic dreapta pe un element din plan și salvați-l la bibliotecă.",
+     "Dă-i un nume descriptiv, dosar și categorie. Star piese utilizate frecvent. Caută după nume sau material în următorul proiect și verifică previzualizarea.",
+     "Verificați materialul, grosimea și cantitatea. Adăugând ordinul extinde lista de piese. Pentru o parte de umplere cantitatea limitează numărul de suplimente."
+    ]
+   },
+   {
+    "title": "Transferă biblioteca",
+    "steps": [
+     "Exportă biblioteca. Păstrați fișierul .cmteile ca o copie de rezervă. Deschideți Biblioteca pe computerul de destinație, selectați import și alegeți fișierul.",
+     "Revizuiţi părţile adăugate. Se păstrează intrările existente. Biblioteca deține până la 500 de părți cu o limită combinată de 25 MB."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fillers",
+  "title": "Umple spațiile libere",
+  "keywords": "piese de umplere umple spațiul neutilizat cantitate suplimentară prioritate rezerva turcoaz automat minim offcut Umple spațiile libere",
+  "intro": "Umplerea se utilizează pe foi goale. Piesele de comandă rămân în poziţiile lor. Toate piesele comandate trebuie plasate mai întâi.",
+  "topics": [
+   {
+    "title": "Planifică copii suplimentare",
+    "steps": [
+     "Dacă o parte este numai pentru umplere, ștergeți caseta de verificare din lista pieselor înainte de a aranja comanda. Aranjează piesele şi deschide Umple spaţiul neutilizat lângă selectorul foii.",
+     "Selectaţi foaia curentă sau toate foile ocupate. De exemplu, permiteți un disc cu minimum 0, maximum 15 și prioritate ridicată. Cantităţile minime sunt considerate primele. Limita totală este de 500 de părți.",
+     "Dacă este necesar, rezervați un dreptunghi, cum ar fi 300 × 200 mm pe fiecare foaie. Se utilizează 0 × 0 mm pentru a nu avea rezerve. Începeţi să umpleţi. Dacă cerințele nu pot fi îndeplinite, se reduc minimurile sau rezerva."
+    ]
+   },
+   {
+    "title": "Revizuire sau eliminarea suplimentelor",
+    "steps": [
+     "Verificați piesele turcoaz marcate cu F în aranjament. Comandaţi cantităţile să rămână neschimbate. Fişierele DXF din fişiere includ contururile suplimentare ale straturilor de operare obişnuite.",
+     "Scoateţi un singur umplutor făcând clic dreapta sau scoateţi câteva din fille spaţiu neutilizat. Ctrl+Z restabilește starea anterioară.",
+     "Pentru comenzi repetate selectați toate foile, permiteți umplerea după aranjament și salvați regulile. Fără umplere automată, rearanjarea elimină suplimentele existente."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viewer",
+  "title": "Inspectează un aspect în 3D",
+  "keywords": "Plan 3D previzualizarea lemnului rotire zoom transparent galben inaltime rosie negru",
+  "intro": "Planul 3D afișează foaia curentă cu părțile sale aranjate. Modelul 3D este destinat alegerii feței suportului unui STEP solid importat.",
+  "topics": [
+   {
+    "title": "Inspectează exploatarea",
+    "steps": [
+     "Alegeți un panou și deschideți planul 3D. Trageți pentru rotire sau țineți Shift și trageți pentru deplasare. Folosiți rotița pentru zoom și F pentru încadrare.",
+     "Faceți clic pe o parte sau o înregistrare listă. Izolează selecţia pentru a o vedea singură. Arată toate obiectele din nou pentru a restabili imaginea de ansamblu. Utilizaţi vedere din faţă sau din dreapta pentru a compara înălţimi.",
+     "Negru şi galben indică corpuri de fixare, roşu şi negru indică defecte. Arată înălțimi sau face zone de așteptare transparente. Schimbarea previzualizarei materiale sau ascunderea părților nu modifică acest plan de tăiere."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cnc",
+  "title": "Freze, punți de fixare și ordinea de tăiere",
+  "keywords": "CNC cutter instrument diametru alimentare adâncime trece file poduri comanda timp costul CAM",
+  "intro": "Utilizați CNC pentru a pregăti locul de muncă și de a obține o estimare. Setați prelucrare reală după aceea în CAM.",
+  "topics": [
+   {
+    "title": "Verificați datele instrumentului",
+    "steps": [
+     "Deschide CNC. Faceți clic pe un instrument sau creați unul nou. Diametrul de control, alimentarea în mm/min și adâncimea în mm per trecere. Salvează și selectează instrumentul.",
+     "Dacă este necesar, impuneți diametrul sculei ca distanță minimă. Dacă distanța este sub diametrul frezei active, corectați și recalculați. În CAM verificați și marginile și compensarea sculei."
+    ]
+   },
+   {
+    "title": "Review tab-uri și ordine de tăiere",
+    "steps": [
+     "Setați lățimea filei, activați sugestiile file și aplicați. După calcul redeschide CNC și inspectează secvența de tăiere.",
+     "Verificați dacă operațiunile interioare preced conturul exterior din jur. Taburile de reținere recomandate se aplică muchiilor exterioare drepte. Defineşte filele reale din CAM."
+    ],
+    "note": "Estimarea utilizează lungimi de contur, pase, furaje și mișcări goale. Buzunarele şi gravurile se numără ca un singur circuit. Setarea, înfundarea, accelerarea și golirea completă a buzunarelor sunt excluse."
+   }
+  ]
+ },
+ {
+  "id": "dxf",
+  "title": "Exportul panourilor și al pieselor în format DXF",
+  "keywords": "DXF R12 R2000 ZIP straturi de export culori ACI foaie contur cercuri etichete gravura DXF",
+  "intro": "DXF deschide o previzualizare a geometriei exportate în milimetri. Poţi exporta piese înainte să le aranjezi. Un dosar necesită un plan de tăiere.",
+  "topics": [
+   {
+    "title": "Alegeți domeniul de aplicare și originea",
+    "steps": [
+     "Selectaţi profilul şi un format DXF compatibil, R12 sau R2000. Alegeți o foaie sau o parte individuală ca domeniu de aplicare. O parte individuală îşi păstrează orientarea iniţială.",
+     "Pentru mai multe fișiere, alegeți o arhivă ZIP cu câte un DXF pentru fiecare placă sau tip de piesă. A doua opțiune creează un fișier pentru fiecare tip activ, indiferent de cantitate.",
+     "Plasarea tuturor foilor una lângă alta aliniază marginile lor de jos. Introduceţi distanţa dintre foi. Originea se aplică apoi întregului desen. Parul portocaliu apare doar în previzualizare."
+    ]
+   },
+   {
+    "title": "Straturi și curbe de revizuire",
+    "steps": [
+     "Activați cercurile și arcele reale pentru a păstra geometria circulară cunoscută. Șirurile de puncte din proiecțiile STEP rămân polilinii. Verificați distanțele mici de-a lungul arcelor.",
+     "Straturi deschise şi culori. Pentru tăieturile exterioare, tăieturile interioare, găurile, buzunarele și gravura, alegeți dacă să exportați fiecare strat, numele și indicele de culoare de la 1 la 255. Straturile necontrolate sunt omise.",
+     "Folosiți rotița pentru zoom, trageți desenul pentru a-l muta și faceți dublu clic pentru a-l încadra în fereastră. Verificați avertismentele. Salvați setările dacă este nevoie. Salvați fișierul DXF sau arhiva ZIP cu mai multe fișiere."
+    ],
+    "note": "Schițele și etichetele foilor adaugă geometrie. Numerele părţilor şi numele sunt accident vascular cerebral gravat. Etichetele pot fi omise în cazul în care spațiul este insuficient. Verificaţi care linii ar trebui să fie de fapt prelucrate."
+   }
+  ]
+ },
+ {
+  "id": "estlcam",
+  "title": "Trimite un DXF la Estlcam",
+  "keywords": "Estlcam Plus CAM trimite instrument deschis adâncime strat nume de origine secvență T02 tăietor",
+  "intro": "Profilul Estlcam utilizează ASCII DXF R12 în milimetri cu o origine de jos-stânga. Schița foilor și etichetele încep să fie dezactivate. Estlcam Plus poate adăuga, de asemenea, instrumente și adâncime la numele straturilor.",
+  "topics": [
+   {
+    "title": "Atribuiți unelte și adâncimi",
+    "steps": [
+     "Deschide DXF și alege Estlcam Plus. Verificați originea piesei de lucru din profilul mașinii împotriva vizorului. Comparați gama de coordonate cu configurația prevăzută.",
+     "Unelte deschise şi adâncimi. Alege un cutter pentru fiecare operatie si permite detalii despre numele stratului dorit. Cu adâncimi activate, tăieturi goale și adâncimi găuri folosesc grosimea foii. Introduceți valori separate pentru a include adâncimi pentru buzunare, gravuri și text.",
+     "Citește AUSSEN_T02_D3P175_Z18 ca profil exterior, instrument 2, diametru 3,175 mm și adâncime 18 mm. Redă secvenţa de tăiere sugerată sau inspectează-o pas cu pas."
+    ]
+   },
+   {
+    "title": "Deschide și verifică un fișier",
+    "steps": [
+     "Alegeţi un singur DXF în loc de ieşire ZIP. În ediția Windows, utilizați butonul pentru a deschide în Estlcam. Selectaţi aplicaţia instalată Estlcam CAM şi apoi destinaţia de desen.",
+     "CM Nesting trece numele de fișier salvat la lansare. Dacă versiunea Estlcam nu o încarcă, deschide-o manual acolo. Alegeţi milimetrii şi măsuraţi o margine cunoscută."
+    ],
+    "note": "Numele straturilor ajută la atribuirea operațiilor. În CAM stabiliți sculele, adâncimile, trecerile, punțile de fixare și ordinea. Verificați separat originea, compensarea sculei, traseele și spațiul liber pe Z."
+   }
+  ]
+ },
+ {
+  "id": "reports",
+  "title": "Documente, etichete și estimări ale atelierului",
+  "keywords": "reports workshop PDF A3 A4 QR labels print Excel XLSX parts list CSV SVG ZIP price cost Rapoarte",
+  "intro": "Rapoartele creează documente de atelier. Exportul furnizează desene și date de plasare. Verificați partea lipsă conta înainte de oricare operațiune.",
+  "topics": [
+   {
+    "title": "Tipărește planul și etichetele",
+    "steps": [
+     "Open Reports. Selectaţi un A4 sau A3 PDF cu planul de tăiere şi lista pieselor. Creează fişierul. Fiecare foaie primeşte o pagină. Utilizați această prezentare generală numai pentru referință, niciodată ca model de rutare la scară completă.",
+     "Pentru etichete, alegeţi eticheta A4 QR PDF. Print la 100% fără scalare pentru a se potrivi. Comparați o imprimare de încercare pe hârtie simplă cu foaia de etichetă cu două coloane, cu șapte rânduri. Fiecare etichetă are 94 × 37 mm."
+    ]
+   },
+   {
+    "title": "Pozițiile și costurile de export",
+    "steps": [
+     "Alege estimarea Excel în Rapoarte. Comparați costurile materiale, timpul de mașină, pozițiile, ordinea de funcționare și zonele de așteptare. În cazul locurilor de muncă incomplete, estimările și etichetele acoperă numai părțile plasate.",
+     "Exportă un SVG pentru foaia curentă sau o CSV de piese plasate. Pozițiile CSV și Excel se referă la colțul din stânga jos al dreptunghiului de legare, măsurat din partea stângă jos a foii.",
+     "ZIP complet include fișiere DXF și SVG pe foaie plus o CSV comună. Curburile din acest pachet sunt poliline. Pentru arcse adevarate folosi dialogul dedicat DXF."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "title": "Ajutor și comenzi rapide de la tastatură",
+  "keywords": "F1 manual ajutor căutare PDF print tastatură comenzi rapide Ctrl Alt mouse Esc anula",
+  "intro": "Unele chei efectuează diferite acţiuni în funcţie de spaţiul de lucru. Lasă câmpurile de text sau numere înainte de a utiliza o scurtătură instrument.",
+  "topics": [
+   {
+    "title": "Caută un subiect",
+    "steps": [
+     "Apăsaţi F1 în spaţiul de lucru relevant. Caută zone Selectaţi rezultatul de potrivire şi citiţi paşii aferente. În manual, Ctrl+F selectează câmpul de căutare. Utilizați săgețile în sus și în jos acolo pentru a muta între rezultate. Esc eliberează textul de căutare mai întâi și închide ajutorul atunci când câmpul este gol.",
+     "Deschideți manualul. În Windows, alegeți „Salvare ca PDF” și selectați destinația. Deschideți fișierul PDF pentru imprimare. În browser, folosiți comanda de imprimare."
+    ]
+   },
+   {
+    "title": "Ferestrele și planul de tăiere",
+    "steps": [
+     "Ctrl+N deschide o filă nouă, Ctrl+O un proiect și Ctrl+I CAD import. Ctrl+S salvează postul activ și Ctrl+E deschide Exportul. Ctrl+Shift+N deschide o fereastră nouă.",
+     "Alt arată meniul Windows. F11 comută ecranul complet. În plan, R roteşte selecţia. Ctrl+click selectează mai multe părți și Alt în timp ce glisarea dezactivarilor se rup. Ctrl+Z anulează o editare și Ctrl+Y redă-o."
+    ]
+   },
+   {
+    "title": "În editorul 2D",
+    "steps": [
+     "V alege, L activează lasoul și H tigăi. R începe un dreptunghi, C un cerc, B o gaură, P un poligon și F o polilină. K editează noduri și M măsuri.",
+     "Ctrl+A selectează căi vizibile, duplicate Ctrl+D, grupuri Ctrl+G și ungrupuri Ctrl+Shift+G. Casa se potriveşte cu priveliştea. În editor, Ctrl+S aplică desenul. Salvați proiectul separat după aceea."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "troubleshooting",
+  "title": "Depanare",
+  "keywords": "eroarea lipsă neplasată potrivire gol dezactivat lent dimensiune greșită Crash actualizare offline restaurare",
+  "intro": "Începe cu primul pas în cazul în care rezultatul diferă de ceea ce te-ai așteptat. Salvați o copie a proiectului înainte de a face schimbări substanțiale.",
+  "topics": [
+   {
+    "title": "Un desen este gol sau lipsesc părți",
+    "steps": [
+     "Verificați fișierul selectat, straturile activate și casetele de verificare parte în selecția CAD. Eliberează orice text de căutare din lista stângă. Compară scala cu o lungime cunoscută.",
+     "Verificaţi criteriile de evaluare deschise pe liniile roşii. Pentru evaluarea STEP a feței de sprijin și a solidelor vizibile. Pentru DWG sau DXF încercaţi să exportaţi geometria 2D necesară din programul sursă ca ASCII DXF."
+    ]
+   },
+   {
+    "title": "Ordinul nu se va potrivi",
+    "steps": [
+     "Verificați materialul și grosimea fiecărei părți lipsă, apoi cantitățile disponibile din foi și ambalajul mașinii. Se adaugă de două ori marja la dimensiunea exterioară. Permite reguli de rotație și zone blocate.",
+     "Verificați dacă sunt permise panouri suplimentare și controlați piesele blocate. Abia apoi măriți timpul de căutare. Păstrați distanțele necesare pentru sculă."
+    ]
+   },
+   {
+    "title": "Ieșirea sau actualizarea este blocată",
+    "steps": [
+     "Rapoartele de bord necesită o foaie populată. Dacă ieșirea este dezactivată, verificați lacunele curbei și profilul mașinii active. Dacă lipsesc linii DXF, verificați domeniul de aplicare, straturi activate și contururi deschise.",
+     "Salvați fiecare filă deschisă înainte de actualizare, inclusiv cele din alte ferestre. Terminaţi căutarea şi închideţi dialogurile. Dacă este offline, puteți continua să lucrați la nivel local și rejudecați verificarea actualizării mai târziu."
+    ]
+   }
+  ]
+ }
+]

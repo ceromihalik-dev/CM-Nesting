@@ -1,0 +1,684 @@
+[
+ {
+  "id": "start",
+  "title": "Plan cięcia",
+  "keywords": "rozpocząć tutorial demo przykład głośnik początkujący przepływ pracy tłoczenie",
+  "intro": "CM Nesting rozmieszcza płaskie części na płytach. Wypróbuj przykładową obudowę głośnika. Nie potrzebujesz własnych rysunków ani podłączonej maszyny.",
+  "topics": [
+   {
+    "title": "Zbadaj arkusz próbkowy",
+    "steps": [
+     "Otwórz plan cięcia. Po lewej widać części, pośrodku płytę, a po prawej wymiary i ustawienia wyszukiwania. Aby wrócić do przykładu, zapisz pracę, naciśnij F1 w planie i wybierz obudowę głośnika.",
+     "Powiększ do dużego otworu za pomocą koła myszy. Zauważ, jak małe części pasują do środka. Oryginalny układ pasuje do 14 części na jednym arkuszu.",
+     "Wyłącz opcję użycia wycinanek i kliknij przycisk, aby zorganizować części. Porównaj liczbę arkuszy, brakujące części i wykorzystanie. Włącz opcję do następnej próby."
+    ]
+   },
+   {
+    "title": "Zacznij swoją pracę",
+    "steps": [
+     "Użyj znaku plus obok zakładek projektu, aby rozpocząć pusty projekt. Podaj nazwisko na górze. Ustaw materiał, rozmiar arkusza i ilość, aby pasowały do Twojego zasobu.",
+     "Wczytaj pliki CAD lub rysuj część. Sprawdź wymiary w stosunku do znanej długości. Ustaw ilości, obroty i zezwolenia. Sprawdź geometrię.",
+     "Rozmieść części i porównaj ich liczbę z zamówieniem. Zapisz projekt skrótem Ctrl+S. Otwórz panel wyników dla dokumentów warsztatowych lub DXF dla konturów."
+    ],
+    "note": "Plan cięcia pokazuje położenie części. Program CAM wyznacza rzeczywiste ścieżki narzędzia. CM Nesting nie generuje kodu G ani nie steruje maszynami."
+   }
+  ]
+ },
+ {
+  "id": "setup",
+  "title": "Instalacja, język i aktualizacje",
+  "keywords": "Windows konfiguracja zainstalować Niemiecki angielski przełącznik ustawienia dźwięków wersji pomocy F1 jednostek cala centymetry mm cm w Język Ustawienia Jednostka miary",
+  "intro": "W edycji systemu Windows 64- bit znajduje się jego runtime. Twoje rysunki i pomoc są dostępne lokalnie. Tylko funkcje internetowe, takie jak sprawdzanie aktualizacji, wymagają połączenia internetowego.",
+  "topics": [
+   {
+    "title": "Utwórz aplikację",
+    "steps": [
+     "Uruchom instalatora i wybierz język. Niemiecki jest domyślny. Postępuj zgodnie z instrukcjami i otwórz CM Nesting z jego skrótu.",
+     "Aby przełączyć się później, otwórz ustawienia i wybierz preferowany język. Twój projekt i nazwy części są zachowane.",
+     "Kliknij ikonę głośnika na górnym pasku, aby włączyć lub wyłączyć dźwięki powiadomień. Naciśnij F1 i wyszukaj „słojów”."
+    ]
+   },
+   {
+    "title": "Wybierz jednostki dla wymiarów arkuszy i odstępów",
+    "steps": [
+     "W ustawieniach wybierz milimetry (mm), centymetry (cm) lub cale (in). Wybór dotyczy wymiarów płyty domyślnej, marginesu i odstępów między częściami.",
+     "Jeden cal równa się 25,4 mm. Dla arkusza 24 cali szerokości, wprowadzić 24 z wybranymi calami. Odpowiada to 609,6 mm wewnątrz. Sprawdź wyświetlaną jednostkę dla innych pól."
+    ],
+    "note": "Projekt wykorzystuje milimetry wewnętrznie. Przepływy pracy DXF i CAM nadal używają milimetrów. Wybierz jednostkę importową CAD oddzielnie zgodnie z plikiem źródłowym."
+   },
+   {
+    "title": "Zainstaluj nowe wydanie",
+    "steps": [
+     "Zastosuj zmiany oczekujących na edytor i zapisz każdą kartę projektu w każdym oknie. Poczekaj na obliczenia i zamknij otwarte dialogi.",
+     "Open Aktualizacje. Wybierz, aby pobrać i zainstalować teraz lub odroczyć. Podczas pobierania kliknij wskaźnik procentowy, aby anulować.",
+     "Po ponownym uruchomieniu, sprawdź wersję w nagłówku. Kliknij na informacje o aplikacji i uwagach do wydania. Naciśnij Alt i użyj menu Pomoc, aby przełączać automatyczne kontrole aktualizacji."
+    ],
+    "note": "Instalator nie ma podpisu cyfrowego wydawcy. Użyj oficjalnego wydania projektu. Wbudowany mechanizm aktualizacji sprawdza między innymi sumę kontrolną SHA-256."
+   }
+  ]
+ },
+ {
+  "id": "home",
+  "title": "Strona główna, szablony i przestrzeń robocza",
+  "keywords": "dom najnowsza historia szablon usunąć okna monitora panele układ powiększenie boczny dok Strona główna",
+  "intro": "Użyj ikony domu w nagłówku, aby powrócić do domu między zadaniami. Naciśnij przycisk Esc, aby powrócić do bieżącego projektu.",
+  "topics": [
+   {
+    "title": "Otwórz poprawną wersję",
+    "steps": [
+     "Wybierz jeden z dwunastu ostatnich wpisów. Podgląd pokazuje zdjęcie. Po wybraniu pliku otwartego przez okno dialogowe, program odczytuje go ponownie z dysku.",
+     "Projekty wrzucone do okna mogą być wymienione jako lokalne kopie. Jeśli przeniosłeś lub edytowałeś plik gdzie indziej, otwórz oryginał przez okno dialogowe pliku projektu.",
+     "Usuń przestarzałe wpisy historii. Oryginalny plik pozostaje na dysku. Na dole możesz wybrać, czy pokazać stronę główną przy startup."
+    ]
+   },
+   {
+    "title": "Przygotować powtórne zadania",
+    "steps": [
+     "Otwórz skonfigurowany projekt. Kliknij dom, przejdź do szablonów i zapisać obecny projekt jako szablon. Podaj nazwę, taką jak \"Półka brzozowa 18 mm\".",
+     "Otwórz szablon kolejnego zlecenia. Zawiera rysunki, profil maszyny i dotychczasowy układ. Sprawdź zapasy, strefy wyłączone i liczbę sztuk. Zapisz zlecenie pod nową nazwą."
+    ]
+   },
+   {
+    "title": "Zrób więcej miejsca na rysunek",
+    "steps": [
+     "Użyj kontroli widoku, aby powiększyć plan. Naciśnij Esc, aby przywrócić boczne paski. W wąskim oknie przełączać między częściami, planem i arkuszem na dole.",
+     "W szerokim oknie kliknij dwukrotnie nagłówek panelu. Przeciągnij po tytule i przerośl od prawej. Kliknij ponownie, aby go zacumować.",
+     "Zapisz i przywołaj swój preferowany układ w kontrolach widoku. Przywróć domyślny sposób resetowania. Nowe okno otwiera swój własny projekt na następnym wyświetlaczu, jeśli jest dostępny."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Zapisywanie i odzyskiwanie projektów",
+  "keywords": "cmnest zapisać otwarte kopii zapasowej przywracanie pliku utraty danych odzyskiwania tabulacja autozapisu plik stowarzyszenia Explorer podwójne kliknięcie ikona",
+  "intro": "Plik .cmnest zawiera rysunki, ustawienia, ilości i wybrany układ. Eksport DXF zawiera tylko wyeksportowaną geometrię. Zachowaj plik projektu oddzielnie.",
+  "topics": [
+   {
+    "title": "Zarządzanie kilkoma miejscami pracy",
+    "steps": [
+     "Użyj \"+\" dla dodatkowej zakładki. Nowy zastępuje zawartość bieżącej karty. Kropka przed nazwą karty wskazuje niezapisane zmiany.",
+     "Najpierw zastosuj zmiany w edytorze 2D. Następnie odwiedź każdą zmodyfikowaną kartę i naciśnij Ctrl+S. Wybierz folder projektu poza katalogiem instalacji.",
+     "Przed przetestowaniem różnych ilości, zapisać drugą kopię. Otwórz istniejący .cmnest używając polecenia otwartego lub wrzuć go do okna.",
+     "W programie Windows File Explorer szukaj ikony zielonej i turkusowej na plikach .cmnest. Podwójne kliknięcie na projekt otwiera osobne okno, jeśli CM Nesting jest już uruchomiony. Jeśli Windows używa wcześniejszego wyboru programu, kliknij prawym przyciskiem myszy plik i wybierz Otwórz z, a następnie CM Nesting."
+    ]
+   },
+   {
+    "title": "Wznowienie po przerwaniu",
+    "steps": [
+     "Otwórz lokalne kopie zapasowe z panelu widoku. Porównaj nazwy projektów i znaczniki czasu. Wybór kopii zapasowej otwiera ją w nowej zakładce.",
+     "Podsumowanie rysunków, ilości i układu. Najpierw zapisz odzyskany projekt pod nową nazwą. Dopiero wtedy użyj ikony kosza, aby usunąć przestarzałe kopie zapasowe."
+    ],
+    "note": "Po włączeniu, backup sprawdza mniej więcej raz na minutę zmienione projekty z rysunkami. Otwiera dialogi, aktywne obliczenia i edycje oczekujących na edytor mogą opóźnić kopię zapasową. Nie wpuszczaj do komputera kopii ważnych plików."
+   }
+  ]
+ },
+ {
+  "id": "import",
+  "title": "Importuj pliki CAD w odpowiedniej skali",
+  "keywords": "DWG DXF ASCII SVG import skala cala jednostki warstwy ramki lasso tekst ograniczenia tolerancji",
+  "intro": "Zacznij od rysunku, którego zewnętrzny wymiar znasz. Jeżeli jednostka jest błędna, luki i rozmiary narzędzi będą nieproporcjonalne do części.",
+  "topics": [
+   {
+    "title": "Przygotowanie plików",
+    "steps": [
+     "Zamień tekst na kontury. Zapisz płaskie rysunki jako ASCII DXF, SVG lub DWG z geometrią 2D w przestrzeni modelu. Niektóre obiekty DWG i bryły 3D mogą zostać pominięte. Do brył użyj nieskompresowanego formatu STEP lub STP.",
+     "Wczytaj pliki CAD za pomocą przycisku importu lub wrzuć kilka rysunków do okna. Pierwszy import zastępuje nietknięte demo. Przeczytaj powiadomienia o przywozie i porównaj liczbę wykrytych części."
+    ],
+    "note": "Każdy projekt pozwala na 100 rysunków, 25 MB na plik źródłowy i 65 MB danych źródłowych CAD. Rozdziel duże zamówienia w razie potrzeby."
+   },
+   {
+    "title": "Prawidłowe jednostki i warstwy",
+    "steps": [
+     "Kliknij ikonę sterowania obok nazwy pliku. Jeżeli część 254 mm mierzy tylko 10 mm, należy sprawdzić, czy źródło zostało narysowane w calach. Wybierz cale jako jednostkę do rysowania, jeśli jest to właściwe.",
+     "Wybierając wymiary, bloki tytułowe i warstwy konstrukcyjne. Ignoruj najbardziej wysuniętą ramę tylko wtedy, gdy naprawdę jest to granica rysowania. Inaczej stracisz zewnętrzny kontur.",
+     "Wybierz małą tolerancję łączenia. Zwiększenie progu punktu końcowego tylko w przypadku rzeczywistych luk. Odczyt pliku ponownie resetuje wybór, nazwy i ilości dla tego pliku. Przekształcić znany wymiar."
+    ]
+   },
+   {
+    "title": "Wybierz części",
+    "steps": [
+     "Kliknij nazwę pliku i otwórz wybór CAD. Kliknij część, aby ją przełączyć. Lasso wybiera całkowicie zamknięte części. Przytrzymaj Shift, aby dodać więcej.",
+     "Sprawdź zagnieżdżone kontury. Wewnętrzny, zamknięty kontur tworzy wycinankę. Kolejny kontur wewnątrz, który otwiera się stanowi oddzielną część. Otwarte cięcia pojawiają się jako linie czerwone rozrzucone i są pomijane z eksportu."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "step",
+  "title": "Rzutowanie modeli STEP na płytę",
+  "keywords": "STEP STP Model 3D projekcja wsparcie ciała twarzy widok XY XZ YZ otwór grubości",
+  "intro": "Twarz oparcia określa, która strona spoczywa na arkuszu. Dla taśmy 400 × 60 × 18 mm, wybranie złej powierzchni może zmienić grubość 18 mm na 60 mm.",
+  "topics": [
+   {
+    "title": "Wybierz odpowiedni rzut",
+    "steps": [
+     "Wybierz plik STEP lub STP. Otwórz model 3D, przeciągnij, aby go obrócić i wybierz wymagane ciało na liście.",
+     "Używać wybielacz twarzy, aby wybrać płaską zewnętrzną twarz. Sprawdź rysownik w widoku konturu. Dla części osiowo ustawionych możesz również wybrać XY, XZ lub YZ w ustawieniach importowych.",
+     "Pokaż wszystkie potrzebne ciała. Zastosowanie projekcji wykorzystuje tylko widoczne ciała. Nowa projekcja zastępuje poprzednie edycje 2D do tego pliku."
+    ]
+   },
+   {
+    "title": "Sprawdzić otwory i głębokość",
+    "steps": [
+     "Sprawdź trzeci wymiar listy części. Wskazuje głębokość projekcji. Porównaj go z faktyczną grubością i wybierz odpowiedni materiał.",
+     "Porównaj otwory z oryginalnym rysunkiem. Zaplanuj ślepe dziury, przeciwzlewki, kieszenie i otwory kątowe oddzielnie w CAM. Dla otwartych powłok i powierzchni o wolnym kształcie, sprawdź także zewnętrzny profil."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "editor",
+  "title": "Rysuj i edytuj w edytorze 2D",
+  "keywords": "rysować prostokąt okrąg wielokąt dziurka węzła poliline grawerowanie kieszeń prowadnica warstwa kontur offsetu dogbone T-bone",
+  "intro": "Narysuj zaczyna się nowy rysunek. Edytor 2D otwiera wybrany plik. Poniższe wymiary są przeznaczone do praktycznego zastosowania. Wszystkie wartości są w milimetrach, a Y rośnie w dół.",
+  "topics": [
+   {
+    "title": "Ćwiczenia z prostokąta i otworu przez",
+    "steps": [
+     "Rozpocznij nowy rysunek i wybierz prostokąt. W panelu geometrii ustawiono obie współrzędne startowe do 0, szerokość do 120 i wysokość do 60. Kliknij przycisk rysowania po prawej stronie. Naciśnij dom, aby dopasować widok.",
+     "Wybierz narzędzie otworu. Ustawić środek X na 20, środek Y na 30 i średnicę na 6. Narysuj dziurę. Powinien być po lewej wewnątrz prostokąta, w połowie drogi.",
+     "Sprawdź kontur i nałóż rysunek. W wyborze CAD, potwierdzić, że jest dokładnie jedna część 120 × 60 mm z jednym otworem."
+    ]
+   },
+   {
+    "title": "Zarysy i edycje Freeform",
+    "steps": [
+     "Użyj narzędzia poliline, aby dodać punkty w kolejności. Kliknij pierwszy punkt, aby zamknąć kontur. Enter kończy otwartą ścieżkę. Użyj narzędzia węzła, aby przeciągnąć punkty lub kliknij na krawędzi, aby dodać punkt.",
+     "Wybierz ścieżkę. Shift dodaje ścieżki do wyboru i podwójne kliknięcie zawiera wewnętrzne kontury. Ustaw pozycję, rozmiar lub obrót po prawej stronie. Naciśnij Ctrl+G na ścieżki powiązane z grupą.",
+     "Używać warstw do odróżniania konturów, otworów, kieszeni, grawerowania i prowadnic. Wyraźnie przyporządkować grawerowanie do otwartych ścieżek grawerowania. Przewodniki są pomijane z eksportu."
+    ]
+   },
+   {
+    "title": "Zmiana narożników i przesunięć celowo",
+    "steps": [
+     "Wybierz odpowiedni kontur i otwarte narzędzia naprawcze. Wprowadzić zamierzoną średnicę cięcia. Dogbone i T-Bone dodają ulgę do kwadratu wewnątrz rogów. T- Bone 1 następuje po poprzedniej krawędzi i T- Bone 2 następny.",
+     "Po zastosowaniu ulgi, sprawdzić każdy zmodyfikowany kąt. W razie potrzeby należy użyć Ctrl+Z, aby cofnąć."
+    ],
+    "note": "Offset sam zmienia rysunek. Pozytywna wartość zwiększa również wybrane wycięcia. Należy uwzględnić tę zmianę przy stosowaniu kompensacji cięcia w CAM."
+   }
+  ]
+ },
+ {
+  "id": "checks",
+  "title": "Sprawdzanie geometrii i usuwanie błędów",
+  "keywords": "sprawdzić otwarte rozrzucone duplikat szczelina blisko skrzyżowania narzędzia błąd usuwania błędów Sprawdź",
+  "intro": "Sprawdź rysunek przed układaniem części i ponownie sprawdzić ukończony układ po. Nawet zamknięty kontur może być zbyt mały dla wybranego cięcia.",
+  "topics": [
+   {
+    "title": "Znajdź i poprawij obszary problemów",
+    "steps": [
+     "Otwórz czek, wybierz problem i sprawdź szczegóły. Najpierw ustal, czy linia powinna być cięciem, grawerowaniem czy przewodnikiem.",
+     "W przypadku emisji kwalifikujących się do pomocy duplikat usuwa pasujące ścieżki z tą samą operacją, warstwą i grupą. Naprawa szczeliny może dodać prostą krawędź przez odpowiednią szczelinę do 0,5 mm.",
+     "Jeśli połączenie jest niejednoznaczne, edytuj punkty końcowe w edytorze 2D. Z niczym nie wybranym, polecenie czyste i przyłącz wpływa na wszystkie widoczne ścieżki. Najpierw sprawdź wybór i tolerancję.",
+     "Sprawdź edycję w edytorze. Ctrl+Z odwraca go. Zastosowanie zmian zastępuje edytowany rysunek i odrzuca stary układ. Zorganizujcie części ponownie."
+    ]
+   },
+   {
+    "title": "Sprawdź układ przed wywozem",
+    "steps": [
+     "Sprawdzić prześwity pomiędzy częściami i krawędziami oraz strefy ochronne. Przegląd szczelne wewnątrz rogów i małych otworów przed rzeczywistym narzędziem.",
+     "Jeżeli starszy plan uruchamia ostrzeżenie o prześwicie krzywej, jego pozycje zostają początkowo zachowane. Poprawione wąskie luki lub przegrupować części i sprawdzić kontury ponownie."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parts",
+  "title": "Liczba sztuk, kierunek słojów i odstępy",
+  "keywords": "części lista właściwości ilość kąt obrotu ziarno kierunek przerwa odstępy wycinania marginesów Części",
+  "intro": "Lista po lewej reprezentuje kolejność. Pole wyboru określa, czy dany element jest dołączony. Ikona wyszukiwania filtruje tylko to, co widzisz.",
+  "topics": [
+   {
+    "title": "Ustaw ilości i obrót",
+    "steps": [
+     "Kliknij nazwę części lub otwórz Właściwości. Ustaw nazwę, ilość i wszelkie materiały. Część używająca standardowego materiału arkuszowego następuje po prawej stronie.",
+     "Po prawej ustaw krok obrotu. Dla frontów ułożonych wzdłuż słojów krok 180° pozwala na pół obrotu i wyklucza ćwierć obrotu. Wyłącz obracanie dla wzorów kierunkowych.",
+     "Użyj przyrostu obrotów w Właściwości, aby nadpisać regułę dla poszczególnych części. Powrót do ustawień projektu, aby odziedziczyć globalny wybór. Podgląd drewna nie może wykryć kierunku słojów."
+    ]
+   },
+   {
+    "title": "Marginesy i luki w planie",
+    "steps": [
+     "Margines utrzymuje krawędzie czyste. Luka częściowa jest minimalną odległością między nominalnymi konturami. Arkusz 1200 mm z krawędziami 10 mm z obu stron pozostawia szerokość użytkową 1180 mm.",
+     "Umożliwia użycie wycinaków, jeśli małe części mogą pasować do większych otworów. Sprawdzić przebieg i kolejność operacji wewnętrznych w CAM."
+    ],
+    "note": "Zmiana liczby sztuk, geometrii, zapasów lub wymiarów płyty może usunąć układ i blokady pozycji. Najpierw zapisz plan."
+   }
+  ]
+ },
+ {
+  "id": "materials",
+  "title": "Materiał · Płyta domyślna",
+  "keywords": "materiał katalog biblioteka cena koszt grubość sklejka standardowy rozmiar arkusz szerokość wysokość Materiał",
+  "intro": "Grubość opisuje głębokość materiału. Szerokość i wysokość po prawej opisuje powierzchnię widzianą z góry. Blacha 1200 × 800 × 18 mm potrzebuje wszystkich trzech wartości.",
+  "topics": [
+   {
+    "title": "Utwórz materiał",
+    "steps": [
+     "Otwórz materiał i wybierz Nowy. Podaj mu odrębną nazwę, taką jak \"Birch B / BB\", wybierz grupę i wprowadź grubość i cenę za metr kwadratowy.",
+     "Uzupełnij go, jeśli jest to wymagane i zapisz. Kliknij istniejący element, aby go edytować. Tylko niewykorzystane materiały mogą zostać usunięte.",
+     "W standardowym arkuszu należy wybrać materiał i rozmiar lub wprowadzić szerokość i wysokość samodzielnie. Przycisk swap wymienia te dwa pomiary. - Potem orientacja Recheck."
+    ]
+   },
+   {
+    "title": "Praca z kilkoma grubościami",
+    "steps": [
+     "Przypisz wyjątki w Właściwości. Można zastosować jeden materiał do każdej części rysunku. Najpierw sprawdź, czy wszystkie części tego pliku rzeczywiście mają ten sam materiał.",
+     "Jeśli jest to przydatne, należy włączyć grubość od STEP pod materiałem. Przegląd sugerowanego rodzaju materiału i dodać pasujące arkusze w magazynie dla każdej kombinacji materiału i grubości."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stock",
+  "title": "Zarządzanie zapasami i resztkami płyt",
+  "keywords": "inwentarz zapasów offcut pozostałości dodać szablon rozmiar odliczenia cena lokalizacji za arkusz brakujących materiału Magazyn",
+  "intro": "Zasoby należą do obecnego projektu. Ponowne obliczenie nie wykorzystuje zapasów. Lokalny szablon zapasów przenosi twój zweryfikowany inwentarz do nowych pustych projektów.",
+  "topics": [
+   {
+    "title": "Dostępne arkusze zapisu",
+    "steps": [
+     "Otwórz Stock i kliknij standardowy arkusz. Ustaw ilość na rzeczywiście dostępny numer. Wyłączyć standardowy format, aby używać tylko pozostałych rozmiarów.",
+     "Dodaj rozmiar arkusza lub offcut. Wprowadź materiał, szerokość, wysokość, położenie i ilość. Cena jednostkowa w stanie niezmienionym wykorzystuje stopę kwadratową. Cena 0 €liczy się jako wolna w oszacowaniu.",
+     "Zezwala na dodatkowe arkusze po prawej stronie, jeżeli zamówienie może wymagać kilku. Sprawdź stan każdego grubości, gdy oprogramowanie zgłasza brakujące materiały."
+    ]
+   },
+   {
+    "title": "Aktualizacja zapasów po cięciu",
+    "steps": [
+     "Zmierzyć użyteczny odcięcie. Otwórz stock, a następnie szablon steruje. Wybierz, czy odliczyć planowane arkusze, czy wybrać odpowiednie prostokątne offcuty.",
+     "Przy zachowaniu resztek program odejmuje zużyte płyty z szablonu i zaokrągla wymiary resztek w dół. Zapisz szablon i sprawdź wynik w kolejnym pustym projekcie."
+    ],
+    "note": "Zapisywanie szablonu akcji zastępuje poprzedni na tym komputerze. Otwarte projekty zachowują własne akcje. Reconcile jednocześnie rozkazuje sobie."
+   }
+  ]
+ },
+ {
+  "id": "zones",
+  "title": "Strefy wyłączone",
+  "keywords": "zacisk mocujący wkręt wgniecenie-wyjście strefy przeszkody wielokąt wysokość Z prześwit dodatek arkusz podzielony Strefy wyłączone",
+  "intro": "Program omija strefę wyłączoną nawet przy zerowej wysokości. Wysokość określa, jak daleko element wystaje ponad powierzchnię płyty.",
+  "topics": [
+   {
+    "title": "Przykład z zaciskiem",
+    "steps": [
+     "Otwórz strefy wyłączone i wybierz format arkusza na górze. W tym przykładzie należy użyć arkusza 1600 × 1000 mm. Przeciągnij prostokąt lub użyj przycisku plus, aby dodać strefę.",
+     "Wybierz oprawę i wprowadź X 640, Y 385, szerokość 180, długość 130 i wysokość Z 145 mm. X biegnie od lewej krawędzi, Y od góry. Współrzędne odnoszą się do lewej górnej części prostokąta.",
+     "Wpisz dodatkowe zasiłki w razie potrzeby. Z luką części 8 mm i 5 mm, przeszukiwanie utrzymuje co najmniej 13 mm od tej strefy. Przegląd pozycji i wysokości w podglądzie 3D i zastosować zmiany."
+    ]
+   },
+   {
+    "title": "Wyłączcie defekt na jednym arkuszu",
+    "steps": [
+     "Wybierz okrąg lub elipsę dla węzła. Dla nieregularnej wady, wybierz wielokąt, kliknij wierzchołki w porządku i zamknąć go. Krawędzie nie mogą się przecinać.",
+     "Ustaw typ na węzeł lub defekt. Dla powierzchni spłukiwanej, ustawić Z do 0. Przesuń lub obróć obszar. Wybierz małe lub nakładające się obszary z listy.",
+     "Jeżeli format posiada kilka arkuszy w magazynie, przed zastosowaniem zmian należy podzielić jeden arkusz. Tylko ten arkusz otrzyma projekt. Bez podziału zmiana dotyczy całego formatu."
+    ]
+   },
+   {
+    "title": "Powtórzyć pozycje powtarzające się",
+    "steps": [
+     "Otwórz szablony, wprowadź nazwę i zapisać układ. Wstawianie szablonu dodaje swoje strefy w ich przechowywanych pozycjach. Sprawdź czy nie ma duplikatów.",
+     "Format pozwala na 250 stref. Jeśli zmiana strefy przecina część, należy zorganizować ponownie. Zmiana tylko wysokości w oknie dialogowym strefy zachowuje układ."
+    ],
+    "note": "Plik DXF nie zawiera stref wyłączonych. W CAM sprawdź prześwit dla narzędzia, oprawki i wrzeciona oraz wszystkie przejazdy nad zaciskami."
+   }
+  ]
+ },
+ {
+  "id": "machines",
+  "title": "Profile maszyn",
+  "keywords": "CNC maszyna cięcia profil pochodzenie pracy koperta narzędzie biblioteka praca śruba głowicy Profile maszyn",
+  "intro": "Profil zawiera obszar roboczy, punkty zerowe, narzędzia, stawki i stałe mocowania. Każdy projekt zachowuje kopię aktywnego profilu.",
+  "topics": [
+   {
+    "title": "Zdefiniuj maszynę i narzędzia",
+    "steps": [
+     "Otwórz CNC, kliknij profile maszyny lub aktualna nazwa profilu na górze i wybierz Nowy. Wprowadź nazwę, szerokość użytkowa X, długość Y i wysokość dostępna powyżej tabeli.",
+     "Wybierz oddzielne pochodzenie XY dla maszyny i obrabiarki. Wybierz górną lub dolną część arkusza jako odniesienie Z. Wprowadzić szybką prędkość w mm / min i godzinową szybkość maszyny.",
+     "Dodawać nożyce pod narzędzia, w tym średnicę, szybkość podawania i głębokość na przepustka. Wybierz domyślny separator. Zastąp wszystkie przykładowe wartości zweryfikowanymi danymi dla swojej maszyny."
+    ]
+   },
+   {
+    "title": "Zastosuj oprawy z profilem",
+    "steps": [
+     "W zakładce mocowań dodaj zaciski lub śruby. Dla śrub podaj wymiary łba i wysokość wystawania. Mierz X i Y od lewego górnego rogu płyty domyślnej.",
+     "Zastosuj mocowania, zapisz profil i użyj go w projekcie. Pozostałe formaty zachowują własne strefy wyłączone. Zaznacz sęki na odpowiedniej płycie.",
+     "Jeśli często przełączasz maszyny, włącz wybór profilu podczas otwierania projektu. Po zmianie lokalnego szablonu, należy go ponownie zastosować do projektu."
+    ],
+    "note": "Dla płyty 18 mm z występem do 45 mm program porównuje 63 mm z dostępną wysokością Z. Pomija niepasujące płyty. Kontrola wymiarów nie wykrywa kolizji podczas ruchu."
+   }
+  ]
+ },
+ {
+  "id": "optimize",
+  "title": "Kontrola optymalizacji",
+  "keywords": "optymalizacja zorganizować obliczenie limit czasowy wyszukiwania suwak odpady obiektywne resztki kosztów ciągłe anulować Optymalizuj",
+  "intro": "Wyszukiwarka sprzyja układom z większą ilością części umieszczonych. Kiedy liczniki się zgadzają, twój cel decyduje. Dłuższe wyszukiwanie może poprawić układ, ale nie może zagwarantować najlepsze rozwiązanie.",
+  "topics": [
+   {
+    "title": "Wybierz cel",
+    "steps": [
+     "Otwórz Optymalizację. Wybierz niskie odpady, aby zmniejszyć niewykorzystane powierzchnie, mniej arkuszy, gdy każda zmiana wymaga czasu, lub duży offcut, aby sprzyjać jednej prostokątnej rezerwy.",
+     "Wariant dotyczący niskich kosztów materialnych porównuje ceny arkuszy danych. Krótkie podróże szacują puste ruchy między konturami. Najpierw sprawdź ceny i pochodzenie obrabianego przedmiotu.",
+     "Dla pierwszego porównania, spróbuj 10 sekund i 3 układy. Natychmiast rozpocząć wyszukiwanie lub dostosować suwaki powyżej części Arrange i zacząć tam."
+    ]
+   },
+   {
+    "title": "Dostosuj bieżącą wyszukiwarkę",
+    "steps": [
+     "Ustaw limit czasowy między 0,1 a 3600 sekund i liczbę układów od 1 do 12. Przygotowanie i ostateczne kontrole wymagają dodatkowego czasu. Dokładne testy wyszukiwania więcej pozycji i swapów.",
+     "Obejrzyj próby i umieścić liczyć w podglądzie. Użyj \"+ 30 s\", aby rozszerzyć czas wyszukiwania. Zaakceptuj najlepszy układ, aby zakończyć wcześniej. Przyjęcie częściowego układu pozostawia brakujące części.",
+     "Włącz ciągłe wyszukiwanie do czasu przyjęcia układu. Termin ten stosuje się do pierwszej rundy, a kolejne rundy mogą trwać dłużej. Akceptuj wynik lub anuluj powrót do poprzedniego układu."
+    ],
+    "note": "Wyłącz ciągłe wyszukiwanie dla następnego biegu w czasie."
+   }
+  ]
+ },
+ {
+  "id": "performance",
+  "title": "Wydajność systemu · CPU, RAM",
+  "keywords": "procesor rdzenie wielobiebne gwinty CPU wykorzystanie obciążenia pamięci RAM Stoper nie ustąpił powoli CPU ogółem",
+  "intro": "Wykorzystanie w planie cięcia oznacza wykorzystanie materialne. CPU w stopce mierzy, jak zajęty jest komputer. Te procenty opisują różne rzeczy.",
+  "topics": [
+   {
+    "title": "Ustaw zasoby obliczeniowe",
+    "steps": [
+     "Otwórz Optymalizację i znajdź wskaźnik wydajności procesora. Oszczędność energii wykorzystuje jeden wątek obliczeniowy. Zbalansowany zużywa około połowy wykrytych logicznych procesorów, do czterech.",
+     "Wybierz ręczną granicę lub dopuść wszystkie wykryte procesory logiczne o maksymalnej wydajności. Zastosuj resztę. Preferencje są lokalne dla tego komputera.",
+     "Liczba użytecznych prób i szacunkowych potrzeb pamięci ogranicza wątki faktycznie rozpoczęte. Niektóre zadania kończą się wcześniej. Małe projekty mogą niewiele zyskać na wykorzystaniu większej ilości wątków."
+    ]
+   },
+   {
+    "title": "Przeczytaj stopę",
+    "steps": [
+     "Włącz Pokaż dane wydajności w Ustawieniach, jeśli jest to konieczne. W wersji Windows kliknij na stopkę. Podczas wyszukiwania należy obserwować upływający czas i aktywne wątki kalkulacji.",
+     "Porównaj obciążenie procesora z udziałem CM Nesting. Indywidualne odczyty reprezentują logiczne procesory. Fizyczny rdzeń może zapewnić kilka logicznych procesorów. Liczba fizycznych rdzeni pojawia się, gdy jest dostępna z systemu Windows.",
+     "Odczyty RAM pokazują pamięć w użyciu i pojemność całkowitą. Szacunki CM Nesting zawierają zestawy robocze procesów. Pamięć współdzielona może być policzona więcej niż raz."
+    ],
+    "note": "Jeśli pamięć jest wąska, należy zmniejszyć limit gwintu i zamknąć niewykorzystane projekty po ich zapisaniu. Porównaj biegi przy użyciu tej samej pracy i celu."
+   }
+  ]
+ },
+ {
+  "id": "variants",
+  "title": "Warianty",
+  "keywords": "wyniki układów wykorzystanie powierzchni netto odpadów offcut porównywanie kosztów Warianty",
+  "intro": "Układy z identycznym wykorzystaniem mogą pozostawić bardzo różne offcut. Jeden nieprzerwany pasek może być bardziej przydatny dla następnego rzędu niż wiele małych luk.",
+  "topics": [
+   {
+    "title": "Ocena alternatyw",
+    "steps": [
+     "Poproś o więcej niż jeden układ w Optymalizacji przed rozpoczęciem. Otwórz układ po przeszukaniu. Pojawiają się tylko różne rozwiązania. Wymagany licznik jest maksymalny.",
+     "Porównaj brakujące części i najpierw liczy się arkusz. Następnie należy dokonać przeglądu kosztów materiałów, odpadów, największych prostokątnych offcut i szacowanych podróży. W przypadku kilku arkuszy należy sprawdzić kolejno każdy numer arkusza.",
+     "Kliknij preferowany podgląd. To wybiera kompletny układ na wszystkich arkuszach. Zapisz go zanim dokonasz dalszych zmian."
+    ],
+    "note": "Na przykład, 0,72 m² powierzchni części netto na 0,96 m² arkusza daje 75% wykorzystania. Dziury są wyłączone z obszaru netto. Ten odsetek nie wskazuje, czy zamówienie jest kompletne."
+   }
+  ]
+ },
+ {
+  "id": "manual",
+  "title": "Przenieś części planu ręcznie",
+  "keywords": "ręczne przesunięcie wyrównać duplikat kąt położenia blokady grupy snap częściowej optymalizacji prawy - kliknij",
+  "intro": "Zmień położenie części w planie cięcia. Aby zmienić jego kształt, otwórz edytor 2D.",
+  "topics": [
+   {
+    "title": "Ustaw grupę dokładnie",
+    "steps": [
+     "Kliknij część i dodaj inne za pomocą Ctrl + kliknij. Przeciągnij wybór razem. Przytrzymaj Alta, aby tymczasowo wyłączyć trzaskanie podczas przeciągania.",
+     "Kliknij prawym przyciskiem myszy, aby edytować pozycję i kąt. X i Y odnoszą się do prostokąta. Y zaczyna się od góry, chyba że wybierzesz dolną krawędź. Kąt grupy opisuje dodatkowy obrót.",
+     "Używać kontroli ustawienia i dystrybucji dla dzielonej krawędzi lub równych odstępów. Z trzema lub więcej częściami i bez stałej szczeliny, dwie zewnętrzne pozycje pozostają w miejscu. Gaps stosuje się do bounding prostokątów."
+    ]
+   },
+   {
+    "title": "Zaznaczanie wybranych części",
+    "steps": [
+     "Prawidłowe kliknięcie i optymalizacja wyboru. Wszystkie pozostałe części zostają na miejscu. Przed pełnym przeszukaniem, zablokuj wszystkie pozycje, które musisz zachować. Odblokuj je, aby ponownie edytować.",
+     "Przenoszenie części do innego arkusza wymaga kompatybilnego arkusza już w użyciu. Duplikacja szuka wolnej przestrzeni i zwiększa ilość żądanych części zamówienia. Sprawdź listę części.",
+     "Naciśnij Ctrl+Z, aby cofnąć ostatnią edycję i Ctrl+Y, aby to ponownie zrobić. Jeśli ruch jest odrzucony, sprawdź strefy keep- out, zezwolenia i dozwolone rotacje."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "measure",
+  "title": "Pomiar konturów i odległości",
+  "keywords": "wymiar pomiaru odległość promień okręgu pozioma pionowa zachować Zmierz",
+  "intro": "Użyj Mierz na aktywnej karcie, aby znaleźć, na przykład, najmniejszą szczelinę między zaciskiem i krawędzi cięcia.",
+  "topics": [
+   {
+    "title": "Wybierz tryb pomiaru",
+    "steps": [
+     "Wybierz najkrótszą odległość. Kliknij dwie różne części, krawędzie arkuszy lub strefy keep- out. Sprawdź, które kontury są zaznaczone.",
+     "Wybierz punkt-do-punktu, odległość pozioma lub pionowa. Kliknij na początek i koniec. Przytrzymaj Alta, żeby obejść trzaskanie konturów.",
+     "W trybie średnica i promień, kliknij raz rozpoznany okrąg. Wielokąt wykonany z krótkich prostych segmentów może nie posiadać danych okrągłego koła."
+    ]
+   },
+   {
+    "title": "Utrzymujcie wymiary",
+    "steps": [
+     "Należy zachować wymiar za pomocą przycisku obok trybu. Szczeliny części są zgodne z częściowymi pozycjami. Wymiary punktów wolnych pozostają na pierwotnych współrzędnych.",
+     "Kosz usuwa ostatni zapisany wymiar na bieżącym arkuszu. Esc wychodzi z trybu pomiaru. Całkowicie przeliczony układ zaczyna się bez linii wymiarów."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "title": "Biblioteka części",
+  "keywords": "części biblioteki cmteile zapisać ulubioną kategorię folder importu backup eksportu Biblioteka",
+  "intro": "Lokalna biblioteka przechowuje indywidualne kontury 2D i ich operacje. Zachowaj plik projektu dla oryginalnego modelu STEP lub całego zadania.",
+  "topics": [
+   {
+    "title": "Przechowuj i znajdź część",
+    "steps": [
+     "Otwórz bibliotekę i zapisać część z projektu. Alternatywnie, prawy kliknij część planu i zapisać go do biblioteki.",
+     "Podaj nazwę opisową, folder i kategorię. Gwiazda często używane części. Szukaj w następnym projekcie po nazwie lub materiale i sprawdź podgląd.",
+     "Sprawdzić materiał, grubość i ilość. Dodanie do zamówienia rozszerza listę części. W przypadku części wypełniającej ilość ogranicza liczbę dodatków."
+    ]
+   },
+   {
+    "title": "Przenieś bibliotekę",
+    "steps": [
+     "Eksportuj bibliotekę. Zachowaj plik .cmteile jako kopię zapasową. Otwórz bibliotekę na komputerze docelowym, wybierz import i wybierz ten plik.",
+     "Przejrzyj dodawane części. Istniejące wpisy są zachowane. Biblioteka posiada do 500 części o łącznej wartości 25 MB."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fillers",
+  "title": "Wypełnij wolne miejsca",
+  "keywords": "części wypełniacza wypełnić niewykorzystane miejsce dodatkowa ilość turkusowy rezerwa priorytetowy automatyczne minimum offcut Wypełnij wolne miejsca",
+  "intro": "Filtry wykorzystują puste miejsca na arkuszach już używanych. Części porządkowe pozostają na swoich pozycjach. Wszystkie zamówione części muszą być umieszczone najpierw.",
+  "topics": [
+   {
+    "title": "Zaplanuj dodatkowe kopie",
+    "steps": [
+     "Jeśli część jest przeznaczona tylko do wypełnienia, przed zapisaniem zamówienia należy usunąć pole wyboru z listy części. Ustawić części i otworzyć Niewykorzystane miejsce obok przesłony arkusza.",
+     "Wybierz bieżący arkusz lub wszystkie zajęte arkusze. Na przykład, włączyć dysk z minimum 0, maksymalnie 15 i wysoki priorytet. Najpierw rozważa się minimalne ilości. Całkowita granica wynosi 500 części.",
+     "W razie potrzeby na każdej arkuszu należy zarezerwować prostokąt o wymiarach 300 × 200 mm. Używać 0 × 0 mm dla braku rezerwy. Zacznij napełniać. Jeżeli wymogi nie mogą być spełnione, obniżaj minima lub rezerwę."
+    ]
+   },
+   {
+    "title": "Przegląd lub usunięcie dodatków",
+    "steps": [
+     "Sprawdź turkusowe części oznaczone F w układzie. Ilości zamówień pozostają bez zmian. Pliki arkusza DXF zawierają dodatkowe kontury na zwykłych warstwie operacyjnych.",
+     "Usunąć jeden wypełniacz klikając prawym przyciskiem myszy lub usunąć kilka z Wypełnij niewykorzystane miejsce. Ctrl+Z przywraca poprzedni stan.",
+     "Dla powtarzania zleceń wybierz wszystkie arkusze, włącz napełnianie po układzie i zapisać zasady. Bez automatycznego napełniania, przestawianie usuwa istniejące dodatki."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viewer",
+  "title": "Sprawdź układ w 3D",
+  "keywords": "3D plan materiał drewniany podgląd obrócić zoom przezroczysty żółty czarny czerwony wysokość",
+  "intro": "Plan 3D wyświetla bieżący arkusz z jego ułożonymi częściami. Model 3D jest przeznaczony do wyboru twarzy wsparcia importowanego STEP litego.",
+  "topics": [
+   {
+    "title": "Sprawdzić, czy prowadzone są czynności",
+    "steps": [
+     "Wybierz arkusz w planie cięcia i otwórz plan 3D. Przeciągnij, aby obrócić. Shift + patelnie do przeciągania. Przewiń, aby powiększyć i naciśnij F, aby dopasować.",
+     "Kliknij część lub wpis listy. Wyizoluj selekcję, żeby zobaczyć ją na własne oczy. Pokaż wszystkie obiekty ponownie, aby przywrócić przegląd. Do porównania wysokości należy użyć widoków z przodu lub z prawej strony.",
+     "Czarno-żółty oznacza oprawy, czerwony i czarny wskazuje wady. Pokaż wysokości lub uczynić strefy zachowania przezroczyste. Zmiana podglądu materiału lub części ukrywających nie zmienia tego planu cięcia."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cnc",
+  "title": "Frezy, mostki mocujące i kolejność cięcia",
+  "keywords": "Średnica narzędzia CNC głębokość podajnika tab mosty zamówienie czas koszt CAM",
+  "intro": "Użyj CNC do przygotowania pracy i uzyskania szacunkowego. Następnie skonfigurować obróbkę w CAM.",
+  "topics": [
+   {
+    "title": "Sprawdzanie danych narzędzi",
+    "steps": [
+     "Otwórz CNC. Wybierz lub utwórz narzędzie. Sprawdź średnicę, posuw w mm/min i głębokość jednego przejścia w mm. Zapisz i wybierz narzędzie.",
+     "W razie potrzeby ustaw średnicę narzędzia jako minimalny odstęp. Jeśli odstęp jest mniejszy od średnicy wybranego frezu, popraw go i przelicz plan. W CAM sprawdź też marginesy i korekcję narzędzia."
+    ]
+   },
+   {
+    "title": "Mostki mocujące i kolejność cięcia",
+    "steps": [
+     "Ustaw szerokość mostków, włącz propozycje i zastosuj zmiany. Po obliczeniach otwórz ponownie CNC i sprawdź kolejność cięcia.",
+     "Sprawdź, czy obróbka wewnętrzna poprzedza cięcie obrysu zewnętrznego. Program proponuje mostki na prostych krawędziach zewnętrznych. Określ właściwe mostki w CAM."
+    ],
+    "note": "Szacunek uwzględnia długości konturów, przejścia, posuw i ruchy jałowe. Każda kieszeń i grawer liczą się jako jeden obieg. Pominięto przygotowanie, zagłębianie, przyspieszenie i pełne wybieranie kieszeni."
+   }
+  ]
+ },
+ {
+  "id": "dxf",
+  "title": "Eksport płyt i pojedynczych części do DXF",
+  "keywords": "DXF R12 R2000 ZIP eksportowe warstwy barwy arkusze ACI zarys pochodzenie koła łuki etykiety grawerowanie DXF",
+  "intro": "DXF otwiera podgląd eksportowanej geometrii w milimetrach. Można eksportować części przed ich zorganizowaniem. Plik arkusza wymaga planu cięcia.",
+  "topics": [
+   {
+    "title": "Wybierz zakres i pochodzenie",
+    "steps": [
+     "Wybierz profil i kompatybilny format DXF, R12 lub R2000. Jako zakres należy wybrać jedną kartę lub pojedynczą część. Poszczególne części zachowują swoją pierwotną orientację.",
+     "Dla wielu plików wybierz jedno archiwum ZIP z plikiem DXF dla każdej płyty lub każdego typu elementu. Druga opcja tworzy jeden plik na aktywny typ bez względu na liczbę sztuk.",
+     "Umieszczenie wszystkich arkuszy obok siebie ustawia ich dolne krawędzie. Wprowadź odstępy między arkuszami. Pochodzenie odnosi się następnie do całego rysunku. Pomarańczowy krzyżyk pojawia się tylko w podglądzie."
+    ]
+   },
+   {
+    "title": "Warstwy i krzywe przeglądu",
+    "steps": [
+     "Umożliwia zachowanie prawdziwej geometrii kolistej i łuków. Sekwencje punktowe, takie jak projekcje STEP, pozostają polilinami. Sprawdzić wąskie luki wzdłuż zakrzywionych krawędzi.",
+     "Otwarte warstwy i kolory. Dla zewnętrznych cięć, wewnętrznych cięć, otworów, kieszeni i grawerowania, wybrać, czy eksportować każdą warstwę, jej nazwę i wskaźnik koloru od 1 do 255. Niesprawdzone warstwy są pomijane.",
+     "Powiększaj kółkiem myszy, przeciągaj rysunek, aby go przesunąć, i kliknij dwukrotnie, aby dopasować go do okna. Sprawdź ostrzeżenia. W razie potrzeby zapisz ustawienia. Zapisz plik DXF lub archiwum ZIP z wieloma plikami."
+    ],
+    "note": "Arkusze i etykiety dodają geometrię. Numery części i nazwiska to grawerowane pociągnięcia. Etykiety mogą być pomijane w przypadku gdy przestrzeń jest niewystarczająca. Sprawdź, które linie powinny być rzeczywiście obrabiane."
+   }
+  ]
+ },
+ {
+  "id": "estlcam",
+  "title": "Wyślij DXF do Estlcam",
+  "keywords": "Estlcam Plus CAM wysyła otwarty narzędzie głębokość warstwy nazwa sekwencji pochodzenia T02 frez",
+  "intro": "Profil Estlcam wykorzystuje ASCII DXF R12 w milimetrach z lewym dolnym polem. Obrys arkusza i etykiety zaczynają się wyłączać. Estlcam Plus może również dodać narzędzie i głębokość do nazw warstw.",
+  "topics": [
+   {
+    "title": "Przydzielanie narzędzi i głębokości",
+    "steps": [
+     "Otwórz DXF i wybierz Estlcam Plus. Sprawdź pochodzenie obrabianego elementu z profilu maszyny w stosunku do krzywizny. Porównaj zakres współrzędnych z planowaną konfiguracją.",
+     "Otwarte narzędzia i głębokość. Wybierz przecinek dla każdej operacji i uaktywnij żądane szczegóły nazwy warstwy. Przy włączonych głębokościach, pustych cięciach i otworów głębokość arkusza. Wprowadź oddzielne wartości, aby uwzględnić głębokość kieszeni, rycin i tekstu.",
+     "Przeczytaj AUSSEN_T02_D3P175_Z18 jako profil zewnętrzny, narzędzie 2, średnica 3,175 mm i głębokość 18 mm. Odtwarzać sugerowaną sekwencję cięcia lub sprawdzić go krok po kroku."
+    ]
+   },
+   {
+    "title": "Otwórz i sprawdź plik",
+    "steps": [
+     "Wybierz jeden DXF zamiast wyjścia ZIP. W wydaniu Windows, użyj przycisku do otwarcia w Estlcam. Wybierz zainstalowaną aplikację Estlcam CAM, a następnie cel rysowania.",
+     "CM Nesting przekazuje przy uruchomieniu zapisaną nazwę pliku. Jeśli wersja Estlcam nie wczyta, otwórz ją ręcznie. Wybierz milimetry i zmierz znaną krawędź."
+    ],
+    "note": "Nazwy warstw pomagają przypisać operacje. W CAM ustaw narzędzia, głębokości, przejścia, mostki i kolejność. Niezależnie od podglądu sprawdź punkt zerowy, korekcję narzędzia, ścieżki i prześwit w osi Z."
+   }
+  ]
+ },
+ {
+  "id": "reports",
+  "title": "Dokumenty warsztatowe, etykiety i szacunki",
+  "keywords": "raporty warsztatowe PDF A3 A4 QR etykiety drukuj Excel XLSX lista części CSV SVG ZIP koszt ceny Raporty",
+  "intro": "Raporty tworzą dokumenty warsztatowe. Eksport dostarcza rysunki i dane dotyczące rozmieszczenia. Sprawdzić brakującą liczbę części przed każdą operacją.",
+  "topics": [
+   {
+    "title": "Drukuj plan i etykiety",
+    "steps": [
+     "Otwarte raporty. Wybierz A4 lub A3 PDF z listą części i cięcia. Utwórz plik. Każda kartka dostaje stronę. Używaj tego przeglądu wyłącznie do celów odniesienia, nigdy jako szablonu routingu w pełnej skali.",
+     "Dla etykiet wybierz etykietę A4 QR PDF. Drukuj w 100% bez skalowania, aby pasować. Porównaj druk testowy na papierze zwykłym z arkuszem etykiety dwukolumnowej, siedmiorzędowej. Każda etykieta ma 94 × 37 mm."
+    ]
+   },
+   {
+    "title": "Pozycje i koszty wywozu",
+    "steps": [
+     "Wybierz szacunki Excel w Raportach. Porównaj koszty materiałów, czas pracy maszyny, pozycje, porządek działania i strefy przechowywania. W niepełnych miejscach pracy, szacunki i etykiety obejmują tylko części umieszczone.",
+     "Eksportuj SVG dla bieżącego arkusza lub CSV umieszczonych części. Pozycja CSV i Excel odnosi się do lewego, niższego rogu prostokąta odśrodkowego, mierzonego od dołu po lewej stronie arkusza.",
+     "Kompletny ZIP zawiera pliki DXF i SVG na arkusz plus wspólne CSV. Krzywe w tym opakowaniu to poliliny. Dla prawdziwych łuków należy użyć dedykowanego okna dialogowego DXF."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "title": "Pomoc i skróty klawiszowe",
+  "keywords": "F1 instrukcja obsługi pomocy wyszukiwania skróty klawiszowe drukowania PDF Ctrl Alt mysz Esc cofnij",
+  "intro": "Niektóre klucze wykonują różne działania w zależności od miejsca pracy. Przed użyciem skrótu narzędzi zostaw pola tekstowe lub numeryczne.",
+  "topics": [
+   {
+    "title": "Poszukaj tematu",
+    "steps": [
+     "Naciśnij F1 w odpowiednim miejscu pracy. Szukaj \"stref\", \"frezów\" lub \"offcut\". Wybierz wynik dopasowania i przeczytaj związane z nim kroki. W instrukcji obsługi Ctrl+F wybiera pole wyszukiwania. Użyj strzałek w górę i w dół tam, aby przejść między wynikami. Esc najpierw oczyszcza tekst wyszukiwania i zamyka pomoc, gdy pole jest puste.",
+     "Otwórz instrukcję obsługi, aby zapewnić pełny przepływ pracy. W wydaniu Windows kliknij przycisk \"Zapisz jako PDF\" i wybierz cel. Otwórz PDF, aby wydrukować. W wersji przeglądarki, użyj Drukuj."
+    ]
+   },
+   {
+    "title": "Okna i plan cięcia",
+    "steps": [
+     "Ctrl+N otwiera nową kartę, Ctrl+O projekt i Ctrl+I importu CAD. Ctrl+S zapisuje aktywne zadanie i Ctrl+E otwiera Eksportowanie. Ctrl+Shift+N otwiera nowe okno.",
+     "Alt pokazuje menu Windows. F11 przełącza na pełnym ekranie. W planie R obraca wybór. Ctrl + kliknij wybierze kilka części i Alt podczas przeciągania wyłącza trzaskanie. Ctrl+Z cofa edycję i Ctrl+Y ponownie ją powtarza."
+    ]
+   },
+   {
+    "title": "W edytorze 2D",
+    "steps": [
+     "V wybiera, L aktywuje patelnie lasso i H. R rozpoczyna prostokąt, C okrąg, B otwór, P wielokąt i F polilinia. K edytuje węzły i środki M.",
+     "Ctrl+A wybiera widoczne ścieżki, Ctrl+D duplikaty, Ctrl+G grupy i Ctrl+Shift+G degrupowuje. Klawisz Home dopasowuje widok. W edytorze Ctrl+S stosuje rysunek. Zapisać projekt osobno po."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "troubleshooting",
+  "title": "Rozwiązywanie problemów",
+  "keywords": "problem braku nieinstalowanego dopasowania wyłączony pusty wolny rozmiar niewłaściwy awaria offline",
+  "intro": "Zacznij od pierwszego kroku, w którym wynik różni się od tego, czego oczekiwałeś. Zapisuj kopię projektu przed dokonaniem istotnych zmian.",
+  "topics": [
+   {
+    "title": "Rysunek jest pusty lub brakuje części",
+    "steps": [
+     "W zaznaczeniu CAD należy sprawdzić wybrany plik, włączone warstwy i pola wyboru części. Wyczyść dowolny tekst wyszukiwania z lewej listy. Porównaj skalę ze znaną długością.",
+     "Sprawdź otwarte punkty końcowe na czerwonych liniach. Dla STEP przeglądu twarzy wsparcia i widoczne stałe. Dla DWG lub DXF spróbuj eksportować tylko potrzebne 2D geometrii z programu źródłowego jako ASCII DXF."
+    ]
+   },
+   {
+    "title": "Zamówienie nie będzie pasować",
+    "steps": [
+     "Sprawdzić materiał i grubość każdej brakującej części, a następnie dostępne ilości arkuszy i koperty maszyny. Dodać dwa razy margines do wymiaru zewnętrznego. Proszę pozwolić na zasady rotacji i zablokowane obszary.",
+     "Sprawdź, czy można dodać płyty, i przejrzyj zablokowane części. Dopiero potem wydłuż czas wyszukiwania. Zachowaj wymagane odstępy dla narzędzia."
+    ]
+   },
+   {
+    "title": "Wyjście lub aktualizacja jest zablokowana",
+    "steps": [
+     "Raporty z arkuszy wymagają zaludnionego arkusza. Jeśli wyjście jest wyłączone, sprawdź przerwy w krzywej i aktywny profil maszyny. Jeśli brakuje linii DXF, sprawdź zakres, włączone warstwy i otwarte kontury.",
+     "Zapisywanie każdej otwartej karty przed aktualizacją, w tym tych w innych oknach. Zakończ poszukiwania i zamknij dialogi. Jeśli offline, można kontynuować pracę lokalnie i ponownie sprawdzić aktualizację później."
+    ]
+   }
+  ]
+ }
+]

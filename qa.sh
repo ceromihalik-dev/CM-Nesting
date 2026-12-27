@@ -26,6 +26,9 @@ python3 tests/machines096.py
 python3 tests/estlcam096.py
 python3 tests/pool096.py
 python3 tests/home096.py
+python3 tests/guide097.py
+python3 tests/performance097.py
+python3 tests/units097.py
 python3 tests/interaction.py
 python3 tests/demo_test.py
 python3 tests/dwg_worker_test.py

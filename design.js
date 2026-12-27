@@ -96,7 +96,7 @@ stage.addEventListener('pointermove',e=>{
   if(mode!=='plan'||!result||!current().length||gesture)return;
   const [x,y]=point(e),b=sheetInfo(sheet);
   if(x>=0&&y>=0&&x<=b.w&&y<=b.h){
-    $('hint').innerHTML=icon('target')+'<span>X '+fmt(x,1)+' &nbsp; Y ↑ '+fmt(b.h-y,1)+' mm</span>';
+    $('hint').innerHTML=icon('target')+'<span>X '+units.decimal(x,1)+' &nbsp; Y ↑ '+units.length(b.h-y,1)+'</span>';
     $('hint').classList.add('coordinates');
   }else plainHint();
 });

@@ -1,0 +1,684 @@
+[
+ {
+  "id": "start",
+  "title": "Řezný plán",
+  "keywords": "začít tutoriální demo příklad reproduktor začátečník pracovní proudění hnízdění frézování",
+  "intro": "CM Nesting rozmísťuje ploché díly na desky. Vyzkoušejte příklad reproduktorové skříně. Nepotřebujete vlastní výkresy ani připojený stroj.",
+  "topics": [
+   {
+    "title": "Prozkoumejte seznam vzorků",
+    "steps": [
+     "Při prvním spuštění otevřete řezný plán. Vlevo jsou díly, uprostřed deska a vpravo její rozměry a nastavení hledání. Chcete-li příklad znovu načíst, uložte práci, stiskněte v plánu F1 a vyberte reproduktorovou skříň.",
+     "Kolečkem myši přibližte velký otvor. Všimněte si malých dílů uvnitř. V původním plánu se na jednu desku vejde 14 dílů.",
+     "Vypněte využití výřezů a spusťte rozmístění dílů. Porovnejte počet desek, chybějící díly a využití materiálu. Pro další pokus volbu znovu zapněte."
+    ]
+   },
+   {
+    "title": "Začni si svou vlastní práci",
+    "steps": [
+     "Pomocí znaménka plus vedle záložky projektu spusťte prázdný projekt. Řekni mu jméno nahoře. Nastavte materiál, velikost listu a množství, aby odpovídaly vaší zásoby.",
+     "Načíst soubory CAD nebo nakreslit část. Zkontrolujte rozměry podle známé délky. Stanovte množství, otáčky a povolení. Proveďte kontrolu geometrie.",
+     "Uspořádejte součástky. Porovnejte množství umístěná v objednávce. Stiskněte Ctrl+S pro uložení projektu. Otevřete výstupní panel pro workshop dokumentů nebo DXF pro kontury."
+    ],
+    "note": "Řezný plán ukazuje polohy dílů. Skutečné dráhy nástroje počítá CAM. CM Nesting nevytváří G-kód ani neřídí stroje."
+   }
+  ]
+ },
+ {
+  "id": "setup",
+  "title": "Instalace, jazyk a aktualizace",
+  "keywords": "Nastavení Windows nainstalovat německé anglické jazyk přepínač nastavení zvukové verze pomoci F1 jednotky palců cm mm cm v Jazyk Nastavení Jednotka",
+  "intro": "64bitová edice Windows obsahuje svůj runtime. Vaše kresby a pomoc jsou k dispozici na místě. Pouze on-line funkce, jako je aktualizace kontroly potřebují internetové připojení.",
+  "topics": [
+   {
+    "title": "Nastavit aplikaci",
+    "steps": [
+     "Spusťte instalátor a vyberte jazyk. Němec je výchozí hodnota. Sledujte výzvy a otevřete CM Nesting ze své zkratky.",
+     "Chcete-li později přepnout, otevřete nastavení a vyberte svůj preferovaný jazyk. Váš vlastní projekt a dílčí názvy jsou zachovány.",
+     "Použijte reproduktor v hlavičce k tlumení nebo zapnutí notifikačních zvuků. Stiskněte F1 pro pomoc. Zkus hledat \"obilí\"."
+    ]
+   },
+   {
+    "title": "Vyberte jednotky pro rozměry a rozteč listů",
+    "steps": [
+     "V nastavení zvolte milimetry (mm), centimetry (cm) nebo palce (in). Volba platí pro rozměry výchozí desky, okraj a rozestupy dílů.",
+     "Jeden palec se rovná 25,4 mm. Pro list 24 palců široký, zadejte 24 s palci zvoleno. To odpovídá 609,6 mm vnitřně. Zkontrolujte zobrazenou jednotku pro ostatní pole."
+    ],
+    "note": "Projekt využívá milimetrů interně. DXF a CAM pracovní toky stále používají milimetry. Vyberte jednotku CAD importu odděleně podle zdrojového souboru."
+   },
+   {
+    "title": "Nainstalovat novou verzi",
+    "steps": [
+     "Aplikujte změny v průběhu editoru a uložte každou kartu projektu do každého okna. Počkejte, až výpočty dokončí a zavřou otevřené dialogy.",
+     "Otevřít aktualizace. Vyberte si stáhnout a nainstalovat nyní nebo odložit. Při stahování klikněte na ukazatel procentního podílu zrušit.",
+     "Po restartu zkontrolujte verzi v záhlaví. Klikněte na něj pro informace o aplikaci a vydejte poznámky. Stiskněte Alt a použijte menu Nápověda pro přepnutí automatických kontrol aktualizací."
+    ],
+    "note": "Instalátor nemá žádný digitální vydavatelský podpis. Použijte oficiální vydání projektu. Budova-v updater kontroluje SHA-256 stravovací mimo jiné kontroly."
+   }
+  ]
+ },
+ {
+  "id": "home",
+  "title": "Domů, šablony a pracovní prostor",
+  "keywords": "domácí poslední historie šablona smazat okno monitor panely rozložení zoom sidebar dock Úvodní stránka",
+  "intro": "Použijte ikonu domu v hlavičce vrátit se domů mezi prací. Stiskněte Esc pro návrat k současnému projektu.",
+  "topics": [
+   {
+    "title": "Otevřít správnou verzi",
+    "steps": [
+     "Vyberte si jeden z dvanácti posledních záznamů. Na náhledu je snímek. Když zvolíte soubor otevřený prostřednictvím dialogu souborů, program jej znovu přečte z disku.",
+     "Projekty, které byly vhozeny do okna, mohou být uvedeny jako místní kopie. Pokud jste soubor přesunuli nebo upravili jinde, otevřete originál prostřednictvím dialogu s projektem.",
+     "Odstranit zastaralé záznamy historie. Původní soubor zůstane na disku. Na dně si můžete vybrat, zda se zobrazí domovská stránka při spuštění."
+    ]
+   },
+   {
+    "title": "Připravte si opakovanou práci",
+    "steps": [
+     "Otevřít konfigurovaný projekt. Klikněte na dům, přejděte do šablon a uložit současný projekt jako šablonu. Dejte mu jméno jako \"Birch police 18 mm\".",
+     "Otevřete šablonu pro další objednávku. Zahrnuje výkresy, profil stroje a jakékoli stávající uspořádání. Přezkum zásob, zachování zón a množství. Uložit novou práci pod vlastním jménem."
+    ]
+   },
+   {
+    "title": "Udělejte více místa pro kreslení",
+    "steps": [
+     "Pomocí ovládání pohledu zvětšit plán. Stiskněte Esc pro obnovení postranních mřížek. V úzkém okně přepínejte mezi díly, plány a listy na spodním okraji.",
+     "V širokém okně dvakrát klepněte na panel. Přetáhněte titul a předimenzovat z pravé dolní strany. Dvakrát klikněte znovu, aby se to.",
+     "Uložit a stáhnout preferované rozložení v zobrazení ovládačů. Obnovit výchozí nastavení, aby se resetovalo. Nové okno otevře svůj vlastní projekt na dalším displeji, pokud je k dispozici."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Uložení a obnovení projektů",
+  "keywords": "cmnest uložit otevřené zálohování obnovit obnovení ztráty dat karta spadnout autouložení souboru asociace Explorer double- klikněte na ikonu",
+  "intro": "Soubor .cmnest obsahuje výkresy, nastavení, množství a vybrané rozložení. Export DXF obsahuje pouze vyváženou geometrii. Udržet soubor projektu odděleně.",
+  "topics": [
+   {
+    "title": "Správa několika pracovních míst",
+    "steps": [
+     "Tlačítko + otevře další kartu. Příkaz Nový nahradí obsah aktuální karty. Tečka před názvem označuje neuložené změny.",
+     "Nejprve naneste změny do 2D editoru. Poté navštivte každou upravenou kartu a stiskněte Ctrl+S. Vyberte složku projektu mimo instalační adresář.",
+     "Před testováním různých množství uložte druhou kopii. Otevřete existující .cmnest pomocí otevřeného příkazu nebo jej zahoďte do okna sám.",
+     "V aplikaci Windows File Explorer se podívejte na ikonu zelené a tyrkysové na souborech .cmnest. Dvojité kliknutí na projekt otevře samostatné okno, pokud již CM Nesting běží. Pokud Windows použije dřívější volbu programu, klikněte pravým tlačítkem myši na soubor a vyberte Otevřít s, pak CM Nesting."
+    ]
+   },
+   {
+    "title": "Pokračovat po přerušení",
+    "steps": [
+     "Otevřete místní zálohy z obrazu. Porovnejte jména projektů a časové razítka. Výběr zálohy ji otevře v nové kartě.",
+     "Přezkoumání výkresů, množství a rozložení. Nejprve si uložte obnovený projekt pod novým jménem. Teprve pak použijte ikonu bin k odstranění zastaralých záloh."
+    ],
+    "note": "Pokud je povoleno, zálohování kontroluje zhruba jednou za minutu pro změněné projekty s výkresy. Otevřené dialogy, aktivní výpočty a probíhající editor edity mohou odložit zálohování. Udržet mimo počítač samostatnou kopii důležitých souborů."
+   }
+  ]
+ },
+ {
+  "id": "import",
+  "title": "Importovat CAD soubory ve správném měřítku",
+  "keywords": "DWG DXF ASCII SVG importní stupnice palců jednotek vrstev rámu laso text omezení tolerance",
+  "intro": "Začněte s kresbou, jejíž vnější dimenzi znáte. Pokud se jednotka mýlí, mezery a velikosti nástroje budou neproporcionální k části.",
+  "topics": [
+   {
+    "title": "Připravte soubory",
+    "steps": [
+     "Převést text do obrysů. Uložit ploché výkresy jako ASCII DXF, SVG nebo DWG s 2D geometrií v prostoru modelu. Speciální DWG objekty a 3D pevné látky mohou být vynechány. Pro pevné látky se používá nestlačený STEP nebo STP.",
+     "Načíst soubory CAD pomocí importu nebo hodit několik výkresů do okna. První import nahrazuje nedotčené demo. Přečtěte si oznámení o dovozu a porovnejte počet zjištěných částí."
+    ],
+    "note": "Každý projekt umožňuje celkem až 100 výkresů, 25 MB na zdrojový soubor a 65 MB zdrojových dat CAD. Rozdělte si velké objednávky, pokud je to potřeba."
+   },
+   {
+    "title": "Správné jednotky a vrstvy",
+    "steps": [
+     "Klikněte na ikonu ovládačů vedle názvu souboru. Pokud je 254 mm díl měří pouze 10 mm, zkontrolujte, zda zdroj byl nakreslený v palcích. V případě potřeby vyberte palce jako výkresovou jednotku.",
+     "Zvolte rozměry, titulní bloky a stavební vrstvy. Ignorujte nejvzdálenější rám pouze tehdy, pokud je to skutečně hranice kreslení. Jinak ztratíte vnější obrys.",
+     "Vyberte si malou toleranci. Zvýšit práh cílového parametru pouze pro skutečné mezery. Přečtení souboru znovu resetuje výběr, jména a množství tohoto souboru. Projděte si známou dimenzi."
+    ]
+   },
+   {
+    "title": "Vybrat části",
+    "steps": [
+     "Klikněte na název souboru a otevřete CAD výběr. Klepněte na tlačítko část přepnout. Lasso vybírá plně uzavřené části. Držte Shift přidat více.",
+     "Zkontrolujte vnořené obrysy. Vnitřní uzavřený obrys tvoří výřez. Další obrys uvnitř tohoto otvoru tvoří samostatnou část. Otevřené řezy se objevují jako rozpadlé červené čáry a vynechávají se z exportu."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "step",
+  "title": "Promítnutí modelů STEP na desku",
+  "keywords": "STEP 3D model projekční podpora čelní tělesa pohled XY XZ YZ tloušťka otvoru",
+  "intro": "Obličej podpěry určuje, která strana je na listu. U pásu 400 × 60 × 18 mm může volba špatného obličeje změnit tloušťku 18 mm na 60 mm.",
+  "topics": [
+   {
+    "title": "Vyberte si vhodnou projekci",
+    "steps": [
+     "Vyberte STEP nebo STP soubor. Otevřete 3D model, přetáhněte jej otočit a vyberte požadované tělo v seznamu.",
+     "Pomocí pickeru na obličej vyberte plochý vnější obličej. Prohlédněte si výsledný obrys v obrysu pohledu. Pro části s axis- zarovnanými prvky můžete také zvolit XY, XZ nebo YZ v nastavení importu.",
+     "Ukažte všechna požadovaná těla. Použití projekce využívá pouze viditelná tělesa. Nová projekce nahrazuje předchozí 2D edity tohoto souboru."
+    ]
+   },
+   {
+    "title": "Zkontrolujte otvory a hloubku",
+    "steps": [
+     "Zkontrolujte třetí rozměr v seznamu dílů. Ukazuje to hloubku projekce. Porovnejte ji se skutečnou tloušťkou zásobníku a vyberte správný materiál.",
+     "Porovnejte otvory s originálním výkresem. Plánovat slepé otvory, protézy, kapsy a úhlové díry odděleně v CAM. Pro otevřené skořepiny a freeform povrchy zkontrolujte také vnější profil."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "editor",
+  "title": "Kreslení a úpravy ve 2D editoru",
+  "keywords": "nakreslit obdélník kruh polygon otvor uzel polyline rytí kapsa vodicí vrstva obrys ofsetová klínová kost T- bone",
+  "intro": "Kreslení začíná novou kresbou. Editor 2D otevře vybraný soubor. Následující rozměry jsou pro praxi. Všechny hodnoty jsou v milimetrech a Y se zvyšuje směrem dolů.",
+  "topics": [
+   {
+    "title": "Cvičení s obdélníkem a průkopníkem",
+    "steps": [
+     "Začněte s novým výkresem a zvolte obdélník. V geometrii panelu nastavit obě start souřadnice na0, šířka na120 a výška na60. Klikněte na tlačítko losování vpravo. Stiskněte Domů, aby odpovídal výhledu.",
+     "Vyberte si nástroj otvoru. Nastavte střed X až20, střed Y až30 a průměr6. Namaluj díru. Mělo by to být vlevo uvnitř obdélníku, v polovině nahoru.",
+     "Zkontrolujte obrys a naneste výkres. Ve výběru CAD potvrďte, že je přesně jedna 120 × 60 mm část s jednou dírou."
+    ]
+   },
+   {
+    "title": "Volnotvarové obrysy a úpravy",
+    "steps": [
+     "Pomocí nástroje polyline přidat body v pořadí. Klikněte na první bod pro uzavření obrysu. Vstup dokončuje otevřenou cestu. Pomocí nástroje nódu přetáhněte body nebo klepněte na okraj přidat bod.",
+     "Vyberte cestu. Posun přidává do výběru cesty a dvojklik obsahuje vnitřní obrysy. Nastavte pozici, velikost nebo otáčení vpravo. Stiskněte Ctrl+G na cesty související se skupinou.",
+     "Používejte vrstvy pro rozlišení obrysů, otvorů, kapes, rytí a průvodců. Explicitně přiřadit rytinu k otevření rytinových cest. Průvodce je vynechán z vývozu."
+    ]
+   },
+   {
+    "title": "Výměna rohů a ofsetů záměrně",
+    "steps": [
+     "Vyberte vhodný obrys a otevřené nástroje pro opravy. Zadejte zamýšlený průměr řezačky. Kost a kost T- Bone přidávají úlevu na čtvereční vnitřní rohy. T- Bone 1 následuje předchozí okraj a T- Bone 2 další.",
+     "Po použití reliéfu zkontrolujte každý změněný roh. Použijte Ctrl+Z, aby se v případě potřeby vrátil."
+    ],
+    "note": "Offset mění samotný výkres. Pozitivní hodnota také zvyšuje vybrané výseky. Tato změna se účtuje při použití kompenzace za řezací stroje v CAM."
+   }
+  ]
+ },
+ {
+  "id": "checks",
+  "title": "Kontrola geometrie a oprava chyb",
+  "keywords": "kontrola otevřené duplikát mezera zavřít průsečík opravy nástroje chyba varování Kontrola",
+  "intro": "Před uspořádáním částí zkontrolujte výkres a poté znovu zkontroluje kompletní rozvržení. I uzavřený obrys může být pro vybraný řezák příliš malý.",
+  "topics": [
+   {
+    "title": "Najít a opravit problémové oblasti",
+    "steps": [
+     "Otevřít kontrolu, vybrat problém a zkontrolovat detail. Nejprve se zkontroluje, zda má být linka řezem, rytinou nebo průvodcem.",
+     "U způsobilých emisí odstraňuje nástroj pro dvojí odstraňování odpovídající cesty se stejnou operací, vrstvou a skupinou. Oprava mezery může přidat rovný okraj přes vhodnou mezeru až 0,5 mm.",
+     "Pokud je spojení nejednoznačné, upravte koncové body v 2D editoru. Bez ničeho vybraného, čistý a spojovací příkaz ovlivňuje všechny viditelné cesty. Nejprve zkontrolujte výběr a toleranci.",
+     "Prohlédněte si editor. Ctrl+Z to vrací. Použitím změn se nahradí upravený výkres a starý nákres se vypustí. Uspořádejte znovu součástky."
+    ]
+   },
+   {
+    "title": "Před vývozem zkontrolujte rozložení",
+    "steps": [
+     "Zkontrolujte průjezdnost mezi díly a prostěradlem hran a udržených zón. Recenze těsné vnitřní rohy a malé otvory proti skutečné nástroj.",
+     "Pokud starší plán spustí výstrahu o povolení k letu, jeho pozice se zpočátku uchovají. Správné úzké mezery nebo přeskupit části a znovu zkontrolovat obrysy."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parts",
+  "title": "Počet dílů, směr vláken a rozestupy",
+  "keywords": "díly seznam vlastností množství rotace úhel obilí směr mezera rozteč odstřihy Díly",
+  "intro": "Seznam vlevo představuje pořadí. Zaškrtávací políčko určuje, zda je položka součástí položky. Ikona hledání filtruje jen to, co vidíte.",
+  "topics": [
+   {
+    "title": "Stanovte množství a rotace",
+    "steps": [
+     "Klikněte na název části nebo otevřete Vlastnosti. Nastavte jeho jméno, množství a jakékoliv přepínače materiálu. Část s použitím standardního materiálu se řídí volbou vpravo.",
+     "Nastavte pravidlo rotace projektu vpravo. U dřevěných lístků, které jsou již v souladu s obilím, umožňuje 180 ° polootáčení v rovině, ale vylučuje čtvrtiny závitů. Pro směrový vzor, zakázat rotaci.",
+     "Pomocí přírůstku rotace v Vlastnostech přepsat pravidlo pro jednotlivé části. Obraťte se na nastavení projektu, aby zdědil globální volbu. Náhled dřeva nemůže odhalit směr obilí."
+    ]
+   },
+   {
+    "title": "Rozpětí a mezery v plánu",
+    "steps": [
+     "Hrana udržuje okraje čisté. Mezera v části je minimální vzdálenost mezi nominálními obrysy. Prostěradlo o šířce 1200 mm s 10 mm okraji na obou stranách nechává šířku 1180 mm.",
+     "Povolit použití výřezu, pokud malé části mohou vejít do větších otvorů. Zkontrolujte pracovní držení a pořadí vnitřních operací později v CAM."
+    ],
+    "note": "Měnící se množství, geometrie, velikost zásobníku nebo listu může vyřadit rozložení a zámky. Uložte si jakékoliv rozložení, které chcete mít na prvním místě."
+   }
+  ]
+ },
+ {
+  "id": "materials",
+  "title": "Materiál · Výchozí deska",
+  "keywords": "materiál katalog knihovna cena tloušťka překližky standardní velikost listu šířka výška Materiál",
+  "intro": "Tloušťka popisuje hloubku materiálu. Šířka a výška vpravo popisují povrch pozorovaný shora. Prostěradlo 1200 × 800 × 18 mm potřebuje všechny tři hodnoty.",
+  "topics": [
+   {
+    "title": "Vytvořit materiál",
+    "steps": [
+     "Otevřít materiál a vybrat nový. Uveďte mu zvláštní název, jako je \"Birch B / BB\", vyberte skupinu a zadejte tloušťku a cenu za metr čtvereční.",
+     "Pokud je to nutné, udělejte z toho výchozí a uložte. Kliknutím na existující položku jej editujete. Pouze nepoužité materiály mohou být vymazány.",
+     "Pod standardním archívem vyberte materiál a velikost nebo zadejte šířku a výšku. Tlačítko pro výměnu vyměňuje tato dvě měření. Potom se prober."
+    ]
+   },
+   {
+    "title": "Práce s několika tloušťkami",
+    "steps": [
+     "Přiřadit výjimky v Vlastnosti. Na každou část výkresu můžete aplikovat jeden materiál. Nejprve zkontrolujte, zda všechny části v tomto souboru skutečně sdílejí stejný materiál.",
+     "Pokud je to užitečné, umožněte tloušťku od STEP pod Materiálem. Prohlédněte si navrhovaný typ materiálu a přidejte odpovídající listy ve skladu pro každou kombinaci materiálu a tloušťky."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stock",
+  "title": "Správa zásob a odřezků",
+  "keywords": "zásoba inventura ofscut zbytek přidat velikost šablona odečíst místo ceny za list chybějící materiál Sklad",
+  "intro": "Akcie patří k současnému projektu. Přepočítání nepoužívá inventuru. Místní akciová šablona přenáší váš přezkoumávaný inventář do nových prázdných projektů.",
+  "topics": [
+   {
+    "title": "Desky dostupné v záznamech",
+    "steps": [
+     "Otevřít zásobu a klikněte na standardní list. Nastavte množství na skutečně dostupné číslo. Zakázat standardní formát používat pouze zbývající velikosti.",
+     "Přidejte velikost listu nebo ofscript. Zadejte materiál, šířku, výšku, umístění a množství. Jednotná cena je bezchybná, používá se metr čtvereční. Cena 0 €se v odhadu počítá jako volná.",
+     "Povolit další listy na pravé straně, pokud může objednávka potřebovat několik. Zkontrolujte zásoby pro každou tloušťku, když software hlásí chybějící materiál."
+    ]
+   },
+   {
+    "title": "Aktualizovat zásoby po řezání",
+    "steps": [
+     "Změřte použitelný odřezkový podíl. Otevřené akcie a pak kontrola šablon. Zvolte, zda odečíst plánované listy nebo zvolit vhodné obdélníkové ústřižky.",
+     "Při zachování odřezů program automaticky odečte listy použité ve šabloně a zaokrouhlení odřezaných rozměrů. Uložte šablonu. Zkontrolujte výsledek ve svém dalším prázdném projektu."
+    ],
+    "note": "Uložení akciové šablony nahrazuje předchozí na tomto počítači. Otevřené projekty si nechávají vlastní akcie. Zopakujte si souběžné rozkazy."
+   }
+  ]
+ },
+ {
+  "id": "zones",
+  "title": "Zakázané oblasti",
+  "keywords": "upínací svorka šroub uzel vada keep-out zóna překážka polygon výška Z povolení příspěvek rozdělený list Zakázané zóny",
+  "intro": "Do zakázané oblasti se neumísťují díly ani při nulové výšce. Výška udává přesah nad povrch desky.",
+  "topics": [
+   {
+    "title": "Příklad s upínacím zařízením",
+    "steps": [
+     "Otevřete zakázané oblasti a nahoře zvolte formát desky. V příkladu použijte desku 1600 × 1000 mm. Oblast přidejte tažením obdélníku nebo tlačítkem +.",
+     "Vyberte si fixaci a zadejte X 640, Y 385, šířka 180, délka 130 a výška Z 145 mm. X běží přímo z levého okraje, Y dolů od vrcholu. Souřadnice se vztahují k levé horní části obdélníku.",
+     "V případě potřeby uveďte příspěvek navíc. S otvorem 8 mm a 5 mm, je vyhledávání alespoň 13 mm od této zóny. Přezkoumaná pozice a výška ve 3D náhledu a aplikujte změny."
+    ]
+   },
+   {
+    "title": "Vyjmout vadu na jednom listu",
+    "steps": [
+     "Vyberte si kruh nebo elipsa pro uzel. Pro nepravidelnou vadu, zvolte polygon, klepněte na vrchol v pořadí a zavřete. Okraje nesmí překročit.",
+     "Typ nastavte na uzel nebo vadu. Pro splachovací povrch nastavte Z na0. Přesuňte nebo otočte oblast. Ze seznamu vyberte malé nebo překrývající se oblasti.",
+     "Pokud má formát několik listů na skladě, před použitím změn se rozdělí na jeden list. Pouze tento list obdrží návrh. Bez rozdělení se změna vztahuje na celý formát."
+    ]
+   },
+   {
+    "title": "Znovu použít opakující se pozice",
+    "steps": [
+     "Otevřít šablony, zadat jméno a uložit uspořádání. Vložení šablony přidává své zóny na jejich uložených pozicích. Zkontrolujte duplikáty.",
+     "Formát umožňuje až 250 zón. Pokud změněná zóna protíná část, uspořádejte to znovu. Změna pouze výšky v zonovém dialogu zachovává rozložení."
+    ],
+    "note": "Soubor DXF neobsahuje zakázané oblasti. V CAM zkontrolujte volný prostor pro nástroj, držák a vřeteno i všechny přejezdy nad upínkami."
+   }
+  ]
+ },
+ {
+  "id": "machines",
+  "title": "Profily na stroje",
+  "keywords": "CNC profil stroje řezání původ pracovní obálka nástroj knihovna práce držení šroub hlava posuv Profily na stroje",
+  "intro": "Profil stroje kombinuje pracovní obálku, původ, nástroje, sazby a opakující se příslušenství. Uložený projekt si nechává vlastní kopii aktivního profilu.",
+  "topics": [
+   {
+    "title": "Definovat stroj a nástroje",
+    "steps": [
+     "Otevřete CNC, klepněte na profily stroje nebo na aktuální jméno profilu na vrcholu a vyberte Nový. Zadejte název, použitelnou šířku X, délku Y a dostupnou výšku Z nad tabulkou.",
+     "Vyberte si oddělené XY původ pro stroj a obrobku. Jako referenci Z vyberte horní nebo spodní část listu. Zadejte rychlost v mm / min a hodinovou rychlost stroje.",
+     "Přidejte řezačky pod nástroje, včetně průměru, rychlosti posuvu a hloubky na průchod. Vyberte výchozí řezačku. Nahraďte všechny hodnoty příkladu ověřenými daty pro váš stroj."
+    ]
+   },
+   {
+    "title": "Aplikovat upínací zařízení s profilem",
+    "steps": [
+     "Na kartě upnutí přidejte svěrky nebo šrouby. U šroubů zadejte půdorys hlavy a přesah. X a Y měřte od levého horního rohu výchozí desky.",
+     "Aplikujte na profil přípravky, uložte je a použijte je v projektu. Další velikosti listů si ponechávají své vlastní zóny. Zaznamenejte uzly na příslušném listu.",
+     "Pokud často přepínáte stroje, při otevírání projektu umožněte výběr profilu. Po změně lokální šablony jej na projekt znovu aplikujte."
+    ],
+    "note": "Pro desku 18 mm s nejvyšším přesahem 45 mm program porovná 63 mm s dostupnou výškou Z. Nevyhovující desky vynechá. Kontrola rozměrů nezjišťuje kolize během pohybu."
+   }
+  ]
+ },
+ {
+  "id": "optimize",
+  "title": "Kontrola optimalizace",
+  "keywords": "optimalizovat zařizovat výpočet časového limitu pro hledání posuvníku odpad cíl náklady zbytkové průběžně zrušit Optimalizovat",
+  "intro": "Hledání upřednostňuje rozložení s více díly umístěny. Když se počítá, váš cíl rozhodne. Delší vyhledávání může zlepšit rozložení, ale nemůže zaručit nejlepší řešení.",
+  "topics": [
+   {
+    "title": "Vyberte si cíl",
+    "steps": [
+     "Otevřít Optimise. Zvolte nízký odpad, aby se snížila nevyužitá plocha, méně listů, pokud každá změna vyžaduje čas, nebo velký odstřih, aby upřednostnil jednu obdélníkovou rezervu.",
+     "Volba nízkých nákladů na materiál srovnává ceny všech listů. Krátké cestování odhaduje prázdné pohyby mezi kontoury. Nejprve zkontrolujte ceny a původ obrobku.",
+     "Pro první srovnání zkuste 10 sekund a 3 rozložení. Okamžitě spusťte vyhledávání nebo upravte posuvníky nad součástkami Uspořádání a začněte tam."
+    ]
+   },
+   {
+    "title": "Nastavit běžící vyhledávání",
+    "steps": [
+     "Nastavte časový limit mezi 0,1 a 3600 sekund a počet rozvržení od1 do12. Příprava a závěrečné kontroly vyžadují další čas. Důkladné vyhledávání testuje více pozic a swapů.",
+     "Sledujte pokusy a umístěte počítat v náhledu. Použijte \"+ 30 s\" pro prodloužení časového vyhledávání. Přijměte nejlepší plán, který dokončí brzy. Přijetí částečného uspořádání nechává chybějící části.",
+     "Povolit nepřetržité vyhledávání, dokud nepřijmete rozložení. Lhůta se vztahuje na první kolo a pozdější kola mohou trvat déle. Přijímejte výsledek nebo zrušte pro návrat do předchozího rozložení."
+    ],
+    "note": "Vypněte další vyhledávání pro váš další časový běh."
+   }
+  ]
+ },
+ {
+  "id": "performance",
+  "title": "Výkonnost systému · CPU, RAM",
+  "keywords": "procesor využívá multikorní závity CPU vytížení paměti RAM, které se pomalu uvolňují CPU celkem",
+  "intro": "Využití plánu krácení měří využití materiálu. Obrázek CPU v patroně měří, jak je váš počítač zaneprázdněný. Tyto procenta popisují různé věci.",
+  "topics": [
+   {
+    "title": "Nastavit výpočetní zdroje",
+    "steps": [
+     "Otevřete Optimizujte a najděte zvolený CPU výkon. Úspora energie využívá jeden výpočetní přízi. Vyvážená použití asi polovina detekovaných logických procesorů, až čtyři.",
+     "Vyberte ruční limit nebo povolte všechny detekované logické procesory s maximálním výkonem. Naneste na něj drobné. Preferoval jsem místní přístup k tomuto počítači.",
+     "Počet užitečných pokusů a odhadovaných potřeb paměti omezuje skutečně zahájené závity. Některé úkoly skončily dříve. Malé projekty mohou získat jen málo z použití více nití."
+    ]
+   },
+   {
+    "title": "Přečti si footer",
+    "steps": [
+     "Povolit v případě potřeby zobrazit data o výkonnosti v Nastavení. Ve verzi Windows klikněte na footer. Sledujte uplynulý čas a aktivní výpočetní závity během vyhledávání.",
+     "Porovnejte celkové zatížení CPU s podílem CM Nesting. Jednotlivé údaje představují logické procesory. Fyzické jádro může poskytnout několik logických procesorů. Fyzický počet jádra se objeví, když je k dispozici z Windows.",
+     "Údaje RAM ukazují, že se používá paměť a celková kapacita. Odhadem CM Nesting se sestaví pracovní sady jeho procesů. Sdílená paměť se může počítat více než jednou."
+    ],
+    "note": "Pokud je paměť napjatá, omezte limit závitu a uzavřete po jejich uložení nepoužité projekty. Porovnejte běhy za použití stejné práce a cíle."
+   }
+  ]
+ },
+ {
+  "id": "variants",
+  "title": "Varianty",
+  "keywords": "rozložení výsledků využití čisté plochy odřezané odpadní chybějící díly porovnat náklady Varianty",
+  "intro": "Rozvrhy se stejným využitím mohou zanechat velmi odlišné ústupky. Jeden nepřetržitý pás může být užitečnější pro další pořadí než mnoho malých mezer.",
+  "topics": [
+   {
+    "title": "Zhodnotit alternativy",
+    "steps": [
+     "Před startem si vyžádat více než jedno rozložení v Optimise. Otevřte rozvržení po hledání. Objevují se pouze zřetelná řešení. Požadovaný počet je maximální.",
+     "Nejprve porovnejte chybějící díly a počet listů. Poté zhodnotit náklady na materiál, odpad, největší obdélníkový odřezovací a odhadované cestování. U několika listů zkontrolujte postupně každé číslo listu.",
+     "Klikněte na preferovaný náhled. To vybere kompletní rozložení všech listů. Uložte si to před provedením dalších změn."
+    ],
+    "note": "Například 0,72 m² čisté plochy části na 0,96 m² listu dává 75% využití. Díry jsou vyloučeny z čisté plochy. Tento procentní podíl neuvádí, zda je objednávka úplná."
+   }
+  ]
+ },
+ {
+  "id": "manual",
+  "title": "Přesunout části v plánu ručně",
+  "keywords": "ruční pohyb sladění distribuovat duplikát zámek úhel skupina lup parciální optimalizace vpravo - klepněte na tlačítko",
+  "intro": "Změňte umístění části v plánu střihu. Chcete-li změnit tvar, otevřete 2D editor.",
+  "topics": [
+   {
+    "title": "Umístěte skupinu přesně",
+    "steps": [
+     "Klikněte na část a přidejte další s Ctrl + klikněte. Protáhněte výběr. Držte Alta, aby dočasně zakázal štěkání při tažení.",
+     "Pravým tlačítkem myši upravte pozici a úhel. X a Y se vztahují k ohraničujícímu obdélníku. Y začíná nahoře, pokud si nevyberete spodní okraj. Úhel skupiny popisuje další rotaci.",
+     "Pro společné hrany nebo rovné rozestupy použijte seřizovací a distribuční ovladače. Se třemi nebo více částmi a bez pevné mezery, dvě vnější polohy zůstávají. Na obdélníky, které jsou ohraničeny, se vztahují klapky."
+    ]
+   },
+   {
+    "title": "Pouze vybrané části pro přeřazení",
+    "steps": [
+     "Pravým tlačítkem myši a optimalizovat výběr. Všechny ostatní části zůstanou na místě. Před kompletní prohlídkou, zamkněte všechny pozice, které potřebujete udržet. Odemkni je a upravuj.",
+     "Přesouvání dílů do jiného listu vyžaduje kompatibilní list již používané. Zkopírování hledá volný prostor a zvyšuje požadované množství pro objednávkové díly. Zkontrolujte seznam dílů.",
+     "Stiskněte Ctrl+Z, abyste odvrátili poslední editaci a Ctrl+Y to předělali. Pokud je pohyb odmítnut, zkontrolujte zóny, povolení a povolené rotace."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "measure",
+  "title": "Měření obrysů a vzdáleností",
+  "keywords": "velikost rozměr bod průměr vzdálenost průměr kružnice horizontální vertikální udržovat Měřit",
+  "intro": "Použijte Měření na aktivním listu, aby se například našla nejmenší mezera mezi svorkou a hranou řezu.",
+  "topics": [
+   {
+    "title": "Vyberte režim měření",
+    "steps": [
+     "Vyberte nejkratší vzdálenost. Klikněte na dvě různé části, okraje plechu nebo uchovejte-out zóny. Zkontrolujte, které obrysy jsou zvýrazněny.",
+     "Vyberte bod - až - bod, horizontální nebo vertikální vzdálenost. Klikněte na start a konec. Držte Alta, aby se dostal na kontury.",
+     "V režimu průměr a poloměr, klikněte na rozpoznávaný kruh jednou. Polygon z krátkých rovných segmentů může postrádat data kružnice."
+    ]
+   },
+   {
+    "title": "Udržovat rozměry",
+    "steps": [
+     "Rozměr si ponechte tlačítkem vedle režimu. Částečné mezery následují části. Rozměry volného bodu zůstávají na původních souřadnicích.",
+     "Koš odstraňuje poslední uloženou dimenzi na aktuálním listu. Esc vystupuje z režimu měření. Kompletně přepočítané uspořádání začíná bez dimenzí."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "title": "Knihovna dílů",
+  "keywords": "díly knihovny cmteile uložit oblíbené kategorie složky import exportní zálohování Knihovna",
+  "intro": "Místní knihovna ukládá jednotlivé 2D kontury a jejich provoz. Uchovejte soubor projektu pro originální model STEP nebo celou práci.",
+  "topics": [
+   {
+    "title": "Uložit a najít část",
+    "steps": [
+     "Otevřete knihovnu a ušetřete část z projektu. Alternativně, pravým tlačítkem myši část v plánu a uložit do knihovny.",
+     "Dejte mu popisný název, složku a kategorii. Hvězdička často používané díly. Hledat podle jména nebo materiálu ve svém dalším projektu a zkontrolovat náhled.",
+     "Zkontrolujte materiál, tloušťku a množství. Přidání k objednávce rozšiřuje seznam dílů. Pro plnicí část množství omezuje počet extra."
+    ]
+   },
+   {
+    "title": "Převést knihovnu",
+    "steps": [
+     "Exportujte knihovnu a uschovejte soubor .cmteile jako zálohu. Na cílovém počítači otevřete knihovnu, zvolte import a vyberte tento soubor.",
+     "Překontrolujte přidané části. Stávající položky jsou zachovány. Knihovna má až 500 dílů s kombinovaným limitem 25 MB."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fillers",
+  "title": "Vyplnit volná místa",
+  "keywords": "plnicí díly vyplní nevyužitý prostor extra množství prioritního tyrkysové rezervy automatické minimální ofscript Vyplnit volná místa",
+  "intro": "Filtry používají prázdné plochy na již používaných arších. Objednávkové díly zůstávají na svých pozicích. Všechny objednané díly musí být umístěny jako první.",
+  "topics": [
+   {
+    "title": "Plánujte další kopie",
+    "steps": [
+     "Pokud je část pouze pro vyplnění, před uspořádáním objednávky vyprázdněte zaškrtávací políčko v seznamu dílů. Uspořádejte díly a otevřete Vyplňte nepoužitý prostor vedle voliče listu.",
+     "Vyberte aktuální nebo všechny obsazené listy. Například, zapněte disk s minimem 0, maximálně 15 a vysokou prioritou. Minimální množství se považují za první. Celková hranice je 500 dílů.",
+     "V případě potřeby si na každém listu rezervujte obdélník, jako je 300 × 200 mm. Pro rezervu použijte 0 × 0 mm. Začněte plnit. Pokud nelze splnit požadavky, minima nebo rezervu se sníží."
+    ]
+   },
+   {
+    "title": "Přezkum nebo odstranění doplňků",
+    "steps": [
+     "Zkontrolujte součástky s tyrkysovou značkou F v rozvržení. Objednávka zůstává nezměněna. Soubory s DXF listy obsahují další obrysy na obvyklých provozních vrstvách.",
+     "Odstraňte jeden výplň pravým kliknutím nebo odstraňte několik z nepoužitého místa. Ctrl+Z obnovuje předchozí stav.",
+     "Pro opakované objednávky vyberte všechny listy, po uspořádání povolíte vyplňování a uložte pravidla. Bez automatické náplně odstraňuje stávající doplňky."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viewer",
+  "title": "Prohlédněte si rozložení ve 3D",
+  "keywords": "3D plán dřevěný materiál náhled rotace zoom transparentní žlutá černá červená výšky",
+  "intro": "3D plán zobrazuje aktuální list s jeho uspořádanými částmi. 3D model je určen pro výběr opěrné plochy importované pevné STEP.",
+  "topics": [
+   {
+    "title": "Prověřte pracovní držení",
+    "steps": [
+     "Vyberte desku a otevřete 3D plán. Tažením otáčíte, se stisknutou klávesou Shift posouváte pohled. Kolečkem měníte přiblížení. F přizpůsobí pohled oknu.",
+     "Klikněte na část nebo položku seznamu. Izolujte výběr, abyste ho viděli sám. Zobrazit všechny objekty znovu obnovit přehled. Pro porovnání výšek použijte přední nebo pravý výhled.",
+     "Černá a žlutá značí, že jsou na nich červené a černé vady. Ukázat výšky nebo aby keep- out zóny transparentní. Změna náhledu materiálu nebo skrytých částí nemění tento plán střihu."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cnc",
+  "title": "Frézy, můstky a pořadí řezů",
+  "keywords": "CNC frézy průměr nástroje průsmykové karty mosty objednávky náklady času CAM",
+  "intro": "Použijte CNC pro přípravu práce a získat odhad. Poté v CAM nastavte skutečné obrábění.",
+  "topics": [
+   {
+    "title": "Zkontrolovat data nástroje",
+    "steps": [
+     "Otevřít CNC. Klikněte na nástroj nebo vytvořte nový. Průměr zkontrolujte, posuv v mm / min a hloubka v mm na průchod. Uložit a vybrat nástroj.",
+     "Podle potřeby nastavte průměr nástroje jako nejmenší mezeru. Je-li mezera menší než průměr vybrané frézy, opravte ji a přepočítejte plán. V CAM zkontrolujte také okraje a korekci nástroje."
+    ]
+   },
+   {
+    "title": "Přezkum a zkrácení objednávky",
+    "steps": [
+     "Nastavte šířku karty, zapněte návrhy karty a aplikujte. Po výpočtu znovu otevřete CNC a zkontrolujte řeznou sekvenci.",
+     "Zkontrolujte, zda vnitřní operace předcházejí okolním vnějším obrysům. Navrhované držící karty se vztahují na rovné vnější okraje. Definujte skutečné karty v CAM."
+    ],
+    "note": "Odhadem se používají kontury délek, průsmyky, krmení a prázdné pohyby. Kapsy a rytiny se počítají jako jeden obvod. Vyloučeno je nastavení, ponoření, zrychlení a kompletní vyprázdnění kapsy."
+   }
+  ]
+ },
+ {
+  "id": "dxf",
+  "title": "Export desek a jednotlivých dílů do DXF",
+  "keywords": "DXF R12 R2000 ZIP exportní vrstvy barvy ACI list obrys původu kruhy oblouky štítky rytí DXF",
+  "intro": "DXF otevře náhled na exportovanou geometrii v milimetrech. Před jejich uspořádáním můžete exportovat součástky. Soubor s archívem vyžaduje plán.",
+  "topics": [
+   {
+    "title": "Vyberte oblast působnosti a původ",
+    "steps": [
+     "Vyberte profil a kompatibilní formát DXF, R12 nebo R2000. Jako rozsah vyberte jeden list nebo jednotlivou část. Individuální část si udržuje svou původní orientaci.",
+     "Pro více souborů zvolte jeden archiv ZIP se souborem DXF pro každou desku nebo typ dílu. Druhá možnost vytvoří jeden soubor pro každý aktivní typ bez ohledu na počet kusů.",
+     "Umístění všech listů vedle sebe jim urovná spodní okraje. Zadejte rozteč mezi listy. Původ se pak vztahuje na celý výkres. Oranžový kříž se objevuje pouze v náhledu."
+    ]
+   },
+   {
+    "title": "Přezkoumání vrstev a křivek",
+    "steps": [
+     "Povolit skutečné kruhy a oblouky zachovat známé kruhové geometrie. Bodové sekvence, jako jsou projekce STEP, zůstávají polyliny. Zkontrolujte úzké mezery podél zakřivených hran.",
+     "Otevřené vrstvy a barvy. Pro vnější řezy, vnitřní řezy, otvory, kapsy a rytí zvolte, zda exportovat každou vrstvu, její název a barevný index od1 do255. Nekontrolované vrstvy jsou vynechány.",
+     "Kolečkem myši měňte měřítko, tažením posouvejte výkres a dvojklikem jej přizpůsobte oknu. Zkontrolujte varování. Podle potřeby uložte nastavení. Uložte soubor DXF nebo archiv ZIP s více soubory."
+    ],
+    "note": "Nákresy a štítky na plechu přidávají geometrii. Čísla a jména částí jsou gravírovací tahy. Štítky mohou být vynechány, pokud je prostor nedostatečný. Ověřte, které linky by měly být skutečně obrobeny."
+   }
+  ]
+ },
+ {
+  "id": "estlcam",
+  "title": "Poslat DXF do Estlcam",
+  "keywords": "Estlcam Plus CAM odeslat otevřené nástroje hloubka vrstva název sekvence původ T02 fréza",
+  "intro": "Profil Estlcam využívá ASCII DXF R12 v milimetrech s levým dnem. Nákres a štítky na listu začínají vypnuty. Estlcam Plus může také přidat nástroj a hloubku do názvy vrstvy.",
+  "topics": [
+   {
+    "title": "Přiřadit nástroje a hloubky",
+    "steps": [
+     "Otevřít DXF a vybrat Estlcam Plus. Zkontrolujte původ obrobku z profilu stroje na kříži. Porovnejte rozsah souřadnic s zamýšleným nastavením.",
+     "Otevřené nástroje a hloubky. Pro každou operaci zvolte řezačku a uveďte požadované údaje o názvu vrstvy. S povolenou hloubkou, bezproblémovým řezem a hloubkami otvoru se používá tloušťka plechu. Zadejte samostatné hodnoty, které zahrnují hloubky kapes, rytin a textu.",
+     "Přečtěte si AUSSEN_T02_D3P175_Z18 jako vnější profil, nástroj 2, průměr 3,175 mm a hloubka 18 mm. Přehraj navrhovanou sekvenci stříhání nebo ji postupně zkontroluj."
+    ]
+   },
+   {
+    "title": "Otevřít a zkontrolovat soubor",
+    "steps": [
+     "Vyberte si jeden DXF místo výstupu ZIP. V edici Windows použijte tlačítko pro otevření v Estlcamu. Vyberte nainstalovanou aplikaci Estlcam CAM a pak cíl kreslení.",
+     "CM Nesting předá při spuštění uložený název souboru. Pokud ji vaše verze Estlcam nenačte, otevřete ji ručně zde. Vyberte si milimetry a změřte známou hranu."
+    ],
+    "note": "Názvy vrstev slouží k přiřazení operací. V CAM nastavte nástroje, hloubky, průchody, přídržné můstky a pořadí. Nezávisle na náhledu ověřte nulový bod, korekce nástroje, dráhy a volnou výšku v ose Z."
+   }
+  ]
+ },
+ {
+  "id": "reports",
+  "title": "Dokumenty, štítky a odhady z dílny",
+  "keywords": "zprávy workshop PDF A3 A4 QR štítky tisknou Excel XLSX součástky seznam CSV SVG ZIP cena náklady Výstupy",
+  "intro": "Zprávy vytvářejí pracovní dokumenty. Export poskytuje výkresy a údaje o umístění. Před každou operací zkontrolujte počet chybějících částí.",
+  "topics": [
+   {
+    "title": "Vytisknout plán a štítky",
+    "steps": [
+     "Otevřít hlášení. Vyberte A4 nebo A3 PDF s rozpisem střihů a součástkami. Vytvořit soubor. Každý list dostane stránku. Tento přehled použijte pouze pro referenci, nikdy jako fullscale routing šablona.",
+     "Pro štítky vyberte A4 QR štítek PDF. Tisk na 100% bez škálování. Porovnejte zkušební tisk na prostý papír s dvousloupcem, sedmiřadý list štítku. Každý štítek je 94 × 37 mm."
+    ]
+   },
+   {
+    "title": "Vývozní pozice a náklady",
+    "steps": [
+     "Vyberte si odhad Excel ve zprávách. Porovnejte náklady na materiál, čas stroje, pozice, provozní řád a uchování mimo zóny. V neúplných pracovních místech se odhady a štítky vztahují pouze na části, které jsou umístěny.",
+     "Exportovat SVG pro aktuální list nebo CSV umístěných dílů. Pozice CSV a Excel se vztahují k levému rohu ohraničujícího obdélníku, měřeno od levé dolní části listu.",
+     "Kompletní ZIP obsahuje soubory DXF a SVG na list plus sdílený CSV. V tomto balíčku jsou křivky polylyny. Pro skutečná oblouky použijte vyhrazený dialog DXF."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "title": "Nápověda a klávesové zkratky",
+  "keywords": "F1 uživatelská příručka pomoci vyhledat PDF tisková klávesnice zkratky Ctrl Alt myš Esc zpět",
+  "intro": "Některé klíče provádějí různé akce v závislosti na pracovním prostoru. Před použitím zkratky nástroje zanechte text nebo číselná pole.",
+  "topics": [
+   {
+    "title": "Vyhledej téma",
+    "steps": [
+     "Stiskněte F1 v příslušném pracovním prostoru. Hledejte \"keep-out zóny\", \"řezačka\" nebo \"ofscut\". Vyberte odpovídající výsledek a přečtěte si příslušné kroky. V manuálu Ctrl+F vybere vyhledávací pole. Použijte šipky nahoru a dolů tam pohybovat mezi výsledky. Esc nejdříve vymaže text vyhledávání a při vyprázdnění pole zavře nápovědu.",
+     "Otevřete uživatelskou příručku. Ve Windows klikněte na „Uložit jako PDF“ a zvolte umístění. Pro tisk otevřete PDF. V prohlížeči použijte Tisk."
+    ]
+   },
+   {
+    "title": "Okna a plán střihu",
+    "steps": [
+     "Ctrl+N otevře novou kartu, Ctrl+O projekt a Ctrl+I CAD import. Ctrl+S ukládá aktivní práci a Ctrl+E otevře Export. Ctrl+Shift+N otevře nové okno.",
+     "Alt zobrazuje menu Windows. F11 přepíná celou obrazovku. V plánu R otočí výběr. Ctrl + kliknutí vybere několik částí a Alt při tažení zakáže štěkání. Ctrl+Z odebere edici a Ctrl+Y ji předělá."
+    ]
+   },
+   {
+    "title": "V 2D editoru",
+    "steps": [
+     "V vybere, L aktivuje lasso a H pánve. R začíná obdélník, C kružnice, B díra, P polygon a F polyline. K edituje uzly a M opatření.",
+     "Ctrl+A vybere viditelné cesty, duplikáty Ctrl+D, skupiny Ctrl+G a skupiny Ctrl+Shift+G. Domov sedí na výhled. V editoru, Ctrl+S aplikuje výkres. Po uchování projektu odděleně."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "troubleshooting",
+  "title": "Řešení problémů",
+  "keywords": "chybový problém chybí neumístěné fit disabled prázdný pomalý chybný velikost aktualizace havárie offline obnovit",
+  "intro": "Začněte prvním krokem, kde se výsledek liší od toho, co jste očekávali. Před provedením podstatných změn si uložte kopii projektu.",
+  "topics": [
+   {
+    "title": "Kresba je prázdná nebo chybí části",
+    "steps": [
+     "Zkontrolujte vybraný soubor, povolené vrstvy a části checkboxy ve výběru CAD. Vymazat jakýkoliv text v levém seznamu. Srovnejte měřítko se známou délkou.",
+     "Zkontrolujte otevřené koncové body na rudých čarách. Pro STEP zkontrolujte tvář podpory a viditelné pevné látky. Pro DWG nebo DXF zkuste exportovat jen potřebné 2D geometrie ze zdrojového programu jako ASCII DXF."
+    ]
+   },
+   {
+    "title": "Objednávka nebude pasovat",
+    "steps": [
+     "Zkontrolujte materiál a tloušťku každé chybějící části, pak dostupné množství listů a obal stroje. Přidejte dvakrát větší okraj do vnějšího rozměru. Povolit pravidla rotace a zablokované oblasti.",
+     "Ověřte, zda jsou povoleny další desky, a zkontrolujte uzamčené díly. Teprve poté prodlužte dobu hledání. Dodržte potřebné odstupy pro nástroj."
+    ]
+   },
+   {
+    "title": "Výstup nebo aktualizace je zablokována",
+    "steps": [
+     "Zprávy o listu vyžadují osídlený list. Pokud je výstup vypnut, zkontrolujte mezery v křivce a aktivní profil stroje. Pokud chybí linky DXF, zkontrolujte rozsah, povolené vrstvy a otevřené obrysy.",
+     "Před aktualizací si uložte každý otevřený záložka, včetně těch v jiných oknech. Ukončete běžící vyhledávání a zavřete dialogy. Pokud je vypnuto, můžete pokračovat v práci na místě a znovu vyzkoušet kontrolu aktualizace později."
+    ]
+   }
+  ]
+ }
+]

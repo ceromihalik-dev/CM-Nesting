@@ -1,11 +1,21 @@
-﻿CM Nesting 0.9.6  |  Windows x64
-26. Dezember 2026
+﻿CM Nesting 0.9.7  |  Windows x64
+27. Dezember 2026
 
-UPDATE VON 0.9.1 BIS 0.9.5
+UPDATE VON 0.9.1 BIS 0.9.6
 
-Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.6 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.6 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
+Speichere alle Projekte. Klicke in der Kopfzeile auf „Updates“ und wähle für 0.9.7 „Herunterladen und installieren“. Nach dem automatischen Neustart sollte die Kopfzeile 0.9.7 anzeigen. Klicke auf die Versionsnummer und wähle „Changelog“, um die Änderungen zu lesen.
 
 Beim Wechsel aus einer älteren Version siehst du noch deren Updatefenster. Nach dem Neustart zeigt „Updates“ den neuen Dialog im gewählten Design. Eine Abfrage beim Schließen nennt alle betroffenen Reiter mit ungespeicherten Änderungen. Mit „Zurück“ kannst du die Projekte erst speichern.
+
+HILFE, EINSTELLUNGEN UND PROJEKTDATEIEN
+
+F1 öffnet die Hilfe. Die Suchleiste findet auch einzelne Arbeitsschritte. „Als PDF speichern“ erzeugt das Handbuch in der eingestellten Sprache. Teile der Übersetzungen wurden maschinell erstellt. Bei Unklarheiten hilft die deutsche Fassung.
+
+Mit dem Reglersymbol neben dem Fragezeichen öffnest du die Einstellungen für Sprache, Maßeinheit und Leistungsanzeige. Plattengröße und Abstände lassen sich in Millimetern, Zentimetern oder Zoll eingeben. Die Projektdatei und der DXF-Export verwenden weiterhin Millimeter. Beachte die Beschriftung der Felder in den Fachdialogen.
+
+Ein Klick auf die Fußzeile zeigt die Systemauslastung. Oben im Suchfenster siehst du die Flächennutzung der Platte. Beide Prozentangaben haben unterschiedliche Bedeutungen.
+
+Das türkisfarbene Symbol gehört zu Projektdateien mit der Endung .cmnest. Ein Doppelklick öffnet das Projekt. Eine vorhandene andere Zuordnung kannst du in Windows über „Öffnen mit“ ändern.
 
 STARTSEITE UND VORLAGEN
 

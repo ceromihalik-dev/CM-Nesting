@@ -1,0 +1,684 @@
+[
+ {
+  "id": "start",
+  "title": "Pola potong pertama Anda",
+  "keywords": "mulai contoh demo tutorial loudspeaker aliran kerja pemula bersarang milling",
+  "intro": "CM Nesting menata komponen datar pada lembaran bahan. Coba contoh kotak pengeras suara terlebih dahulu. Anda tidak memerlukan gambar sendiri atau mesin yang terhubung.",
+  "topics": [
+   {
+    "title": "Jelajaskan lembar contoh",
+    "steps": [
+     "Saat pertama membuka aplikasi, buka pola potong. Komponen ada di kiri, lembaran di tengah, ukuran dan pengaturan pencarian di kanan. Untuk membuka kembali contoh, simpan pekerjaan, tekan F1 pada pola potong dan pilih kotak pengeras suara.",
+     "Perbesar pada pembukaan besar dengan roda tetikus. Perhatikan betapa kecilnya bagian-bagian yang cocok di dalamnya. Tata letak asli cocok 14 bagian ke satu lembar.",
+     "Matikan opsi untuk memakai cutoots dan klik tombol untuk mengatur bagian. Bandingkan jumlah lembar, bagian yang hilang dan utilisasi. Hidupkan kembali pilihan untuk usaha Anda berikutnya."
+    ]
+   },
+   {
+    "title": "Mulai pekerjaan Anda sendiri",
+    "steps": [
+     "Gunakan tanda plus di samping tab proyek untuk memulai proyek kosong. Berikan nama di atas. Atur bahan, ukuran lembar dan kuantitas agar sesuai dengan stok Anda.",
+     "Muat berkas CAD atau gambar suatu bagian. Periksa dimensi terhadap panjang yang dikenal. Atur jumlah, rotasi dan izin. Jalankan pemeriksaan geometri.",
+     "Susun komponen dan cocokkan jumlahnya dengan pesanan. Tekan Ctrl+S untuk menyimpan proyek. Buka panel keluaran untuk dokumen bengkel atau DXF untuk kontur."
+    ],
+    "note": "Rencana pemotongan menunjukkan posisi komponen. CAM menghitung lintasan alat yang sebenarnya. CM Nesting tidak menghasilkan kode G atau mengendalikan mesin."
+   }
+  ]
+ },
+ {
+  "id": "setup",
+  "title": "Pemasangan, bahasa dan pemutakhiran",
+  "keywords": "Windows setup instal Jerman bahasa switch setting Jerman terdengar bantuan versi rilis F1 inci cm dalam Bahasa Pengaturan Satuan ukuran",
+  "intro": "Edisi 64- bit Windows termasuk waktu kerjanya. Gambar dan bantuan Anda tersedia secara lokal. Hanya fitur online seperti pemeriksaan update memerlukan koneksi internet.",
+  "topics": [
+   {
+    "title": "Atur aplikasi",
+    "steps": [
+     "Jalankan pemasang dan pilih suatu bahasa. Jerman adalah yang utama. Ikuti prompt dan buka CM Nesting dari jalan pintas.",
+     "Untuk beralih kemudian, buka pengaturan dan pilih bahasa yang Anda sukai. Proyek kustom dan nama bagian Anda diawetkan.",
+     "Gunakan speaker dalam header untuk mematikan atau mengaktifkan suara pemberitahuan. Tekan F1 untuk bantuan. Cobalah mencari \"gandum\"."
+    ]
+   },
+   {
+    "title": "Pilih satuan untuk dimensi lembaran dan spasi",
+    "steps": [
+     "Buka Pengaturan dan pilih milimeter (mm), centimeters (cm) atau inci (in) dibawah satuan Panjang. Pilihan Anda berlaku untuk dimensi lembar standar, margin tepi dan sebagian ruang masukan.",
+     "Satu inci sama dengan 25,4 mm. Untuk lembar 24 inci lebar, masukkan 24 dengan inci dipilih. Ini sesuai dengan 609,6 mm internal. Periksa unit yang ditampilkan untuk bidang lain."
+    ],
+    "note": "Proyek menggunakan milimeter internal. DXF dan CAM masih menggunakan milimeter. Pilih unit impor CAD secara terpisah menurut berkas sumber."
+   },
+   {
+    "title": "Pasang rilis baru",
+    "steps": [
+     "Terapkan perubahan di penyunting dan simpan semua tab proyek di setiap jendela. Tunggu hingga perhitungan selesai lalu tutup kotak dialog.",
+     "Buka Pemutakhiran. Pilih untuk mengunduh dan memasang sekarang atau menunda. Saat mengunduh, klik indikator persentase untuk membatalkan.",
+     "Setelah memulai ulang, periksa versi di header. Klik untuk informasi aplikasi dan keluarkan catatan. Tekan Alt dan gunakan menu Bantuan untuk mengubah pemeriksaan pemutakhiran otomatis."
+    ],
+    "note": "Penginstal tidak memiliki tanda tangan digital penerbit. Gunakan rilis resmi proyek. Pemutakhir bawaan memeriksa antara lain nilai SHA-256."
+   }
+  ]
+ },
+ {
+  "id": "home",
+  "title": "Beranda, templat dan ruang kerja",
+  "keywords": "home recent history template delete window monitor panel layout zum sidebar dock Beranda",
+  "intro": "Gunakan ikon rumah pada header untuk kembali ke rumah antara pekerjaan. Tekan Esc untuk kembali ke proyek ini.",
+  "topics": [
+   {
+    "title": "Buka versi yang benar",
+    "steps": [
+     "Pilih salah satu dari dua belas entri terbaru. Preview menunjukkan snapshot. Ketika Anda memilih berkas yang dibuka melalui dialog berkas, program membacanya lagi dari disk.",
+     "Proyek yang dijatuhkan ke jendela mungkin terdaftar sebagai salinan lokal. Jika Anda telah memindahkan atau mengedit berkas di tempat lain, buka yang asli melalui dialog berkas proyek.",
+     "Hapus entri sejarah usang. File aslinya tetap di disk. Di bagian bawah Anda dapat memilih apakah akan menampilkan halaman rumah saat startup."
+    ]
+   },
+   {
+    "title": "Siapkan pekerjaan berulang",
+    "steps": [
+     "Buka proyek yang dikonfigurasi. Klik rumah, pergi ke templat dan simpan proyek ini sebagai templat. Berikan nama seperti \"Birch rak 18 mm\".",
+     "Buka template untuk urutan berikutnya. Termasuk gambar, profil mesin dan tata letak yang ada. Stok Ulasan, area terlarang dan jumlah. Simpan pekerjaan baru dengan namanya sendiri."
+    ]
+   },
+   {
+    "title": "Membuat lebih banyak ruang untuk gambar",
+    "steps": [
+     "Gunakan kontrol tampilan untuk memperbesar rencana. Tekan Esc untuk memulihkan batang sisi. Dalam jendela yang sempit, beralih antara bagian, rencana dan lembar di bagian bawah.",
+     "Dalam jendela lebar, klik dua kali ke panel. Seret dengan judul dan ubah ukuran dari kanan bawah. Klik lagi untuk mengkaunya.",
+     "Simpan dan ingat tata letak yang disukai Anda dalam kontrol tampilan. Kembalikan nilai baku untuk mereset. Sebuah jendela baru membuka proyek sendiri pada tampilan berikutnya jika tersedia."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Menyimpan dan memulihkan proyek",
+  "keywords": "cmnest simpan cadangan terbuka mengembalikan pemulihan data kehilangan tab berkas kecelakaan otomatis simpan berkas association Explorer double- klik ikon",
+  "intro": "Berkas .cmnest berisi gambar, pengaturan, jumlah dan tata letak yang dipilih. ekspor DXF hanya berisi geometri yang diekspor. Jauhkan file proyek secara terpisah.",
+  "topics": [
+   {
+    "title": "Kelola beberapa pekerjaan",
+    "steps": [
+     "Gunakan \"+\" untuk tab tambahan. Baru menggantikan isi tab saat ini. Sebuah titik sebelum nama tab mengindikasikan perubahan yang belum disimpan.",
+     "Terapkan perubahan pada penyunting 2D terlebih dahulu. Kemudian kunjungi setiap tab yang diubah dan tekan Ctrl+S Pilih folder proyek di luar direktori instalasi.",
+     "Sebelum pengujian jumlah yang berbeda, simpan salinan kedua. Buka sebuah .cmnest yang sudah ada menggunakan perintah terbuka atau jatuhkan ke jendela sendiri.",
+     "Dalam Explorer Windows File, cari ikon warna hijau dan pirus pada berkas .cmnest. Dua kali mengklik sebuah proyek membuka jendela terpisah jika CM Nesting sudah berjalan. Jika Windows menggunakan pilihan program sebelumnya, klik berkas dan pilih Buka dengan CM Nesting."
+    ]
+   },
+   {
+    "title": "Lanjutkan setelah gangguan",
+    "steps": [
+     "Buka backup lokal dari panel tampilan. Bandingkan nama proyek dan penanda waktu. Memilih cadangan membukanya di tab baru.",
+     "Gambar Ulasan, jumlah dan tata letak. Pertama simpan proyek yang telah ditemukan dengan nama baru. Lalu gunakan ikon tempat sampah untuk menghapus backup yang sudah usang."
+    ],
+    "note": "Ketika diaktifkan, pemeriksaan backup kira-kira sekali satu menit untuk mengubah proyek dengan gambar. Buka dialog, perhitungan aktif dan menunggu editor edits dapat menunda cadangan. Jauhkan salinan terpisah dari file penting dari komputer."
+   }
+  ]
+ },
+ {
+  "id": "import",
+  "title": "Impor berkas CAD pada skala yang benar",
+  "keywords": "DWG DXF ASCII SVG skala satuan inci lapis frame lasso teks toleransi batas",
+  "intro": "Mulailah dengan gambar yang dimensi luar kau tahu. Jika unit salah, kesenjangan dan ukuran alat akan keluar dari proporsi ke bagian.",
+  "topics": [
+   {
+    "title": "Siapkan berkas",
+    "steps": [
+     "Ubah teks ke garis-garis luar. Simpan gambar datar sebagai ASCII DXF, SVG atau DWG dengan geometri 2D dalam ruang model. Benda khusus DWG dan padatan 3D mungkin akan dihilangkan. Untuk padatan menggunakan STEP atau STP yang tak dikompresi.",
+     "Muat berkas CAD memakai tombol impor atau jatuhkan beberapa gambar ke jendela. Impor pertama menggantikan demo yang tak tersentuh. Baca catatan impor dan bandingkan jumlah bagian yang terdeteksi."
+    ],
+    "note": "Setiap proyek memungkinkan hingga 100 gambar, 25 MB per berkas sumber dan 65 MB data sumber CAD secara total. Bagi pesanan besar jika diperlukan."
+   },
+   {
+    "title": "Satuan dan lapis benar",
+    "steps": [
+     "Klik ikon kontrol di sebelah nama berkas. Jika ukuran bagian 254 mm hanya 10 mm, memeriksa apakah sumber ditarik dalam inci. Pilih inci sebagai satuan gambar jika sesuai.",
+     "Dimensi yang tak dipilih, blok judul, dan lapis konstruksi. Abaikan bingkai terluar hanya jika itu benar-benar adalah batas gambar. Jika tidak, kau akan kehilangan kontur luar.",
+     "Pilih sedikit toleransi bergabung. Meningkatkan ambang batas titik akhir hanya untuk celah yang sebenarnya. Membaca berkas lagi mengatur ulang pilihan, nama dan jumlah untuk berkas ini. Periksa ulang dimensi yang dikenal."
+    ]
+   },
+   {
+    "title": "Pilih bagian",
+    "steps": [
+     "Klik nama berkas dan buka pilihan CAD. Klik bagian untuk menjungkunya. Bagian-bagian laso yang dilampiskan sepenuhnya. Tahan Shift untuk menambah lagi.",
+     "Periksa kontur bersarang. Kontur dalam tertutup membentuk sebuah cutout. Kontur lain di dalam yang membuka bentuk bagian yang terpisah. Luka terbuka muncul seperti garis merah yang berlari dan diabaikan dari ekspor."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "step",
+  "title": "Proyeksi model STEP pada lembaran",
+  "keywords": "Model STP 3D proyeksi dukungan tubuh wajah melihat lubang tebal XY XZ YZ",
+  "intro": "Sisi tumpu menentukan sisi yang menempel pada lembaran. Pada bilah 400 × 60 × 18 mm, sisi yang salah dapat menghasilkan tebal 60 mm alih-alih 18 mm.",
+  "topics": [
+   {
+    "title": "Pilih proyeksi yang cocok",
+    "steps": [
+     "Pilih berkas STEP atau STP. Buka model 3D, seret untuk memutarnya dan pilih tubuh yang dibutuhkan dalam daftar.",
+     "Gunakan wajah pemetik untuk memilih wajah luar datar. Inspeksi outline yang dihasilkan dalam pandangan kontur. Untuk bagian yang ditata sumbu Anda juga dapat memilih XY, XZ atau YZ dalam pengaturan impor.",
+     "Tampilkan semua tubuh yang diperlukan. Menerapkan proyeksi hanya menggunakan tubuh yang terlihat. Proyeksi baru menggantikan 2D sebelumnya ke berkas ini."
+    ]
+   },
+   {
+    "title": "Periksa lubang dan kedalaman",
+    "steps": [
+     "Periksa dimensi ketiga dalam daftar suku cadang. Ini menunjukkan kedalaman proyeksi. Bandingkan dengan ketebalan stok yang sebenarnya dan pilih bahan yang benar.",
+     "Bandingkan melalui bukaan dengan gambar asli. Rencana lubang buta, countersinks, saku dan lubang disudut terpisah di CAM. Untuk kulit terbuka dan bentuk freeform permukaan, memeriksa profil luar juga."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "editor",
+  "title": "Gambar dan sunting di penyunting 2D",
+  "keywords": "menggambar lingkaran persegi panjang polygon node polyline graving lapisan saku kontur ofset dogbone T-bone",
+  "intro": "Gambar dimulai gambar baru. Penyunting 2D membuka berkas yang dipilih. Dimensi berikut adalah untuk latihan. Semua nilai dalam milimeter dan Y meningkat ke bawah.",
+  "topics": [
+   {
+    "title": "Latihan dengan persegi panjang dan melalui lubang",
+    "steps": [
+     "Mulai gambar baru dan pilih persegi panjang. Dalam panel geometri set baik mulai koordinat ke 0, lebar ke 120 dan tinggi sampai 60. Klik tombol menggambar di sebelah kanan. Tekan Home untuk mencocokkan tampilan.",
+     "Pilih alat lubang. Set pusat X sampai 20, pusat Y sampai 30 dan diameter ke 6. Tarik lubangnya. Seharusnya ada di kiri di dalam persegi panjang, setengah jalan ke atas.",
+     "Periksa garis luar dan menerapkan gambar. Dalam seleksi CAD, konfirmasi ada persis satu 120 x 60 mm bagian dengan satu melalui lubang."
+    ]
+   },
+   {
+    "title": "Garis luar dan garis bebas",
+    "steps": [
+     "Gunakan alat poliline untuk menambah titik dalam rangka. Klik titik pertama untuk menutup kontur. Masukkan selesai sebuah path terbuka. Gunakan alat titik untuk menyeret atau klik ujung untuk menambahkan suatu titik.",
+     "Pilih sebuah path. Shift menambah tapak ke seleksi dan klik ganda termasuk kontur dalam. Atur posisi, ukuran atau rotasi di sebelah kanan. Tekan Ctrl+G ke jalur yang terkait grup.",
+     "Gunakan lapisan untuk membedakan kontur, lubang, saku, ukiran dan panduan. Secara eksplisit menetapkan ukiring untuk membuka jalur pahat. Pemandu yang ditinggalkan di luar ekspor."
+    ]
+   },
+   {
+    "title": "Ubah sudut dan offset dengan sengaja",
+    "steps": [
+     "Pilih kontur yang cocok dan alat perbaikan terbuka. Masukkan diameter cutter yang dimaksud. Dogbone dan T-Bone menambah bantuan ke dalam persegi di dalam sudut. T-Bone 1 mengikuti tepi sebelumnya dan T-Bone 2 yang berikutnya.",
+     "Setelah menerapkan bantuan, periksa setiap sudut yang dimodifikasi. Gunakan Ctrl+Z untuk membatalkan bila perlu."
+    ],
+    "note": "Ofset mengubah gambar itu sendiri. Nilai positif juga memperbesar cutouts terpilih. Akun untuk perubahan ini ketika menerapkan kompensasi cutter di CAM."
+   }
+  ]
+ },
+ {
+  "id": "checks",
+  "title": "Memeriksa geometri dan memperbaiki kesalahan",
+  "keywords": "periksa tanda duplikat yang dashed dekat perempatan tanda kesalahan perbaikan Periksa",
+  "intro": "Periksa gambar sebelum mengatur bagian dan periksa tata letak yang selesai lagi sesudahnya. Bahkan kontur tertutup mungkin terlalu kecil untuk pemotong terpilih.",
+  "topics": [
+   {
+    "title": "Cari dan area masalah yang benar",
+    "steps": [
+     "Buka cek, pilih masalah dan periksa detailnya. Pertama, tentukan apakah garis harus dipotong, ukiran atau panduan.",
+     "Untuk masalah yang dapat dipilih, alat penghapusan duplikat menghapus path yang cocok dengan operasi, lapis, dan grup yang sama. Perbaikan jarak dapat menambahkan tepi lurus di celah yang cocok hingga 0,5 mm.",
+     "Jika hubungannya ambigu, sunting titik akhir di penyunting 2D. Tanpa pilihan apapun, perintah bersih dan bergabung berpengaruh pada semua path yang terlihat. Periksa dulu pilihan dan toleransi.",
+     "Inspeksi penyuntingan di penyunting. Ctrl+Z membalikkan itu. Menerapkan perubahan menggantikan gambar yang disunting dan membuang tata letak lama. Atur bagian lagi."
+    ]
+   },
+   {
+    "title": "Periksa tata letak sebelum ekspor",
+    "steps": [
+     "Periksa batas antara bagian dan untuk lembaran tepi dan zona jaga-out. Ulasan ketat di dalam sudut dan kecil bukaan terhadap alat yang sebenarnya.",
+     "Jika rencana lama memicu peringatan izin kurva, posisinya awalnya dipertahankan. Benar celah sempit atau atur ulang bagian dan periksa kontur lagi."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parts",
+  "title": "Jumlah, arah serat dan jarak",
+  "keywords": "bagian daftar properti putaran sudut rotasi arah butir jarak batas jarak cutoots margin Komponen",
+  "intro": "Daftar di sebelah kiri mewakili urutan. Kotak cek menentukan apakah butir disertakan. Ikon pencarian hanya menyaring apa yang Anda lihat.",
+  "topics": [
+   {
+    "title": "Atur jumlah dan rotasi",
+    "steps": [
+     "Klik suatu nama bagian atau Properti terbuka. Atur namanya, kuantitas dan semua pengungkitan material. Bagian yang menggunakan lembaran standar materi mengikuti pilihan di sebelah kanan.",
+     "Atur rotasi di sebelah kanan. Jika komponen sudah sejajar dengan serat kayu, pilih 180° agar hanya bisa diputar setengah putaran. Matikan rotasi untuk pola satu arah.",
+     "Ubah langkah rotasi tiap komponen di Properti. Pilih pengaturan proyek untuk kembali ke aturan umum. Pratinjau tidak mendeteksi arah serat."
+    ]
+   },
+   {
+    "title": "Rencana margin dan kesenjangan",
+    "steps": [
+     "Margin menjaga tepi jelas. Jarak bagian adalah jarak minimum antara garis-garis normal. Sebuah lembar 1200 mm dengan 10 mm margin di kedua sisi meninggalkan lebar 1180 mm digunakan.",
+     "Aktifkan penggunaan cutouts jika bagian-bagian kecil mungkin cocok di dalam bukaan yang lebih besar. Periksa ruang kerja dan urutan operasi di dalam nanti di CAM."
+    ],
+    "note": "Mengubah jumlah, geometri, dimensi stok atau lembar dapat mengabaikan tata letak dan kuncinya. Simpan semua tata letak yang ingin Anda simpan terlebih dahulu."
+   }
+  ]
+ },
+ {
+  "id": "materials",
+  "title": "Bahan · Lembar bawaan",
+  "keywords": "harga perpustakaan katalog material biaya ketebalan lembar standar plywood tinggi lebar Bahan",
+  "intro": "Ketebalan menggambarkan kedalaman material. Lebar dan tinggi di sebelah kanan menggambarkan permukaan terlihat dari atas. 1200 × 800 × 18 mm lembar membutuhkan semua tiga nilai.",
+  "topics": [
+   {
+    "title": "Buat suatu materi",
+    "steps": [
+     "Buka Bahan dan pilih yang baru. Berikan nama yang berbeda seperti \"Birch B / BB\", pilih grup tersebut dan masukkan ketebalan dan harga per meter persegi.",
+     "Jadikan default jika diperlukan dan simpan. Klik objek yang ada untuk menyunting. Hanya bahan yang tidak digunakan yang dapat dihapus.",
+     "Di bawah lembar standar, pilih bahan dan ukuran atau masukkan lebar dan tinggi sendiri. Tombol swap menukar kedua pengukuran ini. Periksa orientasi ulang setelah itu."
+    ]
+   },
+   {
+    "title": "Bekerja dengan beberapa ketebalan",
+    "steps": [
+     "Berikan pengecualian dalam properti. Anda dapat menerapkan satu bahan untuk setiap bagian dalam gambar. Pertama periksa apakah semua bagian dalam file tersebut benar-benar memiliki materi yang sama.",
+     "Jika berguna, aktifkan ketebalan dari STEP di bawah Material. Tinjau tipe material yang disarankan dan tambahkan lembar yang cocok di Stock untuk setiap kombinasi dari materi dan ketebalan."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stock",
+  "title": "Stok dan sisa bahan",
+  "keywords": "persediaan stok offcut remnant tambahkan ukuran template mengurangi harga lokasi per lembar yang hilang Stok",
+  "intro": "Stok milik proyek saat ini. Menghitung ulang tidak menggunakan persediaan. Templat stok lokal membawa inventaris anda ke proyek kosong baru.",
+  "topics": [
+   {
+    "title": "Rekam seprai yang tersedia",
+    "steps": [
+     "Buka Stok dan klik lembar standar. Atur kuantitas ke nomor yang tersedia. Nonaktifkan format standar yang hanya digunakan ukuran yang tersisa.",
+     "Tambahkan ukuran lembar atau sisa bahan. Masukkan bahan, lebar, tinggi, lokasi dan jumlah. Harga satuan kosong memakai tarif per meter persegi. Harga €0 berarti gratis dalam perhitungan.",
+     "Izinkan lembar tambahan di sebelah kanan jika urutan mungkin perlu beberapa. Periksa setiap ketebalan saat perangkat lunak melaporkan hilangnya material."
+    ]
+   },
+   {
+    "title": "Mutakhirkan stok setelah memotong",
+    "steps": [
+     "Mengukur offcut yang dapat digunakan. Buka Stok dan kemudian kontrol template. Pilih apakah memotong lembar yang direncanakan atau pilih potongan persegi panjang yang cocok.",
+     "Ketika menjaga offcuts, program otomatis mengurangi lembar yang digunakan dalam template dan putaran dimensi offcut bawah. Simpan templat. Periksa hasil proyek kosong berikutnya."
+    ],
+    "note": "Menyimpan sebuah template stok menggantikan yang sebelumnya di komputer ini. Proyek terbuka menyimpan stok mereka sendiri. Recontile perintah concurt sendiri."
+   }
+  ]
+ },
+ {
+  "id": "zones",
+  "title": "Area terlarang untuk penjepit dan mata kayu",
+  "keywords": "penjepit sekrup mata kayu cacat zona terlarang penghalang poligon tinggi Z jarak bebas pisahkan lembar",
+  "intro": "Komponen tidak ditempatkan di area terlarang meskipun tingginya nol. Tinggi menunjukkan seberapa jauh penjepit menonjol di atas permukaan lembaran.",
+  "topics": [
+   {
+    "title": "Contoh dengan sebuah fixture",
+    "steps": [
+     "Buka area terlarang dan pilih format lembar di bagian atas. Gunakan 1600 × 1000 mm lembar untuk contoh ini. Tarik keluar persegi panjang atau gunakan tombol plus untuk menambah zona.",
+     "Pilih sebuah fixture dan masukkan X 640, Y 385, lebar 180, panjang 130 dan tinggi Z 145 mm. X berjalan kanan dari sisi kiri, Y turun dari atas. Koordinat mengarah ke kiri atas persegi panjang memantul.",
+     "Masukkan tunjangan tambahan jika diperlukan. Dengan jarak 8 mm dan 5 mm tunjangan, pencarian terus setidaknya 13 mm jelas dari zona ini. Posisi review dan tinggi dalam pratinjau 3D dan menerapkan perubahan."
+    ]
+   },
+   {
+    "title": "Menghindari cacat hanya pada satu lembar",
+    "steps": [
+     "Pilih lingkaran atau elips untuk simpul. Untuk cacat tidak teratur, pilih poligon, klik garis dalam rangka dan menutupnya. Edges tidak boleh menyeberang.",
+     "Set tipe ke knot atau cacat. Untuk permukaan flush, set Z ke 0. Pindahkan atau putar area. Pilih daerah kecil atau tumpang tindih dari daftar.",
+     "Bila format memiliki beberapa lembar pada stok, pisahkan satu lembar sebelum menerapkan perubahan. Hanya lembaran itu yang akan menerima naskahnya. Tanpa pemisahan, perubahan berlaku untuk seluruh format."
+    ]
+   },
+   {
+    "title": "Pakai posisi berulang",
+    "steps": [
+     "Sampel terbuka, masukkan nama dan simpan pengaturan. Memasukan template menambahkan zona pada posisi mereka yang tersimpan. Periksa duplikat.",
+     "Format memungkinkan hingga 250 zona. Jika zona berubah berpotongan bagian, mengatur lagi. Hanya mengubah tinggi dialog zona mempertahankan tata letak."
+    ],
+    "note": "File DXF tidak memuat zona terlarang. Di CAM, periksa ruang bebas untuk alat potong, dudukan, dan spindel serta semua gerakan di atas penjepit."
+   }
+  ]
+ },
+ {
+  "id": "machines",
+  "title": "Profil mesin dan penjepitan",
+  "keywords": "Gambar awal dari aplikasi kerja pada komputer CNC menampilkan gambar pada gambar pustaka yang memakai sekrup pada headfeed Profil mesin",
+  "intro": "Profile mesin menggabungkan amplop kerja, asal-usul, alat, tarif dan perbaikan berulang. Sebuah proyek yang disimpan menyimpan salinan profil aktif.",
+  "topics": [
+   {
+    "title": "Tentukan mesin dan alat",
+    "steps": [
+     "Buka CNC, klik profil mesin atau nama profil kini di bagian atas dan pilih New. Masukkan nama, lebar yang dapat digunakan X, panjang Y dan tinggi Z di atas tabel.",
+     "Pilih asal XY yang terpisah untuk mesin dan alat kerja. Pilih atas atau bawah lembar sebagai referensi Z. Masukkan kecepatan cepat dalam mm / min dan rate mesin per jam.",
+     "Tambahkan pemotong di bawah alat, termasuk diameter, tingkat makan dan kedalaman per lulus. Pilih pemotong baku. Ganti semua contoh nilai dengan data yang diverifikasi untuk mesin Anda."
+    ]
+   },
+   {
+    "title": "Terapkan fixtures dengan profil",
+    "steps": [
+     "Tambahkan penjepit atau sekrup di tab penjepitan. Masukkan ukuran kepala sekrup dan tinggi tonjolannya. Ukur X dan Y dari sudut kiri atas lembar standar.",
+     "Terapkan penjepit ke profil, simpan dan gunakan profil dalam proyek. Ukuran lembar lain tetap memiliki area terlarang sendiri. Tandai mata kayu pada lembar terkait.",
+     "Jika Anda sering beralih mesin, mengaktifkan seleksi profil ketika membuka proyek. Setelah mengubah templat lokal, aplikasikan ke proyek lagi."
+    ],
+    "note": "Untuk lembar setebal 18 mm dengan tonjolan maksimum 45 mm, program membandingkan 63 mm dengan tinggi Z yang tersedia. Lembar yang tidak sesuai dilewati. Pemeriksaan ukuran ini tidak mendeteksi tabrakan saat bergerak."
+   }
+  ]
+ },
+ {
+  "id": "optimize",
+  "title": "Kontrol optimisasi",
+  "keywords": "optimasi atur kalkulasikan waktu pencarian batas slider limbah tujuan biaya remnant terus-menerus membatalkan Optimalkan",
+  "intro": "Alat bantu pencarian dengan suku cadang yang lebih banyak. Ketika hitungan cocok, tujuan Anda memutuskan. Pencarian lebih lama dapat meningkatkan tata letak tapi tidak dapat menjamin solusi terbaik.",
+  "topics": [
+   {
+    "title": "Pilih sebuah tujuan",
+    "steps": [
+     "Optimise terbuka. Pilih limbah rendah untuk mengurangi area yang tidak digunakan, sedikit lembar ketika setiap perubahan membutuhkan waktu, atau sebuah offcut besar untuk mendukung cadangan persegi panjang tunggal.",
+     "Opsi biaya material rendah dibandingkan dengan harga lembar keseluruhan. Perjalanan pendek memperkirakan gerakan kosong antara kontur. Periksa harga dan asal kerjanya dulu.",
+     "Untuk perbandingan pertama, coba 10 detik dan 3 kali layout. Mulai pencarian segera atau menyesuaikan slider di atas bagian Arrange dan mulai di sana."
+    ]
+   },
+   {
+    "title": "Atur pencarian yang berjalan",
+    "steps": [
+     "Atur batas waktu antara 0,1 dan 3600 detik dan jumlah layout dari 1 sampai 12. Persiapan dan pemeriksaan akhir membutuhkan waktu tambahan. Tes pencarian menyeluruh lebih posisi dan swap.",
+     "Perhatikan usaha dan menempatkan hitungan di preview. Gunakan \"+ 30\" untuk memperpanjang pencarian waktu. Terima tata letak terbaik untuk menyelesaikan lebih awal. Menerima layout parsial meninggalkan bagian yang hilang.",
+     "Aktifkan pencarian kontinyu untuk dijalankan sampai Anda menerima tata letak. Batas waktu berlaku untuk putaran pertama dan putaran kemudian mungkin memakan waktu lebih lama. Terima hasil atau batalkan untuk kembali ke tata letak sebelumnya."
+    ],
+    "note": "Matikan pencarian terus menerus untuk jangka waktu berikutnya."
+   }
+  ]
+ },
+ {
+  "id": "performance",
+  "title": "Kinerja sistem · CPU, RAM",
+  "keywords": "prosesor cores multicore thread CPU load utilisasi RAM performance footer lapased slow Total CPU",
+  "intro": "Potong ukuran material yang digunakan untuk perencanaan. Sosok CPU dalam langkah kaki seberapa sibuk komputer Anda. Persentase ini menjelaskan hal-hal yang berbeda.",
+  "topics": [
+   {
+    "title": "Atur sumber daya komputasi",
+    "steps": [
+     "Optimise terbuka dan menemukan pemilih kinerja CPU. Penyimpanan energi menggunakan satu thread perhitungan. Dibalanced menggunakan sekitar setengah prosesor logis terdeteksi, hingga empat.",
+     "Pilih batas manual atau ijinkan semua deteksi prosesor logikal dengan kinerja maksimum. Terapkan perubahan. Pilihan lokal untuk komputer ini.",
+     "Jumlah usaha dan perkiraan memori yang berguna membutuhkan batas benang sebenarnya dimulai. Beberapa tugas selesai sebelumnya. Proyek kecil mungkin sedikit mendapatkan keuntungan dari menggunakan lebih banyak benang."
+    ]
+   },
+   {
+    "title": "Baca kaki",
+    "steps": [
+     "Aktifkan Tampilkan data kinerja dalam Pengaturan bila diperlukan. Dalam versi Windows, klik kaki. Perhatikan benang perhitungan waktu dan perhitungan aktif selama pencarian.",
+     "Komponen muatan CPU keseluruhan dengan berbagi CM Nesting 's. Pembacaan individu merupakan prosesor logis. Inti fisik dapat menyediakan beberapa prosesor logis. Jumlah inti fisik muncul ketika tersedia dari Windows.",
+     "Pembacaan RAM menunjukkan memori dalam menggunakan dan kapasitas total. Perkiraan CM Nesting menambahkan ke proses 'sets kerja. Memori bersama mungkin dihitung lebih dari sekali."
+    ],
+    "note": "Jika memori ketat, mengurangi batasan benang dan menutup proyek yang tidak digunakan setelah menyimpannya. Banding berjalan menggunakan pekerjaan yang sama dan objektif."
+   }
+  ]
+ },
+ {
+  "id": "variants",
+  "title": "Variasi",
+  "keywords": "layout menghasilkan utilisasi daerah net offcut limbah hilang bagian membandingkan biaya Variasi",
+  "intro": "Tata letak dengan utilisasi identik dapat meninggalkan potongan yang sangat berbeda. Satu strip terus menerus mungkin lebih berguna untuk urutan berikutnya daripada banyak celah kecil.",
+  "topics": [
+   {
+    "title": "Atur alternatif",
+    "steps": [
+     "Meminta lebih dari satu tata letak di Optimasi sebelum dimulai. Buka Layouts setelah pencarian. Hanya solusi yang berbeda yang muncul. Jumlah yang diminta maksimum.",
+     "Bandingkan bagian yang hilang dan lembar dihitung pertama. Kemudian biaya material tinjauan, limbah, potongan persegi panjang terbesar dan diperkirakan perjalanan. Untuk beberapa lembar, memeriksa setiap lembar nomor pada gilirannya.",
+     "Klik pratinjau yang Anda sukai. Ini memilih tata letak lengkap di semua lembar. Simpan sebelum membuat perubahan lebih lanjut."
+    ],
+    "note": "Pada lembar 0,96 m² dengan luas bersih komponen 0,72 m², pemanfaatannya 75%. Lubang tidak dihitung dalam luas bersih. Angka ini tidak menunjukkan kelengkapan pesanan."
+   }
+  ]
+ },
+ {
+  "id": "manual",
+  "title": "Memindahkan komponen secara manual",
+  "keywords": "manual bergerak align distribusikan duplikasi posisi grup pasangan snap optimisasi parsial right-click",
+  "intro": "Mengubah lokasi bagian dalam rencana potong. Untuk mengubah bentuknya, buka editor 2D.",
+  "topics": [
+   {
+    "title": "Posisi kelompok tepat",
+    "steps": [
+     "Klik satu bagian dan tambahkan yang lain dengan Ctrl + klik. Seret pemilihan bersama-sama. Tahan Alt untuk sementara menonaktifkan snapping saat menyeret.",
+     "Klik kanan untuk menyunting posisi dan sudut. X dan Y mengacu pada persegi panjang yang memantul. Y dimulai dari atas kecuali jika Anda memilih tepi bawah. Sudut grup menggambarkan rotasi tambahan.",
+     "Gunakan alignmen dan distribusi kontrol untuk ujung bersama atau jarak yang sama. Dengan tiga atau lebih bagian dan tidak ada kesenjangan tetap, dua posisi luar tetap. Gaps berlaku untuk persegi panjang batas."
+    ]
+   },
+   {
+    "title": "Jangkauan ulang bagian yang dipilih saja",
+    "steps": [
+     "Klik kanan dan optimalkan pemilihan. Semua bagian lainnya tetap tinggal. Sebelum pencarian penuh, kunci semua posisi yang perlu kau jaga. Buka lagi untuk diedit.",
+     "Memindahkan bagian ke lembar lain memerlukan lembar yang kompatibel yang telah digunakan. Duplikasi mencari ruang kosong dan meningkatkan kuantitas yang diminta untuk bagian urut. Periksa daftar suku cadang.",
+     "Tekan Ctrl+Z untuk membatalkan penyuntingan terakhir dan Ctrl+Y untuk melakukannya lagi. Jika sebuah gerakan ditolak, periksa zona-keep out, izin dan rotasi yang diperbolehkan."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "measure",
+  "title": "Kontur dan jarak yang diukur",
+  "keywords": "ukuran dimensi jarak radius jarak diameter lingkaran horisontal tetap Ukur",
+  "intro": "Gunakan Pengukur pada lembar aktif untuk menemukan, misalnya, kesenjangan terkecil antara penjepit dan tepi potong.",
+  "topics": [
+   {
+    "title": "Pilih mode pengukuran",
+    "steps": [
+     "Pilih jarak terpendek. Klik dua bagian berbeda, lekukan atau zona jaga-keluar. Periksa kontur mana yang disorot.",
+     "Pilih titik ke, jarak horisontal atau vertikal. Klik awal dan akhir. Tahan Alt untuk memotong gertakan ke kontur.",
+     "Dalam mode diameter dan radius, klik lingkaran yang dikenali sekali. Sebuah poligon terbuat dari segmen lurus pendek mungkin kurang lingkaran data."
+    ]
+   },
+   {
+    "title": "Pertahankan dimensi",
+    "steps": [
+     "Jaga dimensi menggunakan tombol di samping mode. Bagian celah mengikuti posisi bagian. Dimensi titik bebas tetap pada koordinat asli.",
+     "Tempat sampah menghapus dimensi terakhir yang disimpan pada lembar saat ini. Ec keluar dari mode pengukuran. Sebuah tata letak yang benar-benar dihitung ulang dimulai tanpa garis dimensi."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "title": "Pustaka komponen",
+  "keywords": "bagian perpustakaan cmteile menyimpan folder kategori favorit impor cadangan ekspor Pustaka",
+  "intro": "Perpustakaan lokal menyimpan kontur 2D individu dan operasi mereka. Simpan berkas proyek untuk model STEP asli atau seluruh pekerjaan.",
+  "topics": [
+   {
+    "title": "Simpan dan temukan bagian",
+    "steps": [
+     "Buka pustaka lalu simpan komponen dari proyek. Anda juga dapat mengeklik kanan komponen pada pola dan menyimpannya ke pustaka.",
+     "Berikan nama deskriptif, folder, dan kategori. Bintang sering digunakan bagian. Cari dengan nama atau materi di proyek berikutnya dan periksa pratinjau.",
+     "Periksa bahan, ketebalan dan kuantitas. Menambahkan ke urutan memperluas daftar suku cadang. Untuk mengisi bagian kuantitas membatasi jumlah tambahan."
+    ]
+   },
+   {
+    "title": "Transfer pustaka",
+    "steps": [
+     "Ekspor pustaka. Simpan file .cmteile sebagai cadangan. Buka pustaka di komputer tujuan, pilih impor lalu pilih file itu.",
+     "Tinjau bagian yang ditambahkan. Entri yang ada ditahan. Perpustakaan memegang hingga 500 bagian dengan gabungan batas 25 MB."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fillers",
+  "title": "Isi ruang kosong",
+  "keywords": "bagian isian mengisi ruang yang tidak digunakan ekstra prioritas kuantitas turquoise cadangan otomatis minimum offcut Isi ruang kosong",
+  "intro": "Pemasang menggunakan area kosong pada lembar yang sudah digunakan. Order bagian tinggal di posisi mereka. Semua suku cadang yang diperintahkan harus ditempatkan terlebih dahulu.",
+  "topics": [
+   {
+    "title": "Rencana ekstra salinan",
+    "steps": [
+     "Jika bagian hanya untuk mengisi, bersihkan kotak cek dalam daftar bagian sebelum mengatur urutan. Atur bagian dan buka Isi ruang yang tidak digunakan di samping pemilih lembar.",
+     "Pilih lembar yang sekarang atau semua lembar yang ditempati. Misalnya, mengaktifkan diska dengan minimal 0, maksimum 15 dan prioritas tinggi. Jumlah minimal yang dipertimbangkan pertama. Batas keseluruhan adalah 500 bagian.",
+     "Jika diperlukan, reserve sebuah persegi panjang seperti 300 × 200 mm pada setiap lembar. Gunakan 0 × 0 mm untuk tidak ada cadangan. Mulai mengisi. Jika persyaratan tidak dapat dipenuhi, menurunkan minimum atau cadangan."
+    ]
+   },
+   {
+    "title": "Tinjau atau hapus extra",
+    "steps": [
+     "Periksa bagian pirus ditandai F di tata letak. Jumlah pesanan tetap tidak berubah. Berkas sheet DXF termasuk kontur ekstra pada lapisan operasi biasa.",
+     "Hapus isian tunggal dengan kanan mengklik atau hapus beberapa dari ruang yang tidak terpakai. Ctrl+Z menyimpan ulang keadaan sebelumnya.",
+     "Untuk perintah berulang pilih semua lembar, aktifkan pengisian setelah pengaturan dan simpan aturan. Tanpa mengisi otomatis, menata ulang menghapus extra yang ada."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viewer",
+  "title": "Inspeksi tata letak dalam 3D",
+  "keywords": "Pra-preview kayu 3D memutar ketinggian warna kuning transparan hitam merah",
+  "intro": "Rencana 3D menampilkan lembar saat ini dengan bagian yang diatur. Tampilan model 3D adalah untuk memilih wajah dukungan dari sebuah STEP yang diimpor solid.",
+  "topics": [
+   {
+    "title": "Pemeriksaan dipegang",
+    "steps": [
+     "Pilih lembar di pola potong dan buka tampilan 3D. Seret untuk memutar, tahan Shift sambil menyeret untuk menggeser. Gulir untuk mengubah skala dan tekan F agar seluruh lembar terlihat.",
+     "Klik sebuah bagian atau entri daftar. Isolasi seleksi untuk melihatnya sendiri. Tampilkan semua obyek lagi untuk mengembalikan gambaran. Gunakan pandangan depan atau kanan untuk membandingkan ketinggian.",
+     "Hitam dan kuning menunjukkan fixtures, merah dan hitam menunjukkan cacat. Tampilkan ketinggian atau membuat zona-keluar terus transparan. Mengubah pratinjau bahan atau bagian persembunyian tidak mengubah rencana cut ini."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cnc",
+  "title": "Pisau frais, jembatan penahan dan urutan pemotongan",
+  "keywords": "Alat pemotong CNC diameter kedalaman tab lewat jembatan urutan waktu biaya CAM",
+  "intro": "Gunakan CNC untuk mempersiapkan pekerjaan dan mendapatkan perkiraan. Mengatur mesin aktual setelah itu di CAM.",
+  "topics": [
+   {
+    "title": "Periksa data alat",
+    "steps": [
+     "Di CNC pilih atau buat alat potong. Periksa diameter, laju pemakanan (mm/menit) dan kedalaman tiap lintasan (mm). Simpan dan pilih alat.",
+     "Jika perlu, gunakan diameter alat potong sebagai jarak minimum. Jika celah lebih kecil dari diameter pisau frais aktif, perbaiki dan hitung ulang. Periksa juga jarak tepi dan kompensasi alat di CAM."
+    ]
+   },
+   {
+    "title": "Ulasan tab dan penghentian pengurutan",
+    "steps": [
+     "Atur lebar tab, aktifkan saran tab dan terapkan. Setelah perhitungan dibuka kembali CNC dan memeriksa urutan pemotongan.",
+     "Periksa operasi dalam yang mendahului kontur luar sekitarnya. Disarankan memegang tab berlaku ke tepi luar lurus. Tentukan tab aktual di CAM."
+    ],
+    "note": "Perkiraan menggunakan panjang kontur, lewat, makan dan gerakan kosong. Saku dan ukiran dihitung sebagai satu sirkuit. Penyiapan, terjun, percepatan dan pembersihan saku lengkap dikecualikan."
+   }
+  ]
+ },
+ {
+  "id": "dxf",
+  "title": "Ekspor lembar dan komponen ke DXF",
+  "keywords": "DXF R12 R2000 ZIP lapisan ekspor warna lembaran ADI garis luar lingkaran asal tanda penggambaran DXF",
+  "intro": "DXF membuka pratilik geometri yang diekspor dalam milimeter. Kau bisa mengekspor suku cadang sebelum mengaturnya. Sebuah berkas lembaran membutuhkan rencana potong.",
+  "topics": [
+   {
+    "title": "Pilih lingkup dan asal",
+    "steps": [
+     "Pilih profil dan format DXF yang kompatibel, R12 atau R2000. Pilih satu lembar atau bagian individu sebagai lingkup. Bagian individu terus orientasinya asli.",
+     "Untuk beberapa berkas, pilih satu arsip ZIP dengan satu DXF per lembar atau per jenis komponen. Pilihan kedua menghasilkan satu berkas per jenis aktif terlepas dari jumlahnya.",
+     "Tempatkan semua sisi lembaran berdampingan menyelaraskan tepi bawah mereka. Masukkan spasi antara lembar. Asal kemudian berlaku untuk seluruh gambar. Crosshair oranye hanya muncul di preview."
+    ]
+   },
+   {
+    "title": "Lapisan dan kurva Ulasan",
+    "steps": [
+     "Aktifkan lingkaran dan busur sejati untuk melestarikan geometri melingkar yang dikenal. Titik urutan seperti proyeksi STEP tetap polylines. Periksa celah sempit sepanjang tepi melengkung.",
+     "Buka lapisan dan warna. Untuk pemotongan luar, pemotongan dalam, lubang, saku dan ukiran, pilih apakah untuk mengekspor setiap lapisan, namanya dan indeks warna dari 1 sampai 255. Lapisan yang belum diperiksa diabaikan.",
+     "Gunakan roda tetikus untuk memperbesar, seret untuk menggeser gambar dan klik dua kali untuk menyesuaikannya dengan jendela. Periksa peringatan. Simpan pengaturan jika perlu. Simpan DXF atau arsip ZIP untuk beberapa berkas."
+    ],
+    "note": "Lembar garis besar dan label menambah geometri. Bagian nomor dan nama adalah stroke ukiran. Label mungkin diabaikan di mana ruang tidak cukup. Verifikasi baris mana yang harus benar-benar dimesin."
+   }
+  ]
+ },
+ {
+  "id": "estlcam",
+  "title": "Kirim DXF ke Estlcam",
+  "keywords": "Estlcam Plus CAM kirim alat yang terbuka nama lapisan kedalaman urutan asal T02 cutter",
+  "intro": "Profil Estlcam menggunakan ASCII DXF R12 dalam milimeter dengan asal kiri botol. Garis depan dan label tidak aktif. Estlcam Plus juga dapat menambahkan alat dan kedalaman ke nama lapis.",
+  "topics": [
+   {
+    "title": "Atur alat dan kedalaman",
+    "steps": [
+     "Buka DXF dan pilih Estlcam Plus. Periksa asal kerja dari profil mesin terhadap crosshair. Bandingkan kisaran koordinat dengan pengaturan yang dimaksudkan.",
+     "Buka alat dan kedalaman. Pilih cutter untuk setiap operasi dan aktifkan rincian nama lapis yang diinginkan. Dengan kedalaman yang diaktifkan, luka kosong dan kedalaman lubang menggunakan ketebalan lembaran. Masukkan nilai-nilai terpisah untuk menyertakan kedalaman bagi saku, ukiran, dan teks.",
+     "Baca AUSSEN_T02_D3P175_Z18 sebagai profil luar, alat 2, diameter 3,175 mm dan kedalaman 18 mm. Mainkan urutan pemotongan yang disarankan atau periksa langkah demi langkah."
+    ]
+   },
+   {
+    "title": "Buka dan periksa berkas",
+    "steps": [
+     "Pilih DXF tunggal daripada keluaran ZIP. Dalam edisi Windows, gunakan tombol untuk membuka Estlcam. Pilih aplikasi Estlcam CAM yang terpasang dan kemudian tujuan menggambar.",
+     "CM Nesting melewati nama berkas yang disimpan pada peluncuran. Jika versi Estlcam Anda tidak memuat itu, membukanya secara manual di sana. Pilih milimeter dan ukuran tepi yang dikenal."
+    ],
+    "note": "Nama lapisan membantu menentukan operasi. Atur alat potong, kedalaman, lintasan, jembatan penahan, dan urutan di CAM. Periksa titik nol, kompensasi alat, jalur, dan jarak bebas Z secara terpisah dari pratinjau."
+   }
+  ]
+ },
+ {
+  "id": "reports",
+  "title": "Dokumen bengkel, label dan perkiraan biaya",
+  "keywords": "laporan workshop PDF A3 A4 QR label cetak Excel XLSX daftar harga suku cadang CSV SVG ZIP Laporan",
+  "intro": "Laporan menciptakan dokumen workshop. Ekspor menyediakan gambar dan data penempatan. Periksa jumlah bagian yang hilang sebelum kedua operasi.",
+  "topics": [
+   {
+    "title": "Cetak rencana dan label",
+    "steps": [
+     "Buka Laporan. Pilih A4 atau A3 PDF dengan rencana cut dan daftar suku cadang. Buat berkas. Setiap lembar mendapat halaman. Gunakan overview ini untuk referensi saja, tidak pernah sebagai sebuah template routing skala penuh.",
+     "Untuk label, pilih PDF label A4 QR. Cetak pada 100% tanpa skala agar sesuai. Bandingkan cetakan tes pada kertas polos dengan dua kolom, tujuh baris label lembar. Setiap label adalah 94 x 37 mm."
+    ]
+   },
+   {
+    "title": "Ekspor posisi dan biaya",
+    "steps": [
+     "Pilih estimasi Excel dalam Laporan. Bandingkan biaya material, waktu mesin, posisi, urutan operasi dan zona jaga-keluar. Dalam pekerjaan yang tidak lengkap, perkiraan dan label hanya mencakup bagian-bagian yang ditempatkan.",
+     "Ekspor SVG untuk lembar saat ini atau CSV dari bagian yang ditempatkan. CSV dan Excel posisi merujuk ke sudut kiri-kecil dari persegi panjang boinding, diukur dari kiri bawah lembar.",
+     "ZIP lengkap termasuk berkas DXF dan SVG per lembar ditambah CSV bersama. Kurva dalam paket ini adalah poliline. Untuk arcs benar menggunakan dialog DXF yang didedikasikan."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "title": "Bantuan dan pintasan papan ketik",
+  "keywords": "F1 manual help user search PDF print keyboard shortcut Ctrl Alt mouse Esc undo",
+  "intro": "Beberapa kunci melakukan aksi yang berbeda tergantung pada area kerja. Tinggalkan kolom teks atau nomor sebelum memakai tombol pintas.",
+  "topics": [
+   {
+    "title": "Cari topik",
+    "steps": [
+     "Tekan F1 di area kerja yang relevan. Cari \"area terlarang\", \"cutter\" atau \"offcut\". Pilih hasil yang cocok dan baca langkah yang terkait. Dalam manual, Ctrl+F memilih ruas pencarian. Gunakan panah atas dan bawah di sana untuk bergerak antara hasil. Esc membersihkan teks pencarian pertama dan menutup bantuan ketika lapangan kosong.",
+     "Buka manual Pengguna untuk alur kerja lengkap. Dalam edisi Windows, klik \"Simpan sebagai PDF\" dan pilih tujuan. Buka PDF untuk mencetaknya. Dalam versi peramban, gunakan Cetak."
+    ]
+   },
+   {
+    "title": "Windows dan rencana cut",
+    "steps": [
+     "Ctrl+N membuka tab baru, Ctrl+O sebuah proyek dan Ctrl+I CAD import. Ctrl+S menyimpan pekerjaan aktif dan Ctrl+E membuka Ekspor. Ctrl+Shift+N membuka jendela baru.",
+     "Alt menunjukkan menu Windows. F11 toggles layar penuh. Dalam rencana, R memutar pilihan. Ctrl + klik memilih beberapa bagian dan Alt ketika menyeret menonaktifkan snapping. Ctrl+Z undoes sebuah sunting dan Ctrl+Y redoes itu."
+    ]
+   },
+   {
+    "title": "Di penyunting 2D",
+    "steps": [
+     "V pilih, L laso, H geser tampilan, R persegi panjang, C lingkaran, B lubang, P poligon, F garis bersambung, K sunting simpul, M ukur.",
+     "Ctrl+A memilih tapak yang nampak, Ctrl+D duplikasi, grup Ctrl+G dan Ctrl+Shift+G ungroup. Home menampilkan seluruh gambar. Dalam penyunting, Ctrl+S menerapkan gambar. Simpan proyek secara terpisah setelah itu."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "troubleshooting",
+  "title": "Pemecahan masalah",
+  "keywords": "ada kesalahan ketika hilang dari ukuran normal kosong lambat salah ukuran pemutakhiran luring",
+  "intro": "Mulailah dengan langkah pertama dimana hasilnya berbeda dari apa yang kau harapkan. Simpan salinan proyek sebelum membuat perubahan substansial.",
+  "topics": [
+   {
+    "title": "Sebuah gambar kosong atau bagian yang hilang",
+    "steps": [
+     "Periksa berkas, lapis aktif, dan bagian kotak cek dalam pemilihan CAD. Bersihkan semua teks pencarian dalam daftar kiri. Bandingkan skala dengan panjang yang dikenal.",
+     "Periksa titik akhir pada garis merah yang berlari. Untuk STEP meninjau dukungan wajah dan padatan terlihat. Untuk DWG atau DXF coba ekspor hanya dibutuhkan 2D geometri dari program sumber sebagai ASCII DXF."
+    ]
+   },
+   {
+    "title": "Perintah tidak akan cocok",
+    "steps": [
+     "Periksa bahan dan ketebalan setiap bagian yang hilang, kemudian jumlah lembar yang tersedia dan amplop mesin. Tambahkan dua kali margin ke dimensi luar. Memungkinkan aturan rotasi dan daerah diblokir.",
+     "Periksa izin penggunaan lembar tambahan dan bagian yang dikunci. Baru setelah itu perpanjang waktu pencarian. Pertahankan jarak bebas yang diperlukan alat potong."
+    ]
+   },
+   {
+    "title": "Keluaran atau pemutakhiran diblokir",
+    "steps": [
+     "Laporan Sheet membutuhkan lembaran penduduk. Jika keluaran dinonaktifkan, periksa kesenjangan kurva dan profil mesin aktif. Bila baris DXF hilang, periksa scope, lapis aktif dan kontur terbuka.",
+     "Simpan setiap tab terbuka sebelum memperbarui, termasuk yang di jendela lain. Akhiri pencarian dan dialog yang ditutup. Jika offline, Anda dapat melanjutkan bekerja secara lokal dan coba lagi pemeriksaan pembaruan nanti."
+    ]
+   }
+  ]
+ }
+]

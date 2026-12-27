@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=(n,d=2)=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:d});
+const fmt=(n,d=2)=>Number(n).toLocaleString(document.documentElement.lang||'de',{maximumFractionDigits:d});
 const icons={
   zone:'M3 4h18v16H3zM3 11l7-7M3 18 17 4M8 20 21 7M15 20l6-6',
   inspect:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10l2 2 4-4',
@@ -83,11 +83,16 @@ function changedPlan(keepList=false){
   render(keepList);
 }
 function updateFormat(){
-  let fmtKey=$('w').value+'x'+$('h').value;
+  const fmtKey=cfg.w+'x'+cfg.h;
+  units.hint();
   $('format').value=[...$('format').options].some(o=>o.value===fmtKey)?fmtKey:'custom';
 }
 function setControls(){
-  for(const key of configKeys){let e=$(key);if(typeof defaults[key]==='boolean')e.checked=cfg[key];else e.value=cfg[key];}
+  for(const key of configKeys){
+    if(units.isField(key))units.put(key,cfg[key]);
+    else if(typeof defaults[key]==='boolean')$(key).checked=cfg[key];
+    else $(key).value=cfg[key];
+  }
   updateFormat();
 }
 function cfgError(c,w=null){
@@ -107,15 +112,19 @@ function validateSettings(){
   return !issue;
 }
 function readSettings(){
-  for(const k of configKeys)cfg[k]=typeof defaults[k]==='boolean'?$(k).checked:$(k).valueAsNumber??Number($(k).value);
+  for(const k of configKeys){
+    if(units.isField(k))cfg[k]=units.read(k);
+    else cfg[k]=typeof defaults[k]==='boolean'?$(k).checked:Number($(k).value);
+  }
   if(mode==='plan')resetView();
   updateFormat();changedPlan();
 }
 for(let k of configKeys)$(k).addEventListener('input',readSettings);
-$('swap').onclick=()=>{[$('w').value,$('h').value]=[$('h').value,$('w').value];readSettings();};
+$('swap').onclick=()=>{units.put('w',cfg.h);units.put('h',cfg.w);readSettings();};
 $('format').onchange=()=>{
   if($('format').value==='custom'){$('w').select();return;}
-  [$('w').value,$('h').value]=$('format').value.split('x');readSettings();
+  const [w,h]=$('format').value.split('x').map(Number);
+  units.put('w',w);units.put('h',h);readSettings();
 };
 $('title').oninput=()=>{changed=true;updateTitle();renderTabs();};
 function updateTitle(){
@@ -211,10 +220,10 @@ function renderList(keepList=false){
     <button class="fileName" data-file="${i}" title="${esc(f.name)} in der CAD-Auswahl öffnen"><span class="ext ext-${cadExtension(f.name)}">${esc(cadExtension(f.name).toUpperCase())}</span><span class="ellipsis">${esc(f.name)}</span></button>
     <button class="icon" data-settings="${i}" title="Importeinstellungen und Projektion" aria-label="Importeinstellungen">${icon('sliders')}</button>
     <button class="icon" data-remove="${i}" title="Datei entfernen" aria-label="Datei entfernen">${icon('x')}</button></div>
-    ${f.items.map(p=>`<div class="partRow ${p.on?'':'off'} ${selected===p.id?'selected':''}" data-row="${p.id}" title="Teil ${code(p.id)} · ${esc(p.name)} · ${fmt(p.w)} × ${fmt(p.h)} mm${p.plane?` · ${esc(p.plane)} · Projektionstiefe ${fmt(p.depth)} mm`:''}">
+    ${f.items.map(p=>`<div class="partRow ${p.on?'':'off'} ${selected===p.id?'selected':''}" data-row="${p.id}" title="Teil ${code(p.id)} · ${esc(p.name)} · ${units.size(p.w,p.h)}${p.plane?` · ${esc(p.plane)} · Projektionstiefe ${units.length(p.depth)}`:''}">
       <input type="checkbox" data-enable="${p.id}" aria-label="${esc(p.name)} auswählen" ${p.on?'checked':''}>
       <svg class="thumb" viewBox="${-p.w*.07} ${-p.h*.07} ${p.w*1.14} ${p.h*1.14}"><path fill-rule="evenodd" d="${pathD(p.rings)}" fill="${p.color[0]}" stroke="${p.color[1]}" stroke-width=".85" vector-effect="non-scaling-stroke"/></svg>
-      <div class="pname"><b class="ellipsis" data-rename="${p.id}" title="Eigenschaften und Material bearbeiten"><span class="pcode">${code(p.id)} </span>${esc(p.name)}</b><small title="${esc(matLabel(materialFor(p)))}">${fmt(p.w,1)} × ${fmt(p.h,1)}${p.plane?' × '+fmt(p.depth,1):''} mm</small></div>
+      <div class="pname"><b class="ellipsis" data-rename="${p.id}" title="Eigenschaften und Material bearbeiten"><span class="pcode">${code(p.id)} </span>${esc(p.name)}</b><small title="${esc(matLabel(materialFor(p)))}">${units.size(p.w,p.h,1,p.plane?p.depth:null)}</small></div>
       <div class="qty"><button data-dec="${p.id}" title="Ein Stück weniger" ${p.qty===1?'disabled':''}>−</button><input data-count="${p.id}" min="1" max="500" type="number" aria-label="Anzahl ${esc(p.name)}" value="${p.qty}"><button data-inc="${p.id}" title="Ein Stück mehr">+</button></div>
     </div>`).join('')}</div>`).join(''):'<p class="muted" style="padding:16px 21px">Hier erscheinen deine Werkstücke mit Maßen und Stückzahlen.</p>';
   filterParts();$('files').scrollTop=scroll;

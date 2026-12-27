@@ -24,7 +24,9 @@
   <span class="sep"></span>
   <button id="checkUpdates" hidden title="Nach Updates suchen" aria-label="Nach Updates suchen"><i data-i="rotate"></i><span>Updates</span></button>
   <button id="theme" class="icon" title="Helles Design" aria-label="Helles Design"><i data-i="sun"></i></button>
-  <button id="help" class="icon" title="Hilfe und Beispiele" aria-label="Hilfe"><i data-i="help"></i></button>
+  <button id="preferences" class="icon" title="Einstellungen" aria-label="Einstellungen"><i data-i="sliders"></i></button>
+  <button hidden id="handbook">Benutzerhandbuch</button>
+  <button id="help" class="icon" title="Hilfe und Benutzerhandbuch · F1" aria-label="Hilfe"><i data-i="help"></i></button>
   <button id="export" class="export"><i data-i="download"></i><span>Exportieren</span></button>
  </nav>
 </header>
@@ -134,6 +136,7 @@
  </aside>
 </div>
 <div class="mobile"><button data-pane="left"><i data-i="layers"></i>Teile</button><button class="on" data-pane="main"><i data-i="layout"></i>Plan</button><button data-pane="right"><i data-i="sliders"></i>Platte</button></div>
+<footer id="performanceBar" translate="no"><button id="showStats"></button></footer>
 <div id="drag" hidden><div><i data-i="import"></i>CAD-Dateien hier ablegen</div></div>
 <input hidden id="cad" type="file" accept=".dxf,.svg,.dwg,.stp,.step" multiple><input hidden id="project" type="file" accept=".json,.cmnest">
 <dialog id="modal" aria-labelledby="modalTitle"><div class="heading"><h2 id="modalTitle"></h2><button class="icon" id="close" title="Schließen" aria-label="Schließen"><i data-i="x"></i></button></div><div class="scroll" id="modalBody"></div><div id="modalButtons"></div></dialog>

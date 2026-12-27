@@ -1,0 +1,684 @@
+[
+  {
+    "id": "start",
+    "title": "Az első szabásterved",
+    "keywords": "kezdés első lépések példa hangdoboz oktatóanyag marás alkatrészek elrendezése",
+    "intro": "A CM Nesting síkbeli alkatrészeket helyez el lapokon. Először próbáld ki a mellékelt hangdoboz példáját. Ehhez saját rajz és csatlakoztatott gép sem kell.",
+    "topics": [
+      {
+        "title": "Vizsgáld meg a mintát",
+        "steps": [
+          "Az első indításkor lépj a szabástervre. Balra találod az alkatrészeket, középen a lapot, jobbra a méreteket és a keresés beállításait. A példa újbóli betöltéséhez mentsd a munkát, a szabástervben nyomj F1-et és válaszd a hangdoboz példáját.",
+          "A görgővel nagyíts rá egy nagyobb kivágásra. A kisebb alkatrészek a nyílásokba is bekerülnek. Az eredeti tervben 14 darab fér el egy lapon.",
+          "Kapcsold ki a kivágások használatát, majd rendezd el újra az alkatrészeket. Hasonlítsd össze a lapok számát, a hiányzó darabokat és a kihasználtságot. A következő próbához kapcsold vissza az opciót."
+        ]
+      },
+      {
+        "title": "Kezdj saját munkát",
+        "steps": [
+          "A projektfülek melletti pluszjellel nyiss üres projektet. Felül adj neki nevet. Állítsd be a műhelyben elérhető anyagot, lapméretet és készletet.",
+          "Tölts be CAD-fájlokat vagy rajzolj alkatrészt. Ellenőrizz egy ismert méretet. Add meg a darabszámokat, az engedélyezett forgatásokat és a távolságokat. Futtasd a geometriai ellenőrzést.",
+          "Rendezd el a darabokat. Vesd össze az elhelyezett mennyiséget a megrendeléssel. A Ctrl+S menti a projektet. A műhelylapokhoz a „Kimenet” gombot, a kontúrokhoz a DXF-et válaszd."
+        ],
+        "note": "A szabásterv az alkatrészek helyét mutatja. A valós szerszámpályákat később a CAM-program számítja ki. A CM Nesting nem készít G-kódot és nem vezérel gépet."
+      }
+    ]
+  },
+  {
+    "id": "setup",
+    "title": "Telepítés, nyelv és frissítések",
+    "keywords": "Windows telepítő német angol magyar nyelv beállítások hang verzió frissítés súgó F1 mértékegység hüvelyk centiméter mm cm in",
+    "intro": "A 64 bites Windows-változat tartalmazza a futtatókörnyezetet. A rajzok és a súgó helyben elérhetők. Csak az online funkciókhoz, például a frissítések kereséséhez kell internet.",
+    "topics": [
+      {
+        "title": "A program beállítása",
+        "steps": [
+          "Indítsd el a telepítőt, és válassz nyelvet. Alapértelmezésben a német van kijelölve. Kövesd a képernyőn megjelenő lépéseket, majd indítsd a CM Nesting alkalmazást a parancsikonnal.",
+          "A nyelvet később a beállításokban módosíthatod. A saját projekt- és alkatrészneveid megmaradnak.",
+          "A fejlécben lévő hangszóróval kapcsolhatod ki vagy be az értesítési hangokat. Az F1 megnyitja a súgót. Keress például a „szálirány” szóra."
+        ]
+      },
+      {
+        "title": "A lapméretek és távolságok mértékegysége",
+        "steps": [
+          "A beállításokban a „Mértékegység” alatt válassz millimétert (mm), centimétert (cm) vagy hüvelyket (in). Ez az alaplap méreteire, a peremre és az alkatrészek közötti távolságra vonatkozik.",
+          "Egy hüvelyk 25,4 mm. Egy 24 hüvelyk széles laphoz hüvelykben 24-et írj be. Ez belső értékként 609,6 mm. A többi mezőnél nézd meg a feltüntetett egységet."
+        ],
+        "note": "A projekt belső számításai milliméterben történnek. A DXF és a CAM továbbra is millimétert használ. A CAD importálási egységét ettől függetlenül a forrásfájlhoz igazítsd."
+      },
+      {
+        "title": "Új verzió telepítése",
+        "steps": [
+          "Alkalmazd a szerkesztő módosításait, majd ments minden projektfület az összes ablakban. Várd meg a számítások végét, és zárd be a párbeszédablakokat.",
+          "Nyisd meg a frissítéseket. Válaszd a letöltést és telepítést, vagy halaszd későbbre. Letöltés közben a százalékos kijelzésre kattintva megszakíthatod a folyamatot.",
+          "Újraindítás után ellenőrizd a fejlécben a verziót. Rákattintva eléred a program adatait és a változásnaplót. Az Alt billentyűvel elérhető súgómenüben állíthatod az automatikus ellenőrzést."
+        ],
+        "note": "A telepítőnek nincs digitális kiadói aláírása. Használd a projekt hivatalos kiadását. A beépített frissítő egyebek mellett az SHA-256 ellenőrzőösszeget is ellenőrzi."
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "title": "Kezdőlap, sablonok és munkaterület",
+    "keywords": "ház előzmények legutóbbi sablon törlés ablak monitor panel elrendezés nagyítás",
+    "intro": "A fejléc ház ikonjával visszatérhetsz a kezdőlapra. Az Esc visszavisz az aktuális projekthez.",
+    "topics": [
+      {
+        "title": "A megfelelő változat megnyitása",
+        "steps": [
+          "Válassz az utolsó tizenkét bejegyzés közül. Az előnézet egy korábbi állapotot mutat. A fájlválasztóval megnyitott projektet a program újra beolvassa a lemezről.",
+          "A behúzott projekt bejegyzése helyi másolat is lehet. Ha a fájlt áthelyezted vagy máshol módosítottad, a projekt megnyitásával válaszd ki az eredetit.",
+          "A régi bejegyzéseket törölheted az előzményekből. Az eredeti fájl megmarad. Alul beállíthatod, hogy indításkor megjelenjen-e a kezdőlap."
+        ]
+      },
+      {
+        "title": "Ismétlődő munkák előkészítése",
+        "steps": [
+          "Nyiss meg egy beállított projektet. Kattints a házra, nyisd meg a sablonokat, majd mentsd a projektet sablonként. Adj neki nevet, például „Nyír polc 18 mm”.",
+          "A következő rendeléshez nyisd meg ezt a sablont. Tartalmazza a rajzokat, a gépprofilt és a meglévő tervet. Ellenőrizd a készletet, a tiltott területeket és a mennyiségeket. Mentsd a projektet új néven."
+        ]
+      },
+      {
+        "title": "Több hely a rajznak",
+        "steps": [
+          "A nézet beállításaival nagyítsd ki a tervet. Az Esc visszahozza az oldalpaneleket. Keskeny ablakban alul válthatsz az alkatrészek, a terv és a lap között.",
+          "Széles ablakban kattints duplán a panel címére. A címénél mozgathatod, a jobb alsó saroknál átméretezheted. Újabb dupla kattintással visszaillesztheted.",
+          "A nézetben elmentheted és visszatöltheted az elrendezést. Az alapbeállítás visszaállítja a kezdeti nézetet. Az új ablak önálló projektet nyit, több képernyőnél a következő monitoron."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "projects",
+    "title": "Projektek mentése és helyreállítása",
+    "keywords": "cmnest mentés megnyitás biztonsági másolat visszaállítás adatvesztés fájl fül hiba automatikus társítás Fájlkezelő dupla kattintás ikon",
+    "intro": "A .cmnest fájl a rajzokat, beállításokat, mennyiségeket és a kiválasztott tervet tartalmazza. A DXF csak az exportált geometriát őrzi. Tartsd meg külön a projektfájlt.",
+    "topics": [
+      {
+        "title": "Több munka kezelése",
+        "steps": [
+          "A „+” új fület nyit. Az új projekt parancsa az aktuális fül tartalmát cseréli le. A fül neve előtti pont mentetlen változásokat jelez.",
+          "Alkalmazd a 2D-s szerkesztő változtatásait. Ezután minden módosított fülön nyomj Ctrl+S-t. Válassz a telepítési könyvtáron kívüli projektmappát.",
+          "Más mennyiségek kipróbálása előtt ments egy második példányt. A meglévő .cmnest fájlt a megnyitás paranccsal töltsd be, vagy húzd egyedül az ablakba.",
+          "A Windows Fájlkezelőben a .cmnest fájlokat a zöld és türkiz ikon jelöli. Ha a CM Nesting már fut, a dupla kattintás külön ablakban nyitja meg a projektet. Ha a Windows a korábban választott programot indítja, kattints jobb gombbal a fájlra, válaszd a Társítás lehetőséget, majd a CM Nesting alkalmazást."
+        ]
+      },
+      {
+        "title": "Folytatás megszakítás után",
+        "steps": [
+          "A nézetből nyisd meg a helyi biztonsági mentéseket. Hasonlítsd össze a neveket és az időpontokat. A mentésre kattintva új fül nyílik.",
+          "Ellenőrizd a rajzokat, mennyiségeket és a tervet. A visszaállított projektet először új néven mentsd. Csak ezután töröld a régi mentéseket a kukával."
+        ],
+        "note": "Bekapcsolt mentésnél a program körülbelül percenként ellenőrzi a rajzot tartalmazó módosított projekteket. Nyitott párbeszédablak, számítás és függő szerkesztés késleltetheti a mentést. A fontos fájlokról másik adathordozón is legyen másolatod."
+      }
+    ]
+  },
+  {
+    "id": "import",
+    "title": "CAD-fájlok betöltése helyes méretarányban",
+    "keywords": "DWG DXF ASCII SVG import méretarány hüvelyk egység réteg keret lasszó szöveg határ tűrés",
+    "intro": "Olyan rajzzal kezdj, amelynek ismered a külső méretét. Hibás egység esetén a távolságok és a szerszámméretek aránya is hibás lesz.",
+    "topics": [
+      {
+        "title": "Fájlok előkészítése",
+        "steps": [
+          "Alakítsd a szövegeket kontúrokká. Síkrajznál használj ASCII DXF-et, SVG-t vagy a modelltérben 2D-s elemeket tartalmazó DWG-t. Különleges DWG-objektumok és 3D-s testek hiányozhatnak. Testekhez tömörítetlen STEP vagy STP kell.",
+          "Töltsd be a CAD-fájlokat az importálás gombbal vagy húzz több rajzot az ablakba. Az első import lecseréli az érintetlen példát. Olvasd el a jelzéseket, és ellenőrizd a felismert alkatrészek számát."
+        ],
+        "note": "Legfeljebb 100 rajzot használhatsz. A forrásfájlok mérete egyenként legfeljebb 25 MB, projektenként összesen 65 MB. Szükség esetén oszd fel a nagy megrendelést."
+      },
+      {
+        "title": "Egységek és rétegek javítása",
+        "steps": [
+          "Kattints a fájlnév melletti beállítás ikonra. Ha egy 254 mm-es darab csak 10 mm hosszú, ellenőrizd, hogy hüvelykben készült-e a rajz. Szükség esetén válaszd a hüvelyket.",
+          "Kapcsold ki a méretvonalakat, a feliratmezőket és a segédrétegeket. Csak akkor hagyd figyelmen kívül a külső keretet, ha valóban rajzkeret. Különben elveszhet a külső kontúr.",
+          "Kis illesztési tűréssel kezdj. Csak tényleges réseknél növeld a végpontok összekötési határát. Az újraolvasás visszaállítja a fájl kijelöléseit, neveit és darabszámait. Mérd meg ismét az ismert méretet."
+        ]
+      },
+      {
+        "title": "Alkatrészek kiválasztása",
+        "steps": [
+          "Kattints a fájlra és nyisd meg a CAD-kijelölést. Kattintással be- vagy kikapcsolhatsz egy alkatrészt. A lasszó a teljesen körülzárt darabokat veszi fel. A Shift további darabokat ad hozzá.",
+          "Ellenőrizd az egymásba ágyazott kontúrokat. A belső zárt kontúr kivágás, azon belül egy további kontúr külön alkatrész. A piros szaggatott nyitott vágások az exportból kimaradnak."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step",
+    "title": "STEP-modellek vetítése a lapra",
+    "keywords": "STEP STP 3D modell vetület felfekvés test nézet XY XZ YZ vastagság furat",
+    "intro": "A felfekvő felület dönti el, melyik oldal kerül a lapra. Egy 400 × 60 × 18 mm-es lécnél rossz választással 18 mm helyett 60 mm lehet a vastagság.",
+    "topics": [
+      {
+        "title": "A vetület kiválasztása",
+        "steps": [
+          "Jelöld ki a STEP- vagy STP-fájlt. Nyisd meg a 3D-modellt, húzással forgasd, majd válaszd ki a kívánt testet a listában.",
+          "A felfekvés kiválasztásakor kattints egy sík külső felületre. A kontúrnézetben vizsgáld meg a kapott körvonalat. Tengelyirányú daraboknál az importbeállításokban XY, XZ vagy YZ is választható.",
+          "Jeleníts meg minden kívánt testet. A program csak a látható testeket veszi át. Az új vetület felülírja a fájl korábbi 2D-s módosításait."
+        ]
+      },
+      {
+        "title": "Furatok és mélység",
+        "steps": [
+          "Az alkatrészlistában a harmadik méret a vetítési mélység. Hasonlítsd össze a valós vastagsággal, és válaszd ki a megfelelő anyagot.",
+          "Ellenőrizd az átmenő nyílásokat az eredeti rajzon. A zsákfuratokat, süllyesztéseket, zsebeket és ferde furatokat külön tervezd meg a CAM-ban. Nyitott héjak és szabad formájú felületek esetén ellenőrizd a külső kontúrt is."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "editor",
+    "title": "Rajzolás és módosítás a 2D-s szerkesztőben",
+    "keywords": "rajz téglalap kör sokszög furat csomópont vonallánc gravírozás zseb segédvonal réteg eltolás Dogbone T-Bone",
+    "intro": "A rajzolás új fájlt kezd. A 2D-s szerkesztő a kijelölt fájlt módosítja. A következő gyakorlatban minden méret milliméterben értendő. Az Y lefelé nő.",
+    "topics": [
+      {
+        "title": "Gyakorlat téglalappal és átmenő furattal",
+        "steps": [
+          "Kezdj új rajzot, és válaszd a téglalapot. A geometriai adatoknál mindkét kezdőkoordináta legyen 0, a szélesség 120, a magasság 60. Rajzold meg a jobb oldali gombbal. A Home a nézetbe illeszti a rajzot.",
+          "Válaszd a furatot. A középpont X értéke legyen 20, Y értéke 30, az átmérő 6. Rajzold meg a furatot. A téglalap bal oldalán, félmagasságban kell lennie.",
+          "Ellenőrizd és alkalmazd a rajzot. A CAD-kijelölésben egyetlen 120 × 60 mm-es darabnak kell látszania egy átmenő furattal."
+        ]
+      },
+      {
+        "title": "Szabad formák és módosítások",
+        "steps": [
+          "A vonallánccal helyezd el a pontokat. A záráshoz kattints az első pontra. Az Enter nyitott vonalat fejez be. A csomóponteszközzel pontot mozgathatsz vagy egy élre kattintva újat szúrhatsz be.",
+          "Jelölj ki egy görbét. A Shift további görbéket ad hozzá, a dupla kattintás a belső kontúrokat is kijelöli. Jobbra módosítsd a helyet, méretet vagy szöget. A Ctrl+G csoportosít.",
+          "A rétegeknél különítsd el a kontúrt, furatot, zsebet, gravírozást és segédvonalat. A nyitott gravírvonalakat állítsd gravírozásra. A segédvonalak kimaradnak az exportból."
+        ]
+      },
+      {
+        "title": "Sarkok és eltolás",
+        "steps": [
+          "Válassz megfelelő kontúrt, majd nyisd meg a javítást. Add meg a maró átmérőjét. A Dogbone és a T-Bone a derékszögű belső sarkokban készít könnyítést. A T-Bone 1 az előző, a T-Bone 2 a következő élt követi.",
+          "Ellenőrizz minden sarokkönnyítést. A Ctrl+Z visszavonja a módosítást."
+        ],
+        "note": "Az eltolás magát a rajzot módosítja. Pozitív érték a kijelölt kivágásokat is növeli. Ezt vedd figyelembe később a CAM szerszámkorrekciójánál."
+      }
+    ]
+  },
+  {
+    "id": "checks",
+    "title": "Geometriai hibák keresése és javítása",
+    "keywords": "ellenőrzés nyitott szaggatott ismétlődő rés bezárás metszés javítás szerszám távolság hiba figyelmeztetés",
+    "intro": "Az elrendezés előtt ellenőrizd a rajzot, utána a kész tervet is. Zárt kontúr is lehet túl kicsi a kiválasztott maróhoz.",
+    "topics": [
+      {
+        "title": "Hibák felderítése",
+        "steps": [
+          "Nyisd meg az ellenőrzést, válassz egy találatot és nézd meg a részletet. Tisztázd, hogy vágás, gravírozás vagy segédvonal kell-e.",
+          "Ha elérhető, távolítsd el az azonos műveletű, rétegű és csoportú ismétlődő görbéket. Megfelelő esetben legfeljebb 0,5 mm-es rés zárható egyenes szakasszal.",
+          "Ha a kapcsolat nem egyértelmű, igazítsd a végpontokat a 2D-s szerkesztőben. Kijelölés nélkül a tisztítás és összekötés minden látható görbére hat. Előbb ellenőrizd a kijelölést és a tűrést.",
+          "Ellenőrizd a javítást a szerkesztőben. A Ctrl+Z visszavonja. Az alkalmazás lecseréli a rajzot és törli a korábbi elrendezést. Rendezd el újra a darabokat."
+        ]
+      },
+      {
+        "title": "Export előtti vizsgálat",
+        "steps": [
+          "Ellenőrizd az alkatrészek közötti távolságot, a peremet és a tiltott területeket. Vizsgáld meg a szűk belső sarkokat és kis nyílásokat a valódi szerszám mérete alapján.",
+          "Ha régi tervnél görbetávolságra vonatkozó figyelmeztetés jelenik meg, a pozíciók először megmaradnak. Javítsd a szűk helyeket vagy indíts új elrendezést, majd ismételd meg az ellenőrzést."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parts",
+    "title": "Darabszám, szálirány és hézagok",
+    "keywords": "alkatrész lista tulajdonság darabszám forgatás szög szálirány fa hézag perem távolság kivágás",
+    "intro": "Balra látod a megrendelést. A jelölőnégyzet kapcsolja be az alkatrészt a számításba. A nagyító csak a megjelenítést szűri.",
+    "topics": [
+      {
+        "title": "Darabszám és forgatás",
+        "steps": [
+          "Kattints az alkatrész nevére vagy nyisd meg a tulajdonságokat. Add meg a nevet, mennyiséget és szükség esetén eltérő anyagot. Az alaplap anyagát követő darabok a jobb oldali választással változnak.",
+          "Állítsd be a forgatást jobbra. Helyes szálirányú előlapoknál a 180° félfordulatot enged, negyedet nem. Irányított mintánál tiltsd a forgatást.",
+          "A tulajdonságokban külön forgatási lépést adhatsz egy alkatrésznek. A projektbeállítás választásával visszaáll a közös szabály. A faminta nézete nem érzékeli a szálirányt."
+        ]
+      },
+      {
+        "title": "Perem és távolság",
+        "steps": [
+          "A perem a széleket tartja szabadon. A darabok távolsága a névleges kontúrok közötti legkisebb hézag. Egy 1200 mm-es lapon kétoldalt 10 mm peremmel 1180 mm marad.",
+          "Engedélyezd a kivágások használatát, ha a kisebb darabok a nyílásokba is elhelyezhetők. Utólag ellenőrizd a rögzítést és a belső műveletek sorrendjét a CAM-ban."
+        ],
+        "note": "Mennyiség, geometria, készlet vagy lapméret változtatásakor a terv és a rögzített pozíciók elveszhetnek. Mentsd előtte a megtartandó elrendezést."
+      }
+    ]
+  },
+  {
+    "id": "materials",
+    "title": "Anyag és alaplap beállítása",
+    "keywords": "anyag katalógus ár költség vastagság rétegelt lemez alaplap méret szélesség magasság",
+    "intro": "A vastagság az anyag mélysége. Jobbra a szélesség és magasság a felülnézeti méret. Egy 1200 × 800 × 18 mm-es laphoz mindhárom adat kell.",
+    "topics": [
+      {
+        "title": "Anyag létrehozása",
+        "steps": [
+          "Nyisd meg az anyagokat és hozz létre újat. Adj egyedi nevet, például „Nyír B/BB”, válassz csoportot, majd írd be a vastagságot és a négyzetméterárat.",
+          "Szükség esetén állítsd alapértelmezettnek és mentsd. A meglévő anyagra kattintva módosíthatod azt. Csak használaton kívüli anyag törölhető.",
+          "Az alaplapnál válaszd ki az anyagot és a méretet vagy írd be a szélességet és magasságot. A cseregomb felcseréli a két méretet. Ellenőrizd az irányt."
+        ]
+      },
+      {
+        "title": "Eltérő vastagságok",
+        "steps": [
+          "A kivételeket a tulajdonságokban add meg. Egy rajz összes darabjához rendelhetsz közös anyagot. Előtte ellenőrizd, hogy valóban azonos anyag kell-e.",
+          "Szükség esetén kapcsold be a STEP-vastagság átvételét az anyagoknál. Ellenőrizd a javasolt anyagfajtát, és minden anyaghoz és vastagsághoz vegyél fel megfelelő lapot a készletbe."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stock",
+    "title": "Készlet és maradékok kezelése",
+    "keywords": "raktár készlet maradék méret hozzáadás sablon levonás tárolóhely darabár hiányzó anyag",
+    "intro": "A készlet a projekthez tartozik. Az újraszámítás nem csökkenti. Helyi készletsablonnal átviheted az ellenőrzött adatokat a következő üres projektekbe.",
+    "topics": [
+      {
+        "title": "Elérhető lapok felvétele",
+        "steps": [
+          "A készletben kattints az alaplapra. Korlátozd a mennyiséget a tényleges készletre. Kapcsold ki az alapméret használatát, ha csak a többi méret áll rendelkezésre.",
+          "Adj hozzá méretet vagy maradékot. Töltsd ki az anyagot, szélességet, magasságot, tárolóhelyet és mennyiséget. Üres darabár esetén a négyzetméterár érvényes. A 0 € költségmentes tételt jelent.",
+          "Jobbra engedélyezd a további lapokat, ha a munkához több kellhet. Hiányzó anyagnál ellenőrizd az egyes vastagságok készletét."
+        ]
+      },
+      {
+        "title": "Készletfrissítés szabás után",
+        "steps": [
+          "Mérd meg a ténylegesen használható maradékot. A készletben nyisd meg a sablont. Válaszd a tervezett lapok levonását vagy a megfelelő téglalap alakú maradékokat.",
+          "Maradékok felvételekor a program levonja az elhasznált lapokat a sablonból és lefelé kerekíti a maradékok méreteit. Mentsd a sablont. Ellenőrizd az eredményt a következő üres projektben."
+        ],
+        "note": "A mentés felülírja a helyi készletsablont. A nyitott projektek saját készlete megmarad. Párhuzamos munkák esetén magad egyeztesd a készleteket."
+      }
+    ]
+  },
+  {
+    "id": "zones",
+    "title": "Tiltott területek leszorítókhoz és göcsökhöz",
+    "keywords": "befogás rögzítő leszorító csavar göcs fahiba tiltott terület akadály sokszög magasság Z ráhagyás lap leválasztása",
+    "intro": "A tiltott terület szabadon marad az alkatrészektől. Az alapterülete nulla magasságnál is kizárt. A magasság a lap felső síkja feletti kiállás.",
+    "topics": [
+      {
+        "title": "Példa befogókészülékkel",
+        "steps": [
+          "Nyisd meg a tiltott területeket és fent válassz lapméretet. A példához 1600 × 1000 mm-es lapot használj. Húzz téglalapot vagy a pluszjellel adj hozzá területet.",
+          "Válassz befogókészüléket. Add meg milliméterben az X 640, Y 385, szélesség 180, hossz 130 és Z magasság 145 értékeket. X jobbra, Y lefelé nő. A koordináták a befoglaló téglalap bal felső sarkára mutatnak.",
+          "Szükség szerint adj ráhagyást. 8 mm alkatrésztávolság és 5 mm ráhagyás esetén legalább 13 mm marad a zóna körül. Ellenőrizd a helyet és magasságot a 3D-s előnézetben, majd alkalmazd."
+        ]
+      },
+      {
+        "title": "Anyaghiba csak egy lapon",
+        "steps": [
+          "Göcshöz válassz kört vagy ellipszist. Szabálytalan hibához válassz sokszöget, kattintsd végig a sarkokat és zárd le. Az élek nem keresztezhetik egymást.",
+          "Válaszd a göcs vagy az anyaghiba típust. Sík felületnél Z legyen 0. Mozgasd vagy forgasd a területet. Kis vagy átfedő területeket a listából válassz.",
+          "Ha több azonos lapod van, alkalmazás előtt válassz le egy lapot. Csak ez kapja meg az új területeket. Leválasztás nélkül az egész lapméretre érvényes a változás."
+        ]
+      },
+      {
+        "title": "Visszatérő helyzetek mentése",
+        "steps": [
+          "Nyisd meg a sablonokat, adj nevet és mentsd az elrendezést. A beillesztés a meglévő területekhez adja a mentetteket. Ellenőrizd a kettőzéseket.",
+          "Lapméretenként legfeljebb 250 tiltott terület vehető fel. Ha a terület egy alkatrészbe nyúlik, rendezd újra. Csak a magasság megváltoztatása megőrzi a tervet."
+        ],
+        "note": "A DXF nem tartalmazza a tiltott területeket. Ellenőrizd a CAM-ban a szerszám, a befogó és az orsó helyigényét, valamint a leszorítók feletti mozgásokat."
+      }
+    ]
+  },
+  {
+    "id": "machines",
+    "title": "Gépprofilok és befogás",
+    "keywords": "CNC maró gép profil nullpont munkatér szerszám befogás csavarfej előtolás",
+    "intro": "A gépprofil tartalmazza a munkateret, nullpontokat, szerszámokat, költségeket és a rendszeres rögzítéseket. A mentett projekt saját példányt tárol a használt profilból.",
+    "topics": [
+      {
+        "title": "Gép és szerszámok",
+        "steps": [
+          "A CNC-ben kattints felül a gépprofilokra vagy az aktuális profilra, majd hozz létre újat. Add meg a nevet, X szélességet, Y hosszt és az asztaltól mért hasznos Z magasságot.",
+          "A gép és a munkadarab XY nullpontját külön válaszd ki. Z alapja a lap teteje vagy alja lehet. Add meg a gyorsjáratot mm/percben és az óradíjat.",
+          "A szerszámoknál add meg a marókat átmérővel, előtolással és fogásmélységgel. Válassz alapértelmezett marót. Cseréld a példaértékeket ellenőrzött gépadatokra."
+        ]
+      },
+      {
+        "title": "Leszorítók átvétele",
+        "steps": [
+          "A befogásnál nyisd meg a leszorítók szerkesztését. Adj hozzá leszorítót vagy csavart. Csavarnál a fej helyigényét és kiállását add meg. X és Y az alaplap bal felső sarkától értendő.",
+          "Vedd át a profilba, mentsd és használd a projektben. A további készletméretek megtartják saját tiltott területeiket. A göcsöket az érintett lapra vedd fel.",
+          "Gyakori gépcserénél engedélyezd a profilválasztást projektmegnyitáskor. A helyi sablon módosítása után alkalmazd újra a projektben."
+        ],
+        "note": "18 mm-es lap és legfeljebb 45 mm-es kiállás esetén a program 63 mm-t hasonlít a Z magassághoz. A nem megfelelő lapok kimaradnak. Ez a méretvizsgálat nem érzékeli a mozgás közbeni ütközéseket."
+      }
+    ]
+  },
+  {
+    "id": "optimize",
+    "title": "Az optimalizálás irányítása",
+    "keywords": "optimalizálás elrendezés számítás időhatár csúszka hulladék cél költség maradék folyamatos megszakítás",
+    "intro": "A keresés a több elhelyezett darabot részesíti előnyben. Azonos mennyiségnél a választott cél dönt. Hosszabb kereséssel javulhat az eredmény, de az optimum nem garantált.",
+    "topics": [
+      {
+        "title": "Cél kiválasztása",
+        "steps": [
+          "Nyisd meg az optimalizálást. Válassz kevés hulladékot a kihasználatlan terület csökkentéséhez, kevés lapot a lapcserék elkerüléséhez vagy nagy maradékot egy téglalap alakú tartalékért.",
+          "Az anyagköltség egész lapok árait hasonlítja össze. A rövid út a kontúrok közötti üresjárat becslése. Ellenőrizd az árakat és a munkadarab nullpontját.",
+          "Első próbához válassz például 10 másodpercet és 3 változatot. Indítsd el azonnal vagy állítsd be a csúszkákat az elrendezés gomb felett, és indítsd onnan."
+        ]
+      },
+      {
+        "title": "Futó keresés kezelése",
+        "steps": [
+          "Az időhatár 0,1 és 3600 másodperc, a változatok száma 1 és 12 között állítható. Az előkészítés és végellenőrzés további idő. Az alapos keresés több pozíciót és cserét próbál.",
+          "Figyeld az előnézetben a próbálkozásokat és az elhelyezett darabokat. A „+ 30 s” meghosszabbítja az időzített keresést. A legjobb terv átvételével előbb befejezheted. Résztervnél maradnak hiányzó darabok.",
+          "A folyamatos keresés az átvételig fut. Az időhatár az első körre vonatkozik. A későbbi körök hosszabbak lehetnek. Vedd át az eredményt vagy szakítsd meg a keresést az előző terv visszaállításához."
+        ],
+        "note": "A következő időkorlátos futáshoz kapcsold ki a folyamatos keresést."
+      }
+    ]
+  },
+  {
+    "id": "performance",
+    "title": "CPU, számítási szálak és RAM",
+    "keywords": "processzor magok többmagos szál CPU terhelés kihasználtság RAM memória teljesítmény lábléc idő lassú",
+    "intro": "A terv kihasználtsága az anyag felhasználását mutatja. A lábléc CPU-értéke a számítógép terhelését jelzi. A két százalék másra vonatkozik.",
+    "topics": [
+      {
+        "title": "Erőforrások beállítása",
+        "steps": [
+          "Az optimalizálásban nyisd meg a CPU-teljesítményt. Az energiatakarékos mód egy számítási szálat használ. A kiegyensúlyozott mód az érzékelt logikai processzorok körülbelül felét, legfeljebb négyet.",
+          "Kézi módban magad állítod a felső határt. Maximális teljesítménynél minden érzékelt logikai processzor engedélyezett. Alkalmazd a beállítást. Ez a választás a helyi gépen marad.",
+          "A próbálkozások száma és a becsült memóriaigény korlátozza az elindított szálakat. Egyes feladatok korábban végeznek. Kis projekteknél a sok szál kevés időt takaríthat meg."
+        ]
+      },
+      {
+        "title": "A lábléc értelmezése",
+        "steps": [
+          "Szükség esetén engedélyezd a „Teljesítményadatok megjelenítése” lehetőséget a beállításokban. Windows alatt kattints a láblécre. Keresés közben figyeld az eltelt időt és az aktív számítási szálakat.",
+          "Hasonlítsd össze a teljes CPU-terhelést a CM Nesting részarányával. Az egyedi értékek logikai processzorokat mutatnak. Egy fizikai mag több logikai processzort is adhat. A magszám akkor látható, ha a Windows jelzi.",
+          "A RAM-nál a foglalt memória és a teljes kapacitás látszik. A CM Nesting becslése a folyamatok munkakészleteit összegzi. A megosztott memória többször is beleszámíthat."
+        ],
+        "note": "Kevés RAM esetén csökkentsd a szálak számát és mentés után zárd be a felesleges projekteket. Azonos feladaton, azonos céllal hasonlítsd össze az eredményt."
+      }
+    ]
+  },
+  {
+    "id": "variants",
+    "title": "Változatok összehasonlítása és átvétele",
+    "keywords": "változatok eredmény kihasználtság nettó terület maradék hulladék hiány összehasonlítás költség",
+    "intro": "Két azonos kihasználtságú terv eltérő maradékokat adhat. Egy összefüggő sáv értékesebb lehet a következő munkához, mint sok kis hézag.",
+    "topics": [
+      {
+        "title": "Javaslatok értékelése",
+        "steps": [
+          "Indítás előtt kérj több változatot az optimalizálásban. A keresés után nyisd meg a változatokat. Csak eltérő megoldások jelennek meg. A megadott szám felső határ.",
+          "Először a hiányzó darabokat és a lapszámot hasonlítsd össze. Ezután nézd meg az anyagköltséget, hulladékot, legnagyobb téglalap alakú maradékot és becsült utakat. Vizsgálj meg minden lapot.",
+          "Kattints a kívánt előnézetre. A teljes változatot átveszed az összes lappal. Mentsd a tervet további módosítások előtt."
+        ],
+        "note": "Például 0,72 m² nettó terület 0,96 m² lapon 75% kihasználtság. A nyílások nem részei a nettó területnek. Ez a százalék nem jelzi a rendelés teljességét."
+      }
+    ]
+  },
+  {
+    "id": "manual",
+    "title": "Alkatrészek kézi mozgatása a tervben",
+    "keywords": "kézi mozgatás igazítás elosztás másolás rögzítés hely szög csoport mágnes részleges optimalizálás jobb kattintás",
+    "intro": "Az alkatrész helyét a szabásterven változtasd meg. Az alakját a 2D-s szerkesztőben módosíthatod.",
+    "topics": [
+      {
+        "title": "Csoport pontos elhelyezése",
+        "steps": [
+          "Kattints egy darabra. Ctrl+kattintással adj hozzá továbbiakat. Húzd a kijelölt csoportot a helyére. Az Alt húzás közben ideiglenesen kikapcsolja az illesztést.",
+          "Jobb kattintással nyisd meg a pozíció és szög beállítását. X és Y a befoglaló téglalapra vonatkozik. Y felülről indul, kivéve, ha az alsó élt választod. Csoportnál a szög további elforgatást jelent.",
+          "Az igazítás és elosztás alatt válassz közös élt vagy egyenlő közöket. Három vagy több darabnál előírt köz nélkül a két szélső helyben marad. A közök a befoglaló téglalapokra vonatkoznak."
+        ]
+      },
+      {
+        "title": "Csak a kiválasztott darabok átrendezése",
+        "steps": [
+          "Jobb kattintással optimalizáld a kijelölést. A többi darab helyben marad. Teljes keresés előtt rögzítsd a megtartandó helyzeteket. Módosításhoz oldd fel a rögzítést.",
+          "A másik lapra helyezéshez megfelelő, már használt céllap kell. A másolás szabad helyet keres, és a rendelt alkatrészek darabszámát növeli. Ellenőrizd a darabjegyzéket.",
+          "A Ctrl+Z visszavonja, a Ctrl+Y megismétli az utolsó műveletet. Elutasított mozgatásnál nézd meg a tiltott területeket, hézagokat és megengedett forgatásokat."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "measure",
+    "title": "Kontúrok és távolságok mérése",
+    "keywords": "mérés méretvonal pont távolság sugár átmérő kör vízszintes függőleges megőrzés",
+    "intro": "Az aktív lapon mérd meg például egy leszorító és egy vágóél legkisebb távolságát.",
+    "topics": [
+      {
+        "title": "Mérési mód választása",
+        "steps": [
+          "Válaszd a legrövidebb távolságot. Kattints két különböző alkatrészre, lapélre vagy tiltott területre. Ellenőrizd a kiemelt kontúrokat.",
+          "Szabad távolsághoz válaszd a két pont közötti, vízszintes vagy függőleges mérést. Kattints a kezdő- és végpontra. Az Alt kikapcsolja a kontúrhoz illesztést.",
+          "Átmérő és sugár esetén kattints egy felismert körre. A rövid egyenesekből álló sokszög nem feltétlenül tartalmaz köradatot."
+        ]
+      },
+      {
+        "title": "Méretvonalak megtartása",
+        "steps": [
+          "Rögzítsd a méretet a mód melletti gombbal. Az alkatrészek közötti hézag követi a helyzetük változását. A szabad pontok az eredeti koordinátákon maradnak.",
+          "A kuka az aktuális lap utolsó mentett méretét törli. Az Esc kilép a mérésből. A teljesen újraszámolt terv méretvonalak nélkül indul."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "library",
+    "title": "Alkatrészek újbóli használata a könyvtárból",
+    "keywords": "alkatrészkönyvtár cmteile mentés kedvenc kategória mappa import export másolat",
+    "intro": "A helyi könyvtár egyedi 2D-s kontúrokat és műveleteket tárol. Az eredeti STEP-modellhez vagy teljes munkához őrizd meg a projektet.",
+    "topics": [
+      {
+        "title": "Alkatrész mentése és keresése",
+        "steps": [
+          "A könyvtárban ments egy alkatrészt a projektből. Másik lehetőségként jobb gombbal kattints a terv egy darabjára és mentsd a könyvtárba.",
+          "Adj egyértelmű nevet, mappát és kategóriát. Csillaggal jelöld a gyakori darabokat. A következő projektben keress név vagy anyag alapján, és ellenőrizd az előnézetet.",
+          "Ellenőrizd az anyagot, a vastagságot és a mennyiséget. A rendeléshez adás bővíti a darabjegyzéket. Kitöltődarabnál a mennyiség a további példányok felső határa."
+        ]
+      },
+      {
+        "title": "Könyvtár átvitele",
+        "steps": [
+          "Exportáld a könyvtárat. Őrizd meg a .cmteile fájlt biztonsági másolatként. A másik gépen nyisd meg a könyvtárat és importáld a fájlt.",
+          "Ellenőrizd a hozzáadott darabokat. A meglévő bejegyzések megmaradnak. A könyvtár legfeljebb 500 alkatrészt tárolhat összesen 25 MB méretben."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fillers",
+    "title": "Szabad területek kitöltése további darabokkal",
+    "keywords": "kitöltődarab maradék kitöltés többlet prioritás türkiz tartalék automatikus minimum",
+    "intro": "A kitöltődarabok a már használt lapok szabad helyeit foglalják el. A rendelt darabok a helyükön maradnak. Először a teljes rendelést el kell helyezni.",
+    "topics": [
+      {
+        "title": "További példányok tervezése",
+        "steps": [
+          "Ha egy alkatrész csak kitöltésre kell, elrendezés előtt vedd ki a jelölését a listából. Rendezd el a rendelést, majd a lapválasztó mellett nyisd meg a szabad területek kitöltését.",
+          "Válaszd az aktuális vagy az összes használt lapot. Például egy korongnál állíts be 0 minimumot, 15 maximumot és nagy prioritást. A minimumok elsőbbséget élveznek. Az összes darab száma legfeljebb 500.",
+          "Szükség szerint tarts szabadon laponként egy 300 × 200 mm-es téglalapot. A 0 × 0 mm megszünteti a tartalékot. Indítsd a kitöltést. Ha nem teljesülnek a feltételek, csökkentsd a minimumokat vagy a tartalékot."
+        ]
+      },
+      {
+        "title": "Ellenőrzés és eltávolítás",
+        "steps": [
+          "Nézd meg a türkiz, F jelű darabokat. A rendelési mennyiség változatlan. A lap DXF-fájlja a szokásos műveleti rétegeken tartalmazza a további kontúrokat.",
+          "Egyetlen kitöltődarabot jobb kattintással törölhetsz, többet a kitöltőablakból. A Ctrl+Z visszaállítja az előző állapotot.",
+          "Ismétlődő munkához válaszd az összes lapot, engedélyezd az automatikus kitöltést elrendezés után és mentsd a szabályokat. Automatika nélkül az új elrendezés eltávolítja a korábbi kitöltődarabokat."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viewer",
+    "title": "A szabásterv ellenőrzése 3D-ben",
+    "keywords": "3D terv fa anyag nézet forgatás nagyítás átlátszó sárga fekete piros magasság",
+    "intro": "A 3D-s terv az aktuális lapot és az elhelyezett darabokat mutatja. A 3D-modell nézete az importált STEP-test felfekvésének kiválasztására szolgál.",
+    "topics": [
+      {
+        "title": "Befogás megtekintése",
+        "steps": [
+          "Válaszd ki a lapot a tervben és nyisd meg a 3D-s tervet. Húzással forgathatsz, Shift+húzással mozgathatod a nézetet. A görgő nagyít, az F beilleszti a nézetet.",
+          "Kattints a darabra vagy a lista egyik elemére. Az elkülönítéssel csak a kijelölést láthatod. Jeleníts meg mindent az áttekintéshez. A magasságokat elölről vagy jobbról hasonlítsd össze.",
+          "Fekete-sárga jelzi a rögzítőket, piros-fekete az anyaghibákat. Kapcsold be a magasságokat vagy tedd átlátszóvá a tiltott területeket. Az anyagmegjelenítés és a darabok elrejtése a 3D-s tervben nem változtatja meg a szabást."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cnc",
+    "title": "Marók, tartóhidak és vágási sorrend",
+    "keywords": "CNC maró szerszám átmérő előtolás mélység fogás híd sorrend idő költség CAM",
+    "intro": "A CNC alatt előkészítheted a munkát és becslést kapsz. A tényleges megmunkálást utána a CAM-ban állítsd be.",
+    "topics": [
+      {
+        "title": "Szerszámadatok ellenőrzése",
+        "steps": [
+          "Nyisd meg a CNC-t. Kattints egy szerszámra vagy az „Új szerszám” gombra. Ellenőrizd az átmérőt, az előtolást mm/percben és a fogásmélységet mm-ben. Válaszd a „Mentés és kiválasztás” gombot.",
+          "Szükség esetén írd elő a szerszámátmérőt minimális távolságként. Ha kisebb a rés az aktív marónál, javítsd és számold újra. Ellenőrizd a peremet és a szerszámkorrekciót a CAM-ban."
+        ]
+      },
+      {
+        "title": "Tartóhidak és sorrend",
+        "steps": [
+          "Add meg a hidak szélességét, kapcsold be a javaslatokat és alkalmazd. A számítás után nyisd meg újra a CNC-t, majd a „Vágási sorrend” nézetet.",
+          "Ellenőrizd, hogy a belső műveletek megelőzik-e a körülvevő külső kontúrt. A javaslatok egyenes külső élekre vonatkoznak. A tényleges hidakat a CAM-ban állítsd be."
+        ],
+        "note": "A becslés a kontúrhosszt, fogásokat, előtolást és üresjáratot használja. A zseb és a gravírozás egy körnek számít. Beállítás, bemerülés, gyorsítás és teljes zsebkimarás nincs benne."
+      }
+    ]
+  },
+  {
+    "id": "dxf",
+    "title": "Lapok és alkatrészek DXF-exportja",
+    "keywords": "DXF R12 R2000 ZIP export réteg színek ACI lapkeret nullpont kör ív felirat gravírozás",
+    "intro": "A DXF előnézet a ténylegesen exportált geometriát mutatja milliméterben. Egyedi alkatrészek már az elrendezés előtt exportálhatók. A lapfájlhoz szabásterv kell.",
+    "topics": [
+      {
+        "title": "Tartalom és nullpont",
+        "steps": [
+          "Válassz profilt és megfelelő R12 vagy R2000 DXF-formátumot. Válassz egy lapot vagy egy alkatrészt. Az egyedi darab megtartja eredeti tájolását.",
+          "Több fájlhoz válassz ZIP-et laponként vagy alkatrésztípusonként egy DXF-fel. Típusonkénti exportnál minden aktív tételhez egy fájl készül a rendelt mennyiségtől függetlenül.",
+          "Az egymás melletti lapok alsó éle egy vonalba kerül. Írd be a lapközt. A nullpont ilyenkor az egész rajzra vonatkozik. A narancssárga célkereszt csak az előnézetben látszik."
+        ]
+      },
+      {
+        "title": "Rétegek és görbék ellenőrzése",
+        "steps": [
+          "A felismert körök és ívek megőrzéséhez engedélyezd a valódi köröket és íveket. A STEP-vetületből származó pontsorok vonalláncok maradnak. Ellenőrizd a görbék melletti szűk helyeket.",
+          "Nyisd meg a rétegeket és színeket. A külső és belső kontúroknál, furatoknál, zsebeknél és gravírozásnál állítsd be az exportot, a rétegnevet és az 1–255 közötti színindexet. A kikapcsolt rétegek kimaradnak.",
+          "Görgővel nagyíts, húzással mozgasd és dupla kattintással illeszd a rajzot az ablakba. Ellenőrizd a figyelmeztetéseket. Szükség esetén mentsd a beállításokat helyben. Mentsd a DXF-et vagy több fájl esetén a ZIP-archívumot."
+        ],
+        "note": "A lapkeret és a feliratok további vonalakat jelentenek. A számok és nevek gravírvonalak. Kevés hely esetén a felirat kimaradhat. Ellenőrizd, mely vonalakat kell megmunkálni."
+      }
+    ]
+  },
+  {
+    "id": "estlcam",
+    "title": "DXF átadása az Estlcamnak",
+    "keywords": "Estlcam Plus CAM átadás megnyitás szerszám mélység rétegnév sorrend nullpont T02 maró",
+    "intro": "Az Estlcam profil ASCII DXF R12 formátumot használ milliméterben, bal alsó nullponttal. A lapkeret és a feliratok kezdetben kikapcsoltak. Az Estlcam Plus a szerszámot és mélységet is a rétegnévbe írhatja.",
+    "topics": [
+      {
+        "title": "Szerszámok és mélységek",
+        "steps": [
+          "Nyisd meg a DXF-et, válaszd az Estlcam Plus profilt. A célkeresztnél ellenőrizd a gépprofil munkadarab-nullpontját. Hasonlítsd össze a koordinátákat a tervezett befogással.",
+          "Nyisd meg a szerszámokat és mélységeket. Műveletenként válassz marót és engedélyezd a kívánt rétegnévadatokat. Bekapcsolt mélységnél a vágások és furatok üres mezője a lapvastagságot használja. Zsebhez, gravírozáshoz és szöveghez külön értéket adj meg.",
+          "Az AUSSEN_T02_D3P175_Z18 külső kontúrt, 2-es szerszámot, 3,175 mm átmérőt és 18 mm mélységet jelöl. Játszd le a javasolt vágási sorrendet vagy vizsgáld meg lépésenként."
+        ]
+      },
+      {
+        "title": "Fájl megnyitása és ellenőrzése",
+        "steps": [
+          "ZIP helyett egyetlen DXF-et válassz. Windows alatt kattints az Estlcam megnyitására. Válaszd ki a telepített Estlcam CAM-alkalmazást, majd a rajz helyét.",
+          "A CM Nesting indításkor átadja a mentett fájl nevét. Ha az Estlcam-verziód nem tölti be, nyisd meg kézzel. Válassz millimétert és mérj meg egy ismert élt."
+        ],
+        "note": "A rétegnevek a hozzárendelést segítik. A szerszámokat, mélységeket, fogásokat, hidakat és sorrendet a CAM-ban állítsd be. Ellenőrizd külön a nullpontot, korrekciót, pályákat és a Z szabad magasságát."
+      }
+    ]
+  },
+  {
+    "id": "reports",
+    "title": "Műhelylapok, címkék és kalkuláció",
+    "keywords": "dokumentum műhely PDF A3 A4 QR címke nyomtatás Excel XLSX darabjegyzék CSV SVG ZIP ár költség",
+    "intro": "A dokumentumoknál műhelylapok készülnek. Az export rajzokat és pozícióadatokat ad. Előtte ellenőrizd a hiányzó darabok számát.",
+    "topics": [
+      {
+        "title": "Terv és címkék nyomtatása",
+        "steps": [
+          "Nyisd meg a dokumentumokat. Válassz A4-es vagy A3-as PDF-et szabástervvel és darabjegyzékkel. Készítsd el a fájlt. Minden lap külön oldalra kerül. Az áttekintő PDF-et ne használd méretpontos marósablonként.",
+          "Címkéhez válassz A4-es QR-címke PDF-et. Nyomtass 100%-on, oldalhoz igazítás nélkül. A sima papíros próbát hasonlítsd a két oszlopos, hét soros címkeívhez. Egy címke 94 × 37 mm."
+        ]
+      },
+      {
+        "title": "Pozíciók és költségek exportja",
+        "steps": [
+          "Válaszd az Excel-kalkulációt. Hasonlítsd össze az anyagköltséget, gépidőt, helyeket, műveleti sorrendet és tiltott területeket. Hiányos rendelésnél a költségek és címkék csak az elhelyezett darabokat tartalmazzák.",
+          "Exportálhatsz SVG-t az aktuális lapról vagy CSV-t az elhelyezett darabokról. CSV-ben és Excelben a befoglaló téglalap bal alsó sarkának koordinátái szerepelnek a lap bal alsó sarkától mérve.",
+          "A teljes ZIP laponként egy DXF-et és SVG-t, valamint közös CSV-t tartalmaz. A görbék itt vonalláncok. Valódi ívekhez a külön DXF-ablakot használd."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shortcuts",
+    "title": "Súgó és billentyűparancsok",
+    "keywords": "F1 kézikönyv súgó keresés PDF nyomtatás billentyű gyorsbillentyű Ctrl Alt egér Esc visszavonás",
+    "intro": "Egyes billentyűk szerepe munkaterületenként eltér. Eszközválasztás előtt lépj ki a szöveg- vagy számmezőből.",
+    "topics": [
+      {
+        "title": "Téma keresése",
+        "steps": [
+          "Az érintett munkaterületen nyomj F1-et. Keress például a „tiltott terület”, „maró” vagy „maradék” szóra. Válassz találatot és olvasd el a lépéseket. A kézikönyvben a Ctrl+F a keresőmezőre ugrik. Ott a fel és le nyíllal lépkedhetsz a találatok között. Az Esc először a keresőszöveget törli, üres mezőnél bezárja a súgót.",
+          "A teljes folyamatért nyisd meg a kézikönyvet. Windows alatt válaszd a „Mentés PDF-ként” gombot és a célmappát. Nyomtatáshoz nyisd meg a PDF-et. Böngészőben a nyomtatás parancsot használd."
+        ]
+      },
+      {
+        "title": "Windows és szabásterv",
+        "steps": [
+          "Ctrl+N új fület, Ctrl+O projektet, Ctrl+I CAD-importot nyit. Ctrl+S menti az aktív munkát, Ctrl+E megnyitja az exportot. Ctrl+Shift+N új ablakot nyit.",
+          "Az Alt megmutatja a Windows-menüt. Az F11 teljes képernyőre vált. A tervben R forgat, Ctrl+kattintás több darabot jelöl ki, Alt húzás közben kikapcsolja az illesztést. Ctrl+Z visszavon, Ctrl+Y ismétel."
+        ]
+      },
+      {
+        "title": "A 2D-s szerkesztőben",
+        "steps": [
+          "V a kijelölés, L a lasszó, H a kéz. R téglalapot, C kört, B furatot, P sokszöget, F vonalláncot kezd. K csomópontot szerkeszt, M mér.",
+          "Ctrl+A kijelöli a látható görbéket, Ctrl+D másol, Ctrl+G csoportosít, Ctrl+Shift+G szétbontja a csoportot. Home illeszti a nézetet. A szerkesztőben Ctrl+S átveszi a rajzot. Utána külön mentsd a projektet."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "troubleshooting",
+    "title": "Hibaelhárítás",
+    "keywords": "hiba probléma hiány nem fér el inaktív üres lassú méret összeomlás frissítés offline visszaállítás",
+    "intro": "Keresd meg az első lépést, ahol az eredmény eltér a várttól. Nagy változtatások előtt ments másolatot a projektről.",
+    "topics": [
+      {
+        "title": "Üres rajz vagy hiányzó alkatrészek",
+        "steps": [
+          "A CAD-kijelölésben ellenőrizd a fájlt, az aktív rétegeket és a darabok jelölőnégyzeteit. Töröld a bal oldali lista keresőszövegét. Hasonlítsd a méretarányt ismert hosszhoz.",
+          "Piros szaggatott vonalaknál ellenőrizd a nyitott végpontokat. STEP-nél nézd meg a felfekvést és látható testeket. DWG és DXF esetén próbáld csak a szükséges 2D-s kontúrokat ASCII DXF-be exportálni a forrásprogramból."
+        ]
+      },
+      {
+        "title": "A rendelés nem fér el",
+        "steps": [
+          "Ellenőrizd a hiányzó darabok anyagát és vastagságát, majd a lapok mennyiségét és a munkateret. A külső mérethez kétszer add hozzá a peremet. Vedd figyelembe az engedélyezett szögeket és a tiltott területeket.",
+          "Ellenőrizd a további lapok engedélyezését és a rögzített pozíciókat. Csak ezután növeld az időhatárt. Ne csökkentsd a szükséges szerszámtávolságot azért, hogy a darabok elférjenek."
+        ]
+      },
+      {
+        "title": "Letiltott export vagy frissítés",
+        "steps": [
+          "A lapdokumentumokhoz használt lap kell. Ha a kimenet tiltott, ellenőrizd a görbék távolságát és az aktív gépprofilt. Hiányzó DXF-vonalaknál ellenőrizd az export körét, a rétegeket és a nyitott kontúrokat.",
+          "Frissítés előtt ments minden fület a többi ablakban is. Állítsd le a keresést, zárd be a párbeszédablakokat. Internet nélkül helyben dolgozhatsz és később újra próbálhatod az ellenőrzést."
+        ]
+      }
+    ]
+  }
+]

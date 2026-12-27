@@ -1,0 +1,684 @@
+[
+ {
+  "id": "start",
+  "title": "Skæreplan",
+  "keywords": "start tutorial demo eksempel højttaler nybegynder arbejdsgang redening fræsning",
+  "intro": "CM Nesting fordeler flade dele på plader. Prøv først eksemplet med højttalerkabinettet. Du behøver hverken egne tegninger eller en tilsluttet maskine.",
+  "topics": [
+   {
+    "title": "Udforsk prøvearket",
+    "steps": [
+     "Åbn skæreplanen ved første start. Til venstre ses delene, i midten pladen og til højre dens mål og søgeindstillingerne. For at åbne eksemplet igen skal du gemme dit arbejde, trykke på F1 i planen og vælge højttalerkabinettet.",
+     "Zoom ind på en stor åbning med musehjulet. Se de små dele i åbningen. I den oprindelige plan er der plads til 14 dele på én plade.",
+     "Slå brug af udskæringer fra og arrangér delene. Sammenlign antal plader, manglende dele og udnyttelsesgrad. Slå funktionen til igen inden næste forsøg."
+    ]
+   },
+   {
+    "title": "Start dit eget job",
+    "steps": [
+     "Brug plustegnet ved siden af projektfanebladene til at starte et tomt projekt. Giv den et navn øverst. Sæt materiale, ark størrelse og mængde til at matche din bestand.",
+     "Indlæs CAD-filer eller træk en del. Kontroller dimensionerne mod en kendt længde. Sæt mængder, rotationer og klareringer. Kør geometrierne.",
+     "Arranger delene. Sammenlign de mængder, der er placeret med ordren. Tryk på Ctrl+S for at gemme projektet. Åbn udgangspanelet for værkstedspapirer eller DXF for konturer."
+    ],
+    "note": "Skæreplanen viser delenes placering. CAM beregner de faktiske værktøjsbaner. CM Nesting genererer ikke G-kode og styrer ikke maskiner."
+   }
+  ]
+ },
+ {
+  "id": "setup",
+  "title": "Installation, sprog og opdateringer",
+  "keywords": "Windows setup installere tyske engelske sprog skifte indstillinger lyde version udgivelse hjælpe F1 enheder inches centimeter mm cm i Sprog Indstillinger Måleenhed",
+  "intro": "Den 64- bit Windows-udgave indeholder sin runtime. Dine tegninger og hjælp er tilgængelige lokalt. Kun online funktioner såsom opdateringscheck har brug for en internetforbindelse.",
+  "topics": [
+   {
+    "title": "Opsætning af ansøgningen",
+    "steps": [
+     "Kør installeringsprogrammet og vælg et sprog. Tysk er standard. Følg vejledningen og åben CM Nesting fra sin genvej.",
+     "For at skifte senere, åbne indstillinger og vælge dit foretrukne sprog. Dit brugerdefinerede projekt og delnavne er bevaret.",
+     "Brug højttaleren i overskriften til at slå lyden fra eller aktivere notifikationslyde. Tryk på F1 for hjælp. Prøv at lede efter \"korn\"."
+    ]
+   },
+   {
+    "title": "Vælg enheder til plademål og afstand",
+    "steps": [
+     "Vælg millimeter (mm), centimeter (cm) eller tommer (in) i indstillingerne. Enheden gælder for standardpladens mål, kantafstanden og afstanden mellem delene.",
+     "En tomme er lig med 25,4 mm. For et ark 24 inches bred, indtast 24 med inches valgt. Dette svarer til 609,6 mm internt. Tjek enheden vist for andre felter."
+    ],
+    "note": "Projektet bruger millimeter internt. DXF og CAM arbejdsgange bruger stadig millimeter. Vælg CAD importenheden separat i henhold til kildefilen."
+   },
+   {
+    "title": "Installér en ny udgave",
+    "steps": [
+     "Anvend verserende editor ændrer og gem hvert projektfaneblad i hvert vindue. Vent på beregninger til at afslutte og lukke åbne dialoger.",
+     "Åbn opdateringer. Vælg at downloade og installere nu eller udskyde. Under downloading, skal du klikke på procentvis indikator for at annullere.",
+     "Efter genstart, tjek versionen i header. Klik på den for programinformation og udgivelsesnoter. Tryk på Alt og brug menuen Hjælp til at skifte automatisk opdateringskontrol."
+    ],
+    "note": "Installationsprogrammet har ingen digital udgiversignatur. Brug den officielle projektudgivelse. Opdateringsfunktionen kontrollerer blandt andet SHA-256-kontrolsummen."
+   }
+  ]
+ },
+ {
+  "id": "home",
+  "title": "Hjem, skabeloner og arbejdsområde",
+  "keywords": "hjem nyere historie skabelon slette vindue monitor paneler layout zoom sidebar dock Startside",
+  "intro": "Brug husikonet i headeren til at vende hjem mellem job. Tryk Esc for at vende tilbage til det aktuelle projekt.",
+  "topics": [
+   {
+    "title": "Åbn den rigtige version",
+    "steps": [
+     "Vælg et af de seneste tolv projekter. Miniaturen viser en tidligere tilstand. Filer åbnet via fildialogen indlæses fra disken igen.",
+     "Projekter, der falder ind i vinduet, kan opføres som lokale kopier. Hvis du har flyttet eller redigeret filen andetsteds, så åbn originalen gennem projektfildialogen.",
+     "Fjern forældede historieindgange. Den oprindelige fil bliver på disken. I bunden kan du vælge, om du skal vise startsiden ved opstart."
+    ]
+   },
+   {
+    "title": "Forbered gentagelser",
+    "steps": [
+     "Åbn et konfigureret projekt. Klik på huset, gå til skabeloner og gemme det nuværende projekt som en skabelon. Giv det et navn som \"Birch hylde 18 mm\".",
+     "Åbn skabelonen for næste ordre. Den omfatter tegninger, maskinprofil og ethvert eksisterende layout. Gennemgang af lagre, opholdsområder og mængder. Gem det nye job under sit eget navn."
+    ]
+   },
+   {
+    "title": "Gør mere plads til tegningen",
+    "steps": [
+     "Brug visningskontrollerne til at udvide planen. Tryk på Esc for at genoprette sidebarerne. I et smalt vindue, skifte mellem dele, plan og ark i bunden.",
+     "I et bredt vindue, dobbeltklik på en paneloverskrift. Træk efter titlen og ændre størrelse fra nederste højre. Double- klik igen for at dokke det.",
+     "Gem og husk dit foretrukne layout i visningskontrollerne. Gendanne standarden for at nulstille den. Et nyt vindue åbner sit eget projekt på næste display, hvis det er tilgængeligt."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Gem og gendan projekter",
+  "keywords": "cmrede gemme åben backup gendanne gendannelse datatab fil fanen nedbrud autogem fil association Explorer dobbelt-klik ikon",
+  "intro": "En .cmnest fil indeholder tegninger, indstillinger, mængder og det valgte layout. En DXF eksport indeholder kun den eksporterede geometri. Hold projektfilen adskilt.",
+  "topics": [
+   {
+    "title": "Håndter flere job",
+    "steps": [
+     "Brug + til en ekstra fane. Ny erstatter indholdet af den aktuelle fane. En prik foran navnet viser, at der er ændringer, som ikke er gemt.",
+     "Anvend dine ændringer i 2D editoren først. Derefter besøge hver ændret fane og tryk på Ctrl+S. Vælg en projektmappe uden for installationsmappen.",
+     "Før test forskellige mængder, gemme en anden kopi. Åbn en eksisterende .cmnest ved hjælp af den åbne kommando eller slip det ind i vinduet på egen hånd.",
+     "Se efter det grønne og turkise ikon for .cmnest-filer i Windows Stifinder. Et dobbeltklik åbner et nyt vindue, hvis CM Nesting allerede kører. Hvis Windows åbner et andet program, skal du højreklikke og vælge Åbn med og derefter CM Nesting."
+    ]
+   },
+   {
+    "title": "Genoptag efter en afbrydelse",
+    "steps": [
+     "Åbn lokale sikkerhedskopier fra view panelet. Sammenlign projektnavne og tidsstempler. At vælge en sikkerhedskopi åbner den i et nyt faneblad.",
+     "Gennemgå tegninger, mængder og layout. Først gemme det gendannede projekt under et nyt navn. Kun derefter bruge bin ikonet til at fjerne forældede sikkerhedskopier."
+    ],
+    "note": "Når det er aktiveret, kontrollerer backup cirka en gang i minuttet for ændrede projekter med tegninger. Åbn dialoger, aktive beregninger og ventende editor redigeringer kan forsinke en backup. Hold en separat kopi af vigtige filer fra computeren."
+   }
+  ]
+ },
+ {
+  "id": "import",
+  "title": "Importér CAD- filer på den korrekte skala",
+  "keywords": "DWG DXF ASCII SVG import skala tommer enheder lag ramme lasso tekst begrænser tolerance",
+  "intro": "Start med en tegning hvis ydre dimension du kender. Hvis enheden tager fejl, vil huller og værktøjsstørrelser være ude af proportioner med den del.",
+  "topics": [
+   {
+    "title": "Forbered filer",
+    "steps": [
+     "Konvertér tekst til skitser. Gem flade tegninger som ASCII DXF, SVG eller DWG med 2D geometri i modelrummet. Særlige DWG objekter og 3D faste stoffer kan udelades. Til faste stoffer anvendes ukomprimeret STEP eller STP.",
+     "Indlæs CAD-filer ved hjælp af importknappen eller smid flere tegninger ind i vinduet. Den første import erstatter den uberørte demo. Læs importmeddelelserne og sammenlign antallet af fundne dele."
+    ],
+    "note": "Hvert projekt giver op til 100 tegninger, 25 MB pr. kildefil og 65 MB CAD kildedata i alt. Split store ordrer, hvis det er nødvendigt."
+   },
+   {
+    "title": "Korrekt enhed og lag",
+    "steps": [
+     "Klik på kontrolikonet ved siden af filnavnet. Hvis en 254 mm del kun måler 10 mm, kontrolleres det, om kilden er trukket i tommer. Vælg tommer som tegneenhed, hvis det er relevant.",
+     "Afmarkér dimensioner, titelblokke og byggelag. Ignorer kun den yderste ramme, hvis det virkelig er den trækkende grænse. Ellers mister du den ydre kontur.",
+     "Vælg en lille sammenføjning tolerance. Forøg kun endpoint-tærsklen for faktiske huller. Læsning af filen igen nulstiller valg, navne og mængder for denne fil. Rechetch den kendte dimension."
+    ]
+   },
+   {
+    "title": "Vælg dele",
+    "steps": [
+     "Klik på et filnavn og åbn CAD-markeringen. Klik på en del for at skifte den. Lasso udvælger fuldt indhyllede dele. Hold Shift for at tilføje mere.",
+     "Tjek indlejrede konturer. En indvendig lukket kontur danner en udskæring. En anden kontur inde i åbningen udgør en separat del. Åbne stykker fremstår som makulerede røde linjer og er udeladt fra eksport."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "step",
+  "title": "Projicér STEP-modeller på en plade",
+  "keywords": "STEP STP 3D model projektionsapparat ansigt organer se XY XZ YZ tykkelse hul",
+  "intro": "Understøttende ansigtet bestemmer hvilken side der hviler på arket. For en 400 × 60 × 18 mm strimmel kan det forkerte ansigt dreje en tykkelse på 18 mm til 60 mm.",
+  "topics": [
+   {
+    "title": "Vælg en passende projektion",
+    "steps": [
+     "Vælg STEP- eller STP-filen. Åbn 3D-modellen, træk for at dreje den, og vælg det ønskede emne på listen.",
+     "Brug ansigtskanalen til at vælge et fladt ydre ansigt. Undersøg den resulterende skitse i konturens synspunkt. For aksis- justerede dele kan du også vælge XY, XZ eller YZ i importindstillinger.",
+     "Vis alle de krævede kroppe. Ved anvendelse af projektionen bruges kun synlige kroppe. En ny projektion erstatter tidligere 2D redigeringer til denne fil."
+    ]
+   },
+   {
+    "title": "Kontrolhuller og dybde",
+    "steps": [
+     "Tjek den tredje dimension i listen over dele. Det indikerer projekteringsdybde. Sammenlign det med den faktiske stock tykkelse og vælg det korrekte materiale.",
+     "Sammenlign gennem åbninger med den originale tegning. Planlæg blinde huller, moddræn, lommer og vinklede huller separat i CAM. For åbne skaller og friformsoverflader, tjek også den ydre profil."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "editor",
+  "title": "Tegn og redigér i 2D-editoren",
+  "keywords": "tegne rektangel cirkel polygon hul node polyline gravering lomme guide lag kontur offset dogbone T- knogle",
+  "intro": "Tegn starter en ny tegning. 2D editoren åbner den valgte fil. Følgende dimensioner er til træning. Alle værdier er i mm og Y stiger nedad.",
+  "topics": [
+   {
+    "title": "Træning med et rektangel og et gennemborende hul",
+    "steps": [
+     "Start en ny tegning og vælg rektanglet. I geometripanelet sættes begge startkoordinater til 0, bredde til 120 og højde til 60. Klik på trækknappen til højre. Tryk på Hjem for at passe til visningen.",
+     "Vælg hulværktøjet. Sæt centrum X til 20, centrum Y til 30 og diameter til 6. Tegn hullet. Den burde være til venstre inde i rektanglet, halvvejs oppe.",
+     "Kontroller omridset og påfør tegningen. I CAD-markeringen, bekræftes der præcis en 120 × 60 mm del med et gennemboringshul."
+    ]
+   },
+   {
+    "title": "Freeformskitser og redigeringer",
+    "steps": [
+     "Brug polyline- værktøjet til at tilføje punkter i rækkefølge. Klik på det første punkt for at lukke konturen. Indtast afslutter en åben sti. Brug nodeværktøjet til at trække point eller klikke på en kant for at tilføje et punkt.",
+     "Vælg en sti. Skift tilføjer stier til valget og et dobbeltklik indeholder indre konturer. Juster position, størrelse eller rotation til højre. Tryk på Ctrl+G til grupperelaterede stier.",
+     "Brug lag til at skelne konturer, huller, lommer, gravering og guider. Udtrykkeligt tildele gravering til åbne gravering stier. Guider er udeladt fra eksporten."
+    ]
+   },
+   {
+    "title": "Skift hjørner og forskudt bevidst",
+    "steps": [
+     "Vælg en passende kontur og åbne reparation værktøjer. Indtast den planlagte snitterdiameter. Dogbone og T- Bone tilføje relief til firkantede inde hjørner. T-bone 1 følger den foregående kant og T-bone 2 den næste.",
+     "Efter anvendelse af relief, kontrollere hvert ændret hjørne. Brug Ctrl+Z til at fortryde om nødvendigt."
+    ],
+    "note": "Offset ændrer selve tegningen. En positiv værdi udvider også udvalgte udskæringer. Denne ændring skal tages i betragtning, når der anvendes skærerkompensation i CAM."
+   }
+  ]
+ },
+ {
+  "id": "checks",
+  "title": "Kontrollér geometrien og ret fejl",
+  "keywords": "check åben stikket duplikeret hul tæt skæringspunkt reparation værktøj clearance fejl advarsel Kontrollér",
+  "intro": "Kontroller tegningen før du arrangerer dele og tjek det færdige layout igen bagefter. Selv en lukket kontur kan være for lille til den valgte klippeskærer.",
+  "topics": [
+   {
+    "title": "Find og rette problemområder",
+    "steps": [
+     "Åbn Check, vælg et problem og inspicer detaljerne. Først skal det fastslås, om linjen skal være en skæring, en gravering eller en vejledning.",
+     "For støtteberettigede spørgsmål, den duplikerede fjernelse værktøj fjerner matchende stier med samme operation, lag og gruppe. Afstandsreparation kan tilføje en lige kant på tværs af et passende mellemrum på op til 0,5 mm.",
+     "Hvis forbindelsen er tvetydig, redigeres endepunkterne i 2D editoren. Med intet valgt, den rene og slutte kommando påvirker alle synlige stier. Tjek først udvælgelsen og tolerancen.",
+     "Undersøg redigeringen i editoren. Ctrl+Z ændrer det. Anvendelse af ændringerne erstatter den redigerede tegning og kasserer det gamle layout. Arranger delene igen."
+    ]
+   },
+   {
+    "title": "Kontroller layoutet før eksport",
+    "steps": [
+     "Kontroller clearancer mellem dele og til ark kanter og holde-out zoner. Gennemgå stramme indvendige hjørner og små åbninger mod det faktiske værktøj.",
+     "Hvis en ældre plan udløser en kurverydningsadvarsel, bevares dens positioner i første omgang. Korrekt smalle huller eller omarrangere delene og kontrollere konturer igen."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parts",
+  "title": "Antal, fiberretning og afstande",
+  "keywords": "dele liste egenskaber mængde rotation vinkel korn retning mellemrum afstand margin udskæringer Dele",
+  "intro": "Listen til venstre repræsenterer ordren. Afkrydsningsfeltet afgør om et element er inkluderet. Søgeikonet filtrerer kun det, du ser.",
+  "topics": [
+   {
+    "title": "Sæt mængder og rotationer",
+    "steps": [
+     "Klik på et delnavn eller åbn Egenskaber. Sæt navn, mængde og enhver materiel override. En del, der anvender standardpladematerialet, følger valget til højre.",
+     "Sæt projektets rotationsregel til højre. For træfronter, der allerede er tilpasset kornet, giver 180 ° mulighed for en halv drejning i flyet, men udelukker kvartsvingene. For en retningsbestemt mønster, deaktivere rotation.",
+     "Brug rotationsforøgelse i Egenskaber til at tilsidesætte reglen for en individuel del. Vend tilbage til projektets indstilling for at arve det globale valg. Træforpremieren kan ikke spore kornretning."
+    ]
+   },
+   {
+    "title": "Planmarginer og -huller",
+    "steps": [
+     "Margenen holder kanterne fri. Delgabet er den mindste afstand mellem de nominelle omrids. En 1200 mm plade med 10 mm margen på begge sider af bladene 1180 mm brugbar bredde.",
+     "Aktivér brug af udskæringer, hvis små dele kan passe ind i større åbninger. Kontroller arbejdsforholdene og rækkefølgen af indre operationer senere i CAM."
+    ],
+    "note": "Ændrede størrelser, geometri, lager- eller pladedimensioner kan kassere layoutet og dets låse. Gem alle layout du vil beholde først."
+   }
+  ]
+ },
+ {
+  "id": "materials",
+  "title": "Materiale · Standardplade",
+  "keywords": "materiale katalog bibliotek pris tykkelse krydsfiner standard ark størrelse bredde højde Materiale",
+  "intro": "Tykkelse beskriver materialets dybde. Bredde og højde til højre beskriver overfladen set ovenfra. En 1200 × 800 × 18 mm plade kræver alle tre værdier.",
+  "topics": [
+   {
+    "title": "Opret et materiale",
+    "steps": [
+     "Åbn materiale og vælg nyt. Giv det et særskilt navn som \"Birch B / BB\", vælg gruppen og indtast tykkelse og pris pr. kvadratmeter.",
+     "Gør det til standard, hvis det er nødvendigt, og gem. Klik på et eksisterende element for at redigere det. Kun ubrugte materialer kan slettes.",
+     "Under standardpladen, skal du selv vælge et materiale og størrelse eller indtaste bredde og højde. Swapknappen bytter disse to målinger. Recheck orientering bagefter."
+    ]
+   },
+   {
+    "title": "Arbejde med flere tykkelser",
+    "steps": [
+     "Tildel undtagelser i Egenskaber. Du kan anvende ét materiale på hver del af en tegning. Kontroller først om alle dele i filen virkelig deler det samme materiale.",
+     "Hvis det er nyttigt, skal du aktivere tykkelse fra STEP under Materiale. Gennemgå den foreslåede materialetype og tilføje matchende ark i Stock for hver kombination af materiale og tykkelse."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stock",
+  "title": "Administrer lager og reststykker",
+  "keywords": "beholdningsopgørelse offcut rest tilføje størrelse skabelon fratrække lokaliseringspris pr. ark manglende materiale Lager",
+  "intro": "Aktien tilhører det nuværende projekt. Genberegning bruger ikke optælling. En lokal lagerskabelon bærer din reviderede beholdning over til nye blanke projekter.",
+  "topics": [
+   {
+    "title": "Foreligger der ikke dokumentation for, at der er tale om en EU-varemærkeansøgning,",
+    "steps": [
+     "Åbn Stock og klik på standardpladen. Sæt mængden til det tal der rent faktisk er tilgængeligt. Deaktivér standardformatet for kun at bruge de resterende størrelser.",
+     "Tilføj en ark størrelse eller offcut. Indtast materiale, bredde, højde, placering og mængde. En tom enhedspris bruger kvadratmetersatsen. En pris på €0 tæller som gratis i estimatet.",
+     "Tillad ekstra ark til højre, hvis ordren kan kræve flere. Kontrollér lagerbeholdningen for hver tykkelse, når softwaren rapporterer manglende materiale."
+    ]
+   },
+   {
+    "title": "Opdatér lager efter skæring",
+    "steps": [
+     "Mål den brugbare offcut. Åbn aktie og derefter skabelonen styrer. Vælg, om de planlagte ark skal trækkes fra, eller vælg passende rektangulære afklip.",
+     "Når du holder offcuts, programmet automatisk fratrækker ark, der anvendes i skabelonen og runder offcut dimensioner ned. Gem skabelonen. Tjek resultatet i dit næste blanke projekt."
+    ],
+    "note": "Gemmer en aktie skabelon erstatter den forrige på denne computer. Åbne projekter holder deres egne aktier. Forklar samtidig ordrer selv."
+   }
+  ]
+ },
+ {
+  "id": "zones",
+  "title": "Spærreområder",
+  "keywords": "fastgørelsesbeslag skrue knude defekt holde zone hindring polygon højde Z clearance kvote split ark Spærrezoner",
+  "intro": "Der placeres ingen dele i et spærreområde, heller ikke ved nul højde. Højden angiver, hvor langt hindringen rager op over pladen.",
+  "topics": [
+   {
+    "title": "Eksempel med stativ",
+    "steps": [
+     "Åbn spærreområder og vælg pladeformat øverst. Brug en plade på 1600 × 1000 mm. Tegn et rektangel eller brug + for at tilføje et område.",
+     "Vælg en stativ og indtast X 640, Y 385, bredde 180, længde 130 og højde Z 145 mm. X løber lige fra venstre kant, Y ned fra toppen. Koordinaterne refererer til øverste venstre side af det indrammede rektangel.",
+     "Indtast en ekstra godtgørelse, hvis det er nødvendigt. Med et 8 mm delmellemrum og en 5 mm-kvote holder søgningen mindst 13 mm fri af denne zone. Gennemgå position og højde i 3D preview og anvende ændringerne."
+    ]
+   },
+   {
+    "title": "Ekskl. en defekt på blot et ark",
+    "steps": [
+     "Vælg en cirkel eller ellipse for en knude. For en uregelmæssig defekt, skal du vælge en polygon, klikke på vinkelspidserne i rækkefølge og lukke den. Edges må ikke krydse.",
+     "Sæt typen til knude eller defekt. For en flush overflade, indstille Z til 0. Flyt eller rotere området. Vælg små eller overlappende områder fra listen.",
+     "Hvis formatet har flere ark på lager, skal du opdele ét ark før du anvender ændringerne. Kun dette ark vil modtage udkastet. Uden opdeling gælder ændringen for hele formatet."
+    ]
+   },
+   {
+    "title": "Genbrug tilbagevendende positioner",
+    "steps": [
+     "Åbn skabeloner, indtast et navn og gem arrangementet. Indsætter en skabelon tilføjer sine zoner på deres lagrede positioner. Tjek for duplikater.",
+     "Et format giver op til 250 zoner. Hvis en ændret zone krydser en del, arrangere igen. At ændre kun højden i zonedialogen bevarer layoutet."
+    ],
+    "note": "DXF-filen indeholder ingen spærrezoner. Kontrollér i CAM, at der er plads til værktøj, holder og spindel, og gennemgå alle bevægelser over spændebeslagene."
+   }
+  ]
+ },
+ {
+  "id": "machines",
+  "title": "Maskinprofiler",
+  "keywords": "CNC maskine cutter profil oprindelse arbejde kuvert værktøj bibliotek workholding skrue hoved feed Maskinprofiler",
+  "intro": "En maskinprofil kombinerer arbejdskonvolut, oprindelse, værktøj, priser og tilbagevendende inventar. Et gemt projekt beholder sin egen kopi af den aktive profil.",
+  "topics": [
+   {
+    "title": "Definer maskiner og værktøjer",
+    "steps": [
+     "Åbn CNC, klik på maskinprofiler eller det aktuelle profilnavn øverst og vælg Ny. Indtast navn, brugbar bredde X, længde Y og tilgængelig højde Z over tabellen.",
+     "Vælg separat XY oprindelse for maskinen og arbejdsemnet. Vælg toppen eller bunden af arket som Z-reference. Indtast hurtig hastighed i mm / min og timemaskine hastighed.",
+     "Tilføj skærere under værktøj, herunder diameter, foderhastighed og dybde per pass. Vælg standardklippevælgeren. Erstat alle eksemplarværdier med verificerede data for din maskine."
+    ]
+   },
+   {
+    "title": "Påfør inventar med profilen",
+    "steps": [
+     "På fanen for opspænding tilføjer du spændetvinger eller skruer. Angiv skruehovedets omrids og højde over pladen. Mål X og Y fra standardpladens øverste venstre hjørne.",
+     "Anvend inventar til profilen, gemme det og bruge det i projektet. Yderligere ark størrelser bevarer deres egne keep- out zoner. Optag knuder på det tilsvarende ark.",
+     "Hvis du ofte skifter maskine, skal du aktivere profilvalg, når du åbner et projekt. Efter ændring af en lokal skabelon, skal du anvende det på projektet igen."
+    ],
+    "note": "Ved en plade på 18 mm og et maksimalt fremspring på 45 mm sammenlignes 63 mm med den tilgængelige Z-højde. Uegnede plader udelades. Målkontrollen registrerer ikke kollisioner under bevægelse."
+   }
+  ]
+ },
+ {
+  "id": "optimize",
+  "title": "Styr optimering",
+  "keywords": "optimere arrangere beregne søgetidsgrænse skyderen affald objektive omkostninger rest kontinuerlig annullere Optimér",
+  "intro": "Søgningen favoriserer layout med flere dele placeret. Når tallene stemmer, bestemmer dit mål. En længere søgning kan forbedre et layout, men kan ikke garantere den bedste løsning.",
+  "topics": [
+   {
+    "title": "Vælg et mål",
+    "steps": [
+     "Åbn Optimise. Vælg lavt affald for at reducere ubrugt areal, færre ark, når hver ændring tager tid, eller en stor offcut til fordel for en enkelt rektangulær reserve.",
+     "Den lave materialeomkostningsmulighed sammenligner helartede priser. Kort rejseoversigt tomme bevægelser mellem konturer. Tjek priser og emnet oprindelse først.",
+     "For en første sammenligning, prøv 10 sekunder og 3 layouts. Start søgningen med det samme eller juster skyderne over Arranger dele og start der."
+    ]
+   },
+   {
+    "title": "Justér en kørende søgning",
+    "steps": [
+     "Sæt tidsgrænsen mellem 0,1 og 3600 sekunder og antallet af layouts fra 1 til 12. Forberedelsen og den endelige kontrol tager ekstra tid. En grundig søgning tester flere positioner og swaps.",
+     "Se forsøg og placeret tælle i forhåndsvisningen. Brug \"+ 30 s\" til at udvide en tidsbestemt søgning. Accepter det bedste layout til at afslutte tidligt. Accepterer en delvis layout efterlader dele mangler.",
+     "Aktivér kontinuerlig søgning til at køre indtil du accepterer et layout. Fristen for første og senere runde kan vare længere. Accepter resultatet eller aflys for at vende tilbage til det forrige layout."
+    ],
+    "note": "Slå kontinuerlig søgning fra igen for din næste tidskørsel."
+   }
+  ]
+ },
+ {
+  "id": "performance",
+  "title": "Systemets ydeevne · CPU, RAM",
+  "keywords": "processorkerner flertrådet CPU-belastning udnyttelse RAM hukommelse Footer gået langsomt Samlet CPU",
+  "intro": "Klip planen udnyttelse foranstaltninger materiel brug. CPU-figuren i fodgængeren måler hvor travlt computeren er. Disse procentsatser beskriver forskellige ting.",
+  "topics": [
+   {
+    "title": "Sæt computerressourcer",
+    "steps": [
+     "Åbn Optimiser og find CPU 's ydelsesvælger. Energibesparelse bruger én beregningstråd. Balanceret bruger omkring halvdelen af de detekterede logiske processorer, op til fire.",
+     "Vælg en manuel grænse eller lad alle detekterede logiske processorer med maksimal ydeevne. Anvend ændringen. Foretrukken er lokal til denne computer.",
+     "Antallet af nyttige forsøg og estimerede hukommelsesbehov begrænser trådene faktisk startede. Nogle opgaver afsluttes tidligere. Små projekter kan få lidt ud af at bruge flere tråde."
+    ]
+   },
+   {
+    "title": "Læs fodgængerweather condition",
+    "steps": [
+     "Aktivér Vis præstationsdata i Indstillinger hvis det er nødvendigt. I Windows-version, klik på sidefod. Se forløbet tid og aktive beregning tråde under en søgning.",
+     "Sammenlign den samlede CPU-belastning med CM Nestings andel. Individuelle aflæsninger repræsenterer logiske processorer. En fysisk kerne kan give flere logiske processorer. Den fysiske kerne tæller vises, når det er muligt fra Windows.",
+     "RAM viser brugt og samlet hukommelse. CM Nesting lægger processernes arbejdssæt sammen som et skøn. Delt hukommelse kan blive talt flere gange."
+    ],
+    "note": "Hvis hukommelsen er stram, reducere tråden grænse og lukke ubrugte projekter efter at have gemt dem. Sammenlign kører ved hjælp af samme job og mål."
+   }
+  ]
+ },
+ {
+  "id": "variants",
+  "title": "Varianter",
+  "keywords": "layout resultater udnyttelse netto offcut affald manglende dele sammenligne omkostninger Varianter",
+  "intro": "Layout med identisk udnyttelse kan efterlade meget forskellige offcuts. En kontinuerlig strimmel kan være mere nyttig for den næste rækkefølge end mange små huller.",
+  "topics": [
+   {
+    "title": "Vurdering af alternativerne",
+    "steps": [
+     "Anmoder om mere end et layout i Optimise før start. Åbn layouts efter søgningen. Der er kun forskellige løsninger. Den ønskede optælling er et maksimum.",
+     "Sammenlign manglende dele og ark tæller først. Derefter gennemgå materialeomkostninger, affald, største rektangulære offcut og estimerede rejse. For flere ark, inspicer hvert ark nummer på tur.",
+     "Klik på din foretrukne forhåndsvisning. Dette vælger hele layoutet på tværs af alle ark. Gem det før du foretager yderligere ændringer."
+    ],
+    "note": "For eksempel giver 0,72 m² netto del areal på 0,96 m² ark giver 75% udnyttelse. Huler er ikke omfattet af nettoarealet. Denne procentdel angiver ikke, om ordren er fuldstændig."
+   }
+  ]
+ },
+ {
+  "id": "manual",
+  "title": "Flyt dele i planen manuelt",
+  "keywords": "manuel bevægelse justere distribuere duplikeret låseposition vinkel gruppe snap partiel optimering højreklik",
+  "intro": "Ændre placeringen af en del af cut planen. For at ændre dens form, skal du åbne 2D editoren.",
+  "topics": [
+   {
+    "title": "Placer en gruppe præcist",
+    "steps": [
+     "Klik på en del og tilføje andre med Ctrl + klik. Træk udvælgelsen sammen. Hold Alt midlertidigt deaktivere snapping mens du trækker.",
+     "Højre-klik for at redigere position og vinkel. X og Y henviser til det indrammede rektangel. Y starter øverst, medmindre du vælger den nederste kant. En gruppe vinkel beskriver yderligere rotation.",
+     "Brug indstillings- og fordelingskontrollerne til en fælles kant eller lige stor afstand. Med tre eller flere dele og ingen fast mellemrum, de to ydre positioner forbliver sat. Gaps gælder for de hoppende rektangler."
+    ]
+   },
+   {
+    "title": "Omarrangere kun markerede dele",
+    "steps": [
+     "Højre-klik og optimere udvælgelsen. Alle andre dele bliver her. Før en fuld søgning, lås alle positioner du har brug for at holde. Lås dem op for at redigere igen.",
+     "Flytning af dele til et andet ark kræver en kompatibel plade allerede i brug. Duplikering ser ud til at være ledig plads og øger den ønskede mængde for ordredele. Tjek listen over dele.",
+     "Tryk på Ctrl+Z for at fortryde den sidste redigering og Ctrl+Y for at gengøre den. Hvis et træk afvises, skal du kontrollere at holde zoner ude, rydde op og tillade rotationer."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "measure",
+  "title": "Mål konturer og afstande",
+  "keywords": "Mål dimensionspunktets afstand radius diameter cirkel vandret lodret holde Mål",
+  "intro": "Brug Mål på det aktive ark for at finde, for eksempel, den mindste afstand mellem en klemme og en forkant.",
+  "topics": [
+   {
+    "title": "Vælg en måletilstand",
+    "steps": [
+     "Vælg korteste afstand. Klik på to forskellige dele, pladekanter eller holde-out zoner. Kontroller hvilke konturer der er markeret.",
+     "Vælg punkt-til-punkt, vandret eller lodret afstand. Klik på start og slut. Hold Alt til at omgå snapping til konturer.",
+     "I diameter og radius tilstand, klik på en anerkendt cirkel én gang. En polygon lavet af korte lige segmenter kan mangle cirkel data."
+    ]
+   },
+   {
+    "title": "Behold dimensioner",
+    "steps": [
+     "Hold dimensionen ved hjælp af knappen ved siden af tilstanden. Delmellemrum følger delpositioner. Fripunktsdimensioner forbliver på de oprindelige koordinater.",
+     "Bin fjerner den sidst gemte dimension på det aktuelle ark. Esk- udgangens måletilstand. Et helt omberegnet layout starter uden dimensionslinjer."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "title": "Delbibliotek",
+  "keywords": "dele bibliotek cmteile gemme foretrukne kategori mappe import eksport backup Bibliotek",
+  "intro": "Det lokale bibliotek gemmer individuelle 2D konturer og deres operationer. Behold projektfilen for en original STEP model eller et helt job.",
+  "topics": [
+   {
+    "title": "Gem og find en del",
+    "steps": [
+     "Åbn biblioteket og spar en del fra projektet. Alternativt højreklik på en del af planen og gemme den til biblioteket.",
+     "Giv det et beskrivende navn, mappe og kategori. Stjerne ofte brugte dele. Søg efter navn eller materiale i dit næste projekt og inspicer forhåndsvisningen.",
+     "Kontroller materiale, tykkelse og mængde. Tilføjelse til ordren udvider dellisten. For en fylddel er mængden begrænset til antallet af ekstra."
+    ]
+   },
+   {
+    "title": "Overfør biblioteket",
+    "steps": [
+     "Eksportér biblioteket. Behold .cmteile-filen som backup. Åbn Bibliotek på destinationscomputeren, vælg import og vælg denne fil.",
+     "Gennemgå de tilføjede dele. Eksisterende poster bevares. Biblioteket rummer op til 500 dele med en samlet grænse på 25 MB."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fillers",
+  "title": "Udfyld ledige områder",
+  "keywords": "fylddele fylder ubrugt plads ekstra mængde prioritet turkis reserve automatisk minimum offcut Udfyld ledige områder",
+  "intro": "Fyldere bruger tomme områder på ark, der allerede er i brug. Ordredele bliver i deres positioner. Alle bestilte dele skal placeres først.",
+  "topics": [
+   {
+    "title": "Planlæg ekstra kopier",
+    "steps": [
+     "Hvis en del kun er til udfyldning, skal afkrydsningsfeltet rykkes i dellisten før ordren arrangeres. Arranger delene og åbn Fyld ubrugt plads ved siden af arkvælgeren.",
+     "Vælg det aktuelle ark eller alle besatte ark. For eksempel aktivere en disk med minimum 0, max 15 og høj prioritet. Minimumsmængderne tages først i betragtning. Den samlede grænse er 500 dele.",
+     "Om nødvendigt reserveres et rektangel som 300 × 200 mm på hvert ark. Brug 0 × 0 mm til ingen reserve. Begynd at fylde. Hvis kravene ikke kan opfyldes, sænkes minimums- eller reserverne."
+    ]
+   },
+   {
+    "title": "Gennemgå eller fjern ekstramateriale",
+    "steps": [
+     "Tjek turkise dele markeret F i layout. Ordremængderne forbliver uændrede. Ark DXF filer omfatter de ekstra konturer på de sædvanlige operationslag.",
+     "Fjern en enkelt fyldstof ved at højreklikke på den eller fjerne flere fra Udfyld ubrugt plads. Ctrl+Z genopretter den forrige tilstand.",
+     "For gentagne ordrer vælge alle ark, aktivere påfyldning efter arrangement og gemme reglerne. Uden automatisk fyldning, omarrangerer fjerner eksisterende ekstras."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viewer",
+  "title": "Undersøg et layout i 3D",
+  "keywords": "3D plan træ materiale preview rotere zoom gennemsigtige gule sorte røde højder",
+  "intro": "3D-planen viser det aktuelle ark med de arrangerede dele. 3D-modellen er til at vælge den støtte ansigt af en importeret STEP solid.",
+  "topics": [
+   {
+    "title": "Kontroller arbejdsbedrift",
+    "steps": [
+     "Vælg en plade og åbn 3D-planen. Træk for at dreje og hold Shift nede, mens du trækker, for at flytte visningen. Zoom med musehjulet og tilpas med F.",
+     "Klik på en del eller en liste indgang. Isoler udvælgelsen for at se det alene. Vis alle objekter igen for at gendanne overblikket. Brug forreste eller højre visninger til at sammenligne højder.",
+     "Sort og gul indikerer armaturer, rød og sort indikerer fejl. Vis højder eller gør holde-out zoner gennemsigtige. Ændring af materiale preview eller skjule dele ændrer ikke denne cut plan."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cnc",
+  "title": "Fræsere, holdebroer og skærerækkefølge",
+  "keywords": "CNC cutter værktøj diameter feed dybde pass faner broer ordre tidsforbrug CAM",
+  "intro": "Brug CNC til at forberede jobbet og få et skøn. Oprette en rigtig bearbejdning bagefter i CAM.",
+  "topics": [
+   {
+    "title": "Kontrollér værktøjs data",
+    "steps": [
+     "Åbn CNC. Klik på et værktøj eller oprette en ny. Kontroller diameter, fodring i mm / min og dybde i mm pr. pass. Gem og vælg værktøjet.",
+     "Brug om nødvendigt værktøjsdiameteren som mindste afstand. Er afstanden mindre end den aktive fræsers diameter, så ret den og beregn igen. Kontrollér også kantafstande og værktøjskorrektion i CAM."
+    ]
+   },
+   {
+    "title": "Gennemgå faner og skære rækkefølge",
+    "steps": [
+     "Indstil fanebladsbredden, aktivér fanebladsforslag og anvend. Efter beregning genåbne CNC og inspicere skæring sekvens.",
+     "Kontroller at indre operationer går forud for den omgivende ydre kontur. Foreslåede faner til opbevaring gælder lige yderkanter. Definer de faktiske faner i CAM."
+    ],
+    "note": "Estimatet bruger konturlængder, passerer, foder og tomme bevægelser. Lommer og stik tæller som et kredsløb. Opsætning, opsætning, acceleration og fuldstændig aflæsning af lommen er udelukket."
+   }
+  ]
+ },
+ {
+  "id": "dxf",
+  "title": "Eksportér plader og enkelte dele som DXF",
+  "keywords": "DXF R12 R2000 ZIP eksportlag farver ACI ark omrids oprindelse cirkler buer etiketter gravering DXF",
+  "intro": "DXF åbner en forhåndsvisning af den eksporterede geometri i mm. Du kan eksportere dele, før du arrangerer dem. En ark fil kræver en cut plan.",
+  "topics": [
+   {
+    "title": "Vælg anvendelsesområde og oprindelse",
+    "steps": [
+     "Vælg profilen og et kompatibelt DXF format, R12 eller R2000. Vælg et ark eller en individuel del som anvendelsesområde. En individuel del holder sin oprindelige orientering.",
+     "Vælg en ZIP-fil med én DXF-fil pr. plade eller emnetype, hvis du vil gemme flere filer. Den anden mulighed giver én fil pr. aktiv type uanset antal.",
+     "Placering af alle ark side om side justerer deres nederste kanter. Indtast afstanden mellem lagner. Oprindelsen gælder derefter for hele tegningen. Den orange crosshair vises kun i forhåndsvisningen."
+    ]
+   },
+   {
+    "title": "Gennemgå lag og kurver",
+    "steps": [
+     "Aktivér sande cirkler og buer for at bevare kendte cirkulær geometri. Punktsekvenser som f.eks. STEP-fremskrivninger er fortsat polyliner. Tjek smalle huller langs buede kanter.",
+     "Åbne lag og farver. For ydre snit, indvendige snit, huller, lommer og gravering, vælg om hvert lag, navn og farvekort skal eksporteres fra 1 til 255. Ukontrollerede lag er udeladt.",
+     "Zoom med musehjulet, træk for at flytte tegningen, og dobbeltklik for at tilpasse den til vinduet. Kontrollér advarslerne. Gem eventuelt indstillingerne. Gem DXF-filen eller ZIP-arkivet med flere filer."
+    ],
+    "note": "Ark skitser og etiketter tilføje geometri. Delnumre og navne er graverende slagtilfælde. Mærkater kan udelades, hvis der ikke er tilstrækkelig plads. Verificer hvilke linjer der skal bearbejdes."
+   }
+  ]
+ },
+ {
+  "id": "estlcam",
+  "title": "Send en DXF til Estlcam",
+  "keywords": "Estlcam Plus CAM sender åbent værktøj dybde lag navn sekvens oprindelse T02 cutter",
+  "intro": "Estlcam-profilen bruger ASCII DXF R12 i mm med en bund- venstre oprindelse. Ark omrids og etiketter starter deaktiveret. Estlcam Plus kan også tilføje værktøj og dybde til lagnavne.",
+  "topics": [
+   {
+    "title": "Tildel værktøj og dybder",
+    "steps": [
+     "Åbn DXF og vælg Estlcam Plus. Kontroller arbejdsartens oprindelse fra maskinens profil mod krydsfeltet. Sammenlign koordinatområdet med den planlagte indstilling.",
+     "Åbne værktøjer og dybder. Vælg en cutter for hver operation og aktivér de ønskede lagnavnoplysninger. Med dybder aktiveret, blank snit og huldybder bruger pladetykkelse. Indtast separate værdier for at inkludere dybder til lommer, stik og tekst.",
+     "Læs AUSSEN_T02_D3P175_Z18 som ydre profil, værktøj 2, diameter 3,175 mm og dybde 18 mm. Spil den foreslåede skæring sekvens eller inspicere det trin for trin."
+    ]
+   },
+   {
+    "title": "Åbn og tjek en fil",
+    "steps": [
+     "Vælg en enkelt DXF i stedet for ZIP output. I Windows-udgaven, skal du bruge knappen til at åbne i Estlcam. Vælg det installerede Estlcam CAM program og derefter tegning destination.",
+     "CM Nesting passerer det gemte filnavn ved lanceringen. Hvis din Estlcam version ikke indlæse den, skal du åbne den manuelt der. Vælg millimeter og mål en kendt kant."
+    ],
+    "note": "Lagnavnene hjælper med at tildele operationer. Indstil værktøjer, dybder, gennemløb, holdebroer og rækkefølge i CAM. Kontrollér nulpunkt, værktøjskorrektion, baner og frihøjde i Z uafhængigt af visningen."
+   }
+  ]
+ },
+ {
+  "id": "reports",
+  "title": "Arbejdsdokumenter, etiketter og skøn",
+  "keywords": "rapporterer workshop PDF A3 A4 QR etiketter print Excel XLSX dele liste CSV SVG ZIP pris Rapporter",
+  "intro": "Rapporter skaber værkstedspapirer. Eksportér indeholder tegninger og placeringsdata. Tjek den manglende del tæller før hver operation.",
+  "topics": [
+   {
+    "title": "Udskriv planen og etiketterne",
+    "steps": [
+     "Åbn rapporter. Vælg en A4 eller A3 PDF med cut plan og dele liste. Opret filen. Hvert ark får en side. Brug kun denne oversigt til reference, aldrig som en fuldt skala- routingskabelon.",
+     "For etiketter, vælg A4 QR etiket PDF. Udskriv med 100% uden skalering til at passe. Sammenlign et testtryk på almindeligt papir med tosøjle-, syvræk- etiketark. Hver etiket er 94 × 37 mm."
+    ]
+   },
+   {
+    "title": "Eksportpositioner og -omkostninger",
+    "steps": [
+     "Vælg Excel estimat i rapporter. Sammenlign materialeomkostninger, maskintid, positioner, driftsordre og opbevaringszoner. I ufuldstændige job dækker skøn og etiketter kun dele, der er placeret.",
+     "Eksportér en SVG for det aktuelle ark eller en CSV af placerede dele. CSV og Excel positioner refererer til den nederste venstre hjørne af det hoppende rektangel, målt fra bunden til venstre af arket.",
+     "Den komplette ZIP omfatter DXF og SVG filer per ark plus en delt CSV. Kurver i denne pakke er polyliner. For sande buer bruges den dedikerede DXF- dialog."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shortcuts",
+  "title": "Hjælp og tastaturgenveje",
+  "keywords": "F1 brugermanual hjælp med at søge PDF print tastaturgenveje Ctrl Alt mus Esc fortryde",
+  "intro": "Nogle taster udfører forskellige handlinger afhængigt af arbejdsområdet. Efterlad tekst eller nummerfelter før du bruger en genvej.",
+  "topics": [
+   {
+    "title": "Slå et emne op",
+    "steps": [
+     "Tryk på F1 i det relevante arbejdsområde. Søg efter \"keep- out zoner\", \"cutter\" eller \"offcut\". Vælg matchende resultat og læs de tilhørende trin. I håndbogen vælger Ctrl+F søgefeltet. Brug op og ned pile der til at flytte mellem resultater. Esk. rydder søgeteksten først og lukker hjælp når feltet er tomt.",
+     "Åbn brugervejledningen. I Windows skal du vælge „Gem som PDF“ og en placering. Åbn PDF-filen for at udskrive den. Brug udskriftsfunktionen i browseren."
+    ]
+   },
+   {
+    "title": "Vinduer og cut plan",
+    "steps": [
+     "Ctrl+N åbner et nyt faneblad, Ctrl+O et projekt og Ctrl+I CAD import. Ctrl+S gemmer det aktive job og Ctrl+E åbner Eksportér. Ctrl+Shift+N åbner et nyt vindue.",
+     "Alt viser Windows-menuen. F11 skifter til fuld skærm. I planen roterer R udvælgelsen. Ctrl + klik vælger flere dele og Alt mens du trækker deaktiverer snap. Ctrl+Z ændrer en redigering og Ctrl+Y omgør den."
+    ]
+   },
+   {
+    "title": "I 2D editoren",
+    "steps": [
+     "V vælger, L aktiverer lasso og H pander. R starter et rektangel, C en cirkel, B et hul, P en polygon og F en polylin. K redigerer knuder og M-målinger.",
+     "Ctrl+A vælger synlige stier, Ctrl+D duplikerer, Ctrl+G grupper og Ctrl+Shift+G frasorterer grupper. Hjemme passer til udsigten. I editoren, anvender Ctrl+S tegningen. Gem projektet separat bagefter."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "troubleshooting",
+  "title": "Fejlfinding",
+  "keywords": "fejl problem mangler uplaceret fit deaktiveret blank langsom forkert størrelse nedbrud opdatering offline gendannelse",
+  "intro": "Start med det første trin, hvor resultatet adskiller sig fra hvad du forventede. Gem en kopi af projektet, før du foretager væsentlige ændringer.",
+  "topics": [
+   {
+    "title": "En tegning er tom eller dele mangler",
+    "steps": [
+     "Markér den valgte fil, aktiverede lag og dele afkrydsningsfelter i CAD - markering. Ryd alle søgeord i venstre liste. Sammenlign skala med en kendt længde.",
+     "Tjek åbne endepunkter på makulerede røde linjer. For STEP gennemgang af støtteansigtet og synlige faste stoffer. For DWG eller DXF prøve at eksportere netop den nødvendige 2D geometri fra kildeprogrammet som ASCII DXF."
+    ]
+   },
+   {
+    "title": "Ordren vil ikke passe",
+    "steps": [
+     "Kontroller materialet og tykkelsen af hver manglende del, derefter tilgængelige ark mængder og maskinen konvolut. Tilføj dobbelt margin til ydersiden. Tillad rotation regler og blokerede områder.",
+     "Kontrollér, om flere plader er tilladt, og gennemgå låste dele. Forlæng først derefter søgetiden. Bevar altid den nødvendige plads til værktøjet."
+    ]
+   },
+   {
+    "title": "Output eller en opdatering er blokeret",
+    "steps": [
+     "I henhold til arket skal der være et befolket ark. Hvis output deaktiveres, skal du kontrollere kurveringer og den aktive maskinprofil. Hvis DXF linjer mangler, skal du kontrollere omfanget, aktiverede lag og åbne konturer.",
+     "Gem hver åben fane før opdatering, herunder dem i andre vinduer. Afslut eftersøgningen og luk dialoger. Hvis offline, kan du fortsætte med at arbejde lokalt og prøve opdateringen igen senere."
+    ]
+   }
+  ]
+ }
+]
